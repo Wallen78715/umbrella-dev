@@ -649,6 +649,16 @@ MUTANTS = [
      [('            if f.endswith(".json"):\n                os.remove(os.path.join(regdir, f))',
        '            if False:\n                os.remove(os.path.join(regdir, f))')],
      "test_p06_the_seeded_portfolio_is_honest"),
+]] + [(n, f, e, "test_lab.Instruments." + o) for n, f, e, o in [
+    ("CC01 an unmeasured claim reported as checked", "umbrella/lab/claim_check.py",
+     [('    if measured is None:\n        return "INCOMPLETE"', '    if False:\n        return "INCOMPLETE"')],
+     "test_l02_reached_is_not_killed_and_unmeasured_is_not_correct"),
+    ("CC02 reachability counted as proof of the property", "umbrella/lab/claim_check.py",
+     [('        for field, measured_key in (("reached", "reached"), ("killed", "owningCheckFailed")):',
+       '        for field, measured_key in (("reached", "reached"), ("killed", "reached")):')],
+     "test_l02_reached_is_not_killed_and_unmeasured_is_not_correct"),
+    ("CC03 mutation evidence accepted without the standard fields", "umbrella/lab/claim_check.py",
+     [("    if missing or extra:", "    if False:")], "test_l02_reached_is_not_killed_and_unmeasured_is_not_correct"),
 ]]
 
 

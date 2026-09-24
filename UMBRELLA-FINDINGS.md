@@ -365,3 +365,12 @@ was done.
   needs writes into Captain's world model; Cinematic Mind is AMBIGUOUS (MIND carries the HZ Cinematic Mind forge
   directive). Defect found on the way: the registry seed never removed entries it no longer produced, so placeholders
   and recovered lions coexisted (46 entries); the registry is now rebuilt from evidence each time (test, PF08).
+- **F-U82** SYNERGY PATTERN 001 (external claim validation, Order 02 §008-§012) is reusable: one checker, a standard
+  mutation-evidence schema (§012 fields) and per-project adapters. Run on two projects: WHITEBOXX (X-01) 343/343 CORRECT
+  for both "reached" and "killed"; Umbrella's own campaign 193/193 CORRECT for both. REACHED and KILLED are separate
+  facts and never inferred from each other (§011): a mutant whose line ran but survived is FALSE for "killed"; an
+  unmeasured claim is INCOMPLETE, never CORRECT. Advisory for WHITEBOXX: docs/advisories/WHITEBOXX-ADVISORY-X01.md
+  (claim CORRECT; historically asserted, not measured). CC01-CC03.
+- **F-U83** The gate refused the claim-checker commit: the new test l03 leaked file handles (`json.load(open(...))`) -- the
+  FOURTH time this builder habit reached the gate (F-U6, F-U19, F-U61). Fixed, and test l04 now scans every battery for
+  the pattern so it is caught before the gate has to.

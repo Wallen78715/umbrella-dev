@@ -1,0 +1,29 @@
+{
+ "pattern": "SYNERGY PATTERN 001 -- EXTERNAL CLAIM VALIDATION",
+ "projects": {
+  "WHITEBOXX": {
+   "source": "evidence/experiments/wbx-kernel-mutants.json (X-01)",
+   "summary": {
+    "reached": {
+     "CORRECT": 343
+    },
+    "killed": {
+     "CORRECT": 343
+    }
+   },
+   "classification": "CLAIM CORRECT; historically the reachability claim was ASSERTED, not measured"
+  },
+  "UMBRELLA": {
+   "source": "evidence/mutation-results.json + evidence/reachability-results.json (clean room ee3b5f9)",
+   "summary": {
+    "reached": {
+     "CORRECT": 193
+    },
+    "killed": {
+     "CORRECT": 193
+    }
+   }
+  }
+ },
+ "law": "REACHED and KILLED are separate facts; LINE EXECUTED != PROPERTY PROVEN (\u00a7011)"
+}

@@ -1552,6 +1552,30 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/lab/claim_check.py",
+  "invariant": "an unmeasured claim reported as checked",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CC01",
+  "owner_test": "test_lab.Instruments.test_l02_reached_is_not_killed_and_unmeasured_is_not_correct",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/lab/claim_check.py",
+  "invariant": "reachability counted as proof of the property",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CC02",
+  "owner_test": "test_lab.Instruments.test_l02_reached_is_not_killed_and_unmeasured_is_not_correct",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/lab/claim_check.py",
+  "invariant": "mutation evidence accepted without the standard fields",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CC03",
+  "owner_test": "test_lab.Instruments.test_l02_reached_is_not_killed_and_unmeasured_is_not_correct",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",
