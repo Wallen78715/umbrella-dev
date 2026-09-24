@@ -60,9 +60,10 @@ class Ledger:
     def append(self, etype, *, correlation_id=None, principal=None, system=None, candidate=None, detail=None):
         if etype not in self.event_types:
             raise ValueError("undeclared event type %r" % etype)
-        body = {"seq": len(self._events), "prev": self._events[-1]["hash"] if self._events else GENESIS,
-                "at": time.time(), "type": etype, "correlationId": correlation_id, "principal": principal,
-                "system": system, "candidate": candidate, "detail": detail or {}}
+        detail = json.loads(json.dumps(detail or {}, sort_keys=True))    # FROZEN copy: a caller changing its own
+        body = {"seq": len(self._events), "prev": self._events[-1]["hash"] if self._events else GENESIS,  # object later
+                "at": time.time(), "type": etype, "correlationId": correlation_id, "principal": principal,  # must never
+                "system": system, "candidate": candidate, "detail": detail}                              # alter history
         event = dict(body, hash=digest(body))
         with open(self.path, "a") as f:
             f.write(json.dumps(event, sort_keys=True) + "\n")

@@ -15,6 +15,7 @@ from umbrella.orchestrator import Umbrella  # noqa: E402
 
 MIND_ROOT = os.environ.get("UMBRELLA_MIND_ROOT", "/home/claude/frozen-systems/mind")
 WBX_ROOT = os.environ.get("UMBRELLA_WBX_ROOT", "/home/claude/frozen-systems/whiteboxx")
+CAPTAIN_ROOT = os.environ.get("UMBRELLA_CAPTAIN_ROOT", "/home/claude/frozen-systems/captain_mind")
 FAKE_MIND = os.path.join(ROOT, "tests", "fixtures", "fake_mind_host.py")
 
 

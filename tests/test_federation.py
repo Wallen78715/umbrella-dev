@@ -122,7 +122,8 @@ class Federation_(unittest.TestCase):
         for st in p["explanation"]["statements"]:
             self.assertIn(st["about"], why)                                       # every sentence is justified
         self.assertTrue(p["captain"].startswith("NOT_CONNECTED"))
-        self.assertEqual(f.capabilities(g.u)["CAPTAIN_COMMANDER"], "BLOCKED_EXTERNAL")
+        caps = f.capabilities(g.u)                      # no Captain adapter passed: Captain is not assumed present
+        self.assertEqual((caps["CAPTAIN_MIND"], caps["CAPTAIN_COMMUNICATION"]), ("NOT_ONBOARDED", "UNKNOWN"))
 
     def test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate(self):
         g = self.rig()

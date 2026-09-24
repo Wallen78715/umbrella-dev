@@ -94,10 +94,25 @@ class Federation:
             self.registry[hello["node_id"]] = {"role": hello["role"], "publicKey": hello["publicKey"]}
         self.inbox = E.Recipient("UMBRELLA", self.registry, state_dir)
 
-    def capabilities(self, umbrella):
-        return {"MIND": umbrella.systems["MIND"].state, "WHITEBOXX": umbrella.systems["WHITEBOXX"].state,
-                "COMMUNICATOR": "CONNECTED" if self.comm and self.comm.alive() else "UNAVAILABLE",
-                "CAPTAIN_COMMANDER": "BLOCKED_EXTERNAL"}
+    def capabilities(self, umbrella, captain=None):
+        """§011: what is actually available right now -- asked, not assumed."""
+        caps = {"MIND": umbrella.systems["MIND"].state, "WHITEBOXX": umbrella.systems["WHITEBOXX"].state,
+                "COMMUNICATOR (synthetic TEST-COMMUNICATOR-A)": "CONNECTED" if self.comm and self.comm.alive()
+                else "UNAVAILABLE"}
+        if captain is None or captain.state != "CONNECTED":
+            caps["CAPTAIN_MIND"] = "UNAVAILABLE" if captain is not None else "NOT_ONBOARDED"
+            caps["CAPTAIN_COMMUNICATION"] = "UNKNOWN"
+        else:
+            caps["CAPTAIN_MIND"] = "CONNECTED_READONLY"
+            caps["CAPTAIN_COMMUNICATION"] = captain.communication()["state"]
+        return caps
+
+    def captain_line(self, captain):
+        """What a packet may say about Captain -- exactly what Captain says about itself."""
+        if captain is None or captain.state != "CONNECTED":
+            return "CAPTAIN_MIND not reachable; nothing is said on Captain's behalf"
+        c = captain.communication()
+        return "CAPTAIN_MIND CONNECTED_READONLY; communication %s (%s)" % (c["state"], c["because"])
 
     def explain(self, packet):
         if self.comm is None or not self.comm.alive():

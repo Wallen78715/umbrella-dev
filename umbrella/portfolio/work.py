@@ -1,0 +1,102 @@
+"""WORK ENGINE (§014-§016, §021, §050-§056): jobs on registered projects, under authority, inside a scope, with proof.
+
+  branch -> proof -> candidate -> approval gate          never: silent edits to anything live or frozen
+A reversible work class may run under the Founder's STANDING BUILD AUTHORITY (directive §107, recorded as
+USER_STATED). A gated class (distribution, publication, deployment, canon, commerce, external communication, freeze)
+ends at AWAITING_APPROVAL: the engine can never approve it; only a signed Founder decision can. No agent reviews its
+own work. An agent whose role is not canon cannot be assigned. A job's actual git diff must stay inside its scope.
+"""
+import fnmatch
+import os
+import subprocess
+
+from ..ledger import Ledger
+from ..federation.decision import verify_decision
+from .registry import assignable
+
+REVERSIBLE = ("repair", "refactor", "test", "document", "build", "analyze", "diagnose")
+GATED = ("distribute", "publish", "deploy", "canon", "commerce", "external_communication", "freeze")
+STANDING = "FOUNDER_STANDING_BUILD_AUTHORITY (directive §107; USER_STATED)"
+STATUSES = ("QUEUED", "ASSIGNED", "IN_PROGRESS", "PROOF_RUNNING", "CANDIDATE_READY", "AWAITING_APPROVAL",
+            "APPROVED", "REJECTED", "FAILED")
+EVENTS = ("JOB_CREATED", "JOB_ASSIGNED", "JOB_STATUS", "JOB_PROOF", "JOB_SCOPE", "JOB_APPROVAL")
+
+
+class WorkRefused(PermissionError):
+    pass
+
+
+def create_job(queue, *, job_id, project, objective, origin, work_class, base, branch, allowed, forbidden,
+               required_proof, gate=None, decision=None, founder_public_key=None):
+    if work_class not in REVERSIBLE + GATED:
+        raise WorkRefused("undeclared work class %r" % work_class)
+    gated = work_class in GATED or gate in GATED
+    if work_class in GATED:
+        why = verify_decision(decision, founder_public_key, {"jobId": job_id}) if decision else ["NO_FOUNDER_DECISION"]
+        if why:
+            raise WorkRefused("a %s job needs a signed Founder decision: %s" % (work_class, why))
+    if not allowed or not required_proof:
+        raise WorkRefused("a job needs an allowed scope and a required proof")
+    job = {"jobId": job_id, "project": project, "objective": objective, "origin": origin, "workClass": work_class,
+           "authority": "FOUNDER_DECISION" if work_class in GATED else STANDING, "base": base, "branch": branch,
+           "allowed": list(allowed), "forbidden": list(forbidden), "requiredProof": list(required_proof),
+           "gate": gate, "gated": gated, "assignee": None, "reviewer": None, "status": "QUEUED", "evidence": []}
+    queue.append("JOB_CREATED", correlation_id=job_id, detail=job)
+    return job
+
+
+def assign(queue, job, agent_manifest, reviewer_id):
+    if not assignable(agent_manifest):
+        raise WorkRefused("%s cannot receive work (%s)" % (agent_manifest["projectId"], agent_manifest["maturity"]["value"]))
+    if reviewer_id == agent_manifest["projectId"]:
+        raise WorkRefused("no agent reviews its own work (§099)")
+    job.update(assignee=agent_manifest["projectId"], reviewer=reviewer_id, status="ASSIGNED")
+    queue.append("JOB_ASSIGNED", correlation_id=job["jobId"], detail={"assignee": job["assignee"], "reviewer": reviewer_id})
+    return job
+
+
+def scope_violations(repo, base, branch, allowed, forbidden):
+    """The job's REAL diff, checked against its scope -- what was changed, not what was intended."""
+    names = subprocess.run(["git", "diff", "--name-only", "%s..%s" % (base, branch)], cwd=repo, capture_output=True,
+                           text=True, check=True).stdout.split()
+    v = [n for n in names if not any(fnmatch.fnmatch(n, a) for a in allowed)]
+    v += [n for n in names if any(fnmatch.fnmatch(n, f) for f in forbidden)]
+    return sorted(set(v)), names
+
+
+def complete(queue, job, proofs, scope_problems):
+    """Proofs and scope decide. A gated job stops at AWAITING_APPROVAL; the engine never approves."""
+    job["evidence"] = list(proofs)
+    queue.append("JOB_PROOF", correlation_id=job["jobId"], detail={"proofs": proofs})
+    queue.append("JOB_SCOPE", correlation_id=job["jobId"], detail={"violations": scope_problems})
+    ok = all(p["passed"] for p in proofs) and len(proofs) >= len(job["requiredProof"]) and not scope_problems
+    job["status"] = ("AWAITING_APPROVAL" if job["gated"] else "CANDIDATE_READY") if ok else "FAILED"
+    queue.append("JOB_STATUS", correlation_id=job["jobId"], detail={"status": job["status"]})
+    return job
+
+
+def approve(queue, job, decision, founder_public_key, used=None):
+    if job["status"] != "AWAITING_APPROVAL":
+        raise WorkRefused("only a job awaiting approval can be approved")
+    if not decision:
+        raise WorkRefused("approval refused: no decision object")
+    why = verify_decision(decision, founder_public_key, {"jobId": job["jobId"]}, used=used)
+    if why:
+        raise WorkRefused("approval refused: %s" % why)
+    job["status"] = "APPROVED"
+    queue.append("JOB_APPROVAL", correlation_id=job["jobId"], detail={"decisionId": decision["decision"]["decisionId"]})
+    return job
+
+
+def queue_at(path):
+    return Ledger(path, event_types=EVENTS)
+
+
+def diagnose_review_kit(repo):
+    """SELF-DIAGNOSTIC (§063): does the review kit reproduce the newest Umbrella candidate?"""
+    tags = sorted(t for t in subprocess.run(["git", "tag", "-l", "umbrella-*-candidate"], cwd=repo, capture_output=True,
+                                            text=True).stdout.split())
+    with open(os.path.join(repo, "docs", "review", "reproduce.sh")) as f:
+        kit = [ln.split('"')[1] for ln in f if ln.startswith("TAG=")][0]
+    newest = tags[-1] if tags else None
+    return {"kitTargets": kit, "newestCandidate": newest, "stale": bool(newest and kit != newest)}

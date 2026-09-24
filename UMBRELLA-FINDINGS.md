@@ -225,3 +225,18 @@ was done.
 - **F-U57** Captain Commander's intelligence kernel ("Captain Mind", CM-04B, `3018537`) was inside the MIND bundle all
   along, preserved unmodified as MIND's base. Reproduced 707/707 x3. Its in-tree checkpoint file is stale (describes
   CM-01H), and its VOICE and BODY layers are NOT CONNECTED: the Captain kernel exists; Captain's communication does not.
+- **F-U58** LATENT EVIDENCE DEFECT since Phase 1, found by the work-engine battery: `Ledger.append` stored a reference
+  to the caller's `detail` object, so a caller changing that object later (a job advancing its status) silently
+  changed the already-hashed event IN MEMORY; `verify()` then failed and `events()` returned altered history. The file
+  on disk was always right. Fixed in the ledger itself: every event is frozen as its own copy. PW07 guards it.
+- **F-U59** Shadowing again (F-U20, F-U46): PW03 (forbidden-path check removed) survived because the test's forbidden
+  file was also outside the allowed globs. The test now includes a path the allowed globs admit but the forbid list
+  refuses. PW05 crashed rather than failed; `approve()` now refuses a missing decision explicitly.
+- **F-U60** JOB-0001, the first real job under the work engine: the review kit was found stale by self-diagnosis and
+  updated on its own branch within scope `docs/review/*`; proofs (fresh-unzip reproduction of umbrella-07 with kernel
+  re-qualification, gate x3 at 96 tests; tampered input refused) passed; status AWAITING_APPROVAL because distributing
+  a review kit is Founder-gated. The engine did not, and cannot, approve it.
+- **F-U61** The checkpoint-2 gate FAILED on my new work test leaking file handles (same class as F-U6, F-U19): fixed in
+  the test; the gate was not weakened. A recurring builder habit, now recorded three times. The next gate run then
+  failed on f04, which still expected Captain to be BLOCKED_EXTERNAL -- true before Captain Mind was found, false now.
+  The assertion was updated to the new truth; process slip: the full suite was not run before the gate.

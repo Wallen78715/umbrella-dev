@@ -19,7 +19,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from umbrella.manifests import MIND_MANIFEST, WHITEBOXX_MANIFEST  # noqa: E402
+from umbrella.manifests import MIND_MANIFEST, WHITEBOXX_MANIFEST, CAPTAIN_MIND_MANIFEST  # noqa: E402
 
 
 def sha256(path):
@@ -76,6 +76,8 @@ def main(argv=None):
     os.makedirs(a.dest, exist_ok=True)
     m = materialize(MIND_MANIFEST, a.mind_bundle, a.dest)
     w = materialize(WHITEBOXX_MANIFEST, a.wbx_bundle, a.dest)
+    c = materialize(CAPTAIN_MIND_MANIFEST, a.mind_bundle, a.dest)     # Captain Mind lives in the MIND bundle's history
+    print("export UMBRELLA_CAPTAIN_ROOT=%s" % c)
     print("export UMBRELLA_MIND_ROOT=%s" % m)
     print("export UMBRELLA_WBX_ROOT=%s" % w)
     print("export UMBRELLA_MIND_BUNDLE=%s" % os.path.abspath(a.mind_bundle))    # the portfolio battery reads the

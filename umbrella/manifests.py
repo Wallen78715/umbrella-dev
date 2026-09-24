@@ -6,9 +6,11 @@ A capability that is not listed here does not exist as far as UMBRELLA is concer
 import copy
 
 MANIFEST_VERSION = "1.0"
+SUPPORTED_MANIFEST_VERSIONS = ("1.0", "1.1")   # 1.1 adds the COMMUNICATION role (Founder directive, consolidation §004)
 REQUIRED_FIELDS = ("manifestVersion", "systemId", "systemVersion", "candidateIdentity", "protocolVersions",
                    "capabilities", "notConnected", "healthContract", "evidenceContract", "failureModes", "role")
-ROLES = ("REASONING", "AUTHORITY")          # extended by future systems only through a new manifest version
+ROLES = ("REASONING", "AUTHORITY")          # manifest 1.0
+ROLES_1_1 = ROLES + ("COMMUNICATION",)      # manifest 1.1: Captain's role, established by the Founder's directive
 CAPABILITY_KINDS = ("READ", "PROTECTED_WRITE", "AUTHORITY")
 AUTHORITY_REQUIREMENTS = ("SESSION", "SCOPE", "WHITEBOXX_AUTHORIZATION", "FOUNDER_CONFIRMATION")
 
@@ -100,10 +102,11 @@ def validate_manifest(m) -> list:
     v = [f"missing {k}" for k in REQUIRED_FIELDS if k not in m]
     if v:
         return v
-    if m["manifestVersion"] != MANIFEST_VERSION:
-        v.append(f"manifestVersion {m['manifestVersion']!r} is not {MANIFEST_VERSION!r}")
-    if m["role"] not in ROLES:
-        v.append(f"role {m['role']!r} not in {ROLES}")
+    if m["manifestVersion"] not in SUPPORTED_MANIFEST_VERSIONS:
+        v.append(f"manifestVersion {m['manifestVersion']!r} is not one of {SUPPORTED_MANIFEST_VERSIONS}")
+    roles = ROLES_1_1 if m["manifestVersion"] == "1.1" else ROLES
+    if m["role"] not in roles:
+        v.append(f"role {m['role']!r} not in {roles} for manifest {m['manifestVersion']}")
     ci = m["candidateIdentity"]
     for k in ("commit", "tree"):
         if not isinstance(ci.get(k), str) or len(ci[k]) != 40:
@@ -120,5 +123,33 @@ def validate_manifest(m) -> list:
     return v
 
 
+CAPTAIN_MIND_MANIFEST = {
+    "manifestVersion": "1.1",
+    "systemId": "CAPTAIN_MIND",
+    "role": "COMMUNICATION",
+    "systemVersion": "Captain Mind CM-04B (commit message); identity reports 0.1.0-CM01A",
+    "candidateIdentity": {
+        "commit": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+        "tree": "5960465fa527f7f1c02279d3734e1982a070bd15",
+        "tag": "(none) -- Captain Commander base preserved inside the MIND bundle",
+        "bundleSha256": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
+    },
+    "protocolVersions": {"surface": "CaptainMind.status() only; the EBRAHIM-only command pipeline is NOT connected"},
+    "capabilities": {
+        "captain_mind.status": {"kind": "READ", "requires": ["SESSION", "SCOPE"],
+                                "surface": "captain_mind.kernel.CaptainMind.status()"},
+    },
+    "notConnected": {
+        "CommandPipeline.execute": "NOT_CONNECTED -- accepts commands only from EBRAHIM; Umbrella never issues them",
+        "communication with people": "NOT_CONNECTED -- by Captain's OWN capability truth (captain_voice, CAPTAIN_VOICE)",
+        "executive / mission / research / discovery engines": "NOT_CONNECTED -- read-only onboarding stage",
+    },
+    "healthContract": {"operation": "CaptainMind.status() -> audit chain verification", "mutates": "own state only"},
+    "evidenceContract": {"operation": "Captain's own hash-chained audit ledger", "note": "in Captain's own state dir"},
+    "failureModes": ["UNAVAILABLE", "INCOMPATIBLE", "FAILED"],
+}
+
+
 def get(system_id):
-    return copy.deepcopy({"MIND": MIND_MANIFEST, "WHITEBOXX": WHITEBOXX_MANIFEST}[system_id])
+    return copy.deepcopy({"MIND": MIND_MANIFEST, "WHITEBOXX": WHITEBOXX_MANIFEST,
+                          "CAPTAIN_MIND": CAPTAIN_MIND_MANIFEST}[system_id])

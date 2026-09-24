@@ -1,0 +1,40 @@
+{
+ "allowed": [
+  "docs/review/*"
+ ],
+ "assignee": "BUILDER_OPUS_55",
+ "authority": "FOUNDER_STANDING_BUILD_AUTHORITY (directive \u00a7107; USER_STATED)",
+ "base": "1c0e19a",
+ "branch": "job/JOB-0001",
+ "evidence": [
+  {
+   "evidence": "KERNEL: REQUALIFIED 24/24, 377 checks; UMBRELLA GATE: PASS runs=3 tests=96 frozen_unchanged=True (fresh unzip)",
+   "passed": true,
+   "proof": "the kit, freshly unzipped, reproduces umbrella-07: kernel re-qualified + gate PASS x3"
+  },
+  {
+   "evidence": "tampered whiteboxx bundle -> exit 1, sha256 FAILED",
+   "passed": true,
+   "proof": "a tampered input is refused"
+  }
+ ],
+ "forbidden": [
+  "umbrella/*",
+  "tests/*",
+  "evidence/*",
+  "scripts/*"
+ ],
+ "gate": "distribute",
+ "gated": true,
+ "jobId": "JOB-0001",
+ "objective": "make the independent-review kit reproduce the newest candidate (umbrella-07), including kernel re-qualification",
+ "origin": "SELF_DIAGNOSTIC: {\"kitTargets\": \"umbrella-06-pre-product-trust-mesh-candidate\", \"newestCandidate\": \"umbrella-07-two-brain-synergy-candidate\", \"stale\": true}",
+ "project": "UMBRELLA",
+ "requiredProof": [
+  "the kit, freshly unzipped, reproduces umbrella-07: kernel re-qualified + gate PASS x3",
+  "a tampered input is refused"
+ ],
+ "reviewer": "INDEPENDENT_REVIEWER (not yet appointed)",
+ "status": "AWAITING_APPROVAL",
+ "workClass": "document"
+}

@@ -1,0 +1,39 @@
+{
+ "allowedOperations": [
+  "read"
+ ],
+ "blockers": [],
+ "capabilities": [],
+ "class": "AGENT",
+ "maturity": {
+  "class": "OBSERVED",
+  "evidence": "authored every commit on umbrella lines as 'umbrella-builder (Claude Opus 5.5)'",
+  "value": "FUNCTIONAL"
+ },
+ "name": "Builder agent: Claude Opus 5.5 (this session)",
+ "notes": [],
+ "prohibitedOperations": [
+  "write",
+  "deploy",
+  "publish"
+ ],
+ "projectId": "BUILDER_OPUS_55",
+ "recovery": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "relationships": [],
+ "review": {
+  "class": "USER_STATED",
+  "evidence": null,
+  "value": "NOT_STARTED"
+ },
+ "schema": "1.0.0",
+ "source": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "stage": "REGISTERED"
+}

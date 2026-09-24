@@ -1,16 +1,16 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at ecd972b",
+ "derived_from": "scripts/mesh_census.py over the repository at 1c0e19a",
  "last_evidence": {
   "controls": 73,
   "gate": "PASS",
   "mutants": {
    "KILLED": 110
   },
-  "tested_commit": "f9f5c47",
+  "tested_commit": "ecd972b",
   "tests_per_run": [
-   105,
-   105,
-   105
+   111,
+   111,
+   111
   ]
  },
  "nodes": {
@@ -101,8 +101,12 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 111,
+  "count": 120,
   "names": [
+   "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
+   "test_captain.Captain.test_c02_onboarding_is_read_only",
+   "test_captain.Captain.test_c03_experiment_02_captain_decides_what_captain_can_do",
+   "test_captain.Captain.test_c04_a_different_captain_is_refused",
    "test_federation.Federation_.test_f01_truth_law",
    "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
    "test_federation.Federation_.test_f03_the_federation_envelope",
@@ -213,7 +217,12 @@
    "test_umbrella.Required.test_r06_refusals_survive",
    "test_umbrella.Required.test_r10_provenance_identifies_true_source",
    "test_umbrella.Required.test_r14_malformed_messages_rejected",
-   "test_umbrella.Required.test_r15_evidence_chain_preserved"
+   "test_umbrella.Required.test_r15_evidence_chain_preserved",
+   "test_work.Work.test_w01_authority",
+   "test_work.Work.test_w02_assignment",
+   "test_work.Work.test_w03_scope_is_the_real_diff",
+   "test_work.Work.test_w04_the_engine_never_opens_a_gate",
+   "test_work.Work.test_w05_failed_proof_or_scope_fails_the_job"
   ]
  },
  "umbrella_tags": {
