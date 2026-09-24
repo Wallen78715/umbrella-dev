@@ -189,3 +189,8 @@ was done.
   received -- a timeout on data that had arrived. The client now reads the raw descriptor into its own buffer. A
   deterministic test (p04) forces two replies into one read; MP22 drops a buffered line and is killed. No candidate
   was tagged from the failed clean room.
+- **F-U50** Found by the Phase 6 clean-room campaign at `da4e6eb`: MM26 ("Digital Twin aliases live Core state") was
+  CRASH. With the Core behind a process boundary the twin always crosses as a copy, so a caller can no longer leak
+  edits into the Core; but the mutant still corrupts the Core's live graph from INSIDE (it strips Edge keys), and the
+  next policy request failed with an error rather than an assertion. The property still matters -- building a twin
+  must never corrupt the Core -- so the owning test now checks the Core's policy output as an assertion.

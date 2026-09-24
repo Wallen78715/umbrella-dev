@@ -221,7 +221,13 @@ class Octopus(unittest.TestCase):
         t["routes"]["R-A-B"]["state"] = "REVOKED"
         self.assertEqual(self.m.core.twin()["nodes"]["TEST-NODE-A"]["state"], "CONNECTED")
         self.assertEqual(self.m.send("TEST-NODE-A", "TEST-NODE-B", self.cap_ab)["outcome"], "COMPLETE")
-        blob = json.dumps([self.m.core.twin(), self.m.core.policy_for("TEST-NODE-A")])
+        from umbrella.rpc import WorkerProtocolError
+        try:                                                      # building a twin must not corrupt the live graph
+            policy = self.m.core.policy_for("TEST-NODE-A")
+        except WorkerProtocolError as e:
+            self.fail("building the Digital Twin corrupted the Core's live graph: %s" % e)
+        self.assertTrue(all(v["edgeKey"] for k, v in policy["nodes"].items() if k.startswith("TEST-NODE-")))
+        blob = json.dumps([self.m.core.twin(), policy])
         for name in FORBIDDEN_NAMES:
             self.assertNotIn(name, blob)
 
