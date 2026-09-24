@@ -1,0 +1,53 @@
+{
+ "at": "2026-09-24 04:01:39",
+ "frozen_after": {
+  "MIND": {
+   "commit": "47f41a40c42bcfad96d158ea300e31cd4d3d77d2",
+   "status": "",
+   "tree": "3f6158e212a92d7d952a1628354ab629a7da6c9c"
+  },
+  "WHITEBOXX": {
+   "commit": "469293d8642844288186b33772b48ec6c1871119",
+   "status": "",
+   "tree": "ac3f1c1a5b92e09a9c0314352c2a934961766d17"
+  }
+ },
+ "frozen_before": {
+  "MIND": {
+   "commit": "47f41a40c42bcfad96d158ea300e31cd4d3d77d2",
+   "status": "",
+   "tree": "3f6158e212a92d7d952a1628354ab629a7da6c9c"
+  },
+  "WHITEBOXX": {
+   "commit": "469293d8642844288186b33772b48ec6c1871119",
+   "status": "",
+   "tree": "ac3f1c1a5b92e09a9c0314352c2a934961766d17"
+  }
+ },
+ "frozen_unchanged": true,
+ "gate": "PASS",
+ "runs": [
+  {
+   "ok": 34,
+   "ran": 34,
+   "result_lines": 34,
+   "returncode": 0,
+   "tail": "OK"
+  },
+  {
+   "ok": 34,
+   "ran": 34,
+   "result_lines": 34,
+   "returncode": 0,
+   "tail": "OK"
+  },
+  {
+   "ok": 34,
+   "ran": 34,
+   "result_lines": 34,
+   "returncode": 0,
+   "tail": "OK"
+  }
+ ],
+ "umbrella_head_at_run": "HEAD"
+}

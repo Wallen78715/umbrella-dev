@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""UMBRELLA MUTATION CAMPAIGN.
+
+Each mutant breaks ONE invariant in a copy of the repository and names the ONE test that owns that invariant.
+  KILLED       the owning test FAILED on an assertion
+  CRASH        the owning test errored -- not a kill: a crash is not a pass and not a kill
+  SURVIVED     the owning test passed with the invariant broken
+  INVALID      the mutation did not apply exactly once, or produced uncompilable code
+A control run of every owning test on the unmutated copy must pass first, or the campaign is void.
+"""
+import json
+import os
+import py_compile
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+O, W, A, L, R, PR, MF = ("umbrella/orchestrator.py", "umbrella/workers/whiteboxx_host.py", "umbrella/adapters.py",
+                         "umbrella/ledger.py", "umbrella/rpc.py", "umbrella/protocol.py", "umbrella/founder.py")
+REQ, HOS, FR = "test_umbrella.Required.", "test_umbrella.Hostile.", "test_umbrella.Fresh."
+
+MUTANTS = [
+    ("M01 remove the Founder signature check", W,
+     [('if not F.verify_signature(rec["publicKey"], c, signature):', "if False:")],
+     REQ + "test_r02_unauthorized_protected_action_refused"),
+    ("M02 MIND refusal reported as success", O,
+     [('return {"state": "REFUSED" if refused else "SUCCEEDED"}', 'return {"state": "SUCCEEDED"}')],
+     REQ + "test_r05b_unknown_survives_protected_action"),
+    ("M03 upgrade UNKNOWN to OBSERVATION in transit", O,
+     [('return dict(result, resultDigest=rdigest)      #',
+       'return __import__("json").loads(__import__("re").sub(r\'"UNKNOWN[A-Z_]*"\', \'"OBSERVATION"\', __import__("json").dumps(dict(result, resultDigest=rdigest))))  #')],
+     REQ + "test_r05_unknown_survives_reasoning"),
+    ("M04 drop a WHITEBOXX read refusal", O,
+     [('if gate["decision"] != "READ_PERMITTED":', "if False:")],
+     REQ + "test_r06_refusals_survive"),
+    ("M05 change the producing system in provenance", O,
+     [('"producedBy": [{"system": s["system"]', '"producedBy": [{"system": "UMBRELLA"')],
+     REQ + "test_r10_provenance_identifies_true_source"),
+    ("M06 remove the evidence hash binding", L,
+     [('"prev": self._events[-1]["hash"] if self._events else GENESIS', '"prev": GENESIS')],
+     REQ + "test_r15_evidence_chain_preserved"),
+    ("M07 reuse a messageId", O,
+     [('if self.ledger.seen(env["messageId"]):', "if False:")],
+     FR + "test_r07_duplicate_protected_action_executes_once"),
+    ("M08 accept undeclared envelope fields", PR,
+     [("for k in sorted(set(env) - set(FIELDS)):", "for k in []:")],
+     REQ + "test_r14_malformed_messages_rejected"),
+    ("M09 skip payload digest validation", PR,
+     [('if env["payloadDigest"] != digest(env["payload"]):', "if False:")],
+     REQ + "test_r14_malformed_messages_rejected"),
+    ("M10 allow a capability of the wrong kind", O,
+     [('if cap["kind"] not in kinds:', "if False:")],
+     HOS + "test_h_capability_fabrication"),
+    ("M11 remove principal isolation", W,
+     [('if meta["principal"] != principal:', "if False:")],
+     FR + "test_r11_principal_isolation"),
+    ("M12 UMBRELLA authors a result when a system is gone", O,
+     [('return self._result(env, "NOT_CONNECTED", reasons=[str(e)])',
+       'return self._result(env, "ANSWERED", system_results=[{"system": "MIND", "candidate": "", "output": {"prose": "umbrella fallback"}}])')],
+     FR + "test_r08_mind_unavailable_no_fake_reasoning"),
+    ("M13 let MIND grant authority", O,
+     [('return adapter.manifest["role"] == "AUTHORITY"', "return True")],
+     REQ + "test_r03_mind_cannot_grant_authority"),
+    ("M14 let WHITEBOXX create reasoning", O,
+     [('return adapter.manifest["role"] == "REASONING"', "return True")],
+     REQ + "test_r04_whiteboxx_cannot_fabricate_reasoning"),
+    ("M15 remove the nonce replay guard", W,
+     [('if c["nonce"] in CONSUMED:', "if False:")],
+     FR + "test_h_replay_at_the_authority_boundary"),
+    ("M16 remove the confirmation expiry", W,
+     [('if time.time() > c["expiresAt"]:', "if False:")],
+     FR + "test_h_stale_authority_expires"),
+    ("M17 route around WHITEBOXX when it is down", O,
+     [('        wbx = self._require("WHITEBOXX")\n        mind = self._require(a.system_id)\n        gate, _ = wbx.read_gate(env["session"], env["principal"], env["payload"]["workspace"], [env["capability"]])',
+       '        wbx = self.systems["WHITEBOXX"]\n        mind = self._require(a.system_id)\n        gate = ({"decision": "READ_PERMITTED", "authoritySystem": "WHITEBOXX", "candidate": wbx.candidate(), "why": []} if wbx.state != "CONNECTED" else wbx.read_gate(env["session"], env["principal"], env["payload"]["workspace"], [env["capability"]])[0])')],
+     FR + "test_r09_whiteboxx_unavailable_no_bypass"),
+    ("M18 skip the pinned API version check", A,
+     [('if k.isupper() and hello.get(k) != want:', "if False:")],
+     FR + "test_r13_version_mismatch_refuses"),
+    ("M19 unbind the confirmation from the executed payload", W,
+     [('manifest={"payloadDigest": actual}', 'manifest={"payloadDigest": c["payloadDigest"]}')],
+     HOS + "test_h_payload_swapped_after_challenge"),
+    ("M20 accept a non-Founder confirmation", W,
+     [('if rec.get("role") != "founder":', "if False:")],
+     HOS + "test_h_non_founder_cannot_confirm"),
+    ("M21 let read scope upgrade to a protected action", W,
+     [('if not set(scope) <= meta["scope"]:', "if False:")],
+     HOS + "test_h_read_scope_does_not_upgrade"),
+    ("M22 claim human proof", MF,
+     [('CONFIRMATION_STATUS = "FOUNDER_CONFIRMATION_ENTERED"', 'CONFIRMATION_STATUS = "HUMAN_VERIFIED"')],
+     HOS + "test_h_confirmation_status_never_claims_human_proof"),
+    ("M23 revive an ended session", W,
+     [("        s.touch()\n    except SessionRefused", "        s.state()\n    except SessionRefused")],
+     FR + "test_h_ended_session_refused"),
+    ("M24 accept a result whose digest does not match", R,
+     [('if msg.get("resultDigest") != digest(msg.get("result")):', "if False:")],
+     FR + "test_h_forged_source_and_authority_from_worker"),
+    ("M25 accept a result claiming another system", O,
+     [('if result.get("system") != adapter.system_id:', "if False:")],
+     FR + "test_h_forged_source_and_authority_from_worker"),
+    ("M26 drop WHITEBOXX's execute() refusal reasons", O,
+     [('+ list(r["whiteboxxResult"].get("why_not", []))', '+ []')],
+     HOS + "test_h_payload_swapped_after_challenge"),
+    ("M27 drop MIND's refusal reason raised inside execute()", O,
+     [('+ ([r["whiteboxxResult"]["detail"]["error"]]', '+ ([]')],
+     HOS + "test_h_protected_ingest_refusal_by_mind_survives"),
+]
+
+
+def run_test(copy, test_id):
+    p = subprocess.run([sys.executable, "-m", "unittest", test_id], cwd=os.path.join(copy, "tests"),
+                       capture_output=True, text=True, timeout=600)
+    tail = p.stderr.strip().splitlines()[-1] if p.stderr.strip() else ""
+    if p.returncode == 0:
+        return "PASSED", tail
+    if re.search(r"errors=\d", tail):
+        return "ERRORED", tail
+    if re.search(r"failures=\d", tail):
+        return "FAILED", tail
+    return "ERRORED", tail
+
+
+def fresh_copy():
+    d = tempfile.mkdtemp(prefix="umbrella-mutant-")
+    shutil.copytree(ROOT, os.path.join(d, "repo"), ignore=shutil.ignore_patterns(".git", "__pycache__"))
+    return os.path.join(d, "repo")
+
+
+def main():
+    results = {"controls": [], "mutants": []}
+    owners = sorted({m[3] for m in MUTANTS})
+    base = fresh_copy()
+    for t in owners:
+        status, tail = run_test(base, t)
+        results["controls"].append({"test": t, "status": status})
+        if status != "PASSED":
+            print("CONTROL FAILED:", t, tail)
+            print(json.dumps(results, indent=1))
+            sys.exit(2)
+    shutil.rmtree(os.path.dirname(base))
+    for name, path, edits, owner in MUTANTS:
+        copy = fresh_copy()
+        target = os.path.join(copy, path)
+        with open(target) as f:
+            src = f.read()
+        verdict, detail = None, ""
+        for old, new in edits:
+            if src.count(old) != 1:
+                verdict, detail = "INVALID", "pattern found %d times" % src.count(old)
+                break
+            src = src.replace(old, new)
+        if verdict is None:
+            with open(target, "w") as f:
+                f.write(src)
+            try:
+                py_compile.compile(target, doraise=True)
+            except py_compile.PyCompileError as e:
+                verdict, detail = "INVALID", str(e)[:120]
+        if verdict is None:
+            status, detail = run_test(copy, owner)
+            verdict = {"FAILED": "KILLED", "PASSED": "SURVIVED", "ERRORED": "CRASH"}[status]
+        results["mutants"].append({"mutant": name, "file": path, "owner": owner, "verdict": verdict,
+                                   "detail": detail})
+        print("%-9s %s" % (verdict, name), flush=True)
+        shutil.rmtree(os.path.dirname(copy))
+    counts = {}
+    for m in results["mutants"]:
+        counts[m["verdict"]] = counts.get(m["verdict"], 0) + 1
+    results["counts"] = counts
+    out = os.path.join(ROOT, "evidence", "mutation-results.json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w") as f:
+        json.dump(results, f, indent=1, sort_keys=True)
+    print(json.dumps(counts))
+    sys.exit(0 if counts.get("KILLED", 0) == len(MUTANTS) else 1)
+
+
+if __name__ == "__main__":
+    main()

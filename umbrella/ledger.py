@@ -1,0 +1,76 @@
+"""EVIDENCE LEDGER -- append-only, hash-chained, and refused if tampered with.
+
+Each event records what happened, who requested it, which system acted, which authority applied, what came back.
+Every event carries the hash of the one before it, so deleting, reordering or editing any event breaks the chain,
+and UMBRELLA refuses to open a ledger whose chain does not verify (fail closed, never repair).
+"""
+import json
+import os
+import time
+
+from .canonical import digest
+
+GENESIS = "0" * 64
+EVENT_TYPES = ("MESSAGE_ACCEPTED", "MESSAGE_REJECTED", "SESSION_CHALLENGE_ISSUED", "SESSION_OPENED",
+               "SESSION_REFUSED", "READ_REFUSED", "REASONING_RESULT", "PROTECTED_CHALLENGE_ISSUED",
+               "PROTECTED_REFUSED", "PROTECTED_RESULT", "SYSTEM_CONNECTED", "SYSTEM_DISCONNECTED",
+               "SYSTEM_REFUSED_CONNECTION", "SYSTEM_UNAVAILABLE", "HEALTH")
+
+
+class LedgerCorrupt(RuntimeError):
+    pass
+
+
+class Ledger:
+    def __init__(self, path):
+        self.path = path
+        self._events = []
+        self._message_ids = set()
+        if os.path.exists(path):
+            with open(path) as f:
+                for line in f:
+                    if line.strip():
+                        self._events.append(json.loads(line))
+            bad = self.verify()
+            if bad:
+                raise LedgerCorrupt("ledger chain broken at event %s: %s; refusing to continue on altered evidence"
+                                    % bad)
+            for e in self._events:
+                mid = e["detail"].get("messageId") if e["type"] in ("MESSAGE_ACCEPTED",) else None
+                if mid:
+                    self._message_ids.add(mid)
+
+    def verify(self):
+        prev = GENESIS
+        for i, e in enumerate(self._events):
+            body = {k: v for k, v in e.items() if k != "hash"}
+            if e.get("seq") != i:
+                return (i, "sequence gap")
+            if e.get("prev") != prev:
+                return (i, "previous-hash mismatch")
+            if digest(body) != e.get("hash"):
+                return (i, "event content altered")
+            prev = e["hash"]
+        return None
+
+    def seen(self, message_id) -> bool:
+        return message_id in self._message_ids
+
+    def append(self, etype, *, correlation_id=None, principal=None, system=None, candidate=None, detail=None):
+        if etype not in EVENT_TYPES:
+            raise ValueError("undeclared event type %r" % etype)
+        body = {"seq": len(self._events), "prev": self._events[-1]["hash"] if self._events else GENESIS,
+                "at": time.time(), "type": etype, "correlationId": correlation_id, "principal": principal,
+                "system": system, "candidate": candidate, "detail": detail or {}}
+        event = dict(body, hash=digest(body))
+        with open(self.path, "a") as f:
+            f.write(json.dumps(event, sort_keys=True) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        self._events.append(event)
+        if etype == "MESSAGE_ACCEPTED":
+            self._message_ids.add(event["detail"]["messageId"])
+        return event
+
+    def events(self, correlation_id=None):
+        return [dict(e) for e in self._events if correlation_id is None or e["correlationId"] == correlation_id]

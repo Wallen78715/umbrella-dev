@@ -1,0 +1,276 @@
+{
+ "controls": [
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Fresh.test_h_ended_session_refused"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Fresh.test_h_forged_source_and_authority_from_worker"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Fresh.test_h_replay_at_the_authority_boundary"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Fresh.test_h_stale_authority_expires"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Fresh.test_r07_duplicate_protected_action_executes_once"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Fresh.test_r08_mind_unavailable_no_fake_reasoning"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Fresh.test_r09_whiteboxx_unavailable_no_bypass"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Fresh.test_r11_principal_isolation"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Fresh.test_r13_version_mismatch_refuses"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Hostile.test_h_capability_fabrication"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Hostile.test_h_confirmation_status_never_claims_human_proof"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Hostile.test_h_non_founder_cannot_confirm"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Hostile.test_h_payload_swapped_after_challenge"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Hostile.test_h_read_scope_does_not_upgrade"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Required.test_r02_unauthorized_protected_action_refused"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Required.test_r03_mind_cannot_grant_authority"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Required.test_r04_whiteboxx_cannot_fabricate_reasoning"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Required.test_r05_unknown_survives_reasoning"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Required.test_r05b_unknown_survives_protected_action"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Required.test_r06_refusals_survive"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Required.test_r10_provenance_identifies_true_source"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Required.test_r14_malformed_messages_rejected"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Required.test_r15_evidence_chain_preserved"
+  }
+ ],
+ "counts": {
+  "KILLED": 25
+ },
+ "mutants": [
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "M01 remove the Founder signature check",
+   "owner": "test_umbrella.Required.test_r02_unauthorized_protected_action_refused",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "M02 MIND refusal reported as success",
+   "owner": "test_umbrella.Required.test_r05b_unknown_survives_protected_action",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "M03 upgrade UNKNOWN to OBSERVATION in transit",
+   "owner": "test_umbrella.Required.test_r05_unknown_survives_reasoning",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "M04 drop a WHITEBOXX read refusal",
+   "owner": "test_umbrella.Required.test_r06_refusals_survive",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "M05 change the producing system in provenance",
+   "owner": "test_umbrella.Required.test_r10_provenance_identifies_true_source",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/ledger.py",
+   "mutant": "M06 remove the evidence hash binding",
+   "owner": "test_umbrella.Required.test_r15_evidence_chain_preserved",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "M07 reuse a messageId",
+   "owner": "test_umbrella.Fresh.test_r07_duplicate_protected_action_executes_once",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/protocol.py",
+   "mutant": "M08 accept undeclared envelope fields",
+   "owner": "test_umbrella.Required.test_r14_malformed_messages_rejected",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/protocol.py",
+   "mutant": "M09 skip payload digest validation",
+   "owner": "test_umbrella.Required.test_r14_malformed_messages_rejected",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=2)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "M10 allow a capability of the wrong kind",
+   "owner": "test_umbrella.Hostile.test_h_capability_fabrication",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "M11 remove principal isolation",
+   "owner": "test_umbrella.Fresh.test_r11_principal_isolation",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "M12 UMBRELLA authors a result when a system is gone",
+   "owner": "test_umbrella.Fresh.test_r08_mind_unavailable_no_fake_reasoning",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "M13 let MIND grant authority",
+   "owner": "test_umbrella.Required.test_r03_mind_cannot_grant_authority",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "M14 let WHITEBOXX create reasoning",
+   "owner": "test_umbrella.Required.test_r04_whiteboxx_cannot_fabricate_reasoning",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "M15 remove the nonce replay guard",
+   "owner": "test_umbrella.Fresh.test_h_replay_at_the_authority_boundary",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "M16 remove the confirmation expiry",
+   "owner": "test_umbrella.Fresh.test_h_stale_authority_expires",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "M17 route around WHITEBOXX when it is down",
+   "owner": "test_umbrella.Fresh.test_r09_whiteboxx_unavailable_no_bypass",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/adapters.py",
+   "mutant": "M18 skip the pinned API version check",
+   "owner": "test_umbrella.Fresh.test_r13_version_mismatch_refuses",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "M19 unbind the confirmation from the executed payload",
+   "owner": "test_umbrella.Hostile.test_h_payload_swapped_after_challenge",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "M20 accept a non-Founder confirmation",
+   "owner": "test_umbrella.Hostile.test_h_non_founder_cannot_confirm",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "M21 let read scope upgrade to a protected action",
+   "owner": "test_umbrella.Hostile.test_h_read_scope_does_not_upgrade",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/founder.py",
+   "mutant": "M22 claim human proof",
+   "owner": "test_umbrella.Hostile.test_h_confirmation_status_never_claims_human_proof",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "M23 revive an ended session",
+   "owner": "test_umbrella.Fresh.test_h_ended_session_refused",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/rpc.py",
+   "mutant": "M24 accept a result whose digest does not match",
+   "owner": "test_umbrella.Fresh.test_h_forged_source_and_authority_from_worker",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "M25 accept a result claiming another system",
+   "owner": "test_umbrella.Fresh.test_h_forged_source_and_authority_from_worker",
+   "verdict": "KILLED"
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+"""WHITEBOXX worker host -- the TRUSTED ADAPTER PROCESS for WHITEBOXX.
+
+Runs in its own process from the read-only frozen WHITEBOXX checkout and uses only the frozen backbone:
+backbone.session (Session, login, SessionRefused) and backbone.loop (BackboneRequest, AuthorityEnvelope, execute,
+result_to_observation). WHITEBOXX objects -- sessions, requests, envelopes -- NEVER leave this process. What crosses
+the process boundary is data: decisions, reasons and identifiers, none of which is accepted back as authority.
+
+THE ONLY CALL TO confirm_by_human() IN UMBRELLA IS IN protected_confirm BELOW, and it is reached only after the
+Founder-channel signature over this process's own stored challenge has verified, the challenge is unexpired and its
+nonce has been consumed. No other code path in UMBRELLA can reach it.
+"""
+import json
+import os
+import secrets
+import sys
+import time
+
+sys.path.insert(0, __file__.rsplit("/umbrella/", 1)[0])
+from umbrella.workers import host_common as H  # noqa: E402
+from umbrella import founder as F  # noqa: E402
+from umbrella.canonical import digest  # noqa: E402
+from umbrella.protocol import PROTOCOL_VERSION  # noqa: E402
+
+ROOT = os.environ["UMBRELLA_WBX_ROOT"]
+sys.path.insert(0, ROOT)
+from backbone.loop import (BackboneRequest, AuthorityEnvelope, execute, result_to_observation,  # noqa: E402
+                           BoundaryViolation, AuthorityRefused)
+from backbone.session import login, SessionRefused  # noqa: E402
+
+IDENTITY = H.git_identity(ROOT)
+STATE_DIR = os.environ["UMBRELLA_WBX_STATE"]
+PRINCIPALS = json.loads(os.environ["UMBRELLA_PRINCIPALS"])     # {principal: {"publicKey": hex, "role": ...}}
+KEYS = {F.key_id(p["publicKey"]): (name, p) for name, p in PRINCIPALS.items()}
+CHALLENGE_TTL = float(os.environ.get("UMBRELLA_CHALLENGE_TTL", "120"))
+NONCE_FILE = os.path.join(STATE_DIR, "consumed-nonces.jsonl")
+
+SESSIONS = {}          # WHITEBOXX's own session table (backbone.session.login writes it)
+SESSION_META = {}      # session id -> {"principal", "workspace", "scope"}; scope granted by a signed challenge
+PENDING = {}           # challenge id -> the challenge exactly as issued; the ONLY copy that is ever verified
+CONSUMED = set()
+if os.path.exists(NONCE_FILE):
+    with open(NONCE_FILE) as f:
+        CONSUMED = {json.loads(ln)["nonce"] for ln in f if ln.strip()}
+
+
+def _consume(nonce):
+    with open(NONCE_FILE, "a") as f:
+        f.write(json.dumps({"nonce": nonce, "at": time.time()}) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+    CONSUMED.add(nonce)
+
+
+def _refused(*why, **extra):
+    return {"decision": "REFUSED", "why": list(why), "authoritySystem": "WHITEBOXX",
+            "candidate": IDENTITY["commit"], **extra}
+
+
+def _challenge(kind, principal, session, workspace, action, target, scope, payload_digest):
+    now = time.time()
+    c = {"kind": kind, "challengeId": secrets.token_hex(16), "nonce": secrets.token_hex(16),
+         "principal": principal, "session": session, "workspace": workspace, "action": action, "target": target,
+         "scope": sorted(scope), "payloadDigest": payload_digest, "issuedAt": now, "expiresAt": now + CHALLENGE_TTL,
+         "protocol": PROTOCOL_VERSION}
+    PENDING[c["challengeId"]] = c
+    return c
+
+
+def _verify_confirmation(challenge_id, signer, signature, kind):
+    """Every reason a Founder-channel confirmation is not acceptable, or the verified (challenge, principal)."""
+    c = PENDING.get(challenge_id)
+    if c is None or c["kind"] != kind:
+        return None, ["no such challenge was issued by this adapter"]
+    if c["nonce"] in CONSUMED:
+        return None, ["REPLAY: this challenge's nonce was already consumed"]
+    if signer not in KEYS:
+        return None, ["the signer key is not registered"]
+    name, rec = KEYS[signer]
+    if not F.verify_signature(rec["publicKey"], c, signature):
+        return None, ["the signature does not verify over the challenge this adapter issued"]
+    _consume(c["nonce"])            # consumed on first verified use, whatever happens next. The nonce is the
+                                    # single replay guard: the challenge itself stays on record for audit.
+    if time.time() > c["expiresAt"]:
+        return None, ["EXPIRED: the confirmation arrived after the challenge expired"]
+    if name != c["principal"] and kind == "SESSION_OPEN":
+        return None, ["a session may only be opened by the principal it is for"]
+    return (c, name, rec), []
+
+
+def _session_checks(session, principal, workspace):
+    s = SESSIONS.get(session)
+    meta = SESSION_META.get(session)
+    if s is None or meta is None:
+        return None, ["no such WHITEBOXX session"]
+    why = []
+    if meta["principal"] != principal:
+        why.append("different principal")
+    if meta["workspace"] != workspace:
+        why.append("different workspace")
+    try:
+        s.touch()
+    except SessionRefused as e:
+        why.append(str(e))
+    return (s, meta), why
+
+
+# ------------------------------------------------------------------------------------------------ operations
+def hello():
+    return {"system": "WHITEBOXX", **IDENTITY, "principals": sorted(PRINCIPALS)}
+
+
+def session_challenge(principal, workspace, scope):
+    if principal not in PRINCIPALS:
+        return _refused("unknown principal")
+    return {"decision": "CHALLENGE", "challenge": _challenge("SESSION_OPEN", principal, secrets.token_hex(16),
+                                                             workspace, "session.open", workspace, scope, None)}
+
+
+def session_confirm(challengeId, signer, signature):
+    ok, why = _verify_confirmation(challengeId, signer, signature, "SESSION_OPEN")
+    if why:
+        return _refused(*why)
+    c, name, rec = ok
+    out = login(SESSIONS, c["session"], name, c["workspace"])
+    SESSION_META[c["session"]] = {"principal": name, "workspace": c["workspace"], "scope": set(c["scope"])}
+    return {"decision": "SESSION_OPENED", "session": c["session"], "state": out["state"],
+            "confirmationStatus": F.CONFIRMATION_STATUS, "authoritySystem": "WHITEBOXX",
+            "candidate": IDENTITY["commit"]}
+
+
+def end_session(session):
+    s = SESSIONS.get(session)
+    if s is None:
+        return _refused("no such WHITEBOXX session")
+    return {"decision": "SESSION_ENDED", "whiteboxx": s.end(reason="ended through UMBRELLA")}
+
+
+def read_gate(session, principal, workspace, scope):
+    """READ permission only. It can never become a write: no envelope is created here."""
+    sm, why = _session_checks(session, principal, workspace)
+    if why:
+        return _refused(*why)
+    s, meta = sm
+    req = BackboneRequest(secrets.token_hex(8), principal, principal, session, workspace, "umbrella.read",
+                          meta["scope"], path="READ")
+    try:
+        req.narrow(scope)
+    except BoundaryViolation as e:
+        return _refused(str(e))
+    return {"decision": "READ_PERMITTED", "path": req["path"], "scope": sorted(req["observation_scope"]),
+            "whiteboxxProvenance": req["provenance"], "authoritySystem": "WHITEBOXX", "candidate": IDENTITY["commit"]}
+
+
+def protected_challenge(session, principal, workspace, action, target, scope, payloadDigest):
+    sm, why = _session_checks(session, principal, workspace)
+    if why:
+        return _refused(*why)
+    s, meta = sm
+    if not set(scope) <= meta["scope"]:
+        return _refused("scope exceeds the session's granted scope: %s" % sorted(set(scope) - meta["scope"]))
+    return {"decision": "CHALLENGE",
+            "challenge": _challenge("PROTECTED_ACTION", principal, session, workspace, action, target, scope,
+                                    payloadDigest)}
+
+
+def protected_confirm(challengeId, signer, signature, payload, mind_available=True):
+    ok, why = _verify_confirmation(challengeId, signer, signature, "PROTECTED_ACTION")
+    if why:
+        return _refused(*why)
+    c, name, rec = ok
+    if rec.get("role") != "founder":
+        return _refused("protected actions require the FOUNDER's confirmation; %s is not the Founder" % name)
+    sm, why = _session_checks(c["session"], c["principal"], c["workspace"])
+    if why:
+        return _refused(*why, challenge=c)
+    s, meta = sm
+    req = BackboneRequest(c["challengeId"], c["principal"], c["principal"], c["session"], c["workspace"],
+                          c["action"], meta["scope"], path="WRITE")
+    try:
+        req.narrow(c["scope"])
+    except BoundaryViolation as e:
+        return _refused(str(e), challenge=c)
+    # The frozen backbone has no public setter for the human decision; its own batteries set this field the same
+    # way. The decision recorded is the Founder's, established by the verified signature above (finding F-W7).
+    req._d["decision"] = "authorize"
+    remaining = max(0.0, c["expiresAt"] - time.time())
+    env = AuthorityEnvelope(name, c["session"], c["workspace"], c["action"], c["target"], c["scope"],
+                            manifest={"payloadDigest": c["payloadDigest"]}, ttl_seconds=remaining)
+    env.confirm_by_human()          # THE ONLY CALL SITE -- reached only after a verified Founder-channel signature
+    ticket = secrets.token_hex(16)
+    actual = digest(payload)
+
+    def executor():
+        back = H.callback("mind_write", {"ticket": ticket, "action": c["action"], "target": c["target"],
+                                         "payload": payload, "payloadDigest": actual})
+        return {"state": back["state"], "ticket": ticket}
+
+    try:
+        result = execute(req, env, c["action"], c["target"], executor, manifest={"payloadDigest": actual},
+                         could_have_occurred=bool(mind_available))
+    except (BoundaryViolation, AuthorityRefused) as e:
+        return _refused(str(e), challenge=c)
+    observation = result_to_observation(req) if req["result"] is not None else None
+    return {"decision": "EXECUTE_RETURNED",
+            "whiteboxxResult": result, "observation": observation, "ticket": ticket,
+            "confirmationStatus": F.CONFIRMATION_STATUS, "confirmationCeiling": F.CEILING,
+            "challenge": c, "envelopeId": env.id, "authoritySystem": "WHITEBOXX", "candidate": IDENTITY["commit"]}
+
+
+H.serve({"hello": hello, "session_challenge": session_challenge, "session_confirm": session_confirm,
+         "end_session": end_session, "read_gate": read_gate, "protected_challenge": protected_challenge,
+         "protected_confirm": protected_confirm})

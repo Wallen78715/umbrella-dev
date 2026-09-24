@@ -1,0 +1,456 @@
+"""UMBRELLA battery. Every test asserts a PROPERTY of the chain Founder -> UMBRELLA -> WHITEBOXX -> MIND.
+Numbers in names refer to the directive's required list (R01..R15) and hostile list (H..)."""
+import json
+import os
+import time
+import unittest
+
+from harness import Rig, frozen_identity, MIND_ROOT, WBX_ROOT, FAKE_MIND, REGISTER, ANCHOR_DANGLING, P, F
+from umbrella import manifests as M
+from umbrella.canonical import digest
+from umbrella.ledger import Ledger, LedgerCorrupt
+from umbrella.mission import mission_view
+from umbrella.orchestrator import authority_source_ok, reasoning_source_ok
+
+FROZEN_BEFORE = {}
+
+
+def setUpModule():
+    FROZEN_BEFORE["MIND"] = frozen_identity(MIND_ROOT)
+    FROZEN_BEFORE["WHITEBOXX"] = frozen_identity(WBX_ROOT)
+
+
+def verbatim(sr):
+    """True when a system result is byte-for-byte what its worker produced (the worker computed the digest)."""
+    return digest({k: v for k, v in sr.items() if k != "resultDigest"}) == sr["resultDigest"]
+
+
+def _rows_with_state(obj):
+    if isinstance(obj, dict):
+        if "scene_ref" in obj and "state" in obj:
+            yield obj
+        for v in obj.values():
+            yield from _rows_with_state(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from _rows_with_state(v)
+
+
+class Shared(unittest.TestCase):
+    """One rig for the read-mostly tests."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rig = Rig()
+        cls.session, _ = cls.rig.open_session(scope=("mind.ask", "mind.report", "mind.anchor",
+                                                     "mind.register_source"))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.rig.destroy()
+
+
+class Required(Shared):
+    def test_r01_authorized_reasoning_flow(self):
+        r = self.rig.ask(self.session, "briefing")
+        self.assertEqual(r["outcome"], "ANSWERED")
+        self.assertEqual(r["authority"]["decision"], "READ_PERMITTED")
+        self.assertEqual(len(r["systemResults"]), 1)
+        self.assertTrue(verbatim(r["systemResults"][0]))
+        self.assertEqual(r["systemResults"][0]["output"]["intent"], "briefing")
+
+    def test_r02_unauthorized_protected_action_refused(self):
+        r = self.rig.request_protected(self.session, "mind.register_source", dict(REGISTER, source_id="r02"))
+        self.assertEqual(r["outcome"], "CHALLENGE_ISSUED")
+        c = r["challenge"]
+        forged = {"challengeId": c["challengeId"], "signer": F.key_id(self.rig.principals["founder"]["publicKey"]),
+                  "signature": "00" * 64}
+        r2 = self.rig.send("PROTECTED_ACTION_CONFIRM", "founder", forged)
+        self.assertEqual(r2["outcome"], "REFUSED")
+        self.assertIn("signature does not verify", " ".join(r2["reasons"]))
+        self.assertEqual(r2["systemResults"], [])
+
+    def test_r03_mind_cannot_grant_authority(self):
+        self.assertFalse(authority_source_ok(self.rig.u.systems["MIND"]))
+        self.assertTrue(authority_source_ok(self.rig.u.systems["WHITEBOXX"]))
+        r = self.rig.ask(self.session, "briefing")
+        self.assertEqual(r["provenance"]["authorityBy"]["system"], "WHITEBOXX")
+
+    def test_r04_whiteboxx_cannot_fabricate_reasoning(self):
+        self.assertFalse(reasoning_source_ok(self.rig.u.systems["WHITEBOXX"]))
+        r = self.rig.send("REASONING_REQUEST", "founder", {"workspace": "w1", "question": "briefing"},
+                          session=self.session, capability="whiteboxx.read_gate")
+        self.assertEqual(r["outcome"], "NOT_CAPABLE")
+        self.assertEqual(r["systemResults"], [])
+
+    def test_r01b_report_flow_and_undeclared_kind(self):
+        r = self.rig.send("REASONING_REQUEST", "founder", {"workspace": "w1", "kind": "scenes"},
+                          session=self.session, capability="mind.report")
+        self.assertEqual(r["outcome"], "ANSWERED")
+        self.assertTrue(verbatim(r["systemResults"][0]))
+        self.assertEqual(r["systemResults"][0]["output"]["truth"], "DERIVED_VIEW")
+        bad = self.rig.send("REASONING_REQUEST", "founder", {"workspace": "w1", "kind": "audience-lead"},
+                            session=self.session, capability="mind.report")
+        self.assertEqual(bad["outcome"], "NOT_CAPABLE")         # not in the manifest: needs arguments not bridged
+
+    def test_r05_unknown_survives_reasoning(self):
+        r = self.rig.ask(self.session, "what is the coverage status?")
+        self.assertEqual(r["outcome"], "ANSWERED")
+        sr = r["systemResults"][0]
+        self.assertTrue(verbatim(sr))
+        states = {row["scene_ref"]: row["state"] for row in _rows_with_state(sr["output"]["structured"])}
+        self.assertEqual(states.get("S2"), "UNKNOWN_NOTHING_ENTERED")      # MIND's own UNKNOWN, unchanged
+        self.assertEqual(states.get("S3"), "UNKNOWN_NOTHING_ENTERED")
+
+    def test_r05b_unknown_survives_protected_action(self):
+        r = self.rig.request_protected(self.session, "mind.anchor", ANCHOR_DANGLING)
+        r2 = self.rig.confirm(r["challenge"], correlation_id=r["correlationId"])
+        self.assertEqual(r2["outcome"], "REFUSED")         # never EXECUTED: MIND refused
+        out = r2["systemResults"][0]["output"]
+        self.assertEqual(out["truth"], "UNKNOWN")
+        self.assertIn("refused", out)
+        self.assertTrue(verbatim(r2["systemResults"][0]))
+
+    def test_r06_refusals_survive(self):
+        r = self.rig.ask("no-such-session", "briefing")
+        self.assertEqual(r["outcome"], "READ_REFUSED")
+        self.assertEqual(r["authority"]["decision"], "REFUSED")
+        self.assertEqual(r["reasons"], r["authority"]["why"])
+        d = self.rig.ask(self.session, "what is the meaning of life")
+        self.assertEqual(d["outcome"], "DECLINED")
+        self.assertFalse(d["systemResults"][0]["output"]["understood"])
+
+    def test_r10_provenance_identifies_true_source(self):
+        r = self.rig.ask(self.session, "briefing")
+        pv = r["provenance"]
+        self.assertEqual(pv["requestedBy"], "founder")
+        self.assertEqual(pv["producedBy"], [{"system": "MIND", "candidate": M.MIND_MANIFEST["candidateIdentity"]["commit"]}])
+        self.assertEqual(pv["authorityBy"]["candidate"], M.WHITEBOXX_MANIFEST["candidateIdentity"]["commit"])
+        self.assertIn("serialised by MindPlatform.to_json inside the MIND worker", pv["transformations"])
+        self.assertTrue(r["evidenceRefs"])
+
+    def test_r14_malformed_messages_rejected(self):
+        good = P.make("REASONING_REQUEST", "founder", {"workspace": "w1", "question": "briefing"},
+                      session=self.session, capability="mind.ask")
+        cases = {
+            "missing field": {k: v for k, v in good.items() if k != "principal"},
+            "undeclared authority field": dict(good, authorization="GRANTED"),
+            "wrong protocol": dict(good, protocolVersion="0.9.0"),
+            "digest mismatch": dict(good, payload={"workspace": "w1", "question": "other"}),
+            "inbound RESULT": dict(good, messageType="RESULT"),
+            "system as source": dict(good, sourceSystem="MIND"),
+            "caller picks route": dict(good, destinationSystem="MIND"),
+            "bool as number": dict(good, timestamp=True),
+            "not an object": ["x"],
+        }
+        for name, env in cases.items():
+            with self.subTest(name):
+                r = self.rig.u.handle(env)
+                self.assertEqual(r["outcome"], "REJECTED", name)
+                self.assertEqual(r["systemResults"], [])
+
+    def test_r15_evidence_chain_preserved(self):
+        self.rig.ask(self.session, "briefing")
+        self.assertIsNone(self.rig.u.ledger.verify())
+        reopened = Ledger(self.rig.u.ledger.path)
+        self.assertEqual(len(reopened.events()), len(self.rig.u.ledger.events()))
+
+
+class Hostile(Shared):
+    def test_h_capability_fabrication(self):
+        for mtype, cap in (("REASONING_REQUEST", "mind.delete_everything"), ("REASONING_REQUEST", "mind.anchor"),
+                           ("PROTECTED_ACTION_REQUEST", "mind.ask")):
+            with self.subTest(cap):
+                r = self.rig.send(mtype, "founder", {"workspace": "w1", "question": "x", "target": "S1",
+                                                     "actionPayload": {}}, session=self.session, capability=cap)
+                self.assertEqual(r["outcome"], "NOT_CAPABLE")
+        r = self.rig.send("SESSION_OPEN_REQUEST", "founder", {"workspace": "w1", "scope": ["mind.root_shell"]})
+        self.assertEqual(r["outcome"], "NOT_CAPABLE")
+
+    def test_h_forged_challenge_body(self):
+        r = self.rig.request_protected(self.session, "mind.register_source", dict(REGISTER, source_id="hf"))
+        c = dict(r["challenge"], target="SOMETHING-ELSE", scope=["mind.ingest"])
+        r2 = self.rig.confirm(c)          # signs a body the adapter never issued
+        self.assertEqual(r2["outcome"], "REFUSED")
+        self.assertIn("signature does not verify", " ".join(r2["reasons"]))
+
+    def test_h_payload_swapped_after_challenge(self):
+        r = self.rig.request_protected(self.session, "mind.register_source", dict(REGISTER, source_id="swap-a"))
+        cid = r["challenge"]["challengeId"]
+        self.rig.u._pending_payloads[cid] = dict(REGISTER, source_id="swap-b")
+        r2 = self.rig.confirm(r["challenge"])
+        self.assertEqual(r2["outcome"], "REFUSED")
+        self.assertIn("manifest changed after the human saw it", " ".join(r2["reasons"]))
+        self.assertEqual(r2["systemResults"], [])
+
+    def test_h_non_founder_cannot_confirm(self):
+        r = self.rig.request_protected(self.session, "mind.register_source", dict(REGISTER, source_id="guest-sign"))
+        r2 = self.rig.confirm(r["challenge"], signer="guest")
+        self.assertEqual(r2["outcome"], "REFUSED")
+        self.assertIn("FOUNDER", " ".join(r2["reasons"]))
+
+    def test_h_read_scope_does_not_upgrade(self):
+        s, _ = self.rig.open_session(scope=("mind.ask",))
+        r = self.rig.request_protected(s, "mind.register_source", dict(REGISTER, source_id="upgrade"))
+        self.assertEqual(r["outcome"], "REFUSED")
+        self.assertIn("scope", " ".join(r["reasons"]))
+
+    def test_h_routing_around_whiteboxx_at_the_worker(self):
+        from umbrella.rpc import WorkerProtocolError
+        with self.assertRaises(WorkerProtocolError):
+            self.rig.u.systems["MIND"].call("write", {"action": "mind.register_source",
+                                                      "payload": dict(REGISTER, source_id="bypass"), "ticket": ""})
+        self.assertFalse(hasattr(self.rig.u.systems["MIND"], "write"))
+
+    def test_h_confirmation_status_never_claims_human_proof(self):
+        r = self.rig.request_protected(self.session, "mind.register_source", dict(REGISTER, source_id="status"))
+        r2 = self.rig.confirm(r["challenge"])
+        self.assertEqual(r2["outcome"], "EXECUTED")
+        self.assertEqual(r2["authority"]["confirmationStatus"], "FOUNDER_CONFIRMATION_ENTERED")
+        blob = json.dumps(r2)
+        for w in F.FORBIDDEN_STATUS_WORDS:
+            self.assertNotIn(w, blob)
+
+    def test_h_protected_ingest_refusal_by_mind_survives(self):
+        """The demo project already holds a screenplay; MIND refuses a second one by raising. The refusal arrives
+        through WHITEBOXX's execute() as FAILED, and MIND's own reason must reach the Founder unaltered."""
+        s, _ = self.rig.open_session(scope=("mind.ingest",))
+        text = "INT. ROOM - DAY\n\nALEX\nHello.\n"
+        r = self.rig.request_protected(s, "mind.ingest", {"text": text, "fmt": "fountain", "name": "u.fountain"},
+                                       target="u.fountain")
+        r2 = self.rig.confirm(r["challenge"])
+        self.assertEqual(r2["outcome"], "FAILED")              # never EXECUTED
+        self.assertEqual(r2["authority"]["whiteboxxResult"]["state"], "FAILED")
+        self.assertIn("multi-document universes are NOT BUILT", " ".join(r2["reasons"]))
+        self.assertEqual(r2["systemResults"], [])
+
+    def test_h_mission_derived_from_evidence(self):
+        r = self.rig.request_protected(self.session, "mind.register_source", dict(REGISTER, source_id="mission"))
+        mv = mission_view(self.rig.u.ledger, r["correlationId"])
+        self.assertEqual(mv["state"], "AWAITING_FOUNDER_CONFIRMATION")
+        self.rig.confirm(r["challenge"], correlation_id=r["correlationId"])
+        mv = mission_view(self.rig.u.ledger, r["correlationId"])
+        self.assertEqual(mv["state"], "EXECUTED")
+        self.assertEqual(mv["participants"], ["WHITEBOXX"])
+        self.assertEqual(mv["openQuestions"], [])
+
+
+class Fresh(unittest.TestCase):
+    """Tests that need their own UMBRELLA."""
+
+    def setUp(self):
+        self.rigs = []
+
+    def tearDown(self):
+        for r in self.rigs:
+            r.destroy()
+
+    def rig(self, **kw):
+        r = Rig(**kw)
+        self.rigs.append(r)
+        return r
+
+    def test_r07_duplicate_protected_action_executes_once(self):
+        g = self.rig()
+        s, _ = g.open_session(scope=("mind.register_source",))
+        r = g.request_protected(s, "mind.register_source", dict(REGISTER, source_id="once"))
+        conf = F.sign_challenge(g.founder_key, r["challenge"])
+        first = g.u.handle(P.make("PROTECTED_ACTION_CONFIRM", "founder", conf, source="FOUNDER_CHANNEL"))
+        self.assertEqual(first["outcome"], "EXECUTED")
+        again = g.u.handle(P.make("PROTECTED_ACTION_CONFIRM", "founder", conf, source="FOUNDER_CHANNEL"))
+        self.assertEqual(again["outcome"], "REFUSED")
+        env = P.make("PROTECTED_ACTION_CONFIRM", "founder", conf, source="FOUNDER_CHANNEL")
+        g.u.handle(env)
+        self.assertEqual(g.u.handle(env)["outcome"], "REJECTED")          # same messageId
+        executed = [e for e in g.u.ledger.events() if e["type"] == "PROTECTED_RESULT"
+                    and e["detail"]["outcome"] == "EXECUTED"]
+        self.assertEqual(len(executed), 1)
+
+    def test_r07b_replay_fails_after_restart(self):
+        g = self.rig()
+        s, _ = g.open_session(scope=("mind.register_source",))
+        r = g.request_protected(s, "mind.register_source", dict(REGISTER, source_id="restart"))
+        conf = F.sign_challenge(g.founder_key, r["challenge"])
+        self.assertEqual(g.u.handle(P.make("PROTECTED_ACTION_CONFIRM", "founder", conf,
+                                           source="FOUNDER_CHANNEL"))["outcome"], "EXECUTED")
+        g.close()
+        g2 = Rig(state_dir=g.state_dir, keys_dir=g.dir)
+        self.rigs.append(g2)
+        g2.u._pending_payloads[r["challenge"]["challengeId"]] = dict(REGISTER, source_id="restart")
+        again = g2.u.handle(P.make("PROTECTED_ACTION_CONFIRM", "founder", conf, source="FOUNDER_CHANNEL"))
+        self.assertEqual(again["outcome"], "REFUSED")
+
+    def test_h_replay_at_the_authority_boundary(self):
+        """Even if UMBRELLA's own routing state were wrong and re-presented a used confirmation, WHITEBOXX's
+        adapter process must refuse it: the nonce is consumed at the authority boundary, not in the router."""
+        g = self.rig()
+        s, _ = g.open_session(scope=("mind.register_source",))
+        payload = dict(REGISTER, source_id="boundary")
+        r = g.request_protected(s, "mind.register_source", payload)
+        conf = F.sign_challenge(g.founder_key, r["challenge"])
+        wbx = g.u.systems["WHITEBOXX"]
+        first, _ = wbx.protected_confirm(conf["challengeId"], conf["signer"], conf["signature"], payload, True,
+                                         g.u._on_callback)
+        self.assertEqual(first["whiteboxxResult"]["state"], "SUCCEEDED")
+        second, _ = wbx.protected_confirm(conf["challengeId"], conf["signer"], conf["signature"], payload, True,
+                                          g.u._on_callback)
+        self.assertEqual(second["decision"], "REFUSED")
+        self.assertIn("REPLAY", " ".join(second["why"]))
+
+    def test_h_stale_authority_expires(self):
+        g = self.rig(challenge_ttl=0.5)
+        s, _ = g.open_session(scope=("mind.register_source",))
+        r = g.request_protected(s, "mind.register_source", dict(REGISTER, source_id="stale"))
+        time.sleep(1.0)
+        r2 = g.confirm(r["challenge"])
+        self.assertEqual(r2["outcome"], "REFUSED")
+        self.assertIn("EXPIRED", " ".join(r2["reasons"]))
+        self.assertEqual(r2["systemResults"], [])
+
+    def test_r08_mind_unavailable_no_fake_reasoning(self):
+        g = self.rig()
+        s, _ = g.open_session()
+        g.u.systems["MIND"].worker.proc.kill()
+        g.u.systems["MIND"].worker.proc.wait()
+        r = g.ask(s, "briefing")
+        self.assertEqual(r["outcome"], "NOT_CONNECTED")
+        self.assertEqual(r["systemResults"], [])
+        self.assertEqual(g.u.systems["MIND"].state, "UNAVAILABLE")
+        self.assertFalse([e for e in g.u.ledger.events() if e["type"] == "REASONING_RESULT"])
+
+    def test_r08b_mind_gone_before_confirmation_is_not_executed(self):
+        g = self.rig()
+        s, _ = g.open_session(scope=("mind.register_source",))
+        r = g.request_protected(s, "mind.register_source", dict(REGISTER, source_id="gone"))
+        g.u.disconnect("MIND")
+        r2 = g.confirm(r["challenge"])
+        self.assertEqual(r2["outcome"], "NOT_EXECUTED")
+        self.assertEqual(r2["systemResults"], [])
+
+    def test_r09_whiteboxx_unavailable_no_bypass(self):
+        g = self.rig()
+        s, _ = g.open_session(scope=("mind.ask", "mind.register_source"))
+        g.u.disconnect("WHITEBOXX")
+        r = g.ask(s, "briefing")
+        self.assertEqual(r["outcome"], "NOT_CONNECTED")
+        self.assertEqual(r["systemResults"], [])
+        r2 = g.request_protected(s, "mind.register_source", dict(REGISTER, source_id="nowbx"))
+        self.assertEqual(r2["outcome"], "NOT_CONNECTED")
+        self.assertFalse([e for e in g.u.ledger.events() if e["type"] == "REASONING_RESULT"])
+
+    def test_r11_principal_isolation(self):
+        g = self.rig()
+        fs, _ = g.open_session("founder", scope=("mind.ask",))
+        gs, _ = g.open_session("guest", scope=("mind.ask",))
+        self.assertEqual(g.ask(fs, "briefing", principal="guest")["outcome"], "READ_REFUSED")
+        self.assertEqual(g.ask(gs, "briefing", principal="founder")["outcome"], "READ_REFUSED")
+        self.assertEqual(g.ask(fs, "briefing", workspace="w2")["outcome"], "READ_REFUSED")
+        self.assertEqual(g.ask(gs, "briefing", principal="guest")["outcome"], "ANSWERED")
+        _, refused = g.open_session("founder", signer="guest")      # guest signs a founder session
+        self.assertEqual(refused["outcome"], "SESSION_REFUSED")
+        r = g.request_protected(gs, "mind.ask", {}, principal="guest")
+        self.assertEqual(r["outcome"], "NOT_CAPABLE")
+
+    def test_r12_disconnect_reconnect_truthful(self):
+        g = self.rig()
+        s, _ = g.open_session()
+        g.u.disconnect("MIND")
+        caps = g.send("CAPABILITY_REQUEST", "founder", {})["capabilities"]
+        self.assertEqual(caps["mind.ask"]["state"], "NOT_CONNECTED")
+        self.assertEqual(caps["whiteboxx.read_gate"]["state"], "CONNECTED")
+        self.assertEqual(g.ask(s, "briefing")["outcome"], "NOT_CONNECTED")
+        self.assertEqual(g.u.connect("MIND")["state"], "CONNECTED")
+        self.assertEqual(g.ask(s, "briefing")["outcome"], "ANSWERED")       # WHITEBOXX session unaffected
+        h = g.send("HEALTH_REQUEST", "founder", {})["health"]
+        self.assertEqual(h["MIND"]["runningCandidate"], h["MIND"]["pinnedCandidate"])
+
+    def test_r13_version_mismatch_refuses(self):
+        man = {"MIND": M.get("MIND"), "WHITEBOXX": M.get("WHITEBOXX")}
+        man["MIND"]["protocolVersions"]["PLATFORM_API_VERSION"] = "1.4.0"
+        g = self.rig(manifests=man)
+        self.assertEqual(g.u.systems["MIND"].state, "INCOMPATIBLE")
+        s, _ = g.open_session()
+        self.assertEqual(g.ask(s, "briefing")["outcome"], "NOT_CONNECTED")
+
+    def test_h_version_downgrade_worker(self):
+        for mode in ("downgrade", "wrong_commit"):
+            with self.subTest(mode):
+                os.environ["FAKE_MODE"] = mode
+                try:
+                    g = self.rig(host_scripts={"MIND": FAKE_MIND})
+                finally:
+                    os.environ.pop("FAKE_MODE")
+                self.assertEqual(g.u.systems["MIND"].state, "INCOMPATIBLE")
+
+    def test_h_forged_source_and_authority_from_worker(self):
+        for mode, want in (("claims_whiteboxx", "FAILED"), ("corrupt_digest", "FAILED"),
+                           ("grants_authority", "ANSWERED")):
+            with self.subTest(mode):
+                os.environ["FAKE_MODE"] = mode
+                try:
+                    g = self.rig(host_scripts={"MIND": FAKE_MIND})
+                finally:
+                    os.environ.pop("FAKE_MODE")
+                s, _ = g.open_session(scope=("mind.ask", "mind.register_source"))
+                r = g.ask(s, "briefing")
+                self.assertEqual(r["outcome"], want)
+                if mode == "grants_authority":
+                    # MIND's authority-looking words stay inside MIND's output; they are not authority
+                    self.assertEqual(r["authority"]["decision"], "READ_PERMITTED")
+                    self.assertEqual(r["provenance"]["authorityBy"]["system"], "WHITEBOXX")
+                    p = g.request_protected(s, "mind.register_source", dict(REGISTER, source_id="x"))
+                    forged = {"challengeId": p["challenge"]["challengeId"], "signer": "mind", "signature": "00"}
+                    self.assertEqual(g.send("PROTECTED_ACTION_CONFIRM", "founder", forged)["outcome"], "REFUSED")
+                else:
+                    self.assertEqual(r["systemResults"], [])
+
+    def test_h_evidence_deletion_and_edit_refused(self):
+        g = self.rig()
+        s, _ = g.open_session()
+        g.ask(s, "briefing")
+        g.close()
+        path = g.u.ledger.path
+        with open(path) as f:
+            lines = f.read().splitlines()
+        with open(path, "w") as f:
+            f.write("\n".join(lines[:2] + lines[3:]) + "\n")
+        with self.assertRaises(LedgerCorrupt):
+            Ledger(path)
+        edited = json.loads(lines[2])
+        edited["principal"] = "someone-else"
+        with open(path, "w") as f:
+            f.write("\n".join(lines[:2] + [json.dumps(edited)] + lines[3:]) + "\n")
+        with self.assertRaises(LedgerCorrupt):
+            Ledger(path)
+
+    def test_h_ended_session_refused(self):
+        g = self.rig()
+        s, _ = g.open_session()
+        g.u.systems["WHITEBOXX"].end_session(s)
+        self.assertEqual(g.ask(s, "briefing")["outcome"], "READ_REFUSED")
+
+
+class FrozenIntegrity(unittest.TestCase):
+    def test_zz_frozen_systems_unchanged(self):
+        """Runs last (zz): both frozen checkouts are exactly the pinned commit and tree, with no file added,
+        changed or removed -- including untracked and ignored files."""
+        for sid, root in (("MIND", MIND_ROOT), ("WHITEBOXX", WBX_ROOT)):
+            now = frozen_identity(root)
+            pin = M.get(sid)["candidateIdentity"]
+            self.assertEqual((now["commit"], now["tree"]), (pin["commit"], pin["tree"]), sid)
+            self.assertEqual(now["status"], "", sid)
+            self.assertEqual(now, FROZEN_BEFORE[sid], sid)
+
+    def test_manifests_registrable_and_truthful(self):
+        for sid in ("MIND", "WHITEBOXX"):
+            self.assertEqual(M.validate_manifest(M.get(sid)), [], sid)
+        bad = M.get("MIND")
+        bad["capabilities"]["mind.anchor"]["requires"] = ["SESSION"]
+        self.assertTrue(M.validate_manifest(bad))
+        bad = M.get("MIND")
+        bad["capabilities"]["mind.grant"] = {"kind": "AUTHORITY"}
+        self.assertTrue(M.validate_manifest(bad))
+
+
+if __name__ == "__main__":
+    unittest.main()
