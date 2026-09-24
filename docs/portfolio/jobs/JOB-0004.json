@@ -1,0 +1,48 @@
+{
+ "allowed": [
+  "docs/review/*",
+  "docs/review/package-a/*",
+  "docs/review/package-b/*",
+  "scripts/build_review_packages.py"
+ ],
+ "assignee": "BUILDER_OPUS_55",
+ "authority": "FOUNDER_STANDING_BUILD_AUTHORITY (directive \u00a7107; USER_STATED)",
+ "base": "45271ee",
+ "branch": "job/JOB-0004",
+ "evidence": [
+  {
+   "evidence": "build_review_packages.py: split problems none; B's history verbatim from the tag",
+   "passed": true,
+   "proof": "package check: A carries no builder pointers, findings or builder evidence; B carries them; no Candidate-07 identity in either"
+  },
+  {
+   "evidence": "fresh unzip of A: tag f61c843, tested fd9cdb6; KERNEL REQUALIFIED 24/24; GATE PASS runs=3 tests=135",
+   "passed": true,
+   "proof": "Package A, freshly unzipped, reproduces Candidate 1 (kernel + gate x3)"
+  },
+  {
+   "evidence": "tampered WHITEBOXX bundle -> exit 1, sha256 FAILED",
+   "passed": true,
+   "proof": "a tampered input is refused"
+  }
+ ],
+ "forbidden": [
+  "umbrella/*",
+  "tests/*",
+  "evidence/*"
+ ],
+ "gate": "distribute",
+ "gated": true,
+ "jobId": "JOB-0004",
+ "objective": "split the Candidate 1 review kit into PACKAGE A (blind first pass) and PACKAGE B (post-review reconciliation)",
+ "origin": "Founder ruling R-02-003 (Order 02 \u00a7004)",
+ "project": "UMBRELLA",
+ "requiredProof": [
+  "package check: A carries no builder pointers, findings or builder evidence; B carries them; no Candidate-07 identity in either",
+  "Package A, freshly unzipped, reproduces Candidate 1 (kernel + gate x3)",
+  "a tampered input is refused"
+ ],
+ "reviewer": "INDEPENDENT_REVIEWER (not yet appointed)",
+ "status": "FAILED",
+ "workClass": "document"
+}
