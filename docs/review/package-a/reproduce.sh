@@ -31,4 +31,4 @@ if [ "$MODE" = "full" ]; then
   echo "== 6. mutation campaign (every mutant must be KILLED by its owning test)"; python3 tests/mutation.py
   echo "== 7. reachability audit (every mutant's guard must execute under its owning test)"; python3 tests/reachability.py
 fi
-echo "== done: your results are in $WORK/umbrella/evidence/ -- compare them with the builder's in the kit"
+echo "== done: your results are in $WORK/umbrella/evidence/ -- keep them; the builder's arrive in Package B after your report"
