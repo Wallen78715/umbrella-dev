@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at 278ae78",
+ "derived_from": "scripts/mesh_census.py over the repository at bdf8bda",
  "last_evidence": {
   "controls": 60,
   "gate": "PASS",
@@ -99,7 +99,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 86,
+  "count": 87,
   "names": [
    "test_mesh.Containment.test_m02_write_requires_founder_and_evidence_order_is_true",
    "test_mesh.Containment.test_m03_forged_and_replayed_founder_confirmation_at_the_edge",
@@ -133,6 +133,7 @@
    "test_mesh.ProcessBoundary.test_p01_core_is_its_own_process_with_its_own_lifecycle",
    "test_mesh.ProcessBoundary.test_p02_ipc_contract_version_malformed_oracle_and_timeout",
    "test_mesh.ProcessBoundary.test_p03_edge_and_product_deaths_are_contained",
+   "test_mesh.ProcessBoundary.test_p04_two_replies_in_one_read_are_both_seen",
    "test_mesh.Resilience.test_e02_restarted_edge_is_refused_until_founder_rebind",
    "test_mesh.Resilience.test_e03_discovered_node_is_not_trusted",
    "test_mesh.Resilience.test_f01_observatory_reconstructs_and_explains_from_evidence",

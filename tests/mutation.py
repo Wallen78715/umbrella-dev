@@ -341,6 +341,9 @@ MUTANTS = [
     ("MP21 a crashed Core goes unnoticed until the next probe", "umbrella/mesh/fabric.py",
      [('            self._core_down("the Trust Core process is not running")', "            pass")],
      "Degraded.test_d06_write_blocked_the_moment_the_core_process_dies"),
+    ("MP22 a line already received is lost to the transport", "umbrella/rpc.py",
+     [('        line, self._buf = self._buf.split(b"\\n", 1)', '        line, self._buf = self._buf.split(b"\\n", 1)[0], b""')],
+     "ProcessBoundary.test_p04_two_replies_in_one_read_are_both_seen"),
 ]]
 
 

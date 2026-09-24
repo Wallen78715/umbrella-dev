@@ -808,6 +808,14 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/rpc.py",
+  "invariant": "a line already received is lost to the transport",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP22",
+  "owner_test": "test_mesh.ProcessBoundary.test_p04_two_replies_in_one_read_are_both_seen",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

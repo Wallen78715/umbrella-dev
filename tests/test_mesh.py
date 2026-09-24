@@ -649,7 +649,7 @@ class ProcessBoundary(_Fresh):
         w = m.core.worker
         w.proc.stdin.write("{not json\n")
         w.proc.stdin.flush()
-        self.assertIn("MALFORMED_MESSAGE", json.loads(w.proc.stdout.readline())["error"])
+        self.assertIn("MALFORMED_MESSAGE", w._readline(time.monotonic() + 5)["error"])
         time.sleep(0.3)
         self.assertTrue(w.alive(), "a malformed message took the Core process down")
         try:
@@ -673,6 +673,21 @@ class ProcessBoundary(_Fresh):
             self.assertEqual(m.core.status()["state"], "CORE_ONLINE")        # the late reply is discarded, not used
         except Exception as ex:
             self.fail("after the partition healed the client could not talk to the Core: %r" % ex)
+
+    def test_p04_two_replies_in_one_read_are_both_seen(self):
+        """Deterministic regression for F-U49: a stale reply and the real reply arrive in a single read."""
+        from umbrella.rpc import Worker, WorkerUnavailable
+        w = Worker(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "double_reply_host.py"),
+                   timeout=3.0)
+        try:
+            for n in range(1, 4):
+                try:
+                    result, _ = w.call("anything")
+                except WorkerUnavailable as e:
+                    self.fail("a reply that had already arrived was never seen: %s" % e)
+                self.assertEqual(result, {"answer": n})
+        finally:
+            w.stop()
 
     def test_p03_edge_and_product_deaths_are_contained(self):
         m = self.mesh(with_mind=False)

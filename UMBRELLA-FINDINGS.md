@@ -182,3 +182,10 @@ was done.
   authorization; the MIND arm never degrades. CEILING: a CRASHED Core is noticed at once (a local process check
   before every dispatch, MP21); a STALLED Core is noticed only when the next health check or policy push times out,
   and until then Edges act on their still-valid cached policy.
+- **F-U49** TRANSPORT DEFECT, found because the gate demands three identical passes: `test_p02` failed in the third
+  clean-room run at `bdf8bda`. The RPC client waited with select() on the worker's descriptor but read through
+  Python's buffered wrapper; when a worker waking from a stall answered two requests at once, both lines were pulled
+  into the buffer, the stale one was discarded, and select() then waited on an empty descriptor for a line already
+  received -- a timeout on data that had arrived. The client now reads the raw descriptor into its own buffer. A
+  deterministic test (p04) forces two replies into one read; MP22 drops a buffered line and is killed. No candidate
+  was tagged from the failed clean room.

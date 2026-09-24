@@ -35,6 +35,7 @@ class Worker:
         self.proc = subprocess.Popen([sys.executable, host_script], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                      stderr=subprocess.DEVNULL, text=True, env=env, bufsize=1)
         self._n = 0
+        self._fd, self._buf = self.proc.stdout.fileno(), b""   # read the descriptor directly (F-U49)
 
     def alive(self):
         return self.proc.poll() is None
@@ -50,16 +51,21 @@ class Worker:
                 pass
 
     def _readline(self, deadline):
-        while True:
+        """One line from the worker. Reads the raw descriptor into our own buffer: waiting with select() on a
+        descriptor while reading through Python's buffered wrapper can hide an already-received line from select()
+        and time out on data that has in fact arrived (F-U49)."""
+        while b"\n" not in self._buf:
             left = deadline - time.monotonic()
             if left <= 0:
                 raise WorkerUnavailable("timed out waiting for the worker")
-            r, _, _ = select.select([self.proc.stdout], [], [], left)
+            r, _, _ = select.select([self._fd], [], [], left)
             if r:
-                line = self.proc.stdout.readline()
-                if not line:
+                chunk = os.read(self._fd, 65536)
+                if not chunk:
                     raise WorkerUnavailable("the worker exited")
-                return json.loads(line)
+                self._buf += chunk
+        line, self._buf = self._buf.split(b"\n", 1)
+        return json.loads(line.decode("utf-8"))
 
     def call(self, op, args=None, on_callback=None):
         if not self.alive():
