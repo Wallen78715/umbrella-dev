@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at 8d6e2db",
+ "derived_from": "scripts/mesh_census.py over the repository at 5aa0d01",
  "last_evidence": {
   "controls": 119,
   "gate": "PASS",
@@ -107,12 +107,15 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 148,
+  "count": 155,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
    "test_captain.Captain.test_c03_experiment_02_captain_decides_what_captain_can_do",
    "test_captain.Captain.test_c04_a_different_captain_is_refused",
+   "test_captain.Captain.test_c05_x03_captain_explains_and_keeps_advice_below_verified",
+   "test_captain.Captain.test_c06_x03_without_whiteboxx_captain_is_sure_of_nothing",
+   "test_captain.Captain.test_c07_the_mapping_never_upgrades",
    "test_degraded.Matrix.test_dm01_whiteboxx_down_mind_reasons_unverified",
    "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature",
    "test_degraded.Matrix.test_dm03_degraded_mode_never_bypasses_an_available_or_killed_whiteboxx",
@@ -130,6 +133,10 @@
    "test_founder_kit.FounderKit.test_fk01_the_kit_is_byte_compatible_with_umbrella",
    "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
    "test_founder_kit.FounderKit.test_fk03_the_kit_signs_a_degraded_read_umbrella_accepts",
+   "test_intake.Intake.test_i01_the_state_machine_never_skips_or_executes_without_policy",
+   "test_intake.Intake.test_i02_a_real_artefact_is_fingerprinted_and_left_untouched",
+   "test_intake.Intake.test_i03_a_hostile_archive_is_flagged_never_extracted_and_held",
+   "test_intake.Intake.test_i04_an_artefact_is_what_it_is_expected_to_be_or_it_waits",
    "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart",
    "test_journeys.Journeys.test_j02_a_communicator_cannot_hide_a_failed_record",
    "test_journeys.Journeys.test_j03_the_answer_changes_when_verification_fails",

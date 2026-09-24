@@ -76,5 +76,47 @@ class Captain(unittest.TestCase):
         self.assertEqual(a.connect()["state"], "INCOMPATIBLE")
 
 
+    def lab(self):
+        from umbrella.rpc import Worker
+        w = Worker(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "umbrella", "workers",
+                                "captain_lab_host.py"), {"UMBRELLA_CAPTAIN_ROOT": CAPTAIN_ROOT, "PYTHONDONTWRITEBYTECODE": "1"})
+        self.cleanup.append(w.stop)
+        return w
+
+    def test_c05_x03_captain_explains_and_keeps_advice_below_verified(self):
+        from umbrella.lab import captain_explain as CX
+        before = frozen_identity(CAPTAIN_ROOT)
+        g = Rig()
+        self.cleanup.append(g.destroy)
+        s, _ = g.open_session()
+        r = g.send("REASONING_REQUEST", "founder", {"workspace": "w1", "question": "what is the coverage status?",
+                                                    "withVerification": True}, session=s, capability="mind.ask")
+        p = build_packet(r, "what is the coverage status?")
+        res, _ = self.lab().call("explain_packet", {"claims": CX.specs(p)})
+        e = res["explanations"]
+        self.assertEqual((e["A"]["strength"], e["A"]["am_i_sure"]), ("VERIFIED", True))     # provenance: verified
+        self.assertNotIn(e["B"]["strength"], ("VERIFIED", "PROVEN", "PROVEN_WITH_LIMITATION"))  # advice: never
+        self.assertIs(e["B"]["am_i_sure"], False)
+        self.assertEqual(e["B"]["claim_type"], "EXTERNAL_CLAIM")                              # INFERRED != OBSERVED
+        self.assertEqual(res["unknowns"], len(p["unknowns"]))                                 # UNKNOWN stays UNKNOWN
+        self.assertTrue(all(e[k]["claim_type"] == "UNKNOWN" for k in e if k.startswith("U")))
+        self.assertEqual(frozen_identity(CAPTAIN_ROOT), before)
+
+    def test_c06_x03_without_whiteboxx_captain_is_sure_of_nothing(self):
+        from umbrella.lab import captain_explain as CX
+        import test_degraded as TD
+        g = Rig()
+        self.cleanup.append(g.destroy)
+        g.u.disconnect("WHITEBOXX")
+        r = TD.degraded(g, "what is the coverage status?")
+        res, _ = self.lab().call("explain_packet", {"claims": CX.specs(build_packet(r, "q"))})
+        self.assertTrue(all(v["am_i_sure"] is False for v in res["explanations"].values()))   # UNVERIFIED stays so
+
+    def test_c07_the_mapping_never_upgrades(self):
+        from umbrella.lab import captain_explain as CX
+        self.assertEqual([k for k, v in CX.FEDERATION_TO_CAPTAIN.items() if v == "OBSERVED_FACT"], ["OBSERVED"])
+        self.assertFalse(any(v.startswith("FOUNDER_") for v in CX.FEDERATION_TO_CAPTAIN.values()))
+
+
 if __name__ == "__main__":
     unittest.main()

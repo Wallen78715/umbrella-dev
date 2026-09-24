@@ -1,0 +1,4 @@
+{"register": "Expected identities for artefacts that have not arrived yet -- HUMAN_RECORD (Founder Order 02), not derived",
+ "expectations": {
+  "LION_BEAT": {"tag": "lion-beat-nextgen-candidate-4", "source": "Order 02 §041 (sha256 8fce31b3fbd9f518...)"},
+  "MIND": {"tag": "mind-realfilm-repair-01-candidate", "commit": "47f41a4", "source": "MIND-MASTER_bundle.sha256 and START-HERE"}}}

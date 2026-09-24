@@ -1576,6 +1576,86 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/lab/captain_explain.py",
+  "invariant": "MIND's advice mapped to an observed fact",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CX01",
+  "owner_test": "test_captain.Captain.test_c07_the_mapping_never_upgrades",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/lab/captain_explain.py",
+  "invariant": "WHITEBOXX's provenance verdict used as evidence for the advice",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CX02",
+  "owner_test": "test_captain.Captain.test_c05_x03_captain_explains_and_keeps_advice_below_verified",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/lab/captain_explain.py",
+  "invariant": "MIND's unknowns dropped before Captain",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CX03",
+  "owner_test": "test_captain.Captain.test_c05_x03_captain_explains_and_keeps_advice_below_verified",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/lab/captain_explain.py",
+  "invariant": "provenance evidence given although nothing was verified",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CX04",
+  "owner_test": "test_captain.Captain.test_c06_x03_without_whiteboxx_captain_is_sure_of_nothing",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/intake.py",
+  "invariant": "an intake stage skipped",
+  "last_verdict": "NOT_RUN",
+  "mutant": "IN01",
+  "owner_test": "test_intake.Intake.test_i01_the_state_machine_never_skips_or_executes_without_policy",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/intake.py",
+  "invariant": "a path leaving the archive not flagged",
+  "last_verdict": "NOT_RUN",
+  "mutant": "IN02",
+  "owner_test": "test_intake.Intake.test_i03_a_hostile_archive_is_flagged_never_extracted_and_held",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/intake.py",
+  "invariant": "a quarantine hold ignored",
+  "last_verdict": "NOT_RUN",
+  "mutant": "IN03",
+  "owner_test": "test_intake.Intake.test_i01_the_state_machine_never_skips_or_executes_without_policy",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/intake.py",
+  "invariant": "project code executed without an intake policy",
+  "last_verdict": "NOT_RUN",
+  "mutant": "IN04",
+  "owner_test": "test_intake.Intake.test_i01_the_state_machine_never_skips_or_executes_without_policy",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/intake.py",
+  "invariant": "a mismatched artefact accepted as the expected candidate",
+  "last_verdict": "NOT_RUN",
+  "mutant": "IN05",
+  "owner_test": "test_intake.Intake.test_i04_an_artefact_is_what_it_is_expected_to_be_or_it_waits",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/intake.py",
+  "invariant": "a symlink in an archive not flagged",
+  "last_verdict": "NOT_RUN",
+  "mutant": "IN06",
+  "owner_test": "test_intake.Intake.test_i03_a_hostile_archive_is_flagged_never_extracted_and_held",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

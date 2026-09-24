@@ -374,3 +374,21 @@ was done.
 - **F-U83** The gate refused the claim-checker commit: the new test l03 leaked file handles (`json.load(open(...))`) -- the
   FOURTH time this builder habit reached the gate (F-U6, F-U19, F-U61). Fixed, and test l04 now scans every battery for
   the pattern so it is caught before the gate has to.
+
+## Lab X-03 (Captain explains, Order 02 §027-§029)
+- **F-U84** The REAL Captain Mind code (a throwaway instance per call; frozen checkout and production state untouched)
+  explains a federation packet in its own world model. Mapping: "MIND produced this answer" -> OBSERVED_FACT with
+  WHITEBOXX's provenance verdict as its only evidence; "MIND's advice" -> EXTERNAL_CLAIM with no strong evidence;
+  MIND's UNKNOWN labels -> UNKNOWN. Captain's own strength rules then agree with the federation law: provenance
+  VERIFIED and sure, advice ASSERTED and not sure, unknowns kept; with WHITEBOXX down Captain is sure of nothing.
+  Captain states what would change its view. It explains in STRUCTURE; it still cannot speak (voice NOT CONNECTED).
+  §029 truth tests c05-c07; CX01-CX04. Status: X4 TESTED (not production).
+
+## Standing intake order (Order 02 §016-§023, §042, §076)
+- **F-U85** Ready before Lion Beat arrives: `python3 scripts/intake.py <PROJECT> <artefact>` quarantines a read-only
+  copy, fingerprints it (sha256, type, refs, tags, commit), inventories archives WITHOUT extracting them and runs
+  NOTHING they contain, then moves KNOWN -> ARTIFACT_RECEIVED -> IDENTITY_VERIFIED -> INVENTORIED only against the
+  recorded expected identity (Lion Beat: lion-beat-nextgen-candidate-4). Paths leaving an archive, links, executables
+  and oversize members hold it before RECOVERED; running the project's own tests (TESTED) needs an explicit intake
+  policy. Proven on the real MIND bundle (INVENTORIED; identity 47f41a4), on the MIND bundle presented as Lion Beat
+  (CANDIDATE_MISMATCH) and on a hostile archive (every escape flagged, nothing extracted). IN01-IN06.
