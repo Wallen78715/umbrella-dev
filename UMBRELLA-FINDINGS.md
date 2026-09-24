@@ -316,3 +316,11 @@ was done.
   Registration is trust-on-first-use, confirmed by the Founder reading the fingerprint. Its byte-compatibility test
   caught the builder's own error before any real use: the first draft gave key IDs a "FOUNDER-" prefix Umbrella does
   not use -- written from an assumption instead of from `umbrella/founder.py`. FK01-FK04.
+
+## Order 02 execution
+- **F-U76** PROCESS DEFECT (builder): JOB-0004's recorded base was captured BEFORE the builder's own bookkeeping commit,
+  so its real diff included two out-of-scope files; the work engine correctly marked it FAILED. The builder then
+  merged the branch anyway, because the merge was chained after completion without checking the job's status --
+  nothing prevented a failed job from reaching the line. Remedy without rewriting history: the merge was reverted by
+  a new commit; `scripts/merge_job.py` is now the only merge path and refuses any job that is not mergeable or whose
+  real diff leaves its scope (it refused JOB-0004); the work is redone as JOB-0005 with a correctly recorded base.
