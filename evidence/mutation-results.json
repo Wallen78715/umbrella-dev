@@ -102,6 +102,10 @@
   },
   {
    "status": "PASSED",
+   "test": "test_intake.Intake.test_i05_intake_and_discovery_leave_nothing_behind"
+  },
+  {
+   "status": "PASSED",
    "test": "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart"
   },
   {
@@ -291,6 +295,26 @@
   {
    "status": "PASSED",
    "test": "test_mesh.Resilience.test_g01_cockpit_export_is_exactly_the_evidence"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_packets.Packets.test_pk02_a_resealed_forgery_is_still_caught"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_policy.Policy.test_po01_minimum_sharing_by_default"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_policy.Policy.test_po02_child_and_health_data_need_a_contract_and_a_signed_founder_decision"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_policy.Policy.test_po03_heartaid_work_always_needs_the_founder"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_policy.Policy.test_po04_no_external_action_without_a_connector_receipt"
   },
   {
    "status": "PASSED",
@@ -522,7 +546,7 @@
   }
  ],
  "counts": {
-  "KILLED": 212
+  "KILLED": 220
  },
  "mutants": [
   {
@@ -2007,6 +2031,62 @@
    "file": "scripts/render_cockpit.py",
    "mutant": "CK02 the cockpit counts everything as here",
    "owner": "test_cockpit.Cockpit.test_ck01_the_page_says_what_the_registry_says",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=4)",
+   "file": "umbrella/portfolio/policy.py",
+   "mutant": "PO01 cross-project data shared without a contract",
+   "owner": "test_policy.Policy.test_po01_minimum_sharing_by_default",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/policy.py",
+   "mutant": "PO02 child or health data shared without a SIGNED Founder decision",
+   "owner": "test_policy.Policy.test_po02_child_and_health_data_need_a_contract_and_a_signed_founder_decision",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/policy.py",
+   "mutant": "PO03 high-assurance work under standing authority",
+   "owner": "test_policy.Policy.test_po03_heartaid_work_always_needs_the_founder",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/work.py",
+   "mutant": "PO04 an external action recorded without a receipt",
+   "owner": "test_policy.Policy.test_po04_no_external_action_without_a_connector_receipt",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=4)",
+   "file": "umbrella/portfolio/packet.py",
+   "mutant": "PX01 a packet's recomputable facts are trusted instead of recomputed",
+   "owner": "test_packets.Packets.test_pk02_a_resealed_forgery_is_still_caught",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/packet.py",
+   "mutant": "PX02 a packet's trail is not checked against the ledger",
+   "owner": "test_packets.Packets.test_pk02_a_resealed_forgery_is_still_caught",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/packet.py",
+   "mutant": "PX03 an altered packet accepted without its digest",
+   "owner": "test_packets.Packets.test_pk02_a_resealed_forgery_is_still_caught",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/registry.py",
+   "mutant": "RL01 an intake clone left behind",
+   "owner": "test_intake.Intake.test_i05_intake_and_discovery_leave_nothing_behind",
    "verdict": "KILLED"
   }
  ]

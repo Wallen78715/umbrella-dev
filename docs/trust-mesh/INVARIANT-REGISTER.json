@@ -1698,7 +1698,7 @@
  {
   "file": "umbrella/portfolio/policy.py",
   "invariant": "cross-project data shared without a contract",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PO01",
   "owner_test": "test_policy.Policy.test_po01_minimum_sharing_by_default",
   "status": "ENFORCED"
@@ -1706,7 +1706,7 @@
  {
   "file": "umbrella/portfolio/policy.py",
   "invariant": "child or health data shared without a SIGNED Founder decision",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PO02",
   "owner_test": "test_policy.Policy.test_po02_child_and_health_data_need_a_contract_and_a_signed_founder_decision",
   "status": "ENFORCED"
@@ -1714,7 +1714,7 @@
  {
   "file": "umbrella/portfolio/policy.py",
   "invariant": "high-assurance work under standing authority",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PO03",
   "owner_test": "test_policy.Policy.test_po03_heartaid_work_always_needs_the_founder",
   "status": "ENFORCED"
@@ -1722,7 +1722,7 @@
  {
   "file": "umbrella/portfolio/work.py",
   "invariant": "an external action recorded without a receipt",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PO04",
   "owner_test": "test_policy.Policy.test_po04_no_external_action_without_a_connector_receipt",
   "status": "ENFORCED"
@@ -1730,7 +1730,7 @@
  {
   "file": "umbrella/portfolio/packet.py",
   "invariant": "a packet's recomputable facts are trusted instead of recomputed",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PX01",
   "owner_test": "test_packets.Packets.test_pk02_a_resealed_forgery_is_still_caught",
   "status": "ENFORCED"
@@ -1738,7 +1738,7 @@
  {
   "file": "umbrella/portfolio/packet.py",
   "invariant": "a packet's trail is not checked against the ledger",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PX02",
   "owner_test": "test_packets.Packets.test_pk02_a_resealed_forgery_is_still_caught",
   "status": "ENFORCED"
@@ -1746,7 +1746,7 @@
  {
   "file": "umbrella/portfolio/packet.py",
   "invariant": "an altered packet accepted without its digest",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PX03",
   "owner_test": "test_packets.Packets.test_pk02_a_resealed_forgery_is_still_caught",
   "status": "ENFORCED"
@@ -1754,7 +1754,7 @@
  {
   "file": "umbrella/portfolio/registry.py",
   "invariant": "an intake clone left behind",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "RL01",
   "owner_test": "test_intake.Intake.test_i05_intake_and_discovery_leave_nothing_behind",
   "status": "ENFORCED"
