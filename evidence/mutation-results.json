@@ -2,11 +2,35 @@
  "controls": [
   {
    "status": "PASSED",
+   "test": "test_umbrella.Fresh.test_fu7_capability_expiry_and_stale_timestamp"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Fresh.test_fu7_capability_secret_never_ledgered_or_echoed"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Fresh.test_fu7_captured_proof_cannot_be_reused"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Fresh.test_fu7_stolen_session_id_reads_nothing"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Fresh.test_h_capability_proof_bound_to_its_own_principal"
+  },
+  {
+   "status": "PASSED",
    "test": "test_umbrella.Fresh.test_h_ended_session_refused"
   },
   {
    "status": "PASSED",
    "test": "test_umbrella.Fresh.test_h_forged_source_and_authority_from_worker"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Fresh.test_h_principal_isolation_at_the_authority_boundary"
   },
   {
    "status": "PASSED",
@@ -30,11 +54,15 @@
   },
   {
    "status": "PASSED",
-   "test": "test_umbrella.Fresh.test_r11_principal_isolation"
+   "test": "test_umbrella.Fresh.test_r13_version_mismatch_refuses"
   },
   {
    "status": "PASSED",
-   "test": "test_umbrella.Fresh.test_r13_version_mismatch_refuses"
+   "test": "test_umbrella.Hostile.test_fu8_direct_write_paths_refused"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_umbrella.Hostile.test_fu8_enforcement_is_labelled_umbrella_enforced"
   },
   {
    "status": "PASSED",
@@ -102,7 +130,7 @@
   }
  ],
  "counts": {
-  "KILLED": 28
+  "KILLED": 38
  },
  "mutants": [
   {
@@ -179,7 +207,7 @@
    "detail": "FAILED (failures=1)",
    "file": "umbrella/workers/whiteboxx_host.py",
    "mutant": "M11 remove principal isolation",
-   "owner": "test_umbrella.Fresh.test_r11_principal_isolation",
+   "owner": "test_umbrella.Fresh.test_h_principal_isolation_at_the_authority_boundary",
    "verdict": "KILLED"
   },
   {
@@ -299,6 +327,76 @@
    "file": "umbrella/workers/mind_host.py",
    "mutant": "M28 drop optional arguments the Founder signed (e.g. supersede)",
    "owner": "test_umbrella.Hostile.test_h_anchor_overwrite_refused_then_explicit_supersede_executes",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "M29 skip the session capability proof",
+   "owner": "test_umbrella.Fresh.test_fu7_stolen_session_id_reads_nothing",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/session_capability.py",
+   "mutant": "M30 unbind the capability proof from the payload",
+   "owner": "test_umbrella.Fresh.test_fu7_captured_proof_cannot_be_reused",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "M31 allow a capability proof to be replayed",
+   "owner": "test_umbrella.Fresh.test_fu7_captured_proof_cannot_be_reused",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "M32 remove capability expiry",
+   "owner": "test_umbrella.Fresh.test_fu7_capability_expiry_and_stale_timestamp",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "M33 remove the request timestamp window",
+   "owner": "test_umbrella.Fresh.test_fu7_capability_expiry_and_stale_timestamp",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/adapters.py",
+   "mutant": "M34 write gateway accepts any grant",
+   "owner": "test_umbrella.Hostile.test_fu8_direct_write_paths_refused",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/adapters.py",
+   "mutant": "M35 generic call reaches the MIND write operation",
+   "owner": "test_umbrella.Hostile.test_fu8_direct_write_paths_refused",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "M36 ledger the capability secret",
+   "owner": "test_umbrella.Fresh.test_fu7_capability_secret_never_ledgered_or_echoed",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/adapters.py",
+   "mutant": "M37 claim MIND_ENFORCED",
+   "owner": "test_umbrella.Hostile.test_fu8_enforcement_is_labelled_umbrella_enforced",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "M38 capability proof accepted for another principal",
+   "owner": "test_umbrella.Fresh.test_h_capability_proof_bound_to_its_own_principal",
    "verdict": "KILLED"
   }
  ]

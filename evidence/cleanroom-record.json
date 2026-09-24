@@ -1,0 +1,19 @@
+{
+ "ceiling": "reconstruction from artefacts proven; NOT independent assurance",
+ "gate": "PASS",
+ "materialized": {
+  "MIND": "/tmp/cleanroom-1a3/frozen/mind",
+  "WHITEBOXX": "/tmp/cleanroom-1a3/frozen/whiteboxx"
+ },
+ "mind_bundle_expected": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
+ "same_machine_same_builder": true,
+ "source_bundles_sha256": {
+  "MIND-MASTER.bundle": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
+  "umbrella-4d549ad.bundle": "b4b0f507b91d91cd710a44f87905b3213351362f4eebd41101ee9475b6c50985",
+  "wbx/02_SOURCE/whiteboxx-pre-external-01.bundle": "81fb7ffeadbc7f0f7a444e4e598ececb6303512b5b7a6dbd7e4018d3ad685286"
+ },
+ "umbrella_commit_tested": "4d549ad06e1b2f11519a9fcec96d7f0201e5e936",
+ "what": "Phase 1A clean-room reconstruction",
+ "whiteboxx_handoff_checksums": "11/11 OK, re-extracted from the uploaded WHITEBOXX-1-AV-3.zip",
+ "workspace": "/tmp/cleanroom-1a3 (empty directory, created for this run)"
+}
