@@ -17,14 +17,15 @@ authority itself; synthetic test nodes prove mesh mechanics only — **no produc
 |---|---|---|
 | MIND | commit `47f41a4`, tree `3f6158e2…` | reasoning; frozen; run read-only |
 | WHITEBOXX | commit `469293d`, tree `ac3f1c1a…` | authority backbone; frozen; run read-only |
-| UMBRELLA | tag `umbrella-07-two-brain-synergy-candidate`, tested code `7af3823` | bridge, Trust Core, Edge Gates, Fabric, two-brain synergy |
+| UMBRELLA | tag `umbrella-08-federation-candidate-1`, tested code `fd9cdb6` | bridge, Trust Core, Edge Gates, Fabric, two-brain synergy, federation law, portfolio registry, work engine, safety controls |
+| Captain Mind | `3018537` (inside the MIND bundle), connected READ-ONLY | status() only; its command channel is not connected |
 | WHITEBOXX kernel | frozen `469293d`, classified HISTORICAL by WHITEBOXX; re-qualified before use | adjudicates provenance and currentness of claims, never truth |
 
 ## 3. Reproduce first (one command)
 `./reproduce.sh quick` — inputs verified, everything rebuilt from the three bundles, gate ×3.
 `./reproduce.sh full` — also the mutation campaign and the reachability audit.
-The builder's results: WHITEBOXX kernel re-qualified (24/24 batteries, 377 checks); gate PASS ×3 at 96 tests with both
-frozen systems unchanged; 110/110 mutants KILLED with 73 controls passing; 110/110 mutant guards REACHED
+The builder's results: WHITEBOXX kernel re-qualified (24/24 batteries, 377 checks); gate PASS ×3 at 135 tests with all
+three frozen systems unchanged; 177/177 mutants KILLED with 111 controls passing; 177/177 mutant guards REACHED
 (`builder-evidence/`). A difference is itself a finding.
 
 ## 4. Where the builder is most likely wrong — attack these first
@@ -44,6 +45,12 @@ frozen systems unchanged; 110/110 mutants KILLED with 73 controls passing; 110/1
 8. **Key and file handling.** Founder and Core private keys are 0600 files; the builder ran as root, where file
    modes do not bind (F-U1). Evidence is hash-chained but not anchored off the machine.
 9. **The frozen-identity checks** in `scripts/materialize.py` and the gate: can a modified checkout pass them?
+
+10. **The federation's truth law.** Claim states and verification states are meant never to mix, and no role may
+   originate a state beyond its ceiling (`umbrella/federation/truth.py`). Look for any path that strengthens a state.
+11. **Gates the machine may not open.** Founder decisions, kill-switch restores, incident closure and gated jobs all
+    require a signed decision; the work engine claims it can never approve its own gated work. Try to make it.
+12. **Registry honesty.** A Founder-stated status must never appear as an observed one (`umbrella/portfolio/`).
 
 The builder's own list of findings, including every defect it caught in itself, is `UMBRELLA-FINDINGS.md`.
 
