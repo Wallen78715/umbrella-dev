@@ -50,6 +50,14 @@
   },
   {
    "status": "PASSED",
+   "test": "test_founder_kit.FounderKit.test_fk01_the_kit_is_byte_compatible_with_umbrella"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced"
+  },
+  {
+   "status": "PASSED",
    "test": "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart"
   },
   {
@@ -75,6 +83,10 @@
   {
    "status": "PASSED",
    "test": "test_knowledge.Knowledge.test_k04_relationships_and_opportunities_carry_their_evidence"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_knowledge.Knowledge.test_k05_approvals_are_derived_from_jobs_and_superseded_jobs_drop_out"
   },
   {
    "status": "PASSED",
@@ -443,10 +455,14 @@
   {
    "status": "PASSED",
    "test": "test_work.Work.test_w05_failed_proof_or_scope_fails_the_job"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_work.Work.test_w06_the_self_check_sees_every_candidate_tag"
   }
  ],
  "counts": {
-  "KILLED": 177
+  "KILLED": 183
  },
  "mutants": [
   {
@@ -1686,6 +1702,48 @@
    "file": "umbrella/lab/ui_qa.py",
    "mutant": "PL01 the contrast instrument uses the wrong luminance formula",
    "owner": "test_lab.Instruments.test_l01_wcag_contrast_is_computed_correctly",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/work.py",
+   "mutant": "PW08 the self-check is blind to candidate tags not ending in -candidate",
+   "owner": "test_work.Work.test_w06_the_self_check_sees_every_candidate_tag",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/knowledge.py",
+   "mutant": "PK08 superseded or finished jobs still ask the Founder for approval",
+   "owner": "test_knowledge.Knowledge.test_k05_approvals_are_derived_from_jobs_and_superseded_jobs_drop_out",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "founder-kit/founder_tool.py",
+   "mutant": "FK01 the kit's canonical form drifts from Umbrella's",
+   "owner": "test_founder_kit.FounderKit.test_fk01_the_kit_is_byte_compatible_with_umbrella",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "founder-kit/founder_tool.py",
+   "mutant": "FK02 an existing Founder key silently replaced",
+   "owner": "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "founder-kit/founder_tool.py",
+   "mutant": "FK03 the private key file readable by others",
+   "owner": "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "founder-kit/founder_tool.py",
+   "mutant": "FK04 the kit signs anything it is handed",
+   "owner": "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
    "verdict": "KILLED"
   }
  ]

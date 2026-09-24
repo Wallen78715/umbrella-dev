@@ -1418,7 +1418,7 @@
  {
   "file": "umbrella/portfolio/work.py",
   "invariant": "the self-check is blind to candidate tags not ending in -candidate",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PW08",
   "owner_test": "test_work.Work.test_w06_the_self_check_sees_every_candidate_tag",
   "status": "ENFORCED"
@@ -1426,7 +1426,7 @@
  {
   "file": "umbrella/portfolio/knowledge.py",
   "invariant": "superseded or finished jobs still ask the Founder for approval",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PK08",
   "owner_test": "test_knowledge.Knowledge.test_k05_approvals_are_derived_from_jobs_and_superseded_jobs_drop_out",
   "status": "ENFORCED"
@@ -1434,7 +1434,7 @@
  {
   "file": "founder-kit/founder_tool.py",
   "invariant": "the kit's canonical form drifts from Umbrella's",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FK01",
   "owner_test": "test_founder_kit.FounderKit.test_fk01_the_kit_is_byte_compatible_with_umbrella",
   "status": "ENFORCED"
@@ -1442,7 +1442,7 @@
  {
   "file": "founder-kit/founder_tool.py",
   "invariant": "an existing Founder key silently replaced",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FK02",
   "owner_test": "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
   "status": "ENFORCED"
@@ -1450,7 +1450,7 @@
  {
   "file": "founder-kit/founder_tool.py",
   "invariant": "the private key file readable by others",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FK03",
   "owner_test": "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
   "status": "ENFORCED"
@@ -1458,7 +1458,7 @@
  {
   "file": "founder-kit/founder_tool.py",
   "invariant": "the kit signs anything it is handed",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FK04",
   "owner_test": "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
   "status": "ENFORCED"

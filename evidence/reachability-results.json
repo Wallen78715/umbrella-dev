@@ -1,6 +1,6 @@
 {
  "counts": {
-  "REACHED": 177
+  "REACHED": 183
  },
  "results": [
   {
@@ -1721,7 +1721,7 @@
    "file": "umbrella/portfolio/knowledge.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 81,
+   "guard_line": 88,
    "mutant": "PK03 the queue starts its own work",
    "owner": "test_knowledge.Knowledge.test_k02_the_queue_never_starts_itself_and_routes_by_blocker_class",
    "owner_passed_unmutated": true,
@@ -1731,7 +1731,7 @@
    "file": "umbrella/portfolio/knowledge.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 70,
+   "guard_line": 77,
    "mutant": "PK04 a capability gap filed as an external blocker",
    "owner": "test_knowledge.Knowledge.test_k02_the_queue_never_starts_itself_and_routes_by_blocker_class",
    "owner_passed_unmutated": true,
@@ -1741,7 +1741,7 @@
    "file": "umbrella/portfolio/knowledge.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 119,
+   "guard_line": 126,
    "mutant": "PK05 an undeclared question answered",
    "owner": "test_knowledge.Knowledge.test_k03_questions_are_answered_only_from_evidence",
    "owner_passed_unmutated": true,
@@ -1751,7 +1751,7 @@
    "file": "umbrella/portfolio/knowledge.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 108,
+   "guard_line": 115,
    "mutant": "PK06 a connection counted without evidence",
    "owner": "test_knowledge.Knowledge.test_k03_questions_are_answered_only_from_evidence",
    "owner_passed_unmutated": true,
@@ -1761,7 +1761,7 @@
    "file": "umbrella/portfolio/knowledge.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 90,
+   "guard_line": 97,
    "mutant": "PK07 a relationship recorded without evidence",
    "owner": "test_knowledge.Knowledge.test_k04_relationships_and_opportunities_carry_their_evidence",
    "owner_passed_unmutated": true,
@@ -1774,6 +1774,68 @@
    "guard_line": 21,
    "mutant": "PL01 the contrast instrument uses the wrong luminance formula",
    "owner": "test_lab.Instruments.test_l01_wcag_contrast_is_computed_correctly",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/work.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 108,
+   "mutant": "PW08 the self-check is blind to candidate tags not ending in -candidate",
+   "owner": "test_work.Work.test_w06_the_self_check_sees_every_candidate_tag",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/knowledge.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 61,
+   "mutant": "PK08 superseded or finished jobs still ask the Founder for approval",
+   "owner": "test_knowledge.Knowledge.test_k05_approvals_are_derived_from_jobs_and_superseded_jobs_drop_out",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "founder-kit/founder_tool.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 24,
+   "mutant": "FK01 the kit's canonical form drifts from Umbrella's",
+   "owner": "test_founder_kit.FounderKit.test_fk01_the_kit_is_byte_compatible_with_umbrella",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "founder-kit/founder_tool.py",
+   "glue_lines": [
+    52
+   ],
+   "glue_unreached": [],
+   "guard_line": 50,
+   "mutant": "FK02 an existing Founder key silently replaced",
+   "owner": "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "founder-kit/founder_tool.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 52,
+   "mutant": "FK03 the private key file readable by others",
+   "owner": "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "founder-kit/founder_tool.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 71,
+   "mutant": "FK04 the kit signs anything it is handed",
+   "owner": "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
    "owner_passed_unmutated": true,
    "verdict": "REACHED"
   }

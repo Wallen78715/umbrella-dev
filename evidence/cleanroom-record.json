@@ -1,23 +1,23 @@
 {
- "ceiling": "reconstruction from artefacts proven; NOT independent assurance; only MIND<->WHITEBOXX connected; Captain read-only; products synthetic",
+ "candidate_unchanged": "umbrella-08-federation-candidate-1 -> f61c843 (tested fd9cdb6)",
+ "ceiling": "reconstruction from artefacts proven; NOT independent assurance",
  "gate": "PASS",
- "materialized": "MIND 47f41a4, WHITEBOXX 469293d, Captain Mind 3018537 -- all three checked unchanged by the gate",
+ "materialized": "MIND 47f41a4, WHITEBOXX 469293d, Captain Mind 3018537 -- all unchanged",
  "mind_bundle_expected": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
- "not_in_clean_room": "lab experiments X-01 and X-02 are recorded separately in evidence/experiments/ (builder runs)",
  "proofs_run_in_clean_room": [
   "scripts/requalify_kernel.py",
-  "scripts/gate.py 3 (12 batteries, 135 tests)",
-  "tests/mutation.py (177)",
-  "tests/reachability.py (177)"
+  "scripts/gate.py 3 (13 batteries, 139 tests)",
+  "tests/mutation.py (183)",
+  "tests/reachability.py (183)"
  ],
  "same_machine_same_builder": true,
  "source_bundles_sha256": {
   "MIND-MASTER.bundle": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
-  "umbrella-fd9cdb6.bundle": "f5a1353fae7fc38dd846dbf496fa89aa933b62880f8ee285c8c8bdc5d50dc148",
+  "umbrella-7d215f5.bundle": "1d91d313e9165a6efb9a086ed66a9a6ac659825a45239ef971597db419f6328f",
   "wbx/02_SOURCE/whiteboxx-pre-external-01.bundle": "81fb7ffeadbc7f0f7a444e4e598ececb6303512b5b7a6dbd7e4018d3ad685286"
  },
- "umbrella_commit_tested": "fd9cdb65ef079dfffbf84ee407f1d9d37fabd308",
- "what": "UMBRELLA FEDERATION CANDIDATE 1 clean-room reconstruction",
- "whiteboxx_handoff_checksums": "11/11 OK, re-extracted from the uploaded WHITEBOXX-1-AV-3.zip",
- "workspace": "/tmp/cleanroom-u5 (empty directory; synchronous)"
+ "umbrella_commit_tested": "7d215f5e273ba087a7ad8a9d5be054d157812202",
+ "what": "Post-Candidate-1 line checkpoint clean-room reconstruction (not a candidate)",
+ "whiteboxx_handoff_checksums": "11/11 OK",
+ "workspace": "/tmp/cleanroom-u6 (empty; synchronous)"
 }
