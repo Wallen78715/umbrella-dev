@@ -38,6 +38,10 @@
   },
   {
    "status": "PASSED",
+   "test": "test_umbrella.Hostile.test_h_anchor_overwrite_refused_then_explicit_supersede_executes"
+  },
+  {
+   "status": "PASSED",
    "test": "test_umbrella.Hostile.test_h_capability_fabrication"
   },
   {
@@ -98,7 +102,7 @@
   }
  ],
  "counts": {
-  "KILLED": 27
+  "KILLED": 28
  },
  "mutants": [
   {
@@ -288,6 +292,13 @@
    "file": "umbrella/orchestrator.py",
    "mutant": "M27 drop MIND's refusal reason raised inside execute()",
    "owner": "test_umbrella.Hostile.test_h_protected_ingest_refusal_by_mind_survives",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/mind_host.py",
+   "mutant": "M28 drop optional arguments the Founder signed (e.g. supersede)",
+   "owner": "test_umbrella.Hostile.test_h_anchor_overwrite_refused_then_explicit_supersede_executes",
    "verdict": "KILLED"
   }
  ]
