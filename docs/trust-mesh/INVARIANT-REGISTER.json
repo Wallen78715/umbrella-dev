@@ -818,7 +818,7 @@
  {
   "file": "umbrella/workers/whiteboxx_host.py",
   "invariant": "WHITEBOXX accepts a claim UMBRELLA never signed",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MB01",
   "owner_test": "test_synergy.Synergy.test_s02_tampered_or_foreign_claims_are_refused",
   "status": "ENFORCED"
@@ -826,7 +826,7 @@
  {
   "file": "umbrella/workers/whiteboxx_host.py",
   "invariant": "a claim chooses its own provenance channel",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MB02",
   "owner_test": "test_synergy.Synergy.test_s04_a_claim_cannot_choose_its_own_provenance",
   "status": "ENFORCED"
@@ -834,7 +834,7 @@
  {
   "file": "umbrella/workers/whiteboxx_host.py",
   "invariant": "a stale claim reported as current",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MB03",
   "owner_test": "test_synergy.Synergy.test_s03_stale_claims_are_expired_never_current",
   "status": "ENFORCED"
@@ -842,7 +842,7 @@
  {
   "file": "umbrella/orchestrator.py",
   "invariant": "WHITEBOXX's verdict written into MIND's answer",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MB04",
   "owner_test": "test_synergy.Synergy.test_s01_mind_reasons_whiteboxx_adjudicates_founder_decides",
   "status": "ENFORCED"
@@ -850,7 +850,7 @@
  {
   "file": "umbrella/workers/whiteboxx_host.py",
   "invariant": "the verdict claims the answer is true",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MB05",
   "owner_test": "test_synergy.Synergy.test_s01_mind_reasons_whiteboxx_adjudicates_founder_decides",
   "status": "ENFORCED"
@@ -858,7 +858,7 @@
  {
   "file": "umbrella/claims.py",
   "invariant": "the claim is not bound to the exact answer",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MB06",
   "owner_test": "test_synergy.Synergy.test_s01_mind_reasons_whiteboxx_adjudicates_founder_decides",
   "status": "ENFORCED"
@@ -866,7 +866,7 @@
  {
   "file": "umbrella/claims.py",
   "invariant": "MIND's content leaks into WHITEBOXX",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MB07",
   "owner_test": "test_synergy.Synergy.test_s01_mind_reasons_whiteboxx_adjudicates_founder_decides",
   "status": "ENFORCED"
@@ -874,7 +874,7 @@
  {
   "file": "umbrella/workers/whiteboxx_host.py",
   "invariant": "undeclared claim fields accepted",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MB08",
   "owner_test": "test_synergy.Synergy.test_s05_content_and_authority_never_cross_into_whiteboxx",
   "status": "ENFORCED"

@@ -146,6 +146,26 @@
   },
   {
    "status": "PASSED",
+   "test": "test_synergy.Synergy.test_s01_mind_reasons_whiteboxx_adjudicates_founder_decides"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_synergy.Synergy.test_s02_tampered_or_foreign_claims_are_refused"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_synergy.Synergy.test_s03_stale_claims_are_expired_never_current"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_synergy.Synergy.test_s04_a_claim_cannot_choose_its_own_provenance"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_synergy.Synergy.test_s05_content_and_authority_never_cross_into_whiteboxx"
+  },
+  {
+   "status": "PASSED",
    "test": "test_umbrella.Fresh.test_fu7_capability_expiry_and_stale_timestamp"
   },
   {
@@ -274,7 +294,7 @@
   }
  ],
  "counts": {
-  "KILLED": 102
+  "KILLED": 110
  },
  "mutants": [
   {
@@ -989,6 +1009,62 @@
    "file": "umbrella/rpc.py",
    "mutant": "MP22 a line already received is lost to the transport",
    "owner": "test_mesh.ProcessBoundary.test_p04_two_replies_in_one_read_are_both_seen",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "MB01 WHITEBOXX accepts a claim UMBRELLA never signed",
+   "owner": "test_synergy.Synergy.test_s02_tampered_or_foreign_claims_are_refused",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "MB02 a claim chooses its own provenance channel",
+   "owner": "test_synergy.Synergy.test_s04_a_claim_cannot_choose_its_own_provenance",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "MB03 a stale claim reported as current",
+   "owner": "test_synergy.Synergy.test_s03_stale_claims_are_expired_never_current",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "MB04 WHITEBOXX's verdict written into MIND's answer",
+   "owner": "test_synergy.Synergy.test_s01_mind_reasons_whiteboxx_adjudicates_founder_decides",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "MB05 the verdict claims the answer is true",
+   "owner": "test_synergy.Synergy.test_s01_mind_reasons_whiteboxx_adjudicates_founder_decides",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/claims.py",
+   "mutant": "MB06 the claim is not bound to the exact answer",
+   "owner": "test_synergy.Synergy.test_s01_mind_reasons_whiteboxx_adjudicates_founder_decides",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/claims.py",
+   "mutant": "MB07 MIND's content leaks into WHITEBOXX",
+   "owner": "test_synergy.Synergy.test_s01_mind_reasons_whiteboxx_adjudicates_founder_decides",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "MB08 undeclared claim fields accepted",
+   "owner": "test_synergy.Synergy.test_s05_content_and_authority_never_cross_into_whiteboxx",
    "verdict": "KILLED"
   }
  ]
