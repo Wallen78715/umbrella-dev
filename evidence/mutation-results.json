@@ -2,6 +2,54 @@
  "controls": [
   {
    "status": "PASSED",
+   "test": "test_captain.Captain.test_c02_onboarding_is_read_only"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_captain.Captain.test_c03_experiment_02_captain_decides_what_captain_can_do"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_captain.Captain.test_c04_a_different_captain_is_refused"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_federation.Federation_.test_f01_truth_law"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_federation.Federation_.test_f03_the_federation_envelope"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_federation.Federation_.test_f04_reason_verify_explain_decision_packet"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_federation.Federation_.test_f06_degraded_without_communicator_or_mind"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_federation.Federation_.test_f07_disagreement_is_preserved_not_resolved"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_federation.Federation_.test_f08_only_a_signed_founder_decision_decides"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_federation.Federation_.test_f09_stalls_time_out_to_partial_results_never_to_success"
+  },
+  {
+   "status": "PASSED",
    "test": "test_mesh.Containment.test_m02_write_requires_founder_and_evidence_order_is_true"
   },
   {
@@ -143,6 +191,50 @@
   {
    "status": "PASSED",
    "test": "test_mesh.Resilience.test_g01_cockpit_export_is_exactly_the_evidence"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_portfolio.Portfolio.test_p01_a_stated_status_never_passes_as_a_verified_one"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_portfolio.Portfolio.test_p02_registration_grants_no_work"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_portfolio.Portfolio.test_p03_intake_is_verified_and_never_modifies_the_artefact"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_portfolio.Portfolio.test_p04_configured_is_not_connected"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_portfolio.Portfolio.test_p05_ai_lions_without_canon_cannot_receive_work"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_portfolio.Portfolio.test_p06_the_seeded_portfolio_is_honest"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_safety.Safety.test_s01_kill_switch_tightens_fast_and_loosens_only_by_decision"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_safety.Safety.test_s02_tampered_evidence_opens_an_incident"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_safety.Safety.test_s03_a_drifted_frozen_system_opens_an_incident"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_safety.Safety.test_s04_circuit_breaker_stops_hammering_a_stalled_core"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_safety.Safety.test_s05_serialization_integrity"
   },
   {
    "status": "PASSED",
@@ -291,10 +383,30 @@
   {
    "status": "PASSED",
    "test": "test_umbrella.Required.test_r15_evidence_chain_preserved"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_work.Work.test_w01_authority"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_work.Work.test_w02_assignment"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_work.Work.test_w03_scope_is_the_real_diff"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_work.Work.test_w04_the_engine_never_opens_a_gate"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_work.Work.test_w05_failed_proof_or_scope_fails_the_job"
   }
  ],
  "counts": {
-  "KILLED": 110
+  "KILLED": 159
  },
  "mutants": [
   {
@@ -1065,6 +1177,349 @@
    "file": "umbrella/workers/whiteboxx_host.py",
    "mutant": "MB08 undeclared claim fields accepted",
    "owner": "test_synergy.Synergy.test_s05_content_and_authority_never_cross_into_whiteboxx",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/truth.py",
+   "mutant": "FD01 a transformation exceeds its ceiling",
+   "owner": "test_federation.Federation_.test_f01_truth_law",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/truth.py",
+   "mutant": "FD02 absence of evidence treated as evidence",
+   "owner": "test_federation.Federation_.test_f01_truth_law",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=5)",
+   "file": "umbrella/federation/truth.py",
+   "mutant": "FD03 a role originates states beyond its ceiling",
+   "owner": "test_federation.Federation_.test_f01_truth_law",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/truth.py",
+   "mutant": "FD04 a stale verification reported as verified",
+   "owner": "test_federation.Federation_.test_f07_disagreement_is_preserved_not_resolved",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/truth.py",
+   "mutant": "FD05 a future-dated message accepted",
+   "owner": "test_federation.Federation_.test_f03_the_federation_envelope",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/decision.py",
+   "mutant": "FD06 an AI-made approval accepted as a Founder decision",
+   "owner": "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/decision.py",
+   "mutant": "FD07 a decision used outside its scope",
+   "owner": "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/decision.py",
+   "mutant": "FD08 a decision reused",
+   "owner": "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/decision.py",
+   "mutant": "FD09 execution without authorisation",
+   "owner": "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/envelope.py",
+   "mutant": "FD10 an envelope accepted without its sender's signature",
+   "owner": "test_federation.Federation_.test_f03_the_federation_envelope",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/envelope.py",
+   "mutant": "FD11 a replayed envelope accepted",
+   "owner": "test_federation.Federation_.test_f03_the_federation_envelope",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/envelope.py",
+   "mutant": "FD12 replay protection lost on restart",
+   "owner": "test_federation.Federation_.test_f03_the_federation_envelope",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/envelope.py",
+   "mutant": "FD13 an envelope's truth state exceeds its sender's role",
+   "owner": "test_federation.Federation_.test_f03_the_federation_envelope",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/communicator.py",
+   "mutant": "FD14 a communicator strengthens wording",
+   "owner": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=2)",
+   "file": "umbrella/federation/communicator.py",
+   "mutant": "FD15 a communicator restates a state",
+   "owner": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/communicator.py",
+   "mutant": "FD16 a communicator drops an unknown or a warning",
+   "owner": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/communicator.py",
+   "mutant": "FD17 a communicator impersonates Captain Commander",
+   "owner": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/journey.py",
+   "mutant": "FD18 a decision attached without verification",
+   "owner": "test_federation.Federation_.test_f08_only_a_signed_founder_decision_decides",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/journey.py",
+   "mutant": "FD19 UMBRELLA calls an unverified answer a recommendation",
+   "owner": "test_federation.Federation_.test_f07_disagreement_is_preserved_not_resolved",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/journey.py",
+   "mutant": "FD20 UMBRELLA loses MIND's unknowns",
+   "owner": "test_federation.Federation_.test_f04_reason_verify_explain_decision_packet",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/journey.py",
+   "mutant": "FD21 UMBRELLA authors an answer when MIND is gone (a fourth brain)",
+   "owner": "test_federation.Federation_.test_f06_degraded_without_communicator_or_mind",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/journey.py",
+   "mutant": "FD22 a timed-out explanation reported as faithful",
+   "owner": "test_federation.Federation_.test_f09_stalls_time_out_to_partial_results_never_to_success",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/adapters.py",
+   "mutant": "FD23 a hung system is not marked unavailable",
+   "owner": "test_federation.Federation_.test_f09_stalls_time_out_to_partial_results_never_to_success",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/journey.py",
+   "mutant": "FD24 a partial result reported as complete",
+   "owner": "test_federation.Federation_.test_f09_stalls_time_out_to_partial_results_never_to_success",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/registry.py",
+   "mutant": "PF01 an observation without evidence accepted",
+   "owner": "test_portfolio.Portfolio.test_p01_a_stated_status_never_passes_as_a_verified_one",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/registry.py",
+   "mutant": "PF02 a hand-promoted status passes validation",
+   "owner": "test_portfolio.Portfolio.test_p01_a_stated_status_never_passes_as_a_verified_one",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/registry.py",
+   "mutant": "PF03 registration grants work",
+   "owner": "test_portfolio.Portfolio.test_p02_registration_grants_no_work",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/registry.py",
+   "mutant": "PF04 intake ignores the checksum",
+   "owner": "test_portfolio.Portfolio.test_p03_intake_is_verified_and_never_modifies_the_artefact",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/registry.py",
+   "mutant": "PF05 configured reported as connected",
+   "owner": "test_portfolio.Portfolio.test_p04_configured_is_not_connected",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/registry.py",
+   "mutant": "PF06 an AI lion without canon receives work",
+   "owner": "test_portfolio.Portfolio.test_p05_ai_lions_without_canon_cannot_receive_work",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "scripts/portfolio_seed.py",
+   "mutant": "PF07 a missing product seeded as verified",
+   "owner": "test_portfolio.Portfolio.test_p06_the_seeded_portfolio_is_honest",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/captain_host.py",
+   "mutant": "PC01 Umbrella gains a command channel into Captain",
+   "owner": "test_captain.Captain.test_c02_onboarding_is_read_only",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/captain.py",
+   "mutant": "PC02 Captain's missing voice reported as available",
+   "owner": "test_captain.Captain.test_c03_experiment_02_captain_decides_what_captain_can_do",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/journey.py",
+   "mutant": "PC03 an unreachable Captain assumed able to communicate",
+   "owner": "test_captain.Captain.test_c03_experiment_02_captain_decides_what_captain_can_do",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/adapters.py",
+   "mutant": "PC04 a different Captain accepted",
+   "owner": "test_captain.Captain.test_c04_a_different_captain_is_refused",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/work.py",
+   "mutant": "PW01 a gated job runs without a Founder decision",
+   "owner": "test_work.Work.test_w01_authority",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/work.py",
+   "mutant": "PW02 an agent reviews its own work",
+   "owner": "test_work.Work.test_w02_assignment",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/work.py",
+   "mutant": "PW03 work outside the job's scope accepted",
+   "owner": "test_work.Work.test_w03_scope_is_the_real_diff",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/work.py",
+   "mutant": "PW04 the engine opens a gate itself",
+   "owner": "test_work.Work.test_w04_the_engine_never_opens_a_gate",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/work.py",
+   "mutant": "PW05 a forged approval opens a gate",
+   "owner": "test_work.Work.test_w04_the_engine_never_opens_a_gate",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/work.py",
+   "mutant": "PW06 a failed proof still yields a candidate",
+   "owner": "test_work.Work.test_w05_failed_proof_or_scope_fails_the_job",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/ledger.py",
+   "mutant": "PW07 the ledger keeps a live reference to a caller's object",
+   "owner": "test_work.Work.test_w05_failed_proof_or_scope_fails_the_job",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "PS01 a killed bridge reconnects quietly",
+   "owner": "test_safety.Safety.test_s01_kill_switch_tightens_fast_and_loosens_only_by_decision",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "PS02 a bridge restored without a Founder decision",
+   "owner": "test_safety.Safety.test_s01_kill_switch_tightens_fast_and_loosens_only_by_decision",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "PS03 an open incident does not stop traffic",
+   "owner": "test_safety.Safety.test_s02_tampered_evidence_opens_an_incident",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/ledger.py",
+   "mutant": "PS04 evidence on disk never compared with memory",
+   "owner": "test_safety.Safety.test_s02_tampered_evidence_opens_an_incident",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/adapters.py",
+   "mutant": "PS05 a drifted frozen system goes unnoticed",
+   "owner": "test_safety.Safety.test_s03_a_drifted_frozen_system_opens_an_incident",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/core_client.py",
+   "mutant": "PS06 the circuit breaker never opens",
+   "owner": "test_safety.Safety.test_s04_circuit_breaker_stops_hammering_a_stalled_core",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=3)",
+   "file": "umbrella/canonical.py",
+   "mutant": "PS07 NaN and Infinity silently encoded",
+   "owner": "test_safety.Safety.test_s05_serialization_integrity",
    "verdict": "KILLED"
   }
  ]

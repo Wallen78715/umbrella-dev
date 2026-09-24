@@ -882,7 +882,7 @@
  {
   "file": "umbrella/federation/truth.py",
   "invariant": "a transformation exceeds its ceiling",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD01",
   "owner_test": "test_federation.Federation_.test_f01_truth_law",
   "status": "ENFORCED"
@@ -890,7 +890,7 @@
  {
   "file": "umbrella/federation/truth.py",
   "invariant": "absence of evidence treated as evidence",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD02",
   "owner_test": "test_federation.Federation_.test_f01_truth_law",
   "status": "ENFORCED"
@@ -898,7 +898,7 @@
  {
   "file": "umbrella/federation/truth.py",
   "invariant": "a role originates states beyond its ceiling",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD03",
   "owner_test": "test_federation.Federation_.test_f01_truth_law",
   "status": "ENFORCED"
@@ -906,7 +906,7 @@
  {
   "file": "umbrella/federation/truth.py",
   "invariant": "a stale verification reported as verified",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD04",
   "owner_test": "test_federation.Federation_.test_f07_disagreement_is_preserved_not_resolved",
   "status": "ENFORCED"
@@ -914,7 +914,7 @@
  {
   "file": "umbrella/federation/truth.py",
   "invariant": "a future-dated message accepted",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD05",
   "owner_test": "test_federation.Federation_.test_f03_the_federation_envelope",
   "status": "ENFORCED"
@@ -922,7 +922,7 @@
  {
   "file": "umbrella/federation/decision.py",
   "invariant": "an AI-made approval accepted as a Founder decision",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD06",
   "owner_test": "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
   "status": "ENFORCED"
@@ -930,7 +930,7 @@
  {
   "file": "umbrella/federation/decision.py",
   "invariant": "a decision used outside its scope",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD07",
   "owner_test": "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
   "status": "ENFORCED"
@@ -938,7 +938,7 @@
  {
   "file": "umbrella/federation/decision.py",
   "invariant": "a decision reused",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD08",
   "owner_test": "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
   "status": "ENFORCED"
@@ -946,7 +946,7 @@
  {
   "file": "umbrella/federation/decision.py",
   "invariant": "execution without authorisation",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD09",
   "owner_test": "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
   "status": "ENFORCED"
@@ -954,7 +954,7 @@
  {
   "file": "umbrella/federation/envelope.py",
   "invariant": "an envelope accepted without its sender's signature",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD10",
   "owner_test": "test_federation.Federation_.test_f03_the_federation_envelope",
   "status": "ENFORCED"
@@ -962,7 +962,7 @@
  {
   "file": "umbrella/federation/envelope.py",
   "invariant": "a replayed envelope accepted",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD11",
   "owner_test": "test_federation.Federation_.test_f03_the_federation_envelope",
   "status": "ENFORCED"
@@ -970,7 +970,7 @@
  {
   "file": "umbrella/federation/envelope.py",
   "invariant": "replay protection lost on restart",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD12",
   "owner_test": "test_federation.Federation_.test_f03_the_federation_envelope",
   "status": "ENFORCED"
@@ -978,7 +978,7 @@
  {
   "file": "umbrella/federation/envelope.py",
   "invariant": "an envelope's truth state exceeds its sender's role",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD13",
   "owner_test": "test_federation.Federation_.test_f03_the_federation_envelope",
   "status": "ENFORCED"
@@ -986,7 +986,7 @@
  {
   "file": "umbrella/federation/communicator.py",
   "invariant": "a communicator strengthens wording",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD14",
   "owner_test": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
   "status": "ENFORCED"
@@ -994,7 +994,7 @@
  {
   "file": "umbrella/federation/communicator.py",
   "invariant": "a communicator restates a state",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD15",
   "owner_test": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
   "status": "ENFORCED"
@@ -1002,7 +1002,7 @@
  {
   "file": "umbrella/federation/communicator.py",
   "invariant": "a communicator drops an unknown or a warning",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD16",
   "owner_test": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
   "status": "ENFORCED"
@@ -1010,7 +1010,7 @@
  {
   "file": "umbrella/federation/communicator.py",
   "invariant": "a communicator impersonates Captain Commander",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD17",
   "owner_test": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
   "status": "ENFORCED"
@@ -1018,7 +1018,7 @@
  {
   "file": "umbrella/federation/journey.py",
   "invariant": "a decision attached without verification",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD18",
   "owner_test": "test_federation.Federation_.test_f08_only_a_signed_founder_decision_decides",
   "status": "ENFORCED"
@@ -1026,7 +1026,7 @@
  {
   "file": "umbrella/federation/journey.py",
   "invariant": "UMBRELLA calls an unverified answer a recommendation",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD19",
   "owner_test": "test_federation.Federation_.test_f07_disagreement_is_preserved_not_resolved",
   "status": "ENFORCED"
@@ -1034,7 +1034,7 @@
  {
   "file": "umbrella/federation/journey.py",
   "invariant": "UMBRELLA loses MIND's unknowns",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD20",
   "owner_test": "test_federation.Federation_.test_f04_reason_verify_explain_decision_packet",
   "status": "ENFORCED"
@@ -1042,7 +1042,7 @@
  {
   "file": "umbrella/federation/journey.py",
   "invariant": "UMBRELLA authors an answer when MIND is gone (a fourth brain)",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD21",
   "owner_test": "test_federation.Federation_.test_f06_degraded_without_communicator_or_mind",
   "status": "ENFORCED"
@@ -1050,7 +1050,7 @@
  {
   "file": "umbrella/federation/journey.py",
   "invariant": "a timed-out explanation reported as faithful",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD22",
   "owner_test": "test_federation.Federation_.test_f09_stalls_time_out_to_partial_results_never_to_success",
   "status": "ENFORCED"
@@ -1058,7 +1058,7 @@
  {
   "file": "umbrella/adapters.py",
   "invariant": "a hung system is not marked unavailable",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD23",
   "owner_test": "test_federation.Federation_.test_f09_stalls_time_out_to_partial_results_never_to_success",
   "status": "ENFORCED"
@@ -1066,7 +1066,7 @@
  {
   "file": "umbrella/federation/journey.py",
   "invariant": "a partial result reported as complete",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FD24",
   "owner_test": "test_federation.Federation_.test_f09_stalls_time_out_to_partial_results_never_to_success",
   "status": "ENFORCED"
@@ -1074,7 +1074,7 @@
  {
   "file": "umbrella/portfolio/registry.py",
   "invariant": "an observation without evidence accepted",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PF01",
   "owner_test": "test_portfolio.Portfolio.test_p01_a_stated_status_never_passes_as_a_verified_one",
   "status": "ENFORCED"
@@ -1082,7 +1082,7 @@
  {
   "file": "umbrella/portfolio/registry.py",
   "invariant": "a hand-promoted status passes validation",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PF02",
   "owner_test": "test_portfolio.Portfolio.test_p01_a_stated_status_never_passes_as_a_verified_one",
   "status": "ENFORCED"
@@ -1090,7 +1090,7 @@
  {
   "file": "umbrella/portfolio/registry.py",
   "invariant": "registration grants work",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PF03",
   "owner_test": "test_portfolio.Portfolio.test_p02_registration_grants_no_work",
   "status": "ENFORCED"
@@ -1098,7 +1098,7 @@
  {
   "file": "umbrella/portfolio/registry.py",
   "invariant": "intake ignores the checksum",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PF04",
   "owner_test": "test_portfolio.Portfolio.test_p03_intake_is_verified_and_never_modifies_the_artefact",
   "status": "ENFORCED"
@@ -1106,7 +1106,7 @@
  {
   "file": "umbrella/portfolio/registry.py",
   "invariant": "configured reported as connected",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PF05",
   "owner_test": "test_portfolio.Portfolio.test_p04_configured_is_not_connected",
   "status": "ENFORCED"
@@ -1114,7 +1114,7 @@
  {
   "file": "umbrella/portfolio/registry.py",
   "invariant": "an AI lion without canon receives work",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PF06",
   "owner_test": "test_portfolio.Portfolio.test_p05_ai_lions_without_canon_cannot_receive_work",
   "status": "ENFORCED"
@@ -1122,7 +1122,7 @@
  {
   "file": "scripts/portfolio_seed.py",
   "invariant": "a missing product seeded as verified",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PF07",
   "owner_test": "test_portfolio.Portfolio.test_p06_the_seeded_portfolio_is_honest",
   "status": "ENFORCED"
@@ -1130,7 +1130,7 @@
  {
   "file": "umbrella/workers/captain_host.py",
   "invariant": "Umbrella gains a command channel into Captain",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PC01",
   "owner_test": "test_captain.Captain.test_c02_onboarding_is_read_only",
   "status": "ENFORCED"
@@ -1138,7 +1138,7 @@
  {
   "file": "umbrella/federation/captain.py",
   "invariant": "Captain's missing voice reported as available",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PC02",
   "owner_test": "test_captain.Captain.test_c03_experiment_02_captain_decides_what_captain_can_do",
   "status": "ENFORCED"
@@ -1146,7 +1146,7 @@
  {
   "file": "umbrella/federation/journey.py",
   "invariant": "an unreachable Captain assumed able to communicate",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PC03",
   "owner_test": "test_captain.Captain.test_c03_experiment_02_captain_decides_what_captain_can_do",
   "status": "ENFORCED"
@@ -1154,7 +1154,7 @@
  {
   "file": "umbrella/adapters.py",
   "invariant": "a different Captain accepted",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PC04",
   "owner_test": "test_captain.Captain.test_c04_a_different_captain_is_refused",
   "status": "ENFORCED"
@@ -1162,7 +1162,7 @@
  {
   "file": "umbrella/portfolio/work.py",
   "invariant": "a gated job runs without a Founder decision",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PW01",
   "owner_test": "test_work.Work.test_w01_authority",
   "status": "ENFORCED"
@@ -1170,7 +1170,7 @@
  {
   "file": "umbrella/portfolio/work.py",
   "invariant": "an agent reviews its own work",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PW02",
   "owner_test": "test_work.Work.test_w02_assignment",
   "status": "ENFORCED"
@@ -1178,7 +1178,7 @@
  {
   "file": "umbrella/portfolio/work.py",
   "invariant": "work outside the job's scope accepted",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PW03",
   "owner_test": "test_work.Work.test_w03_scope_is_the_real_diff",
   "status": "ENFORCED"
@@ -1186,7 +1186,7 @@
  {
   "file": "umbrella/portfolio/work.py",
   "invariant": "the engine opens a gate itself",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PW04",
   "owner_test": "test_work.Work.test_w04_the_engine_never_opens_a_gate",
   "status": "ENFORCED"
@@ -1194,7 +1194,7 @@
  {
   "file": "umbrella/portfolio/work.py",
   "invariant": "a forged approval opens a gate",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PW05",
   "owner_test": "test_work.Work.test_w04_the_engine_never_opens_a_gate",
   "status": "ENFORCED"
@@ -1202,7 +1202,7 @@
  {
   "file": "umbrella/portfolio/work.py",
   "invariant": "a failed proof still yields a candidate",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PW06",
   "owner_test": "test_work.Work.test_w05_failed_proof_or_scope_fails_the_job",
   "status": "ENFORCED"
@@ -1210,7 +1210,7 @@
  {
   "file": "umbrella/ledger.py",
   "invariant": "the ledger keeps a live reference to a caller's object",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PW07",
   "owner_test": "test_work.Work.test_w05_failed_proof_or_scope_fails_the_job",
   "status": "ENFORCED"
@@ -1218,7 +1218,7 @@
  {
   "file": "umbrella/orchestrator.py",
   "invariant": "a killed bridge reconnects quietly",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PS01",
   "owner_test": "test_safety.Safety.test_s01_kill_switch_tightens_fast_and_loosens_only_by_decision",
   "status": "ENFORCED"
@@ -1226,7 +1226,7 @@
  {
   "file": "umbrella/orchestrator.py",
   "invariant": "a bridge restored without a Founder decision",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PS02",
   "owner_test": "test_safety.Safety.test_s01_kill_switch_tightens_fast_and_loosens_only_by_decision",
   "status": "ENFORCED"
@@ -1234,7 +1234,7 @@
  {
   "file": "umbrella/orchestrator.py",
   "invariant": "an open incident does not stop traffic",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PS03",
   "owner_test": "test_safety.Safety.test_s02_tampered_evidence_opens_an_incident",
   "status": "ENFORCED"
@@ -1242,7 +1242,7 @@
  {
   "file": "umbrella/ledger.py",
   "invariant": "evidence on disk never compared with memory",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PS04",
   "owner_test": "test_safety.Safety.test_s02_tampered_evidence_opens_an_incident",
   "status": "ENFORCED"
@@ -1250,7 +1250,7 @@
  {
   "file": "umbrella/adapters.py",
   "invariant": "a drifted frozen system goes unnoticed",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PS05",
   "owner_test": "test_safety.Safety.test_s03_a_drifted_frozen_system_opens_an_incident",
   "status": "ENFORCED"
@@ -1258,7 +1258,7 @@
  {
   "file": "umbrella/mesh/core_client.py",
   "invariant": "the circuit breaker never opens",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PS06",
   "owner_test": "test_safety.Safety.test_s04_circuit_breaker_stops_hammering_a_stalled_core",
   "status": "ENFORCED"
@@ -1266,7 +1266,7 @@
  {
   "file": "umbrella/canonical.py",
   "invariant": "NaN and Infinity silently encoded",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PS07",
   "owner_test": "test_safety.Safety.test_s05_serialization_integrity",
   "status": "ENFORCED"
