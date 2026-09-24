@@ -435,3 +435,12 @@ was done.
   repository's objects from UMBRELLA_SOURCE_REPO (set by the harness and the reachability audit) and fail loudly
   without it; `scripts/check_mutants.py` always runs the control first and flags any kill whose control did not pass.
   All 30 mutants added in this round re-checked with controls: 30 valid kills. No evidence was bound from `c0bf769`.
+
+## Content, rights and provenance (Order 02 §088-§091)
+- **F-U91** Every produced item carries its project (brand), source idea, generator (AI items: tool and date,
+  mandatory), assets, rights state, approval, destination and receipt. Rights move only along legal transitions;
+  AI creation is never approval -- APPROVED needs a Founder ruling or a signed decision named by reference; PUBLISHED
+  needs cleared rights, approval and a connector receipt; one brand's content is never published under another
+  without an explicit licence; nothing becomes canon by any of these steps. The two real pages are registered:
+  CONTENT-0001 (the published Observatory repair) DRAFT -> RIGHTS_CLEARED -> APPROVED (ruling R-02-002) -> PUBLISHED
+  (read-back receipt); CONTENT-0002 (the cockpit) RIGHTS_CLEARED, awaiting the Founder. CN01-CN05.

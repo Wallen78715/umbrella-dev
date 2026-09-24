@@ -1,0 +1,67 @@
+{
+ "register": "CONTENT, RIGHTS AND PROVENANCE (Order 02 \u00a7088-\u00a7091)",
+ "items": [
+  {
+   "itemId": "CONTENT-0001",
+   "project": "UMBRELLA",
+   "title": "Trust Mesh observatory (contrast repair)",
+   "kind": "web page",
+   "sourceIdea": "Order 02 \u00a7002 / JOB-0002",
+   "generator": {
+    "kind": "AI",
+    "tool": "Claude Opus 5.5 (builder)",
+    "date": "2026-09-24"
+   },
+   "aiGenerated": true,
+   "assets": [
+    "sha256:86ca59612a7166a00c0d85c7ff010dd40e5d9cf0f3c23656ccdfa8dd7dd39c92"
+   ],
+   "rightsState": "PUBLISHED",
+   "rightsEvidence": "own work for the Founder's own project; no third-party assets; web fonts under the SIL Open Font Licence",
+   "approval": {
+    "kind": "FOUNDER_RULING",
+    "ref": "R-02-002",
+    "sourceSha256": "8fce31b3fbd9f518cec5dfc41550fb1e2c6ba5979d7c0c02fdbb8c674426c1d2"
+   },
+   "destination": "UMBRELLA",
+   "receipt": {
+    "connector": "Artifact tool",
+    "response": "Published at https://claude.ai/artifact/E25SW2DRFNkuK9mmTSUriQ",
+    "verifiedBy": "read back; sha256 identical (86ca59612a7166a0)"
+   },
+   "canon": false,
+   "history": [
+    "DRAFT",
+    "RIGHTS_CLEARED",
+    "APPROVED",
+    "PUBLISHED"
+   ]
+  },
+  {
+   "itemId": "CONTENT-0002",
+   "project": "UMBRELLA",
+   "title": "Umbrella portfolio cockpit (Observatory 2.0)",
+   "kind": "web page",
+   "sourceIdea": "Order 02 \u00a7070 / JOB-0007",
+   "generator": {
+    "kind": "AI",
+    "tool": "Claude Opus 5.5 (builder)",
+    "date": "2026-09-24"
+   },
+   "aiGenerated": true,
+   "assets": [
+    "docs/observatory/portfolio.html"
+   ],
+   "rightsState": "RIGHTS_CLEARED",
+   "rightsEvidence": "own work for the Founder's own project; no third-party assets; web fonts under the SIL Open Font Licence",
+   "approval": null,
+   "destination": null,
+   "receipt": null,
+   "canon": false,
+   "history": [
+    "DRAFT",
+    "RIGHTS_CLEARED"
+   ]
+  }
+ ]
+}
