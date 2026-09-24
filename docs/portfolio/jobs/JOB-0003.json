@@ -2,6 +2,12 @@
  "allowed": [
   "docs/review/*"
  ],
+ "approval": {
+  "kind": "HUMAN_RECORD",
+  "ruling": "R-02-003",
+  "signed": false,
+  "sourceSha256": "8fce31b3fbd9f518cec5dfc41550fb1e2c6ba5979d7c0c02fdbb8c674426c1d2"
+ },
  "assignee": "BUILDER_OPUS_55",
  "authority": "FOUNDER_STANDING_BUILD_AUTHORITY (directive \u00a7107; USER_STATED)",
  "base": "6c3ddb9",
@@ -18,6 +24,10 @@
    "proof": "a tampered input is refused"
   }
  ],
+ "execution": {
+  "action": "kit sources updated to Candidate 1 (merged 2061f8e); no Candidate-07 identity remains (grep: none)",
+  "distribution": "NOT performed by the builder; \u00a7004 requires the kit to be split -- carried out as JOB-0004"
+ },
  "forbidden": [
   "umbrella/*",
   "tests/*",
@@ -35,6 +45,6 @@
   "a tampered input is refused"
  ],
  "reviewer": "INDEPENDENT_REVIEWER (not yet appointed)",
- "status": "AWAITING_APPROVAL",
+ "status": "APPROVED_BY_RULING",
  "workClass": "document"
 }
