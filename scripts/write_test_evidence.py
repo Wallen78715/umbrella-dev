@@ -22,6 +22,17 @@ L += ["", "## Mutation campaign", "",
       "| mutant | owning test | verdict |", "|---|---|---|"]
 for x in m["mutants"]:
     L.append(f"| {x['mutant']} | `{x['owner'].split('.')[-1]}` | {x['verdict']} |")
+rp = os.path.join(ROOT, "evidence", "reachability-results.json")
+if os.path.exists(rp):
+    rr = json.load(open(rp))
+    L += ["", "## Mutant reachability (tests/reachability.py)", "",
+          "Each mutant's GUARD line (its first edit) must execute under its owning test on an unmutated copy, observed "
+          "in every process of the run, workers included.", "",
+          "- Result: " + ", ".join("%s %s" % (k, v) for k, v in sorted(rr["counts"].items())),
+          "- Owning tests passed unmutated in every probe run: %s" % all(r.get("owner_passed_unmutated") for r in rr["results"])]
+    glue = [r for r in rr["results"] if r.get("glue_unreached")]
+    for r in glue:
+        L.append("- Glue edit unreached (by design, see F-U42): %s lines %s" % (r["mutant"], r["glue_unreached"]))
 L += ["", "## Required properties (directive §TESTING) → tests", "",
       "R01 authorized reasoning `test_r01*` · R02 unauthorized protected action `test_r02` · R03 MIND cannot grant "
       "authority `test_r03`, `test_h_forged_source_and_authority_from_worker` · R04 WHITEBOXX cannot fabricate "

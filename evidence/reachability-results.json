@@ -1,0 +1,902 @@
+{
+ "counts": {
+  "REACHED": 80,
+  "UNREACHED": 1
+ },
+ "results": [
+  {
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "lines": [
+    83
+   ],
+   "mutant": "M01 remove the Founder signature check",
+   "owner": "test_umbrella.Required.test_r02_unauthorized_protected_action_refused",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/orchestrator.py",
+   "lines": [
+    313
+   ],
+   "mutant": "M02 MIND refusal reported as success",
+   "owner": "test_umbrella.Required.test_r05b_unknown_survives_protected_action",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/orchestrator.py",
+   "lines": [
+    178
+   ],
+   "mutant": "M03 upgrade UNKNOWN to OBSERVATION in transit",
+   "owner": "test_umbrella.Required.test_r05_unknown_survives_reasoning",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/orchestrator.py",
+   "lines": [
+    251
+   ],
+   "mutant": "M04 drop a WHITEBOXX read refusal",
+   "owner": "test_umbrella.Required.test_r06_refusals_survive",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/orchestrator.py",
+   "lines": [
+    162
+   ],
+   "mutant": "M05 change the producing system in provenance",
+   "owner": "test_umbrella.Required.test_r10_provenance_identifies_true_source",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/ledger.py",
+   "lines": [
+    63
+   ],
+   "mutant": "M06 remove the evidence hash binding",
+   "owner": "test_umbrella.Required.test_r15_evidence_chain_preserved",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/orchestrator.py",
+   "lines": [
+    108
+   ],
+   "mutant": "M07 reuse a messageId",
+   "owner": "test_umbrella.Fresh.test_r07_duplicate_protected_action_executes_once",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/protocol.py",
+   "lines": [
+    53
+   ],
+   "mutant": "M08 accept undeclared envelope fields",
+   "owner": "test_umbrella.Required.test_r14_malformed_messages_rejected",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/protocol.py",
+   "lines": [
+    75
+   ],
+   "mutant": "M09 skip payload digest validation",
+   "owner": "test_umbrella.Required.test_r14_malformed_messages_rejected",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/orchestrator.py",
+   "lines": [
+    143
+   ],
+   "mutant": "M10 allow a capability of the wrong kind",
+   "owner": "test_umbrella.Hostile.test_h_capability_fabrication",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "lines": [
+    123
+   ],
+   "mutant": "M11 remove principal isolation",
+   "owner": "test_umbrella.Fresh.test_h_principal_isolation_at_the_authority_boundary",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/orchestrator.py",
+   "lines": [
+    127
+   ],
+   "mutant": "M12 UMBRELLA authors a result when a system is gone",
+   "owner": "test_umbrella.Fresh.test_r08_mind_unavailable_no_fake_reasoning",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/orchestrator.py",
+   "lines": [
+    41
+   ],
+   "mutant": "M13 let MIND grant authority",
+   "owner": "test_umbrella.Required.test_r03_mind_cannot_grant_authority",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/orchestrator.py",
+   "lines": [
+    46
+   ],
+   "mutant": "M14 let WHITEBOXX create reasoning",
+   "owner": "test_umbrella.Required.test_r04_whiteboxx_cannot_fabricate_reasoning",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "lines": [
+    78
+   ],
+   "mutant": "M15 remove the nonce replay guard",
+   "owner": "test_umbrella.Fresh.test_h_replay_at_the_authority_boundary",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "lines": [
+    87
+   ],
+   "mutant": "M16 remove the confirmation expiry",
+   "owner": "test_umbrella.Fresh.test_h_stale_authority_expires",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/orchestrator.py",
+   "lines": [
+    246,
+    249
+   ],
+   "mutant": "M17 route around WHITEBOXX when it is down",
+   "owner": "test_umbrella.Fresh.test_r09_whiteboxx_unavailable_no_bypass",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [
+    249
+   ],
+   "verdict": "UNREACHED"
+  },
+  {
+   "file": "umbrella/adapters.py",
+   "lines": [
+    61
+   ],
+   "mutant": "M18 skip the pinned API version check",
+   "owner": "test_umbrella.Fresh.test_r13_version_mismatch_refuses",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "lines": [
+    237
+   ],
+   "mutant": "M19 unbind the confirmation from the executed payload",
+   "owner": "test_umbrella.Hostile.test_h_payload_swapped_after_challenge",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "lines": [
+    209
+   ],
+   "mutant": "M20 accept a non-Founder confirmation",
+   "owner": "test_umbrella.Hostile.test_h_non_founder_cannot_confirm",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "lines": [
+    197
+   ],
+   "mutant": "M21 let read scope upgrade to a protected action",
+   "owner": "test_umbrella.Hostile.test_h_read_scope_does_not_upgrade",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/founder.py",
+   "lines": [
+    30
+   ],
+   "mutant": "M22 claim human proof",
+   "owner": "test_umbrella.Hostile.test_h_confirmation_status_never_claims_human_proof",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "lines": [
+    128
+   ],
+   "mutant": "M23 revive an ended session",
+   "owner": "test_umbrella.Fresh.test_h_ended_session_refused",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/rpc.py",
+   "lines": [
+    92
+   ],
+   "mutant": "M24 accept a result whose digest does not match",
+   "owner": "test_umbrella.Fresh.test_h_forged_source_and_authority_from_worker",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/orchestrator.py",
+   "lines": [
+    173
+   ],
+   "mutant": "M25 accept a result claiming another system",
+   "owner": "test_umbrella.Fresh.test_h_forged_source_and_authority_from_worker",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/orchestrator.py",
+   "lines": [
+    349
+   ],
+   "mutant": "M26 drop WHITEBOXX's execute() refusal reasons",
+   "owner": "test_umbrella.Hostile.test_h_payload_swapped_after_challenge",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/orchestrator.py",
+   "lines": [
+    351
+   ],
+   "mutant": "M27 drop MIND's refusal reason raised inside execute()",
+   "owner": "test_umbrella.Hostile.test_h_protected_ingest_refusal_by_mind_survives",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/mind_host.py",
+   "lines": [
+    88
+   ],
+   "mutant": "M28 drop optional arguments the Founder signed (e.g. supersede)",
+   "owner": "test_umbrella.Hostile.test_h_anchor_overwrite_refused_then_explicit_supersede_executes",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "lines": [
+    99
+   ],
+   "mutant": "M29 skip the session capability proof",
+   "owner": "test_umbrella.Fresh.test_fu7_stolen_session_id_reads_nothing",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/session_capability.py",
+   "lines": [
+    22
+   ],
+   "mutant": "M30 unbind the capability proof from the payload",
+   "owner": "test_umbrella.Fresh.test_fu7_captured_proof_cannot_be_reused",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "lines": [
+    110
+   ],
+   "mutant": "M31 allow a capability proof to be replayed",
+   "owner": "test_umbrella.Fresh.test_fu7_captured_proof_cannot_be_reused",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "lines": [
+    103
+   ],
+   "mutant": "M32 remove capability expiry",
+   "owner": "test_umbrella.Fresh.test_fu7_capability_expiry_and_stale_timestamp",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "lines": [
+    106
+   ],
+   "mutant": "M33 remove the request timestamp window",
+   "owner": "test_umbrella.Fresh.test_fu7_capability_expiry_and_stale_timestamp",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/adapters.py",
+   "lines": [
+    138
+   ],
+   "mutant": "M34 write gateway accepts any grant",
+   "owner": "test_umbrella.Hostile.test_fu8_direct_write_paths_refused",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/adapters.py",
+   "lines": [
+    120
+   ],
+   "mutant": "M35 generic call reaches the MIND write operation",
+   "owner": "test_umbrella.Hostile.test_fu8_direct_write_paths_refused",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/orchestrator.py",
+   "lines": [
+    222
+   ],
+   "mutant": "M36 ledger the capability secret",
+   "owner": "test_umbrella.Fresh.test_fu7_capability_secret_never_ledgered_or_echoed",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/adapters.py",
+   "lines": [
+    15
+   ],
+   "mutant": "M37 claim MIND_ENFORCED",
+   "owner": "test_umbrella.Hostile.test_fu8_enforcement_is_labelled_umbrella_enforced",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "lines": [
+    108
+   ],
+   "mutant": "M38 capability proof accepted for another principal",
+   "owner": "test_umbrella.Fresh.test_h_capability_proof_bound_to_its_own_principal",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    156
+   ],
+   "mutant": "MM01 source Edge accepts a node lying about its identity",
+   "owner": "test_mesh.Containment.test_m06_node_lying_about_its_identity",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    174
+   ],
+   "mutant": "MM02 destination Edge accepts a transaction for another node",
+   "owner": "test_mesh.Octopus.test_m14_tampered_signed_transaction_and_destination_mismatch",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    127
+   ],
+   "mutant": "MM03 capability accepted without the Trust Core signature",
+   "owner": "test_mesh.Octopus.test_m12_core_bypass_foreign_signatures_and_policy_schema",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    132
+   ],
+   "mutant": "MM04 capability reused across nodes, principals or workspaces",
+   "owner": "test_mesh.Octopus.test_m05_cross_node_capability_reuse_wrong_destination_route_hopping",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    136
+   ],
+   "mutant": "MM05 expired capability accepted",
+   "owner": "test_mesh.Containment.test_m08_expired_capability",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    138
+   ],
+   "mutant": "MM06 capability usage count ignored",
+   "owner": "test_mesh.Containment.test_m07_replay_and_usage_count",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    183
+   ],
+   "mutant": "MM07 replayed transaction accepted",
+   "owner": "test_mesh.Containment.test_m07_replay_and_usage_count",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    182
+   ],
+   "mutant": "MM08 source Edge signature not verified",
+   "owner": "test_mesh.Octopus.test_m14_tampered_signed_transaction_and_destination_mismatch",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    82
+   ],
+   "mutant": "MM09 policy accepted from an unpinned Core",
+   "owner": "test_mesh.Octopus.test_m12_core_bypass_foreign_signatures_and_policy_schema",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    86
+   ],
+   "mutant": "MM10 policy downgrade accepted",
+   "owner": "test_mesh.Containment.test_m11_stale_downgraded_and_expired_policy_fail_closed",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    101
+   ],
+   "mutant": "MM11 stale policy at the Edge accepted",
+   "owner": "test_mesh.Containment.test_m11_stale_downgraded_and_expired_policy_fail_closed",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    88
+   ],
+   "mutant": "MM12 expired policy installed",
+   "owner": "test_mesh.Containment.test_m11_stale_downgraded_and_expired_policy_fail_closed",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    110
+   ],
+   "mutant": "MM13 isolated node reachable",
+   "owner": "test_mesh.Containment.test_m10_isolation_is_contained_in_both_directions",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    117
+   ],
+   "mutant": "MM14 revoked route still usable",
+   "owner": "test_mesh.Containment.test_m09_revoking_one_route_leaves_other_arms_intact",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    260
+   ],
+   "mutant": "MM15 Edge accepts a forged Founder confirmation",
+   "owner": "test_mesh.Containment.test_m03_forged_and_replayed_founder_confirmation_at_the_edge",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    258
+   ],
+   "mutant": "MM16 Edge accepts a replayed Founder confirmation",
+   "owner": "test_mesh.Containment.test_m03_forged_and_replayed_founder_confirmation_at_the_edge",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    283
+   ],
+   "mutant": "MM17 write executes a payload the Founder never saw",
+   "owner": "test_mesh.Containment.test_m04_payload_swapped_after_founder_confirmation",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    202
+   ],
+   "mutant": "MM18 minimum disclosure removed",
+   "owner": "test_mesh.Octopus.test_m01_edge_to_edge_read_with_minimum_disclosure",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    200
+   ],
+   "mutant": "MM19 malformed response accepted",
+   "owner": "test_mesh.Containment.test_m18_malformed_destination_response_is_refused",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/fabric.py",
+   "lines": [
+    34
+   ],
+   "mutant": "MM20 node reachable without its Edge",
+   "owner": "test_mesh.Octopus.test_m13_edge_bypass_is_unavailable",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/core.py",
+   "lines": [
+    118
+   ],
+   "mutant": "MM21 Core commits a change without the Founder signature",
+   "owner": "test_mesh.Containment.test_m16_core_changes_need_a_fresh_founder_signature",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/core.py",
+   "lines": [
+    114
+   ],
+   "mutant": "MM22 Core change confirmation replayable",
+   "owner": "test_mesh.Containment.test_m16_core_changes_need_a_fresh_founder_signature",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/graph.py",
+   "lines": [
+    33
+   ],
+   "mutant": "MM23 synthetic node may take a real product's name",
+   "owner": "test_mesh.Containment.test_m15_no_impersonation_of_real_products_or_mind",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/core.py",
+   "lines": [
+    153
+   ],
+   "mutant": "MM24 real product connected without its frozen identity",
+   "owner": "test_mesh.Containment.test_m15_no_impersonation_of_real_products_or_mind",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/fabric.py",
+   "lines": [
+    172
+   ],
+   "mutant": "MM25 evidence records the payload",
+   "owner": "test_mesh.Containment.test_m17_evidence_survives_restart_holds_no_secrets_and_refuses_tampering",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/core.py",
+   "lines": [
+    217
+   ],
+   "mutant": "MM26 Digital Twin aliases live Core state",
+   "owner": "test_mesh.Octopus.test_m20_twin_is_descriptive_and_presence_is_exact",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/orchestrator.py",
+   "lines": [
+    185
+   ],
+   "mutant": "MM27 MIND arm ignores the Trust Graph",
+   "owner": "test_mesh.Containment.test_m22_revoking_the_mind_route_refuses_the_mind_arm",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/fabric.py",
+   "lines": [
+    117
+   ],
+   "mutant": "MM28 fabricated bridge telemetry",
+   "owner": "test_mesh.Containment.test_m09_revoking_one_route_leaves_other_arms_intact",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    121
+   ],
+   "mutant": "MM29 classification ignored",
+   "owner": "test_mesh.Octopus.test_m21_envelope_version_and_undeclared_fields_rejected",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/fabric.py",
+   "lines": [
+    125
+   ],
+   "mutant": "MM30 Founder confirmation missing from the evidence order",
+   "owner": "test_mesh.Containment.test_m02_write_requires_founder_and_evidence_order_is_true",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    84
+   ],
+   "mutant": "MM31 Edge installs another Edge's policy",
+   "owner": "test_mesh.Octopus.test_m12_core_bypass_foreign_signatures_and_policy_schema",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/fabric.py",
+   "lines": [
+    155
+   ],
+   "mutant": "MR01 the Core back on the data path (policy version)",
+   "owner": "test_mesh.Resilience.test_e01_core_down_data_plane_continues_and_control_plane_stops",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/fabric.py",
+   "lines": [
+    113
+   ],
+   "mutant": "MR02 the Core back on the data path (evidence)",
+   "owner": "test_mesh.Resilience.test_e01_core_down_data_plane_continues_and_control_plane_stops",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/graph.py",
+   "lines": [
+    59
+   ],
+   "mutant": "MR03 re-bind accepts a different node",
+   "owner": "test_mesh.Resilience.test_e02_restarted_edge_is_refused_until_founder_rebind",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/edge_host.py",
+   "lines": [
+    59
+   ],
+   "mutant": "MR04 replay records lost on Edge restart",
+   "owner": "test_mesh.Resilience.test_e02_restarted_edge_is_refused_until_founder_rebind",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/graph.py",
+   "lines": [
+    81
+   ],
+   "mutant": "MR05 a discovered node may take routes",
+   "owner": "test_mesh.Resilience.test_e03_discovered_node_is_not_trusted",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/graph.py",
+   "lines": [
+    71
+   ],
+   "mutant": "MR06 removing a node revokes unrelated routes",
+   "owner": "test_mesh.Containment.test_m19_unavailable_destination_and_node_removal",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/observatory.py",
+   "lines": [
+    24
+   ],
+   "mutant": "MR07 the Observatory writes to the evidence",
+   "owner": "test_mesh.Resilience.test_f02_observatory_writes_nothing_and_holds_no_authority",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/observatory.py",
+   "lines": [
+    46
+   ],
+   "mutant": "MR08 the Observatory more confident than the machine",
+   "owner": "test_mesh.Resilience.test_f01_observatory_reconstructs_and_explains_from_evidence",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/observatory.py",
+   "lines": [
+    64
+   ],
+   "mutant": "MR09 revoked routes shown as writers",
+   "owner": "test_mesh.Resilience.test_f01_observatory_reconstructs_and_explains_from_evidence",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/observatory.py",
+   "lines": [
+    93
+   ],
+   "mutant": "MG01 the cockpit shows fewer refusals than the machine recorded",
+   "owner": "test_mesh.Resilience.test_g01_cockpit_export_is_exactly_the_evidence",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/observatory.py",
+   "lines": [
+    92
+   ],
+   "mutant": "MG02 the cockpit rewrites a timeline",
+   "owner": "test_mesh.Resilience.test_g01_cockpit_export_is_exactly_the_evidence",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/mesh/fabric.py",
+   "lines": [
+    170
+   ],
+   "mutant": "MG03 a presented envelope leaves no record of who asked",
+   "owner": "test_mesh.Containment.test_m07_replay_and_usage_count",
+   "owner_passed_unmutated": true,
+   "unreached_lines": [],
+   "verdict": "REACHED"
+  }
+ ]
+}

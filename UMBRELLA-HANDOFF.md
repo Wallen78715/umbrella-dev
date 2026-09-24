@@ -19,6 +19,7 @@ python3 scripts/materialize.py --mind-bundle /path/MIND-MASTER.bundle \
 export UMBRELLA_MIND_ROOT=/path/frozen-systems/mind UMBRELLA_WBX_ROOT=/path/frozen-systems/whiteboxx
 python3 scripts/gate.py 3          # expect: UMBRELLA GATE: PASS | runs=3 tests=… frozen_unchanged=True
 python3 tests/mutation.py          # expect every mutant KILLED
+python3 tests/reachability.py      # expect every mutant's guard line REACHED by its owning test
 ```
 `materialize.py` refuses a bundle whose sha256, commit or tree differs from the pin.
 

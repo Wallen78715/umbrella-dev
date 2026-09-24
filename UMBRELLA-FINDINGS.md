@@ -147,3 +147,15 @@ was done.
   SURVIVED. My F-U37 fix moved the normal-path RECEIVED record into `dispatch()`, leaving MM25's target on the rare
   source-unavailable branch, which no secrecy test exercises. The property held in the code but was no longer proven
   where every transaction writes. MM25 now targets the `dispatch()` record; re-verified KILLED; clean room rebuilt.
+
+## Mutant reachability (assurance of the assurance)
+- **F-U41** A mutant's kill only means something if its owning test executes the guard the mutant removes. After
+  MM28 (F-U34) and MM25 (F-U40) lost their targets to refactors, `tests/reachability.py` now checks this for every
+  mutant: a probe loaded into every Python process of the run (`tests/probe/sitecustomize.py`, including all worker
+  processes) records whether the exact guard line executes under the owning test on an UNMUTATED copy. Validated
+  both ways before use: a line inside an Edge worker process is REACHED, and MM25's old target at `41045bb` is
+  UNREACHED -- the audit would have caught F-U40 before the clean room did.
+- **F-U42** The first full audit found one UNREACHED edit: M17's second edit (line 249, the read-gate call it
+  rewrites). That line is unreachable in the unmutated program precisely because M17's guard -- the first edit,
+  which IS reached -- refuses first. The rule is now explicit: a mutant's first edit is its GUARD and must be
+  reached; later edits are GLUE, reported when unreached rather than hidden. Only M17 has glue today.
