@@ -1,22 +1,22 @@
 {
- "ceiling": "reconstruction from artefacts proven; NOT independent assurance; synthetic products prove mechanics only",
+ "ceiling": "reconstruction from artefacts proven; NOT independent assurance",
  "gate": "PASS",
- "materialized": "MIND 47f41a4, WHITEBOXX 469293d, Captain Mind 3018537 -- all three checked unchanged by the gate (F-U64 fixed)",
+ "materialized": "MIND 47f41a4, WHITEBOXX 469293d, Captain Mind 3018537 -- all three checked unchanged by the gate",
  "mind_bundle_expected": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
  "proofs_run_in_clean_room": [
   "scripts/requalify_kernel.py",
-  "scripts/gate.py 3 (9 batteries, 130 tests)",
-  "tests/mutation.py (169)",
-  "tests/reachability.py (169)"
+  "scripts/gate.py 3 (11 batteries, 134 tests)",
+  "tests/mutation.py (176)",
+  "tests/reachability.py (176)"
  ],
  "same_machine_same_builder": true,
  "source_bundles_sha256": {
   "MIND-MASTER.bundle": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
-  "umbrella-467e7de.bundle": "b677fc6a765463a6397bec4de317be2e08885511b51e6ee947ea1e1630417242",
+  "umbrella-4c0b5cf.bundle": "021924cc2a5c052b047a18765c77baa7e010f9aab9e249f04b0c20e0da34d8e5",
   "wbx/02_SOURCE/whiteboxx-pre-external-01.bundle": "81fb7ffeadbc7f0f7a444e4e598ececb6303512b5b7a6dbd7e4018d3ad685286"
  },
- "umbrella_commit_tested": "467e7de7d2618b9a02ab20f8696bfe17e79e0e2b",
- "what": "Universal consolidation checkpoint 3 clean-room reconstruction (not a candidate)",
+ "umbrella_commit_tested": "4c0b5cfe097fcbb57eb3977b21c2a503a5cedea0",
+ "what": "Universal consolidation checkpoint 4 (portfolio knowledge) clean-room reconstruction (not a candidate)",
  "whiteboxx_handoff_checksums": "11/11 OK, re-extracted from the uploaded WHITEBOXX-1-AV-3.zip",
- "workspace": "/tmp/cleanroom-u3 (empty directory, created for this run; synchronous)"
+ "workspace": "/tmp/cleanroom-u4 (empty directory, created for this run; synchronous)"
 }

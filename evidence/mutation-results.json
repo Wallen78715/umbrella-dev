@@ -62,6 +62,22 @@
   },
   {
    "status": "PASSED",
+   "test": "test_knowledge.Knowledge.test_k01_readiness_only_from_evidence"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_knowledge.Knowledge.test_k02_the_queue_never_starts_itself_and_routes_by_blocker_class"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_knowledge.Knowledge.test_k03_questions_are_answered_only_from_evidence"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_knowledge.Knowledge.test_k04_relationships_and_opportunities_carry_their_evidence"
+  },
+  {
+   "status": "PASSED",
    "test": "test_mesh.Containment.test_m02_write_requires_founder_and_evidence_order_is_true"
   },
   {
@@ -426,7 +442,7 @@
   }
  ],
  "counts": {
-  "KILLED": 169
+  "KILLED": 176
  },
  "mutants": [
   {
@@ -1610,6 +1626,55 @@
    "file": "umbrella/portfolio/adapter_contract.py",
    "mutant": "PA05 a writable surface without authority admitted",
    "owner": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/knowledge.py",
+   "mutant": "PK01 builder testing reported as independent assurance",
+   "owner": "test_knowledge.Knowledge.test_k01_readiness_only_from_evidence",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/knowledge.py",
+   "mutant": "PK02 a failing reproduction reported as ready",
+   "owner": "test_knowledge.Knowledge.test_k01_readiness_only_from_evidence",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/knowledge.py",
+   "mutant": "PK03 the queue starts its own work",
+   "owner": "test_knowledge.Knowledge.test_k02_the_queue_never_starts_itself_and_routes_by_blocker_class",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/knowledge.py",
+   "mutant": "PK04 a capability gap filed as an external blocker",
+   "owner": "test_knowledge.Knowledge.test_k02_the_queue_never_starts_itself_and_routes_by_blocker_class",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/knowledge.py",
+   "mutant": "PK05 an undeclared question answered",
+   "owner": "test_knowledge.Knowledge.test_k03_questions_are_answered_only_from_evidence",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/knowledge.py",
+   "mutant": "PK06 a connection counted without evidence",
+   "owner": "test_knowledge.Knowledge.test_k03_questions_are_answered_only_from_evidence",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/knowledge.py",
+   "mutant": "PK07 a relationship recorded without evidence",
+   "owner": "test_knowledge.Knowledge.test_k04_relationships_and_opportunities_carry_their_evidence",
    "verdict": "KILLED"
   }
  ]

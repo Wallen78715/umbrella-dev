@@ -1354,7 +1354,7 @@
  {
   "file": "umbrella/portfolio/knowledge.py",
   "invariant": "builder testing reported as independent assurance",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PK01",
   "owner_test": "test_knowledge.Knowledge.test_k01_readiness_only_from_evidence",
   "status": "ENFORCED"
@@ -1362,7 +1362,7 @@
  {
   "file": "umbrella/portfolio/knowledge.py",
   "invariant": "a failing reproduction reported as ready",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PK02",
   "owner_test": "test_knowledge.Knowledge.test_k01_readiness_only_from_evidence",
   "status": "ENFORCED"
@@ -1370,7 +1370,7 @@
  {
   "file": "umbrella/portfolio/knowledge.py",
   "invariant": "the queue starts its own work",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PK03",
   "owner_test": "test_knowledge.Knowledge.test_k02_the_queue_never_starts_itself_and_routes_by_blocker_class",
   "status": "ENFORCED"
@@ -1378,7 +1378,7 @@
  {
   "file": "umbrella/portfolio/knowledge.py",
   "invariant": "a capability gap filed as an external blocker",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PK04",
   "owner_test": "test_knowledge.Knowledge.test_k02_the_queue_never_starts_itself_and_routes_by_blocker_class",
   "status": "ENFORCED"
@@ -1386,7 +1386,7 @@
  {
   "file": "umbrella/portfolio/knowledge.py",
   "invariant": "an undeclared question answered",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PK05",
   "owner_test": "test_knowledge.Knowledge.test_k03_questions_are_answered_only_from_evidence",
   "status": "ENFORCED"
@@ -1394,7 +1394,7 @@
  {
   "file": "umbrella/portfolio/knowledge.py",
   "invariant": "a connection counted without evidence",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PK06",
   "owner_test": "test_knowledge.Knowledge.test_k03_questions_are_answered_only_from_evidence",
   "status": "ENFORCED"
@@ -1402,7 +1402,7 @@
  {
   "file": "umbrella/portfolio/knowledge.py",
   "invariant": "a relationship recorded without evidence",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PK07",
   "owner_test": "test_knowledge.Knowledge.test_k04_relationships_and_opportunities_carry_their_evidence",
   "status": "ENFORCED"

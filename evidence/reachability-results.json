@@ -1,6 +1,6 @@
 {
  "counts": {
-  "REACHED": 169
+  "REACHED": 176
  },
  "results": [
   {
@@ -1411,7 +1411,7 @@
    "file": "scripts/portfolio_seed.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 89,
+   "guard_line": 100,
    "mutant": "PF07 a missing product seeded as verified",
    "owner": "test_portfolio.Portfolio.test_p06_the_seeded_portfolio_is_honest",
    "owner_passed_unmutated": true,
@@ -1694,6 +1694,76 @@
    "guard_line": 29,
    "mutant": "PA05 a writable surface without authority admitted",
    "owner": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/knowledge.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 45,
+   "mutant": "PK01 builder testing reported as independent assurance",
+   "owner": "test_knowledge.Knowledge.test_k01_readiness_only_from_evidence",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/knowledge.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 44,
+   "mutant": "PK02 a failing reproduction reported as ready",
+   "owner": "test_knowledge.Knowledge.test_k01_readiness_only_from_evidence",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/knowledge.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 81,
+   "mutant": "PK03 the queue starts its own work",
+   "owner": "test_knowledge.Knowledge.test_k02_the_queue_never_starts_itself_and_routes_by_blocker_class",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/knowledge.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 70,
+   "mutant": "PK04 a capability gap filed as an external blocker",
+   "owner": "test_knowledge.Knowledge.test_k02_the_queue_never_starts_itself_and_routes_by_blocker_class",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/knowledge.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 119,
+   "mutant": "PK05 an undeclared question answered",
+   "owner": "test_knowledge.Knowledge.test_k03_questions_are_answered_only_from_evidence",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/knowledge.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 108,
+   "mutant": "PK06 a connection counted without evidence",
+   "owner": "test_knowledge.Knowledge.test_k03_questions_are_answered_only_from_evidence",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/knowledge.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 90,
+   "mutant": "PK07 a relationship recorded without evidence",
+   "owner": "test_knowledge.Knowledge.test_k04_relationships_and_opportunities_carry_their_evidence",
    "owner_passed_unmutated": true,
    "verdict": "REACHED"
   }
