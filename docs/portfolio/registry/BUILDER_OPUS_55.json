@@ -7,7 +7,7 @@
  "class": "AGENT",
  "maturity": {
   "class": "OBSERVED",
-  "evidence": "authored every commit on umbrella lines as 'umbrella-builder (Claude Opus 5.5)'",
+  "evidence": "authored every commit on the umbrella lines as 'umbrella-builder (Claude Opus 5.5)'",
   "value": "FUNCTIONAL"
  },
  "name": "Builder agent: Claude Opus 5.5 (this session)",

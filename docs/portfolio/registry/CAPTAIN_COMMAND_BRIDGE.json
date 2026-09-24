@@ -1,0 +1,43 @@
+{
+ "allowedOperations": [
+  "read"
+ ],
+ "blockers": [
+  "ARTIFACT_MISSING: repo captain-command-bridge (SOURCE e165349, CHECKPOINT d4f24c3) not supplied"
+ ],
+ "capabilities": [],
+ "class": "COMPONENT",
+ "maturity": {
+  "class": "OBSERVED",
+  "evidence": "searched: MIND bundle: all 123 refs / 284 commits (file names in all history, contents at every ref tip); WHITEBOXX-1/2/3-AV-3.zip: every text file, nested archives to depth 3",
+  "value": "ARTIFACT_MISSING"
+ },
+ "name": "Captain Command Bridge (client half, Captain <-> Hollywood Zero)",
+ "notes": [
+  "known BY REFERENCE from CAPTAIN-MIND-EXECUTION-LEDGER.md CM-02A, which records 57/57 tests and 24/24 mutants (claims, not reproduced here)"
+ ],
+ "prohibitedOperations": [
+  "write",
+  "deploy",
+  "publish"
+ ],
+ "projectId": "CAPTAIN_COMMAND_BRIDGE",
+ "recovery": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "relationships": [],
+ "review": {
+  "class": "USER_STATED",
+  "evidence": null,
+  "value": "NOT_STARTED"
+ },
+ "schema": "1.0.0",
+ "source": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "stage": "REGISTERED"
+}

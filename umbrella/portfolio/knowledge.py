@@ -6,7 +6,7 @@ never starts work, and never answers a question the registry cannot support -- t
 import json
 import os
 
-from .registry import Registry
+from .registry import Registry, assignable
 
 BLOCKER_CLASSES = ("ARTIFACT_MISSING", "EXTERNAL", "CAPABILITY_GAP", "DOCUMENTATION", "UNKNOWN")
 
@@ -104,8 +104,7 @@ ANSWERS = {
     "what_is_verified_here": lambda reg: sorted(m["projectId"] for m in reg.all() if m["source"]["class"] == "OBSERVED"),
     "what_is_missing_independent_review": lambda reg: sorted(m["projectId"] for m in reg.all()
                                                              if review_status(m) != "NOT_REQUIRED"),
-    "which_agents_can_take_work": lambda reg: sorted(m["projectId"] for m in reg.all() if m["class"] == "AGENT"
-                                                     and m["maturity"]["value"] != "ROLE_CANON_REQUIRED"),
+    "which_agents_can_take_work": lambda reg: sorted(m["projectId"] for m in reg.all() if assignable(m)),
 }
 
 

@@ -1544,6 +1544,14 @@
   "status": "ENFORCED"
  },
  {
+  "file": "scripts/portfolio_seed.py",
+  "invariant": "stale registry entries survive a re-seed",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PF08",
+  "owner_test": "test_portfolio.Portfolio.test_p06_the_seeded_portfolio_is_honest",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

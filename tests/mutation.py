@@ -462,8 +462,9 @@ MUTANTS = [
     ("PF05 configured reported as connected", "umbrella/portfolio/registry.py",
      [('    if state == "CONNECTED" and not evidence:', "    if False:")], "test_p04_configured_is_not_connected"),
     ("PF06 an AI lion without canon receives work", "umbrella/portfolio/registry.py",
-     [('    return agent_manifest["class"] == "AGENT" and m["value"] != "ROLE_CANON_REQUIRED" and m["class"] != "UNKNOWN"',
-       '    return agent_manifest["class"] == "AGENT"')], "test_p05_ai_lions_without_canon_cannot_receive_work"),
+     [('    return agent_manifest["class"] == "AGENT" and m["value"] == "FUNCTIONAL" and m["class"] == "OBSERVED"',
+       '    return agent_manifest["class"] == "AGENT" and m["value"] != "ROLE_CANON_REQUIRED"')],
+     "test_p05_ai_lions_without_canon_cannot_receive_work"),
     ("PF07 a missing product seeded as verified", "scripts/portfolio_seed.py",
      [('        m = new_manifest(pid, name, cls, maturity=maturity, notes=[MISSING] + notes)',
        '        m = new_manifest(pid, name, cls, maturity=maturity, maturity_class="OBSERVED", maturity_evidence="assumed", notes=[MISSING] + notes)')],
@@ -643,6 +644,11 @@ MUTANTS = [
     ("DG09 degraded mode without a configured Founder key", "umbrella/degraded.py",
      [("    if not founder_public_key:", "    if False:")],
      "test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature"),
+]] + [(n, f, e, "test_portfolio.Portfolio." + o) for n, f, e, o in [
+    ("PF08 stale registry entries survive a re-seed", "scripts/portfolio_seed.py",
+     [('            if f.endswith(".json"):\n                os.remove(os.path.join(regdir, f))',
+       '            if False:\n                os.remove(os.path.join(regdir, f))')],
+     "test_p06_the_seeded_portfolio_is_honest"),
 ]]
 
 

@@ -20,7 +20,7 @@ from ..canonical import digest
 FACT_CLASSES = ("OBSERVED", "USER_STATED", "DERIVED", "UNKNOWN")
 MATURITY = ("DISCOVERED", "REGISTERED", "RECOVERABLE", "FUNCTIONAL", "PARTIAL", "INTEGRATION_READY",
             "REVIEW_CANDIDATE", "INDEPENDENT_REVIEW_PENDING", "ASSURED", "PRODUCTION_READY", "BLOCKED_EXTERNAL",
-            "LEGACY", "RETIRED", "FROZEN", "EXPERIMENTAL", "ARTIFACT_MISSING", "ROLE_CANON_REQUIRED")
+            "LEGACY", "RETIRED", "FROZEN", "EXPERIMENTAL", "ARTIFACT_MISSING", "ROLE_CANON_REQUIRED", "MODELED")
 STAGES = ("DISCOVERED", "REGISTERED", "REPRODUCED", "CONNECTED_READONLY", "WORK_ENABLED", "REPAIR_ENABLED",
           "BUILD_ENABLED", "RELEASE_PIPELINE_ENABLED")
 WORK_STAGES = STAGES[STAGES.index("WORK_ENABLED"):]
@@ -145,9 +145,10 @@ def validate(m):
 
 
 def assignable(agent_manifest):
-    """§006/§022: an agent may receive work only once its role is canon -- never while ROLE_CANON_REQUIRED."""
+    """§006/§022: an agent may receive work only if it EXISTS AND RUNS -- an observed, FUNCTIONAL agent. A role that is
+    merely known (ROLE_CANON_REQUIRED) or merely modelled (MODELED, e.g. the recovered lions) takes no work."""
     m = agent_manifest["maturity"]
-    return agent_manifest["class"] == "AGENT" and m["value"] != "ROLE_CANON_REQUIRED" and m["class"] != "UNKNOWN"
+    return agent_manifest["class"] == "AGENT" and m["value"] == "FUNCTIONAL" and m["class"] == "OBSERVED"
 
 
 def matrix_cell(state, evidence=None):

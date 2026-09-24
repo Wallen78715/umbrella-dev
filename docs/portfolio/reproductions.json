@@ -5,7 +5,7 @@
   "runs": [
    {
     "returncode": 0,
-    "tail": "Ran 707 tests in 10.189s / OK"
+    "tail": "Ran 707 tests in 8.380s / OK"
    }
   ]
  },
@@ -15,7 +15,7 @@
   "runs": [
    {
     "returncode": 0,
-    "tail": "Ran 1361 tests in 54.979s / OK"
+    "tail": "Ran 1361 tests in 50.557s / OK"
    }
   ]
  }

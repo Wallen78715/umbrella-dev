@@ -2,6 +2,7 @@
  "what_is_blocked_externally": {
   "answer": [
    "BRIGHTLIGHT_HQ",
+   "CAPTAIN_COMMAND_BRIDGE",
    "CAPTAIN_HQ",
    "CC_TELEVISION",
    "CC_UNIVERSE",
@@ -18,7 +19,7 @@
    "N8N",
    "WATERCUBZ"
   ],
-  "derivedFrom": "docs/portfolio/registry (29 manifests)",
+  "derivedFrom": "docs/portfolio/registry (38 manifests)",
   "question": "what_is_blocked_externally"
  },
  "what_is_connected": {
@@ -32,6 +33,7 @@
  "what_is_missing_independent_review": {
   "answer": [
    "BRIGHTLIGHT_HQ",
+   "CAPTAIN_COMMAND_BRIDGE",
    "CAPTAIN_HQ",
    "CAPTAIN_MIND",
    "CC_TELEVISION",
@@ -52,7 +54,7 @@
    "WATERCUBZ",
    "WHITEBOXX"
   ],
-  "derivedFrom": "docs/portfolio/registry (29 manifests)",
+  "derivedFrom": "docs/portfolio/registry (38 manifests)",
   "question": "what_is_missing_independent_review"
  },
  "what_is_verified_here": {
@@ -61,14 +63,14 @@
    "MIND",
    "WHITEBOXX"
   ],
-  "derivedFrom": "docs/portfolio/registry (29 manifests)",
+  "derivedFrom": "docs/portfolio/registry (38 manifests)",
   "question": "what_is_verified_here"
  },
  "which_agents_can_take_work": {
   "answer": [
    "BUILDER_OPUS_55"
   ],
-  "derivedFrom": "docs/portfolio/registry (29 manifests)",
+  "derivedFrom": "docs/portfolio/registry (38 manifests)",
   "question": "which_agents_can_take_work"
  }
 }

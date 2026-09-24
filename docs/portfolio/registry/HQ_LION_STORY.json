@@ -1,0 +1,44 @@
+{
+ "allowedOperations": [
+  "read"
+ ],
+ "blockers": [
+  "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only"
+ ],
+ "capabilities": [],
+ "class": "AGENT",
+ "maturity": {
+  "class": "OBSERVED",
+  "evidence": "captain_mind/capability_engine.py @ 3018537 line 42 (HQ_LIONS)",
+  "value": "MODELED"
+ },
+ "name": "STORY_LION",
+ "notes": [
+  "authority RECOMMEND_ONLY: a specialist may recommend; Captain synthesizes; Ebrahim remains final authority",
+  "mapping to the Founder's eight AI lions is DERIVED (same count, HQ side) and awaits the Founder's confirmation"
+ ],
+ "prohibitedOperations": [
+  "write",
+  "deploy",
+  "publish"
+ ],
+ "projectId": "HQ_LION_STORY",
+ "recovery": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "relationships": [],
+ "review": {
+  "class": "USER_STATED",
+  "evidence": null,
+  "value": "NOT_STARTED"
+ },
+ "schema": "1.0.0",
+ "source": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "stage": "REGISTERED"
+}

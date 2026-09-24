@@ -19,7 +19,7 @@
  "class": "BRAIN",
  "maturity": {
   "class": "OBSERVED",
-  "evidence": "own battery reproduced: ['Ran 707 tests in 10.189s / OK']",
+  "evidence": "own battery reproduced: ['Ran 707 tests in 8.380s / OK']",
   "value": "FUNCTIONAL"
  },
  "name": "Captain Commander Intelligence (Captain Mind CM-04B)",
@@ -55,7 +55,7 @@
  "schema": "1.0.0",
  "source": {
   "class": "OBSERVED",
-  "evidence": "intake c4a44b9920ffc217 (Captain Commander base preserved inside the MIND bundle)",
+  "evidence": "intake add99db8d0f000ce (Captain Commander base preserved inside the MIND bundle)",
   "value": {
    "commit": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
    "files": 87,

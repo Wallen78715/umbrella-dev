@@ -12,6 +12,12 @@
   "type": "REFERENCES"
  },
  {
+  "evidence": "MIND specs/FORGE-MIND-X-DIRECTIVE.md (verbatim extract of HZ_CINEMATIC_MIND_SUPER_MEGA_FORGE_PROMPT.docx)",
+  "from": "CINEMATIC_MIND",
+  "to": "MIND",
+  "type": "REFERENCED_BY"
+ },
+ {
   "evidence": "CAPTAIN-MIND-EXECUTION-LEDGER.md (HZ boundary 648e632)",
   "from": "HOLLYWOOD_ZERO",
   "to": "CAPTAIN_MIND",

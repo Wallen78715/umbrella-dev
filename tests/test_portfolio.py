@@ -56,6 +56,11 @@ class Portfolio(unittest.TestCase):
         lion = R.new_manifest("AI_LION_01", "AI Lion 01", "AGENT", maturity="ROLE_CANON_REQUIRED",
                               maturity_class="UNKNOWN")
         self.assertFalse(R.assignable(lion))
+        modeled = R.observe(R.new_manifest("HQ_LION_STRATEGY", "STRATEGY_LION", "AGENT", maturity="MODELED"),
+                            "maturity", "MODELED", "captain_mind/capability_engine.py")
+        self.assertFalse(R.assignable(modeled))                            # a recovered NAME is not a running agent
+        runs = R.observe(R.new_manifest("BUILDER", "Builder", "AGENT", maturity="FUNCTIONAL"), "maturity", "FUNCTIONAL", "commits")
+        self.assertTrue(R.assignable(runs))
         product = R.new_manifest("LION_BEAT", "Lion Beat", "PRODUCT", maturity="REVIEW_CANDIDATE")
         self.assertFalse(R.assignable(product))                            # only agents take work
 
@@ -71,12 +76,25 @@ class Portfolio(unittest.TestCase):
             self.assertTrue(ms[pid]["source"]["evidence"])
         for pid, m in ms.items():
             if any(b.startswith("ARTIFACT_MISSING") for b in m["blockers"]):
-                self.assertIn(m["maturity"]["class"], ("USER_STATED", "UNKNOWN"), pid)
+                if m["maturity"]["value"] != "ARTIFACT_MISSING":             # an observed ABSENCE is an observation;
+                    self.assertIn(m["maturity"]["class"], ("USER_STATED", "UNKNOWN"), pid)   # a status claim is not
                 self.assertNotEqual(m["source"]["class"], "OBSERVED", pid)
         connected = [(a, b) for a, row in matrix.items() for b, c in row.items() if c["state"] == "CONNECTED"]
         self.assertEqual(sorted(connected), [("MIND", "WHITEBOXX"), ("WHITEBOXX", "MIND")])
         self.assertTrue(all(c["evidence"] for row in matrix.values() for c in row.values() if c["state"] == "CONNECTED"))
-        self.assertEqual(sum(1 for m in ms.values() if m["maturity"]["value"] == "ROLE_CANON_REQUIRED"), 8)
+        hq = sorted(m["name"] for m in ms.values() if m["projectId"].startswith("HQ_LION_"))
+        self.assertEqual(hq, sorted(["STRATEGY_LION", "PRODUCT_LION", "EDUCATION_LION", "HEALTH_LION", "SAFETY_LION",
+                                     "STORY_LION", "OPERATIONS_LION", "RESEARCH_LION"]))   # recovered, not invented
+        for m in ms.values():
+            if "_LION_" in m["projectId"]:
+                self.assertEqual((m["maturity"]["value"], m["maturity"]["class"]), ("MODELED", "OBSERVED"))
+                self.assertTrue(m["maturity"]["evidence"].startswith("captain_mind/capability_engine.py"))
+                self.assertFalse(R.assignable(m))
+        self.assertFalse(any(pid.startswith("AI_LION_") for pid in ms))
+        stale = R.new_manifest("STALE_ENTRY", "left over", "PRODUCT", maturity="PARTIAL")
+        reg.save(stale)
+        reg2, _ = S.seed(out, WBX_BUNDLE, MIND_BUNDLE, reproduce_captain=False)      # re-seeding the same directory
+        self.assertNotIn("STALE_ENTRY", {m["projectId"] for m in reg2.all()})       # nothing stale survives
         self.assertIn("VOICE and BODY layers NOT CONNECTED", " ".join(ms["CAPTAIN_MIND"]["blockers"]))
 
 

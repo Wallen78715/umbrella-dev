@@ -5,6 +5,102 @@
    "item": "CAPABILITY_GAP: VOICE and BODY layers NOT CONNECTED: Captain cannot yet communicate with people",
    "project": "CAPTAIN_MIND",
    "status": "QUEUED"
+  },
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+   "project": "HQ_LION_EDUCATION",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+   "project": "HQ_LION_HEALTH",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+   "project": "HQ_LION_OPERATIONS",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+   "project": "HQ_LION_PRODUCT",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+   "project": "HQ_LION_RESEARCH",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+   "project": "HQ_LION_SAFETY",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+   "project": "HQ_LION_STORY",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+   "project": "HQ_LION_STRATEGY",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+   "project": "HZ_LION_EDIT",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+   "project": "HZ_LION_PIPELINE",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+   "project": "HZ_LION_PREVIS",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+   "project": "HZ_LION_RELEASE",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+   "project": "HZ_LION_RENDER",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+   "project": "HZ_LION_SCRIPT",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+   "project": "HZ_LION_SOUND",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+   "project": "HZ_LION_VFX",
+   "status": "QUEUED"
   }
  ],
  "commercial": [],
@@ -14,6 +110,12 @@
    "because": "ARTIFACT_MISSING",
    "item": "supply the frozen artefact (bundle, checksum, interface contract)",
    "project": "BRIGHTLIGHT_HQ",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "CAPTAIN_COMMAND_BRIDGE",
    "status": "QUEUED"
   },
   {
@@ -77,6 +179,54 @@
    "status": "QUEUED"
   },
   {
+   "because": "blocker class EXTERNAL",
+   "item": "EXTERNAL: Hollywood Zero NOT CONNECTED -- modeled role only, no production execution",
+   "project": "HZ_LION_EDIT",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class EXTERNAL",
+   "item": "EXTERNAL: Hollywood Zero NOT CONNECTED -- modeled role only, no production execution",
+   "project": "HZ_LION_PIPELINE",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class EXTERNAL",
+   "item": "EXTERNAL: Hollywood Zero NOT CONNECTED -- modeled role only, no production execution",
+   "project": "HZ_LION_PREVIS",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class EXTERNAL",
+   "item": "EXTERNAL: Hollywood Zero NOT CONNECTED -- modeled role only, no production execution",
+   "project": "HZ_LION_RELEASE",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class EXTERNAL",
+   "item": "EXTERNAL: Hollywood Zero NOT CONNECTED -- modeled role only, no production execution",
+   "project": "HZ_LION_RENDER",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class EXTERNAL",
+   "item": "EXTERNAL: Hollywood Zero NOT CONNECTED -- modeled role only, no production execution",
+   "project": "HZ_LION_SCRIPT",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class EXTERNAL",
+   "item": "EXTERNAL: Hollywood Zero NOT CONNECTED -- modeled role only, no production execution",
+   "project": "HZ_LION_SOUND",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class EXTERNAL",
+   "item": "EXTERNAL: Hollywood Zero NOT CONNECTED -- modeled role only, no production execution",
+   "project": "HZ_LION_VFX",
+   "status": "QUEUED"
+  },
+  {
    "because": "ARTIFACT_MISSING",
    "item": "supply the frozen artefact (bundle, checksum, interface contract)",
    "project": "LION_BEAT",
@@ -115,54 +265,6 @@
    "status": "QUEUED"
   },
   {
-   "because": "maturity ROLE_CANON_REQUIRED",
-   "item": "confirm or supply this agent's role canon",
-   "project": "AI_LION_01",
-   "status": "QUEUED"
-  },
-  {
-   "because": "maturity ROLE_CANON_REQUIRED",
-   "item": "confirm or supply this agent's role canon",
-   "project": "AI_LION_02",
-   "status": "QUEUED"
-  },
-  {
-   "because": "maturity ROLE_CANON_REQUIRED",
-   "item": "confirm or supply this agent's role canon",
-   "project": "AI_LION_03",
-   "status": "QUEUED"
-  },
-  {
-   "because": "maturity ROLE_CANON_REQUIRED",
-   "item": "confirm or supply this agent's role canon",
-   "project": "AI_LION_04",
-   "status": "QUEUED"
-  },
-  {
-   "because": "maturity ROLE_CANON_REQUIRED",
-   "item": "confirm or supply this agent's role canon",
-   "project": "AI_LION_05",
-   "status": "QUEUED"
-  },
-  {
-   "because": "maturity ROLE_CANON_REQUIRED",
-   "item": "confirm or supply this agent's role canon",
-   "project": "AI_LION_06",
-   "status": "QUEUED"
-  },
-  {
-   "because": "maturity ROLE_CANON_REQUIRED",
-   "item": "confirm or supply this agent's role canon",
-   "project": "AI_LION_07",
-   "status": "QUEUED"
-  },
-  {
-   "because": "maturity ROLE_CANON_REQUIRED",
-   "item": "confirm or supply this agent's role canon",
-   "project": "AI_LION_08",
-   "status": "QUEUED"
-  },
-  {
    "because": "blocker class UNKNOWN",
    "item": "UNKNOWN: later Captain Mind lineage, if any, is UNKNOWN in this session",
    "project": "CAPTAIN_MIND",
@@ -173,6 +275,20 @@
    "item": "create a real Founder signing key",
    "project": "UMBRELLA",
    "source": "checkpoint report, universal consolidation 2",
+   "status": "QUEUED"
+  },
+  {
+   "because": "mapping is DERIVED, not stated",
+   "item": "confirm that the eight HQ lions recovered from Captain Mind (Strategy, Product, Education, Health, Safety, Story, Operations, Research) are your eight AI lions",
+   "project": "HQ",
+   "source": "docs/portfolio/discovery.json",
+   "status": "QUEUED"
+  },
+  {
+   "because": "AMBIGUOUS in the artefacts",
+   "item": "is Cinematic Mind MIND itself, a MIND programme, or a separate system?",
+   "project": "CINEMATIC_MIND",
+   "source": "docs/portfolio/discovery.json",
    "status": "QUEUED"
   }
  ],

@@ -14,7 +14,8 @@
  },
  "name": "Cinematic Mind",
  "notes": [
-  "ARTIFACT_MISSING: no artefact for this project was supplied to this session"
+  "ARTIFACT_MISSING: no artefact for this project was supplied to this session",
+  "AMBIGUOUS: Cinematic Mind may be MIND itself, a MIND programme, or a separate system"
  ],
  "prohibitedOperations": [
   "write",
@@ -27,7 +28,13 @@
   "evidence": null,
   "value": null
  },
- "relationships": [],
+ "relationships": [
+  {
+   "evidence": "MIND specs/FORGE-MIND-X-DIRECTIVE.md (verbatim extract of HZ_CINEMATIC_MIND_SUPER_MEGA_FORGE_PROMPT.docx)",
+   "target": "MIND",
+   "type": "REFERENCED_BY"
+  }
+ ],
  "review": {
   "class": "USER_STATED",
   "evidence": null,

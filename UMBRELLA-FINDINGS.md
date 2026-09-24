@@ -352,3 +352,16 @@ was done.
   but the gate's frozen-identity check (`frozen_unchanged=False`) and test c02 both refused it. The checkouts were
   clean including ignored files beforehand, so `git clean -X` restored them exactly (verified: 0 entries each). dm05
   now runs with `-B` / `PYTHONDONTWRITEBYTECODE=1` and itself asserts that all three frozen trees are unchanged after.
+
+## Discovery (Order 02 §027-§032)
+- **F-U81** THE EIGHT HQ LIONS RECOVERED FROM AN ARTEFACT. Captain Mind's `captain_mind/capability_engine.py` (@3018537,
+  CM-02E) defines HQ_LIONS = Strategy, Product, Education, Health, Safety, Story, Operations, Research, and HZ_LIONS =
+  Script, Previs, Render, Sound, Edit, VFX, Pipeline, Release, with authority RECOMMEND_ONLY ("a specialist may
+  recommend; Captain synthesizes; Ebrahim remains final authority") and bounded delegation. Registered as MODELED with
+  that evidence; the placeholders AI_LION_01..08 are gone. That these are the Founder's eight AI lions is DERIVED and
+  awaits confirmation. The work engine now assigns only OBSERVED FUNCTIONAL agents -- a recovered name takes no work.
+  Also found: the Captain Command Bridge repo (client half, Captain<->Hollywood Zero; e165349/d4f24c3) BY REFERENCE
+  only; 6 HQ modules PARTIAL, 15 MISSING from every artefact supplied; Captain's explain() EXISTS but is unwired and
+  needs writes into Captain's world model; Cinematic Mind is AMBIGUOUS (MIND carries the HZ Cinematic Mind forge
+  directive). Defect found on the way: the registry seed never removed entries it no longer produced, so placeholders
+  and recovered lions coexisted (46 entries); the registry is now rebuilt from evidence each time (test, PF08).

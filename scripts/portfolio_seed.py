@@ -4,6 +4,7 @@ Writes docs/portfolio/registry/*.json, CONNECTION-MATRIX.json and PORTFOLIO-REPO
 import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from umbrella.portfolio.registry import (Registry, new_manifest, observe, intake_git_bundle, matrix_cell, fact)  # noqa
 from umbrella import manifests as M  # noqa: E402
 
@@ -14,7 +15,15 @@ UMB_TESTS = "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test
 
 
 def seed(out_dir, wbx_bundle, mind_bundle=MIND_BUNDLE, reproduce_captain=True, reproduce_mind=False):
-    reg = Registry(os.path.join(out_dir, "registry"))
+    regdir = os.path.join(out_dir, "registry")
+    if os.path.isdir(regdir):                   # the registry is REBUILT from evidence: nothing stale survives (F-U81)
+        for f in os.listdir(regdir):
+            if f.endswith(".json"):
+                os.remove(os.path.join(regdir, f))
+    reg = Registry(regdir)
+    builder = new_manifest("BUILDER_OPUS_55", "Builder agent: Claude Opus 5.5 (this session)", "AGENT", maturity="FUNCTIONAL")
+    observe(builder, "maturity", "FUNCTIONAL", "authored every commit on the umbrella lines as 'umbrella-builder (Claude Opus 5.5)'")
+    reg.save(builder)
     # ---------------------------------------------------------------- OBSERVED: artefacts that exist here
     mind = new_manifest("MIND", "MIND", "BRAIN", maturity="FROZEN")
     i = intake_git_bundle(mind_bundle, M.MIND_MANIFEST["candidateIdentity"]["commit"],
@@ -99,15 +108,38 @@ def seed(out_dir, wbx_bundle, mind_bundle=MIND_BUNDLE, reproduce_captain=True, r
     for pid, name, cls, maturity, notes in stated:
         m = new_manifest(pid, name, cls, maturity=maturity, notes=[MISSING] + notes)
         m["blockers"] = [MISSING]
+        if pid == "CINEMATIC_MIND":
+            m["relationships"] = [{"type": "REFERENCED_BY", "target": "MIND", "evidence": "MIND specs/FORGE-MIND-X-DIRECTIVE.md "
+                                   "(verbatim extract of HZ_CINEMATIC_MIND_SUPER_MEGA_FORGE_PROMPT.docx)"}]
+            m["notes"].append("AMBIGUOUS: Cinematic Mind may be MIND itself, a MIND programme, or a separate system")
+        if pid == "CAPTAIN_HQ":
+            m["notes"].append("discovery (docs/portfolio/discovery.json): 6 modules PARTIAL (in Captain Mind or by "
+                              "reference), 15 MISSING from every artefact supplied; state RECOVERY_REQUIRED")
         if pid == "HOLLYWOOD_ZERO":
             m["relationships"] = [{"type": "REFERENCED_BY", "target": "CAPTAIN_MIND",
                                    "evidence": "CAPTAIN-MIND-EXECUTION-LEDGER.md (HZ boundary 648e632)"}]
         reg.save(m)
-    for n in range(1, 9):
-        lion = new_manifest("AI_LION_%02d" % n, "AI Lion %02d" % n, "AGENT", maturity="ROLE_CANON_REQUIRED",
-                            maturity_class="UNKNOWN", notes=["role canon not recoverable from any artefact here; "
-                                                             "the Founder must supply or confirm it"])
-        reg.save(lion)
+    # the lions, RECOVERED from Captain Mind's code (Order 02 §032) -- MODELED, not running
+    import portfolio_discovery as PD
+    found, where = PD.lions(mind_bundle)
+    for side, key in (("HQ", "HQ_LIONS"), ("HZ", "HZ_LIONS")):
+        for name in found[key]["names"]:
+            pid = "%s_LION_%s" % (side, name.replace("_LION", ""))
+            lion = new_manifest(pid, name, "AGENT", maturity="MODELED")
+            observe(lion, "maturity", "MODELED", "%s line %d (%s)" % (where, found[key]["line"], key))
+            lion["blockers"] = ["CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only"] + \
+                (["EXTERNAL: Hollywood Zero NOT CONNECTED -- modeled role only, no production execution"] if side == "HZ" else [])
+            lion["notes"] = ["authority RECOMMEND_ONLY: a specialist may recommend; Captain synthesizes; Ebrahim remains "
+                             "final authority"] + (["mapping to the Founder's eight AI lions is DERIVED (same count, HQ "
+                                                    "side) and awaits the Founder's confirmation"] if side == "HQ" else [])
+            reg.save(lion)
+    ccb = new_manifest("CAPTAIN_COMMAND_BRIDGE", "Captain Command Bridge (client half, Captain <-> Hollywood Zero)",
+                       "COMPONENT", maturity="ARTIFACT_MISSING")
+    observe(ccb, "maturity", "ARTIFACT_MISSING", "searched: " + PD.SEARCHED)
+    ccb["blockers"] = ["ARTIFACT_MISSING: repo captain-command-bridge (SOURCE e165349, CHECKPOINT d4f24c3) not supplied"]
+    ccb["notes"] = ["known BY REFERENCE from CAPTAIN-MIND-EXECUTION-LEDGER.md CM-02A, which records 57/57 tests and "
+                    "24/24 mutants (claims, not reproduced here)"]
+    reg.save(ccb)
     # ---------------------------------------------------------------- connection matrix (§092)
     proven = "tests/test_umbrella.py R01-R15 + tests/test_synergy.py; clean room umbrella-07"
     matrix = {"MIND": {"WHITEBOXX": matrix_cell("CONNECTED", proven), "CAPTAIN": matrix_cell("NOT_CONNECTED"),

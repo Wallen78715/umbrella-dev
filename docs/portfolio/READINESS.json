@@ -1,76 +1,4 @@
 {
- "AI_LION_01": {
-  "external": "READY",
-  "independent_assurance": "NOT_READY",
-  "integration": "UNKNOWN",
-  "recoverability": "UNKNOWN",
-  "security": "UNKNOWN",
-  "technology": "UNKNOWN",
-  "tests": "UNKNOWN"
- },
- "AI_LION_02": {
-  "external": "READY",
-  "independent_assurance": "NOT_READY",
-  "integration": "UNKNOWN",
-  "recoverability": "UNKNOWN",
-  "security": "UNKNOWN",
-  "technology": "UNKNOWN",
-  "tests": "UNKNOWN"
- },
- "AI_LION_03": {
-  "external": "READY",
-  "independent_assurance": "NOT_READY",
-  "integration": "UNKNOWN",
-  "recoverability": "UNKNOWN",
-  "security": "UNKNOWN",
-  "technology": "UNKNOWN",
-  "tests": "UNKNOWN"
- },
- "AI_LION_04": {
-  "external": "READY",
-  "independent_assurance": "NOT_READY",
-  "integration": "UNKNOWN",
-  "recoverability": "UNKNOWN",
-  "security": "UNKNOWN",
-  "technology": "UNKNOWN",
-  "tests": "UNKNOWN"
- },
- "AI_LION_05": {
-  "external": "READY",
-  "independent_assurance": "NOT_READY",
-  "integration": "UNKNOWN",
-  "recoverability": "UNKNOWN",
-  "security": "UNKNOWN",
-  "technology": "UNKNOWN",
-  "tests": "UNKNOWN"
- },
- "AI_LION_06": {
-  "external": "READY",
-  "independent_assurance": "NOT_READY",
-  "integration": "UNKNOWN",
-  "recoverability": "UNKNOWN",
-  "security": "UNKNOWN",
-  "technology": "UNKNOWN",
-  "tests": "UNKNOWN"
- },
- "AI_LION_07": {
-  "external": "READY",
-  "independent_assurance": "NOT_READY",
-  "integration": "UNKNOWN",
-  "recoverability": "UNKNOWN",
-  "security": "UNKNOWN",
-  "technology": "UNKNOWN",
-  "tests": "UNKNOWN"
- },
- "AI_LION_08": {
-  "external": "READY",
-  "independent_assurance": "NOT_READY",
-  "integration": "UNKNOWN",
-  "recoverability": "UNKNOWN",
-  "security": "UNKNOWN",
-  "technology": "UNKNOWN",
-  "tests": "UNKNOWN"
- },
  "BRIGHTLIGHT_HQ": {
   "external": "BLOCKED",
   "independent_assurance": "UNKNOWN",
@@ -87,6 +15,15 @@
   "recoverability": "UNKNOWN",
   "security": "UNKNOWN",
   "technology": "READY",
+  "tests": "UNKNOWN"
+ },
+ "CAPTAIN_COMMAND_BRIDGE": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
   "tests": "UNKNOWN"
  },
  "CAPTAIN_HQ": {
@@ -186,6 +123,150 @@
   "recoverability": "BLOCKED",
   "security": "UNKNOWN",
   "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "HQ_LION_EDUCATION": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
+  "tests": "UNKNOWN"
+ },
+ "HQ_LION_HEALTH": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
+  "tests": "UNKNOWN"
+ },
+ "HQ_LION_OPERATIONS": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
+  "tests": "UNKNOWN"
+ },
+ "HQ_LION_PRODUCT": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
+  "tests": "UNKNOWN"
+ },
+ "HQ_LION_RESEARCH": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
+  "tests": "UNKNOWN"
+ },
+ "HQ_LION_SAFETY": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
+  "tests": "UNKNOWN"
+ },
+ "HQ_LION_STORY": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
+  "tests": "UNKNOWN"
+ },
+ "HQ_LION_STRATEGY": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
+  "tests": "UNKNOWN"
+ },
+ "HZ_LION_EDIT": {
+  "external": "BLOCKED",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
+  "tests": "UNKNOWN"
+ },
+ "HZ_LION_PIPELINE": {
+  "external": "BLOCKED",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
+  "tests": "UNKNOWN"
+ },
+ "HZ_LION_PREVIS": {
+  "external": "BLOCKED",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
+  "tests": "UNKNOWN"
+ },
+ "HZ_LION_RELEASE": {
+  "external": "BLOCKED",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
+  "tests": "UNKNOWN"
+ },
+ "HZ_LION_RENDER": {
+  "external": "BLOCKED",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
+  "tests": "UNKNOWN"
+ },
+ "HZ_LION_SCRIPT": {
+  "external": "BLOCKED",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
+  "tests": "UNKNOWN"
+ },
+ "HZ_LION_SOUND": {
+  "external": "BLOCKED",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
+  "tests": "UNKNOWN"
+ },
+ "HZ_LION_VFX": {
+  "external": "BLOCKED",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
   "tests": "UNKNOWN"
  },
  "LION_BEAT": {
