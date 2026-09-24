@@ -1,0 +1,56 @@
+# UMBRELLA — FINDINGS
+
+Nothing here is repaired inside a frozen system. Frozen-system findings are recorded; UMBRELLA findings say what
+was done.
+
+## Carried from Phase 0 — MIND (`47f41a4`)
+- **F-M1** START-HERE §2 still says the repair candidate "earned its frozen status independently"; the correction
+  exists only in `mega/master/PROVENANCE-ADOPTION-98c731c.json`.
+- **F-M2** `pyproject.toml` does not package `mind_language`, a listed surface. UMBRELLA runs from the checkout and
+  is unaffected.
+- **F-M3** MIND's tests leak temporary directories (MIND's own open finding, reproduced).
+- **F-M4** A later lineage (`1f20f82`, mind-next-02-candidate) exists in another session under a separate closure
+  programme. Per Founder ruling UMBRELLA pins `47f41a4`; a re-freeze changes `MIND_MANIFEST` and re-runs the gate.
+
+## Carried from Phase 0 — WHITEBOXX (`469293d`)
+- **F-W1** Two batteries import `dispose` from `/tmp`. **65/67 pass as shipped; 67/67 with the frozen `ops/` on the
+  search path.** The "fresh materialization" claim was overstated.
+- **F-W2** The review bundle has no `whiteboxx-pre-external-01` tag; the estate bundle's annotated tag `b364ecf`
+  peels to `469293d`. The documented reconstruction step fails as written.
+- **F-W3** `confirm_by_human()` sets a flag; the frozen code calls it itself (`backbone/closed_loop.py:143`,
+  `snap/airlock.py:122`, `home/redundancy.py:172`). It is not evidence of a human act across the UMBRELLA boundary.
+- **F-W4** Neither system knows the other; WHITEBOXX lists MIND federation as deliberately out of scope.
+- **F-W5** WHITEBOXX's BRAIN/CORTEX/COMMAND cognition is NOT_CONNECTED.
+- **F-W6** 175 commits authored "WBC-MEGA-003 Independent Auditor" are not evidence of independent review.
+- **F-W7** The backbone has no public setter for the human decision; the adapter sets it as WHITEBOXX's batteries do.
+- **F-W8** Sessions and challenges live in the adapter's memory. Consumed nonces are persisted, but because
+  challenges do not survive a restart, the persisted nonces guard nothing reachable today (defence in depth).
+
+## Found while building UMBRELLA
+- **F-U1** The builder runs as root, so `chmod a-w` on the frozen checkouts is not enforced. Protection is
+  detection: commit, tree and full porcelain status (including untracked and ignored) before and after every gate.
+- **F-U2** DEFECT, fixed: WHITEBOXX's `execute()` refusal reasons (`why_not`) were dropped from the result. Found
+  by the first battery run. Mutant M26 now guards it.
+- **F-U3** DEFECT, fixed: a refusal MIND raises inside `execute()` (e.g. a second screenplay) was buried in a
+  nested detail. Surfaced verbatim; M27 guards it. Such refusals arrive as FAILED, not REFUSED; UMBRELLA does not
+  reclassify them.
+- **F-U4** HARNESS DEFECT, fixed: mutant M03 was a no-op on the test data (MIND writes `UNKNOWN_NOTHING_ENTERED`,
+  never a bare `"UNKNOWN"`), so its first survival meant nothing. Test and mutant strengthened.
+- **F-U5** REDUNDANT GUARD, fixed: M15 (nonce) first survived because UMBRELLA's router blocked the replay first.
+  A direct authority-boundary replay test now owns it.
+- **F-U6** The gate refused a run because one of the builder's tests leaked a file handle and broke result-line
+  accounting. Fixed in the test; the gate was not weakened.
+- **F-U7** Read sessions are bearer handles (no per-request signature). Acceptable for local single-user use only.
+- **F-U8** Frozen MIND cannot verify a WHITEBOXX ticket; the orchestrator process is trusted for the write callback.
+  `ADAPTER_REQUIRED` on MIND's side to close.
+- **F-U9** The Founder confirmation proves key possession, not presence. The private key is protected by file mode
+  0600 only.
+- **F-U10** Third-party dependency: `cryptography` (Ed25519), version 46.0.6 in this environment.
+- **F-U11** Coverage limits: `mind.reveal_secret` is bridged but unexercised; `mind.ingest` and `mind.anchor` are
+  proven only on refusal paths; `mind.report` only for `scenes`.
+- **F-U12** MIND's `validate_bridge_request/response` are not used. They define a Captain-bridge schema (domains
+  WORLD/CHARACTER/SCENE/EVIDENCE); MIND's contract §11 permits calling the Platform API directly.
+- **F-U13** The Founder ruling addressed the builder as "Fabel"; this session ran as Claude Opus 5.5 and every
+  UMBRELLA commit records that.
+- **F-U14** Challenge expiry uses wall-clock time; WHITEBOXX's envelope TTL (monotonic) independently bounds
+  execution after confirmation.
