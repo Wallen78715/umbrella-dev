@@ -31,3 +31,17 @@ Federation battery 8 tests; 21 federation mutants (FD01–FD21), each run agains
 Next autonomous queue: journeys 2–3 (verify-first; valid/corrupted/stale records), journey 4 (WHITEBOXX refuses
 to reason), timeouts/stalls and partial results for each component, circuit breaker, idempotent decision
 registration, cross-product leakage between two synthetic products, serialization attacks (§038), clean room.
+
+## Checkpoint 2
+Timeout law (§041–§043) proven with real hung processes (SIGSTOP): a stalled communicator or MIND times out to a
+PARTIAL packet that names the missing layer; a hung system is marked UNAVAILABLE and only an explicit reconnect
+yields a fresh answer. FD22–FD24.
+
+## Directive journeys already proven by existing tests (not rebuilt)
+| directive | proven by |
+|---|---|
+| §024 WHITEBOXX cannot think for MIND | R04 (`test_r04`), M14 |
+| §025 Captain cannot verify for WHITEBOXX | f05 (`claims_verification`, `UNDECLARED_ITEM`), FD15 |
+| §026 UMBRELLA cannot author | f06, FD21, M12 |
+| §029 human authority (AI approval, forged, expired, reused, other scope) | f02, f08, R02, FU7, FD06–FD09 |
+| §030 cross-product leakage | mesh m05, m06, m14 (synthetic nodes; capability, identity, destination binding) |

@@ -1048,6 +1048,30 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/federation/journey.py",
+  "invariant": "a timed-out explanation reported as faithful",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD22",
+  "owner_test": "test_federation.Federation_.test_f09_stalls_time_out_to_partial_results_never_to_success",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/adapters.py",
+  "invariant": "a hung system is not marked unavailable",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD23",
+  "owner_test": "test_federation.Federation_.test_f09_stalls_time_out_to_partial_results_never_to_success",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/journey.py",
+  "invariant": "a partial result reported as complete",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD24",
+  "owner_test": "test_federation.Federation_.test_f09_stalls_time_out_to_partial_results_never_to_success",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

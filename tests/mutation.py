@@ -434,6 +434,19 @@ MUTANTS = [
      [('        mind = {"state": check_emit("UMBRELLA", "UNAVAILABLE"), "why": result.get("reasons", [])}',
        '        mind = {"state": "ADVISORY", "why": [], "answer": "UMBRELLA\'s own best guess"}')],
      "test_f06_degraded_without_communicator_or_mind"),
+]] + [(n, f, e, "test_federation.Federation_." + o) for n, f, e, o in [
+    ("FD22 a timed-out explanation reported as faithful", "umbrella/federation/journey.py",
+     [('            packet["explanation"] = {"state": "UNAVAILABLE", "why": str(e)}\n            return packet\n        failures',
+       '            packet["explanation"] = {"state": "FAITHFUL", "statements": []}\n            return packet\n        failures')],
+     "test_f09_stalls_time_out_to_partial_results_never_to_success"),
+    ("FD23 a hung system is not marked unavailable", "umbrella/adapters.py",
+     [('            self._drop("UNAVAILABLE", str(e))\n            raise NotConnected("%s became UNAVAILABLE: %s" % (self.system_id, e))',
+       '            raise NotConnected("%s became UNAVAILABLE: %s" % (self.system_id, e))')],
+     "test_f09_stalls_time_out_to_partial_results_never_to_success"),
+    ("FD24 a partial result reported as complete", "umbrella/federation/journey.py",
+     [('    return {"layers": layers, "state": "COMPLETE" if all(layers.values()) else "PARTIAL"}',
+       '    return {"layers": layers, "state": "COMPLETE"}')],
+     "test_f09_stalls_time_out_to_partial_results_never_to_success"),
 ]]
 
 

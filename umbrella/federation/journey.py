@@ -59,6 +59,15 @@ def build_packet(result, question, now=None):
                            {"step": "verify", "by": verification["by"] if verification else "(not performed)"}]}
 
 
+def completeness(packet):
+    """§043: say exactly which layers are present. Never 'complete' unless every layer is."""
+    layers = {"reasoning": packet["mind"]["state"] not in ("UNAVAILABLE", "BLOCKED_EXTERNAL"),
+              "verification": packet["verification"] is not None and packet["verification"]["state"] not in
+              ("UNKNOWN", "TIMEOUT"),
+              "explanation": (packet.get("explanation") or {}).get("state") == "FAITHFUL"}
+    return {"layers": layers, "state": "COMPLETE" if all(layers.values()) else "PARTIAL"}
+
+
 def why_may_this_be_said(packet):
     """§061: for every statement in a packet, the evidence and authority that allow it to be said."""
     reasons = {"mind": "MIND produced it (%s); state %s" % (packet["mind"].get("candidate", "unavailable")[:7],
@@ -74,13 +83,13 @@ def why_may_this_be_said(packet):
 
 
 class Federation:
-    def __init__(self, state_dir, communicator_mode="honest", with_communicator=True):
+    def __init__(self, state_dir, communicator_mode="honest", with_communicator=True, timeout=60.0):
         os.makedirs(state_dir, exist_ok=True)
         self.dir, self.comm = state_dir, None
         self.registry = {}
         if with_communicator:
             self.comm = Worker(COMM_HOST, {"COMM_MODE": communicator_mode,
-                                           "COMM_KEY": os.path.join(state_dir, "communicator.key")})
+                                           "COMM_KEY": os.path.join(state_dir, "communicator.key")}, timeout=timeout)
             hello, _ = self.comm.call("hello")
             self.registry[hello["node_id"]] = {"role": hello["role"], "publicKey": hello["publicKey"]}
         self.inbox = E.Recipient("UMBRELLA", self.registry, state_dir)
@@ -97,7 +106,7 @@ class Federation:
         try:
             env, _ = self.comm.call("explain", {"packet": packet, "correlationId": packet["packetId"],
                                                 "nonce": os.urandom(12).hex()})
-        except (WorkerUnavailable, WorkerProtocolError) as e:
+        except (WorkerUnavailable, WorkerProtocolError) as e:        # a timeout is never an explanation
             packet["explanation"] = {"state": "UNAVAILABLE", "why": str(e)}
             return packet
         failures, accepted = self.inbox.accept(env)

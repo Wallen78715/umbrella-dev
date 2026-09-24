@@ -158,6 +158,42 @@ class Federation_(unittest.TestCase):
         self.assertNotIn("answer", p["mind"])
         self.assertEqual(p["explanation"]["state"], "FAITHFUL")
 
+    def test_f09_stalls_time_out_to_partial_results_never_to_success(self):
+        """§041-§043: a HUNG component (stopped, not dead) times out; the timeout never becomes success, the layers
+        that exist are delivered, the missing one is named, and nothing stale is silently reused."""
+        import signal
+        from umbrella.federation.journey import completeness
+        g = self.rig(worker_timeout=2)
+        s, _ = g.open_session()
+        f = self.fed(g, timeout=2.0)
+        os.kill(f.comm.proc.pid, signal.SIGSTOP)                            # the communicator hangs
+        try:
+            p = f.explain(build_packet(self.ask(g, s), "q"))
+        finally:
+            os.kill(f.comm.proc.pid, signal.SIGCONT)
+        self.assertEqual(p["explanation"]["state"], "UNAVAILABLE")
+        c = completeness(p)
+        self.assertEqual((c["state"], c["layers"]), ("PARTIAL", {"reasoning": True, "verification": True,
+                                                                 "explanation": False}))
+        mind_pid = g.u.systems["MIND"].worker.proc.pid
+        os.kill(mind_pid, signal.SIGSTOP)                                    # MIND hangs
+        try:
+            r = self.ask(g, s)
+        finally:
+            try:
+                os.kill(mind_pid, signal.SIGCONT)
+            except ProcessLookupError:
+                pass
+        self.assertEqual(r["outcome"], "NOT_CONNECTED")
+        self.assertEqual(g.u.systems["MIND"].state, "UNAVAILABLE")           # marked, not retried silently
+        p = build_packet(r, "q")
+        self.assertEqual((p["mind"]["state"], completeness(p)["state"]), ("UNAVAILABLE", "PARTIAL"))
+        wbx = g.u.systems["WHITEBOXX"]                                       # WHITEBOXX still serves
+        self.assertEqual(wbx.state, "CONNECTED")
+        self.assertEqual(g.u.connect("MIND")["state"], "CONNECTED")          # an explicit reconnect, a fresh answer
+        fresh = self.ask(g, s)
+        self.assertEqual(fresh["outcome"], "ANSWERED")
+
     def test_f07_disagreement_is_preserved_not_resolved(self):
         g = self.rig(claim_valid_for=0.5)
         s, _ = g.open_session()
