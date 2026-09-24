@@ -14,6 +14,18 @@
   },
   {
    "status": "PASSED",
+   "test": "test_captain.Captain.test_c05_x03_captain_explains_and_keeps_advice_below_verified"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_captain.Captain.test_c06_x03_without_whiteboxx_captain_is_sure_of_nothing"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_captain.Captain.test_c07_the_mapping_never_upgrades"
+  },
+  {
+   "status": "PASSED",
    "test": "test_degraded.Matrix.test_dm01_whiteboxx_down_mind_reasons_unverified"
   },
   {
@@ -67,6 +79,18 @@
   {
    "status": "PASSED",
    "test": "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_intake.Intake.test_i01_the_state_machine_never_skips_or_executes_without_policy"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_intake.Intake.test_i03_a_hostile_archive_is_flagged_never_extracted_and_held"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_intake.Intake.test_i04_an_artefact_is_what_it_is_expected_to_be_or_it_waits"
   },
   {
    "status": "PASSED",
@@ -478,7 +502,7 @@
   }
  ],
  "counts": {
-  "KILLED": 197
+  "KILLED": 207
  },
  "mutants": [
   {
@@ -1858,6 +1882,76 @@
    "file": "umbrella/lab/claim_check.py",
    "mutant": "CC03 mutation evidence accepted without the standard fields",
    "owner": "test_lab.Instruments.test_l02_reached_is_not_killed_and_unmeasured_is_not_correct",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/lab/captain_explain.py",
+   "mutant": "CX01 MIND's advice mapped to an observed fact",
+   "owner": "test_captain.Captain.test_c07_the_mapping_never_upgrades",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/lab/captain_explain.py",
+   "mutant": "CX02 WHITEBOXX's provenance verdict used as evidence for the advice",
+   "owner": "test_captain.Captain.test_c05_x03_captain_explains_and_keeps_advice_below_verified",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/lab/captain_explain.py",
+   "mutant": "CX03 MIND's unknowns dropped before Captain",
+   "owner": "test_captain.Captain.test_c05_x03_captain_explains_and_keeps_advice_below_verified",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/lab/captain_explain.py",
+   "mutant": "CX04 provenance evidence given although nothing was verified",
+   "owner": "test_captain.Captain.test_c06_x03_without_whiteboxx_captain_is_sure_of_nothing",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/intake.py",
+   "mutant": "IN01 an intake stage skipped",
+   "owner": "test_intake.Intake.test_i01_the_state_machine_never_skips_or_executes_without_policy",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/intake.py",
+   "mutant": "IN02 a path leaving the archive not flagged",
+   "owner": "test_intake.Intake.test_i03_a_hostile_archive_is_flagged_never_extracted_and_held",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/intake.py",
+   "mutant": "IN03 a quarantine hold ignored",
+   "owner": "test_intake.Intake.test_i01_the_state_machine_never_skips_or_executes_without_policy",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/intake.py",
+   "mutant": "IN04 project code executed without an intake policy",
+   "owner": "test_intake.Intake.test_i01_the_state_machine_never_skips_or_executes_without_policy",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/intake.py",
+   "mutant": "IN05 a mismatched artefact accepted as the expected candidate",
+   "owner": "test_intake.Intake.test_i04_an_artefact_is_what_it_is_expected_to_be_or_it_waits",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/intake.py",
+   "mutant": "IN06 a symlink in an archive not flagged",
+   "owner": "test_intake.Intake.test_i03_a_hostile_archive_is_flagged_never_extracted_and_held",
    "verdict": "KILLED"
   }
  ]

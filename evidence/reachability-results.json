@@ -1,6 +1,6 @@
 {
  "counts": {
-  "REACHED": 197
+  "REACHED": 207
  },
  "results": [
   {
@@ -1976,6 +1976,106 @@
    "guard_line": 17,
    "mutant": "CC03 mutation evidence accepted without the standard fields",
    "owner": "test_lab.Instruments.test_l02_reached_is_not_killed_and_unmeasured_is_not_correct",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/lab/captain_explain.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 10,
+   "mutant": "CX01 MIND's advice mapped to an observed fact",
+   "owner": "test_captain.Captain.test_c07_the_mapping_never_upgrades",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/lab/captain_explain.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 28,
+   "mutant": "CX02 WHITEBOXX's provenance verdict used as evidence for the advice",
+   "owner": "test_captain.Captain.test_c05_x03_captain_explains_and_keeps_advice_below_verified",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/lab/captain_explain.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 29,
+   "mutant": "CX03 MIND's unknowns dropped before Captain",
+   "owner": "test_captain.Captain.test_c05_x03_captain_explains_and_keeps_advice_below_verified",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/lab/captain_explain.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 25,
+   "mutant": "CX04 provenance evidence given although nothing was verified",
+   "owner": "test_captain.Captain.test_c06_x03_without_whiteboxx_captain_is_sure_of_nothing",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/intake.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 33,
+   "mutant": "IN01 an intake stage skipped",
+   "owner": "test_intake.Intake.test_i01_the_state_machine_never_skips_or_executes_without_policy",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/intake.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 74,
+   "mutant": "IN02 a path leaving the archive not flagged",
+   "owner": "test_intake.Intake.test_i03_a_hostile_archive_is_flagged_never_extracted_and_held",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/intake.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 39,
+   "mutant": "IN03 a quarantine hold ignored",
+   "owner": "test_intake.Intake.test_i01_the_state_machine_never_skips_or_executes_without_policy",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/intake.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 37,
+   "mutant": "IN04 project code executed without an intake policy",
+   "owner": "test_intake.Intake.test_i01_the_state_machine_never_skips_or_executes_without_policy",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/intake.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 118,
+   "mutant": "IN05 a mismatched artefact accepted as the expected candidate",
+   "owner": "test_intake.Intake.test_i04_an_artefact_is_what_it_is_expected_to_be_or_it_waits",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/intake.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 76,
+   "mutant": "IN06 a symlink in an archive not flagged",
+   "owner": "test_intake.Intake.test_i03_a_hostile_archive_is_flagged_never_extracted_and_held",
    "owner_passed_unmutated": true,
    "verdict": "REACHED"
   }
