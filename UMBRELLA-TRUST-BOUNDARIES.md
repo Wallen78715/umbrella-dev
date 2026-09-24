@@ -12,10 +12,13 @@
 **What each confirmation proves:** that the holder of the Founder key signed this exact challenge. Not human presence.
 
 **Trusted, and therefore residual risk:**
-- The UMBRELLA orchestrator process routes the MIND write callback. If it were compromised it could write to MIND's
-  store without authority, because frozen MIND cannot verify a ticket (F-U8).
-- Read sessions are bearer handles: holding a session id and claiming its principal is enough to read (F-U7).
-  Protected actions are unaffected.
+- **UMBRELLA_ENFORCED writes (F-U8, Founder-approved).** Frozen MIND cannot verify WHITEBOXX authority, so the
+  MIND adapter is the reference monitor: one gateway, grants minted only inside WHITEBOXX's execute() callback,
+  proven by runtime refusal and a source scan. Code running inside the UMBRELLA process with intent to bypass —
+  e.g. calling the worker transport directly — is outside what this can stop; the source scan proves no UMBRELLA
+  module does so.
+- **Session capabilities (F-U7, resolved).** A session id alone reads nothing. The capability secret lives in the
+  requester's hands after one delivery; whoever holds it can read as that session until expiry (900 s default).
 - The Founder private key is protected only by file mode 0600 (F-U9).
 - Running as root defeats the read-only file modes on the frozen checkouts; modification is detected, not prevented
   (F-U1).

@@ -40,9 +40,9 @@ was done.
   A direct authority-boundary replay test now owns it.
 - **F-U6** The gate refused a run because one of the builder's tests leaked a file handle and broke result-line
   accounting. Fixed in the test; the gate was not weakened.
-- **F-U7** Read sessions are bearer handles (no per-request signature). Acceptable for local single-user use only.
-- **F-U8** Frozen MIND cannot verify a WHITEBOXX ticket; the orchestrator process is trusted for the write callback.
-  `ADAPTER_REQUIRED` on MIND's side to close.
+- **F-U7** RESOLVED by Founder ruling: bearer sessions rejected. Replaced by request-bound session capabilities (protocol 1.1.0). Tests FU7-*, mutants M29–M33, M36.
+- **F-U8** RESOLVED by Founder ruling as an explicit boundary: `UMBRELLA_ENFORCED`, single gateway, mechanically
+  proven. MIND itself still cannot verify authority; this is stated, not hidden. Tests FU8-*, mutants M34, M35, M37.
 - **F-U9** The Founder confirmation proves key possession, not presence. The private key is protected by file mode
   0600 only.
 - **F-U10** Third-party dependency: `cryptography` (Ed25519), version 46.0.6 in this environment.
@@ -65,3 +65,17 @@ was done.
   UMBRELLA commit records that.
 - **F-U14** Challenge expiry uses wall-clock time; WHITEBOXX's envelope TTL (monotonic) independently bounds
   execution after confirmation.
+
+## Phase 1A (after Founder ruling F-U7 / F-U8)
+- **F-U18** TEST WEAKNESS, fixed before the campaign: the first capture test changed the messageId as well as the
+  payload, so a mutant removing payload binding (M30) would have survived on messageId binding alone. The attacker
+  now keeps the messageId and swaps only the payload.
+- **F-U19** The new source-scan test leaked file handles (same class as F-U6); fixed before any gate run.
+- **F-U20** Two guards are deliberately NOT mutated because a second guard makes them unobservable: discarding a
+  write grant after its callback (a used grant is also refused), and the principal/session check inside the
+  capability verifier (the HMAC and WHITEBOXX's own principal check both refuse first). Both are defence in depth.
+- **F-U21** The reveal_secret success test uses a TEST ORACLE (`tests/fixtures/mind_oracle.py`) that opens the same
+  MIND runtime read-only in a separate process to learn the secret id. UMBRELLA itself still has no such path.
+- **F-U22** Protocol 1.1.0 is a breaking change: 1.0.0 envelopes are refused, by design.
+- **F-U23** A fresh universe (`UMBRELLA_MIND_PROJECT=fresh:<id>`) is opened with `MindPlatform(root, id)` — the Platform
+  API — not through the workstation's project registry.

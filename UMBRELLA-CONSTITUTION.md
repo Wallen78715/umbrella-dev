@@ -26,4 +26,10 @@ wish, and there are none here.
    which authority governed it and every transformation. *(R10, M05, M25)*
 10. **Evidence is append-only.** The ledger is hash-chained; a ledger that does not verify is refused, never
     repaired. *(R15, H-evidence-deletion, M06)*
-11. **Builder testing is not independent assurance.** No UMBRELLA artefact may claim otherwise.
+11. **A session id is never authority** (Founder ruling F-U7). Reads and protected requests carry an HMAC proof
+    under a per-session capability, bound to the exact request; the secret is returned once and never ledgered.
+    *(FU7 tests, M29–M33, M36)*
+12. **MIND writes are UMBRELLA_ENFORCED** (Founder ruling F-U8). One gateway, reachable only with a grant WHITEBOXX's
+    own execute() callback mints; proven by runtime refusal and a source scan. Never called MIND_ENFORCED.
+    *(FU8 tests, M34, M35, M37)*
+13. **Builder testing is not independent assurance.** No UMBRELLA artefact may claim otherwise.

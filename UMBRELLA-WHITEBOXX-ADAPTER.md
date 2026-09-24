@@ -11,6 +11,8 @@
 - Ed25519 verification against the adapter's own stored challenge; nonce consumption persisted to
   `consumed-nonces.jsonl`; Founder role required for protected actions.
 - The single `confirm_by_human()` call site, after verification.
+- Session capabilities (F-U7): a secret per session, returned once; every read and protected request must carry an
+  HMAC proof over the exact request, inside a 60 s timestamp window, before expiry, and never twice.
 
 **What WHITEBOXX itself decides:** session liveness and ending, principal/session/workspace equality, scope
 narrowing, one action on one target, single use, envelope TTL, the payload manifest check ("the manifest changed

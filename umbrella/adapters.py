@@ -12,6 +12,19 @@ from .rpc import Worker, WorkerUnavailable, WorkerProtocolError
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONNECTION_STATES = ("NOT_CONNECTED", "CONNECTED", "INCOMPATIBLE", "UNAVAILABLE")
+ENFORCEMENT = "UMBRELLA_ENFORCED"   # F-U8: frozen MIND cannot check WHITEBOXX authority; this adapter is the monitor
+
+
+class _WriteGrant:
+    """Minted ONLY by WhiteboxAdapter.protected_confirm, and only while the WHITEBOXX worker is inside its frozen
+    execute() and has called back for this exact action and payload digest. Live for that callback, single use."""
+    __slots__ = ("ticket", "action", "payload_digest", "used")
+
+    def __init__(self, ticket, action, payload_digest):
+        self.ticket, self.action, self.payload_digest, self.used = ticket, action, payload_digest, False
+
+
+_LIVE_GRANTS = set()
 
 
 class NotConnected(RuntimeError):
@@ -90,26 +103,51 @@ class Adapter:
 
 
 class MindAdapter(Adapter):
-    """MIND: reasoning. Reads only through ask/report. There is deliberately no public write method: the only path
-    to a MIND write is execute_protected, reached from inside WHITEBOXX's execute() via the worker callback."""
+    """MIND: reasoning. Reads only through ask/report.
+
+    THE SINGLE WRITE GATEWAY (Founder ruling F-U8, UMBRELLA_ENFORCED). execute_protected is the only method that
+    can reach MIND's four protected writes, and it requires a live _WriteGrant -- which exists only while the
+    WHITEBOXX worker is inside its frozen execute() after a verified Founder confirmation. The generic call()
+    refuses the worker's write operation from anywhere else."""
     host_script = os.path.join(HERE, "workers", "mind_host.py")
     identity_keys = ("commit", "tree")
+
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self._writing = False
+
+    def call(self, op, args=None, on_callback=None):
+        if op == "write" and not self._writing:
+            raise PermissionError("MIND writes are reachable only through the UMBRELLA_ENFORCED gateway "
+                                  "(MindAdapter.execute_protected with a live WHITEBOXX grant)")
+        return super().call(op, args, on_callback)
 
     def ask(self, question):
         return self.call("ask", {"question": question})
 
-    def report(self, kind):
-        if kind not in self.manifest["capabilities"]["mind.report"]["kinds"]:
+    def report(self, kind, args=None):
+        kinds = self.manifest["capabilities"]["mind.report"]["kinds"]
+        if kind not in kinds:
             raise ValueError("report kind %r is not in the manifest" % kind)
-        return self.call("report", {"kind": kind})
+        args = dict(args or {})
+        if set(args) != set(kinds[kind]):
+            raise ValueError("report kind %r takes exactly %s" % (kind, sorted(kinds[kind])))
+        return self.call("report", {"kind": kind, "args": args})
 
-    def execute_protected(self, ticket, action, payload, payload_digest):
+    def execute_protected(self, grant, action, payload):
+        if not isinstance(grant, _WriteGrant) or grant not in _LIVE_GRANTS or grant.used:
+            raise PermissionError("no live WHITEBOXX write grant; the UMBRELLA_ENFORCED gateway refuses")
+        grant.used = True
         cap = self.manifest["capabilities"].get(action)
-        if cap is None or cap["kind"] != "PROTECTED_WRITE":
-            raise PermissionError("%r is not a protected MIND capability" % action)
-        if digest(payload) != payload_digest:
+        if cap is None or cap["kind"] != "PROTECTED_WRITE" or action != grant.action:
+            raise PermissionError("%r is not the protected MIND capability WHITEBOXX authorized" % action)
+        if digest(payload) != grant.payload_digest:
             raise PermissionError("payload does not match the digest WHITEBOXX executed against")
-        return self.call("write", {"action": action, "payload": payload, "ticket": ticket})
+        self._writing = True
+        try:
+            return self.call("write", {"action": action, "payload": payload, "ticket": grant.ticket})
+        finally:
+            self._writing = False
 
 
 class WhiteboxAdapter(Adapter):
@@ -126,16 +164,25 @@ class WhiteboxAdapter(Adapter):
     def end_session(self, session):
         return self.call("end_session", {"session": session})
 
-    def read_gate(self, session, principal, workspace, scope):
+    def read_gate(self, session, principal, workspace, scope, bound, proof):
         return self.call("read_gate", {"session": session, "principal": principal, "workspace": workspace,
-                                       "scope": scope})
+                                       "scope": scope, "bound": bound, "proof": proof})
 
-    def protected_challenge(self, session, principal, workspace, action, target, scope, payload_digest):
+    def protected_challenge(self, session, principal, workspace, action, target, scope, payload_digest, bound, proof):
         return self.call("protected_challenge", {"session": session, "principal": principal, "workspace": workspace,
                                                  "action": action, "target": target, "scope": scope,
-                                                 "payloadDigest": payload_digest})
+                                                 "payloadDigest": payload_digest, "bound": bound, "proof": proof})
 
     def protected_confirm(self, challenge_id, signer, signature, payload, mind_available, on_callback):
+        def gated(name, args):
+            if name != "mind_write":
+                raise PermissionError("undeclared callback %r" % name)
+            grant = _WriteGrant(args["ticket"], args["action"], args["payloadDigest"])
+            _LIVE_GRANTS.add(grant)
+            try:
+                return on_callback(name, args, grant)
+            finally:
+                _LIVE_GRANTS.discard(grant)
         return self.call("protected_confirm", {"challengeId": challenge_id, "signer": signer,
                                                "signature": signature, "payload": payload,
-                                               "mind_available": mind_available}, on_callback=on_callback)
+                                               "mind_available": mind_available}, on_callback=gated)

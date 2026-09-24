@@ -36,6 +36,11 @@ def platform():
     global _platform
     if _platform is None:
         project = os.environ.get("UMBRELLA_MIND_PROJECT", "demo")
+        if project.startswith("fresh:"):
+            # An empty universe through the Platform API alone: MindPlatform(runtime_root, universe_id).
+            uid = project.split(":", 1)[1]
+            _platform = MindPlatform(os.path.join(os.environ["MIND_WORKSTATION_HOME"], "fresh", uid), uid)
+            return _platform
         if project == "demo":
             from mind_workstation.projects import ProjectRegistry
             from mind_workstation.demo import build_demo_project
@@ -64,8 +69,8 @@ def ask(question):
                               "prose": a.prose, "structured": a.structured, "provenance": a.provenance})
 
 
-def report(kind):
-    return _wrap("mind.report", platform().report(kind))
+def report(kind, args=None):
+    return _wrap("mind.report", platform().report(kind, **(args or {})))
 
 
 def doctor():

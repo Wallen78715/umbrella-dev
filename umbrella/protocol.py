@@ -11,7 +11,8 @@ Every field is justified by a rule UMBRELLA enforces; a field with no enforcing 
     destinationSystem always UMBRELLA for inbound traffic; UMBRELLA routes, the sender does not
     messageType       one of the declared types below; anything else is rejected
     principal         the claimed principal; authority is established by WHITEBOXX, never by this claim
-    session           the WHITEBOXX session handle, where one is required
+    session           the WHITEBOXX session IDENTIFIER, where one is required -- never authority by itself
+    sessionProof      HMAC of the request binding under the session capability (umbrella/session_capability.py)
     capability        the manifest capability being requested; unknown capabilities are refused
     payload           the request body
     payloadDigest     sha256 of the canonical payload; binds the Founder confirmation to exact bytes
@@ -24,7 +25,7 @@ import uuid
 
 from .canonical import digest
 
-PROTOCOL_VERSION = "1.0.0"
+PROTOCOL_VERSION = "1.1.0"   # 1.1.0: sessionProof (Founder ruling F-U7); 1.0.0 is refused
 
 INBOUND_TYPES = ("SESSION_OPEN_REQUEST", "SESSION_OPEN_CONFIRM", "REASONING_REQUEST",
                  "PROTECTED_ACTION_REQUEST", "PROTECTED_ACTION_CONFIRM", "HEALTH_REQUEST", "CAPABILITY_REQUEST")
@@ -34,7 +35,8 @@ INBOUND_SOURCES = ("FOUNDER_CHANNEL", "CLIENT")
 FIELDS = {
     "protocolVersion": str, "messageId": str, "correlationId": str, "causationId": (str, type(None)),
     "timestamp": (int, float), "sourceSystem": str, "destinationSystem": str, "messageType": str,
-    "principal": str, "session": (str, type(None)), "capability": (str, type(None)),
+    "principal": str, "session": (str, type(None)), "sessionProof": (str, type(None)),
+    "capability": (str, type(None)),
     "payload": dict, "payloadDigest": str,
 }
 
@@ -80,5 +82,5 @@ def make(message_type, principal, payload, *, source="CLIENT", session=None, cap
     return {"protocolVersion": PROTOCOL_VERSION, "messageId": message_id or uuid.uuid4().hex,
             "correlationId": correlation_id or uuid.uuid4().hex, "causationId": causation_id,
             "timestamp": time.time(), "sourceSystem": source, "destinationSystem": "UMBRELLA",
-            "messageType": message_type, "principal": principal, "session": session,
+            "messageType": message_type, "principal": principal, "session": session, "sessionProof": None,
             "capability": capability, "payload": payload, "payloadDigest": digest(payload)}

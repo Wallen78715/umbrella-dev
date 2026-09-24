@@ -12,13 +12,12 @@ difference from the manifest is `INCOMPATIBLE` and the worker is stopped (R13, H
 **Output.** Serialised with MIND's own `MindPlatform.to_json`, wrapped with system and candidate, digested inside
 the worker. UMBRELLA re-checks the digest (M24), the claimed system (M25) and the candidate, then carries it verbatim.
 
-**Writes.** There is no public write method. `execute_protected` is reached only from the WHITEBOXX worker's
-`execute()` callback, checks that the capability is `PROTECTED_WRITE` and that the payload matches the digest
-WHITEBOXX executed against. The worker refuses a write without a ticket.
+**Writes — UMBRELLA_ENFORCED (F-U8).** `execute_protected(grant, action, payload)` is the single gateway. The grant
+is minted only by `WhiteboxAdapter.protected_confirm` while the WHITEBOXX worker is inside its frozen `execute()`,
+is single use, and dies when the callback ends. `MindAdapter.call` refuses the worker's `write` operation from
+anywhere else. A source scan (`test_fu8_mechanical_single_gateway`) proves each step has exactly one call site.
 
 **May not:** invent, upgrade UNKNOWN, erase a refusal, grant authority, fabricate reasoning. MIND's `understood:
 false` becomes outcome `DECLINED` with MIND's prose intact.
 
-**Residual limit (F-U8).** Frozen MIND cannot verify a WHITEBOXX ticket; the ticket check is UMBRELLA-side. A
-compromised UMBRELLA process could therefore write to MIND's store. Closing this needs a MIND-side verifier, which
-the frozen candidate does not have: `ADAPTER_REQUIRED`.
+**Stated limit.** Frozen MIND cannot verify authority itself; enforcement is UMBRELLA's, and is labelled so.

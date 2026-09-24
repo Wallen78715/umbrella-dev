@@ -1,11 +1,11 @@
-# UMBRELLA — CANONICAL PROTOCOL 1.0.0
+# UMBRELLA — CANONICAL PROTOCOL 1.1.0
 
 One envelope for everything that enters UMBRELLA (`umbrella/protocol.py`). Unknown fields are rejected: there is
 no room for an authority, approval, result or truth field supplied by a caller.
 
 | field | rule that justifies it |
 |---|---|
-| `protocolVersion` | must equal `1.0.0`; never negotiated down |
+| `protocolVersion` | must equal `1.1.0`; never negotiated down (1.0.0 clients are refused) |
 | `messageId` | accepted once, ever (ledger-backed) |
 | `correlationId` | the mission id |
 | `causationId` | the messageId this responds to |
@@ -14,7 +14,8 @@ no room for an authority, approval, result or truth field supplied by a caller.
 | `destinationSystem` | must be `UMBRELLA`; the caller does not choose the route |
 | `messageType` | `SESSION_OPEN_REQUEST`, `SESSION_OPEN_CONFIRM`, `REASONING_REQUEST`, `PROTECTED_ACTION_REQUEST`, `PROTECTED_ACTION_CONFIRM`, `HEALTH_REQUEST`, `CAPABILITY_REQUEST`. `RESULT`/`CHALLENGE` are outbound only |
 | `principal` | a claim; WHITEBOXX establishes whether it holds |
-| `session` | WHITEBOXX session handle |
+| `session` | WHITEBOXX session **identifier** — never authority by itself |
+| `sessionProof` | HMAC-SHA256 under the session capability over messageId, correlationId, principal, session, capability, payloadDigest, timestamp; verified, windowed and consumed by the WHITEBOXX adapter |
 | `capability` | must be declared in a manifest and match the message type |
 | `payload`, `payloadDigest` | sha256 of canonical JSON; binds confirmations to exact bytes |
 

@@ -18,6 +18,7 @@ import time
 sys.path.insert(0, __file__.rsplit("/umbrella/", 1)[0])
 from umbrella.workers import host_common as H  # noqa: E402
 from umbrella import founder as F  # noqa: E402
+from umbrella import session_capability as SC  # noqa: E402
 from umbrella.canonical import digest  # noqa: E402
 from umbrella.protocol import PROTOCOL_VERSION  # noqa: E402
 
@@ -33,10 +34,13 @@ PRINCIPALS = json.loads(os.environ["UMBRELLA_PRINCIPALS"])     # {principal: {"p
 KEYS = {F.key_id(p["publicKey"]): (name, p) for name, p in PRINCIPALS.items()}
 CHALLENGE_TTL = float(os.environ.get("UMBRELLA_CHALLENGE_TTL", "120"))
 NONCE_FILE = os.path.join(STATE_DIR, "consumed-nonces.jsonl")
+CAPABILITY_TTL = float(os.environ.get("UMBRELLA_CAPABILITY_TTL", "900"))
+PROOF_SKEW = float(os.environ.get("UMBRELLA_PROOF_SKEW", "60"))
 
 SESSIONS = {}          # WHITEBOXX's own session table (backbone.session.login writes it)
 SESSION_META = {}      # session id -> {"principal", "workspace", "scope"}; scope granted by a signed challenge
 PENDING = {}           # challenge id -> the challenge exactly as issued; the ONLY copy that is ever verified
+CAPS = {}              # session id -> session capability (secret never leaves except once, to the requester)
 CONSUMED = set()
 if os.path.exists(NONCE_FILE):
     with open(NONCE_FILE) as f:
@@ -87,6 +91,29 @@ def _verify_confirmation(challenge_id, signer, signature, kind):
     return (c, name, rec), []
 
 
+def _capability_checks(session, bound, proof):
+    """F-U7: the session id is only an identifier. Authority to use it is the capability proof."""
+    cap = CAPS.get(session)
+    if cap is None:
+        return ["no session capability exists for this session"]
+    if not SC.verify(cap["secret"], bound, proof):
+        return ["the session capability proof does not verify for this exact request"]
+    why = []
+    now = time.time()
+    if now > cap["expiresAt"]:
+        why.append("EXPIRED: the session capability has expired")
+    ts = bound.get("timestamp")
+    if not isinstance(ts, (int, float)) or abs(now - ts) > PROOF_SKEW:
+        why.append("the request timestamp is outside the accepted window")
+    if bound.get("principal") != cap["principal"] or bound.get("session") != session:
+        why.append("the proof is bound to another principal or session")
+    if bound.get("messageId") in cap["used"]:
+        why.append("REPLAY: this request was already presented under this capability")
+    if not why:
+        cap["used"].add(bound["messageId"])
+    return why
+
+
 def _session_checks(session, principal, workspace):
     s = SESSIONS.get(session)
     meta = SESSION_META.get(session)
@@ -123,7 +150,12 @@ def session_confirm(challengeId, signer, signature):
     c, name, rec = ok
     out = login(SESSIONS, c["session"], name, c["workspace"])
     SESSION_META[c["session"]] = {"principal": name, "workspace": c["workspace"], "scope": set(c["scope"])}
+    secret, now = secrets.token_hex(32), time.time()
+    CAPS[c["session"]] = {"secret": secret, "principal": name, "workspace": c["workspace"], "scope": set(c["scope"]),
+                          "issuedAt": now, "expiresAt": now + CAPABILITY_TTL, "used": set()}
     return {"decision": "SESSION_OPENED", "session": c["session"], "state": out["state"],
+            "sessionCapability": secret, "capabilityId": SC.capability_id(secret),
+            "capabilityIssuedAt": now, "capabilityExpiresAt": now + CAPABILITY_TTL,
             "confirmationStatus": F.CONFIRMATION_STATUS, "authoritySystem": "WHITEBOXX",
             "candidate": IDENTITY["commit"]}
 
@@ -135,8 +167,11 @@ def end_session(session):
     return {"decision": "SESSION_ENDED", "whiteboxx": s.end(reason="ended through UMBRELLA")}
 
 
-def read_gate(session, principal, workspace, scope):
+def read_gate(session, principal, workspace, scope, bound=None, proof=None):
     """READ permission only. It can never become a write: no envelope is created here."""
+    why = _capability_checks(session, bound or {}, proof)
+    if why:
+        return _refused(*why)
     sm, why = _session_checks(session, principal, workspace)
     if why:
         return _refused(*why)
@@ -151,7 +186,10 @@ def read_gate(session, principal, workspace, scope):
             "whiteboxxProvenance": req["provenance"], "authoritySystem": "WHITEBOXX", "candidate": IDENTITY["commit"]}
 
 
-def protected_challenge(session, principal, workspace, action, target, scope, payloadDigest):
+def protected_challenge(session, principal, workspace, action, target, scope, payloadDigest, bound=None, proof=None):
+    why = _capability_checks(session, bound or {}, proof)
+    if why:
+        return _refused(*why)
     sm, why = _session_checks(session, principal, workspace)
     if why:
         return _refused(*why)

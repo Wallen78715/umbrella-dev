@@ -16,13 +16,16 @@ Invariants enforced here (each has an owning test and a mutant in tests/mutation
   I-7  a disconnected or unavailable system yields NOT_CONNECTED; it is never bypassed or simulated
   I-8  system output is carried verbatim; UMBRELLA derives no truth class and upgrades nothing
   I-9  every result names who asked, which system produced it, which candidate, which authority, what transformed it
+  I-10 a session id is never authority: reads and protected requests need a request-bound capability proof (F-U7)
+  I-11 MIND's protected writes are UMBRELLA_ENFORCED through one gateway; the capability secret is never ledgered
 """
 import os
 import time
 import uuid
 
 from . import manifests as M
-from .adapters import MindAdapter, WhiteboxAdapter, NotConnected
+from . import session_capability as SC
+from .adapters import MindAdapter, WhiteboxAdapter, NotConnected, ENFORCEMENT
 from .canonical import digest
 from .ledger import Ledger
 from .protocol import PROTOCOL_VERSION, validate_inbound
@@ -45,7 +48,7 @@ def reasoning_source_ok(adapter) -> bool:
 
 class Umbrella:
     def __init__(self, state_dir, *, mind_root, wbx_root, principals, mind_project="demo",
-                 manifests=None, host_scripts=None, challenge_ttl=120.0, timeout=60.0):
+                 manifests=None, host_scripts=None, challenge_ttl=120.0, capability_ttl=900.0, timeout=60.0):
         os.makedirs(state_dir, exist_ok=True)
         self.state_dir = state_dir
         self.ledger = Ledger(os.path.join(state_dir, "ledger.jsonl"))
@@ -66,7 +69,8 @@ class Umbrella:
                                 host_script=hs.get("MIND"), timeout=timeout),
             "WHITEBOXX": WhiteboxAdapter(man["WHITEBOXX"], {"UMBRELLA_WBX_ROOT": wbx_root, "UMBRELLA_WBX_STATE": wbx_state,
                                                             "UMBRELLA_PRINCIPALS": json.dumps(principals),
-                                                            "UMBRELLA_CHALLENGE_TTL": str(challenge_ttl)},
+                                                            "UMBRELLA_CHALLENGE_TTL": str(challenge_ttl),
+                                                            "UMBRELLA_CAPABILITY_TTL": str(capability_ttl)},
                                          host_script=hs.get("WHITEBOXX"), timeout=timeout),
         }
         self._pending_payloads = {}      # challengeId -> action payload; also written to the ledger in full
@@ -202,6 +206,7 @@ class Umbrella:
         wbx = self._require("WHITEBOXX")
         p = env["payload"]
         r, _ = wbx.session_confirm(p["challengeId"], p["signer"], p["signature"])
+        secret = r.pop("sessionCapability", None)         # returned once to the requester; never ledgered
         auth = self._authority(wbx, r)
         if r["decision"] != "SESSION_OPENED":
             self.ledger.append("SESSION_REFUSED", correlation_id=env["correlationId"], principal=env["principal"],
@@ -209,7 +214,9 @@ class Umbrella:
             return self._result(env, "SESSION_REFUSED", reasons=r["why"], authority=auth)
         self.ledger.append("SESSION_OPENED", correlation_id=env["correlationId"], principal=env["principal"],
                            system="WHITEBOXX", candidate=wbx.candidate(), detail=r)
-        return self._result(env, "SESSION_OPENED", authority=auth, extra={"session": r["session"]})
+        return self._result(env, "SESSION_OPENED", authority=auth,
+                            extra={"session": r["session"], "sessionCapability": secret,
+                                   "capabilityId": r["capabilityId"], "capabilityExpiresAt": r["capabilityExpiresAt"]})
 
     # ------------------------------------------------------------------------------------------ reasoning
     def _reasoning(self, env):
@@ -222,7 +229,8 @@ class Umbrella:
             return self._result(env, "REJECTED", reasons=["payload needs workspace"])
         wbx = self._require("WHITEBOXX")
         mind = self._require(a.system_id)
-        gate, _ = wbx.read_gate(env["session"], env["principal"], env["payload"]["workspace"], [env["capability"]])
+        gate, _ = wbx.read_gate(env["session"], env["principal"], env["payload"]["workspace"], [env["capability"]],
+                                SC.binding(env), env["sessionProof"])
         auth = self._authority(wbx, gate)
         if gate["decision"] != "READ_PERMITTED":
             self.ledger.append("READ_REFUSED", correlation_id=env["correlationId"], principal=env["principal"],
@@ -233,10 +241,11 @@ class Umbrella:
                 return self._result(env, "REJECTED", reasons=["mind.ask needs a question string"], authority=auth)
             out, d = mind.ask(env["payload"]["question"])
         else:
-            if not isinstance(env["payload"].get("kind"), str):
-                return self._result(env, "REJECTED", reasons=["mind.report needs a kind"], authority=auth)
+            if not isinstance(env["payload"].get("kind"), str) or not isinstance(env["payload"].get("args", {}), dict):
+                return self._result(env, "REJECTED", reasons=["mind.report needs a kind and an args object"],
+                                    authority=auth)
             try:
-                out, d = mind.report(env["payload"]["kind"])
+                out, d = mind.report(env["payload"]["kind"], env["payload"].get("args", {}))
             except ValueError as e:
                 return self._result(env, "NOT_CAPABLE", reasons=[str(e)], authority=auth)
         sr = self._system_result(mind, out, d)
@@ -260,7 +269,8 @@ class Umbrella:
         self._require(a.system_id)
         p = env["payload"]
         r, _ = wbx.protected_challenge(env["session"], env["principal"], p["workspace"], env["capability"],
-                                       p["target"], [env["capability"]], digest(p["actionPayload"]))
+                                       p["target"], [env["capability"]], digest(p["actionPayload"]),
+                                       SC.binding(env), env["sessionProof"])
         auth = self._authority(wbx, r)
         if r["decision"] != "CHALLENGE":
             self.ledger.append("PROTECTED_REFUSED", correlation_id=env["correlationId"], principal=env["principal"],
@@ -273,11 +283,11 @@ class Umbrella:
                            detail={"challenge": c, "actionPayload": p["actionPayload"]})
         return self._result(env, "CHALLENGE_ISSUED", extra={"challenge": c})
 
-    def _on_callback(self, name, args):
+    def _on_callback(self, name, args, grant):
         if name != "mind_write":
             raise PermissionError("undeclared callback %r" % name)
         mind = self.systems["MIND"]
-        out, d = mind.execute_protected(args["ticket"], args["action"], args["payload"], args["payloadDigest"])
+        out, d = mind.execute_protected(grant, args["action"], args["payload"])
         sr = self._system_result(mind, out, d)
         self._protected_outputs[args["ticket"]] = sr
         refused = isinstance(sr["output"], dict) and "refused" in sr["output"]
@@ -308,7 +318,7 @@ class Umbrella:
                            detail={"outcome": outcome, "whiteboxxState": state, "envelopeId": r["envelopeId"],
                                    "confirmationStatus": r["confirmationStatus"], "ticket": r["ticket"],
                                    "mindResultDigest": srs[0]["resultDigest"] if srs else None})
-        return self._result(env, outcome, system_results=srs, authority=auth,
+        return self._result(env, outcome, system_results=srs, authority=auth, extra={"enforcement": ENFORCEMENT},
                             reasons=([] if outcome == "EXECUTED" else
                                      ["WHITEBOXX result state %s" % state]
                                      + list(r["whiteboxxResult"].get("why_not", []))

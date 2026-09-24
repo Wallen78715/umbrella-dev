@@ -10,7 +10,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from umbrella import founder as F, protocol as P  # noqa: E402
+from umbrella import founder as F, protocol as P, session_capability as SC  # noqa: E402
 from umbrella.orchestrator import Umbrella  # noqa: E402
 
 MIND_ROOT = os.environ.get("UMBRELLA_MIND_ROOT", "/home/claude/frozen-systems/mind")
@@ -26,8 +26,8 @@ def frozen_identity(root):
 
 
 class Rig:
-    def __init__(self, *, challenge_ttl=120.0, manifests=None, host_scripts=None, connect=True, state_dir=None,
-                 keys_dir=None):
+    def __init__(self, *, challenge_ttl=120.0, capability_ttl=900.0, manifests=None, host_scripts=None, connect=True,
+                 state_dir=None, keys_dir=None, mind_project="demo"):
         self.dir = keys_dir or tempfile.mkdtemp(prefix="umbrella-test-")
         self.founder_key = os.path.join(self.dir, "founder.key")
         self.guest_key = os.path.join(self.dir, "guest.key")
@@ -38,7 +38,9 @@ class Rig:
                            "guest": {"publicKey": F.public_hex_of(self.guest_key), "role": "principal"}}
         self.state_dir = state_dir or os.path.join(self.dir, "state")
         self.u = Umbrella(self.state_dir, mind_root=MIND_ROOT, wbx_root=WBX_ROOT, principals=self.principals,
-                          manifests=manifests, host_scripts=host_scripts, challenge_ttl=challenge_ttl, timeout=60)
+                          manifests=manifests, host_scripts=host_scripts, challenge_ttl=challenge_ttl,
+                          capability_ttl=capability_ttl, mind_project=mind_project, timeout=60)
+        self.caps = {}          # session id -> capability secret, as the requester received it
         if connect:
             self.u.connect("WHITEBOXX")
             self.u.connect("MIND")
@@ -46,15 +48,25 @@ class Rig:
     def key(self, who):
         return self.founder_key if who == "founder" else self.guest_key
 
-    def send(self, mtype, principal, payload, **kw):
+    def envelope(self, mtype, principal, payload, *, secret=None, **kw):
+        """Build an envelope; if it names a session we hold a capability for, attach the request-bound proof."""
         kw.setdefault("source", "FOUNDER_CHANNEL" if mtype.endswith("CONFIRM") else "CLIENT")
-        return self.u.handle(P.make(mtype, principal, payload, **kw))
+        env = P.make(mtype, principal, payload, **kw)
+        secret = secret if secret is not None else self.caps.get(kw.get("session"))
+        if secret:
+            SC.attach(env, secret)
+        return env
+
+    def send(self, mtype, principal, payload, **kw):
+        return self.u.handle(self.envelope(mtype, principal, payload, **kw))
 
     def open_session(self, principal="founder", workspace="w1", scope=("mind.ask", "mind.report"), signer=None):
         r = self.send("SESSION_OPEN_REQUEST", principal, {"workspace": workspace, "scope": list(scope)})
         assert r["outcome"] == "CHALLENGE_ISSUED", r
         conf = F.sign_challenge(self.key(signer or principal), r["challenge"])
         r2 = self.send("SESSION_OPEN_CONFIRM", principal, conf)
+        if r2.get("session"):
+            self.caps[r2["session"]] = r2["sessionCapability"]
         return r2.get("session"), r2
 
     def ask(self, session, question, principal="founder", workspace="w1"):
