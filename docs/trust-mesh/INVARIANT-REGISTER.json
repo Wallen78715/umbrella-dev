@@ -306,7 +306,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "source Edge accepts a node lying about its identity",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM01",
   "owner_test": "test_mesh.Containment.test_m06_node_lying_about_its_identity",
   "status": "ENFORCED"
@@ -314,7 +314,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "destination Edge accepts a transaction for another node",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM02",
   "owner_test": "test_mesh.Octopus.test_m14_tampered_signed_transaction_and_destination_mismatch",
   "status": "ENFORCED"
@@ -322,7 +322,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "capability accepted without the Trust Core signature",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM03",
   "owner_test": "test_mesh.Octopus.test_m12_core_bypass_foreign_signatures_and_policy_schema",
   "status": "ENFORCED"
@@ -330,7 +330,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "capability reused across nodes, principals or workspaces",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM04",
   "owner_test": "test_mesh.Octopus.test_m05_cross_node_capability_reuse_wrong_destination_route_hopping",
   "status": "ENFORCED"
@@ -338,7 +338,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "expired capability accepted",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM05",
   "owner_test": "test_mesh.Containment.test_m08_expired_capability",
   "status": "ENFORCED"
@@ -346,7 +346,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "capability usage count ignored",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM06",
   "owner_test": "test_mesh.Containment.test_m07_replay_and_usage_count",
   "status": "ENFORCED"
@@ -354,7 +354,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "replayed transaction accepted",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM07",
   "owner_test": "test_mesh.Containment.test_m07_replay_and_usage_count",
   "status": "ENFORCED"
@@ -362,7 +362,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "source Edge signature not verified",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM08",
   "owner_test": "test_mesh.Octopus.test_m14_tampered_signed_transaction_and_destination_mismatch",
   "status": "ENFORCED"
@@ -370,7 +370,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "policy accepted from an unpinned Core",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM09",
   "owner_test": "test_mesh.Octopus.test_m12_core_bypass_foreign_signatures_and_policy_schema",
   "status": "ENFORCED"
@@ -378,7 +378,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "policy downgrade accepted",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM10",
   "owner_test": "test_mesh.Containment.test_m11_stale_downgraded_and_expired_policy_fail_closed",
   "status": "ENFORCED"
@@ -386,7 +386,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "stale policy at the Edge accepted",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM11",
   "owner_test": "test_mesh.Containment.test_m11_stale_downgraded_and_expired_policy_fail_closed",
   "status": "ENFORCED"
@@ -394,7 +394,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "expired policy installed",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM12",
   "owner_test": "test_mesh.Containment.test_m11_stale_downgraded_and_expired_policy_fail_closed",
   "status": "ENFORCED"
@@ -402,7 +402,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "isolated node reachable",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM13",
   "owner_test": "test_mesh.Containment.test_m10_isolation_is_contained_in_both_directions",
   "status": "ENFORCED"
@@ -410,7 +410,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "revoked route still usable",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM14",
   "owner_test": "test_mesh.Containment.test_m09_revoking_one_route_leaves_other_arms_intact",
   "status": "ENFORCED"
@@ -418,7 +418,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "Edge accepts a forged Founder confirmation",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM15",
   "owner_test": "test_mesh.Containment.test_m03_forged_and_replayed_founder_confirmation_at_the_edge",
   "status": "ENFORCED"
@@ -426,7 +426,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "Edge accepts a replayed Founder confirmation",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM16",
   "owner_test": "test_mesh.Containment.test_m03_forged_and_replayed_founder_confirmation_at_the_edge",
   "status": "ENFORCED"
@@ -434,7 +434,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "write executes a payload the Founder never saw",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM17",
   "owner_test": "test_mesh.Containment.test_m04_payload_swapped_after_founder_confirmation",
   "status": "ENFORCED"
@@ -442,7 +442,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "minimum disclosure removed",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM18",
   "owner_test": "test_mesh.Octopus.test_m01_edge_to_edge_read_with_minimum_disclosure",
   "status": "ENFORCED"
@@ -450,7 +450,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "malformed response accepted",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM19",
   "owner_test": "test_mesh.Containment.test_m18_malformed_destination_response_is_refused",
   "status": "ENFORCED"
@@ -458,7 +458,7 @@
  {
   "file": "umbrella/mesh/fabric.py",
   "invariant": "node reachable without its Edge",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM20",
   "owner_test": "test_mesh.Octopus.test_m13_edge_bypass_is_unavailable",
   "status": "ENFORCED"
@@ -466,7 +466,7 @@
  {
   "file": "umbrella/mesh/core.py",
   "invariant": "Core commits a change without the Founder signature",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM21",
   "owner_test": "test_mesh.Containment.test_m16_core_changes_need_a_fresh_founder_signature",
   "status": "ENFORCED"
@@ -474,7 +474,7 @@
  {
   "file": "umbrella/mesh/core.py",
   "invariant": "Core change confirmation replayable",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM22",
   "owner_test": "test_mesh.Containment.test_m16_core_changes_need_a_fresh_founder_signature",
   "status": "ENFORCED"
@@ -482,7 +482,7 @@
  {
   "file": "umbrella/mesh/graph.py",
   "invariant": "synthetic node may take a real product's name",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM23",
   "owner_test": "test_mesh.Containment.test_m15_no_impersonation_of_real_products_or_mind",
   "status": "ENFORCED"
@@ -490,7 +490,7 @@
  {
   "file": "umbrella/mesh/core.py",
   "invariant": "real product connected without its frozen identity",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM24",
   "owner_test": "test_mesh.Containment.test_m15_no_impersonation_of_real_products_or_mind",
   "status": "ENFORCED"
@@ -498,7 +498,7 @@
  {
   "file": "umbrella/mesh/fabric.py",
   "invariant": "evidence records the payload",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM25",
   "owner_test": "test_mesh.Containment.test_m17_evidence_survives_restart_holds_no_secrets_and_refuses_tampering",
   "status": "ENFORCED"
@@ -506,7 +506,7 @@
  {
   "file": "umbrella/mesh/core.py",
   "invariant": "Digital Twin aliases live Core state",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM26",
   "owner_test": "test_mesh.Octopus.test_m20_twin_is_descriptive_and_presence_is_exact",
   "status": "ENFORCED"
@@ -514,7 +514,7 @@
  {
   "file": "umbrella/orchestrator.py",
   "invariant": "MIND arm ignores the Trust Graph",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM27",
   "owner_test": "test_mesh.Containment.test_m22_revoking_the_mind_route_refuses_the_mind_arm",
   "status": "ENFORCED"
@@ -522,7 +522,7 @@
  {
   "file": "umbrella/mesh/fabric.py",
   "invariant": "fabricated bridge telemetry",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM28",
   "owner_test": "test_mesh.Containment.test_m09_revoking_one_route_leaves_other_arms_intact",
   "status": "ENFORCED"
@@ -530,7 +530,7 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "classification ignored",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM29",
   "owner_test": "test_mesh.Octopus.test_m21_envelope_version_and_undeclared_fields_rejected",
   "status": "ENFORCED"
@@ -538,7 +538,7 @@
  {
   "file": "umbrella/mesh/fabric.py",
   "invariant": "Founder confirmation missing from the evidence order",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM30",
   "owner_test": "test_mesh.Containment.test_m02_write_requires_founder_and_evidence_order_is_true",
   "status": "ENFORCED"
@@ -546,14 +546,14 @@
  {
   "file": "umbrella/workers/edge_host.py",
   "invariant": "Edge installs another Edge's policy",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM31",
   "owner_test": "test_mesh.Octopus.test_m12_core_bypass_foreign_signatures_and_policy_schema",
   "status": "ENFORCED"
  },
  {
   "invariant": "a product cannot bypass its Edge gate",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM20",
   "origin": "discovery proposal",
   "owner_test": "test_mesh.Octopus.test_m13_edge_bypass_is_unavailable",
@@ -562,7 +562,7 @@
  },
  {
   "invariant": "route existence does not imply permission",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM04",
   "origin": "discovery proposal",
   "owner_test": "test_mesh.Octopus.test_m05_cross_node_capability_reuse_wrong_destination_route_hopping",
@@ -571,7 +571,7 @@
  },
  {
   "invariant": "permission for route A does not permit route B",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM04",
   "origin": "discovery proposal",
   "owner_test": "test_mesh.Octopus.test_m05_cross_node_capability_reuse_wrong_destination_route_hopping",
@@ -580,7 +580,7 @@
  },
  {
   "invariant": "one product cannot inherit another product's capability",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM04",
   "origin": "discovery proposal",
   "owner_test": "test_mesh.Octopus.test_m05_cross_node_capability_reuse_wrong_destination_route_hopping",
@@ -589,7 +589,7 @@
  },
  {
   "invariant": "isolating one product does not modify another product",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM13",
   "origin": "discovery proposal",
   "owner_test": "test_mesh.Containment.test_m10_isolation_is_contained_in_both_directions",
@@ -616,7 +616,7 @@
  },
  {
   "invariant": "an Edge with unverifiable policy fails closed for protected operations",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM11",
   "origin": "discovery proposal",
   "owner_test": "test_mesh.Containment.test_m11_stale_downgraded_and_expired_policy_fail_closed",
@@ -625,7 +625,7 @@
  },
  {
   "invariant": "the Digital Twin grants nothing",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MM26",
   "origin": "discovery proposal",
   "owner_test": "test_mesh.Octopus.test_m20_twin_is_descriptive_and_presence_is_exact",

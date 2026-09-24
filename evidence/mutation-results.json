@@ -2,6 +2,90 @@
  "controls": [
   {
    "status": "PASSED",
+   "test": "test_mesh.Containment.test_m02_write_requires_founder_and_evidence_order_is_true"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Containment.test_m03_forged_and_replayed_founder_confirmation_at_the_edge"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Containment.test_m04_payload_swapped_after_founder_confirmation"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Containment.test_m06_node_lying_about_its_identity"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Containment.test_m07_replay_and_usage_count"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Containment.test_m08_expired_capability"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Containment.test_m09_revoking_one_route_leaves_other_arms_intact"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Containment.test_m10_isolation_is_contained_in_both_directions"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Containment.test_m11_stale_downgraded_and_expired_policy_fail_closed"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Containment.test_m15_no_impersonation_of_real_products_or_mind"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Containment.test_m16_core_changes_need_a_fresh_founder_signature"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Containment.test_m17_evidence_survives_restart_holds_no_secrets_and_refuses_tampering"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Containment.test_m18_malformed_destination_response_is_refused"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Containment.test_m22_revoking_the_mind_route_refuses_the_mind_arm"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Octopus.test_m01_edge_to_edge_read_with_minimum_disclosure"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Octopus.test_m05_cross_node_capability_reuse_wrong_destination_route_hopping"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Octopus.test_m12_core_bypass_foreign_signatures_and_policy_schema"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Octopus.test_m13_edge_bypass_is_unavailable"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Octopus.test_m14_tampered_signed_transaction_and_destination_mismatch"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Octopus.test_m20_twin_is_descriptive_and_presence_is_exact"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Octopus.test_m21_envelope_version_and_undeclared_fields_rejected"
+  },
+  {
+   "status": "PASSED",
    "test": "test_umbrella.Fresh.test_fu7_capability_expiry_and_stale_timestamp"
   },
   {
@@ -130,7 +214,7 @@
   }
  ],
  "counts": {
-  "KILLED": 38
+  "KILLED": 69
  },
  "mutants": [
   {
@@ -397,6 +481,223 @@
    "file": "umbrella/workers/whiteboxx_host.py",
    "mutant": "M38 capability proof accepted for another principal",
    "owner": "test_umbrella.Fresh.test_h_capability_proof_bound_to_its_own_principal",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM01 source Edge accepts a node lying about its identity",
+   "owner": "test_mesh.Containment.test_m06_node_lying_about_its_identity",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM02 destination Edge accepts a transaction for another node",
+   "owner": "test_mesh.Octopus.test_m14_tampered_signed_transaction_and_destination_mismatch",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM03 capability accepted without the Trust Core signature",
+   "owner": "test_mesh.Octopus.test_m12_core_bypass_foreign_signatures_and_policy_schema",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM04 capability reused across nodes, principals or workspaces",
+   "owner": "test_mesh.Octopus.test_m05_cross_node_capability_reuse_wrong_destination_route_hopping",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM05 expired capability accepted",
+   "owner": "test_mesh.Containment.test_m08_expired_capability",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM06 capability usage count ignored",
+   "owner": "test_mesh.Containment.test_m07_replay_and_usage_count",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM07 replayed transaction accepted",
+   "owner": "test_mesh.Containment.test_m07_replay_and_usage_count",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM08 source Edge signature not verified",
+   "owner": "test_mesh.Octopus.test_m14_tampered_signed_transaction_and_destination_mismatch",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM09 policy accepted from an unpinned Core",
+   "owner": "test_mesh.Octopus.test_m12_core_bypass_foreign_signatures_and_policy_schema",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM10 policy downgrade accepted",
+   "owner": "test_mesh.Containment.test_m11_stale_downgraded_and_expired_policy_fail_closed",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM11 stale policy at the Edge accepted",
+   "owner": "test_mesh.Containment.test_m11_stale_downgraded_and_expired_policy_fail_closed",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM12 expired policy installed",
+   "owner": "test_mesh.Containment.test_m11_stale_downgraded_and_expired_policy_fail_closed",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM13 isolated node reachable",
+   "owner": "test_mesh.Containment.test_m10_isolation_is_contained_in_both_directions",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM14 revoked route still usable",
+   "owner": "test_mesh.Containment.test_m09_revoking_one_route_leaves_other_arms_intact",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM15 Edge accepts a forged Founder confirmation",
+   "owner": "test_mesh.Containment.test_m03_forged_and_replayed_founder_confirmation_at_the_edge",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM16 Edge accepts a replayed Founder confirmation",
+   "owner": "test_mesh.Containment.test_m03_forged_and_replayed_founder_confirmation_at_the_edge",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM17 write executes a payload the Founder never saw",
+   "owner": "test_mesh.Containment.test_m04_payload_swapped_after_founder_confirmation",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM18 minimum disclosure removed",
+   "owner": "test_mesh.Octopus.test_m01_edge_to_edge_read_with_minimum_disclosure",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM19 malformed response accepted",
+   "owner": "test_mesh.Containment.test_m18_malformed_destination_response_is_refused",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/fabric.py",
+   "mutant": "MM20 node reachable without its Edge",
+   "owner": "test_mesh.Octopus.test_m13_edge_bypass_is_unavailable",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/core.py",
+   "mutant": "MM21 Core commits a change without the Founder signature",
+   "owner": "test_mesh.Containment.test_m16_core_changes_need_a_fresh_founder_signature",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/core.py",
+   "mutant": "MM22 Core change confirmation replayable",
+   "owner": "test_mesh.Containment.test_m16_core_changes_need_a_fresh_founder_signature",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/graph.py",
+   "mutant": "MM23 synthetic node may take a real product's name",
+   "owner": "test_mesh.Containment.test_m15_no_impersonation_of_real_products_or_mind",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/core.py",
+   "mutant": "MM24 real product connected without its frozen identity",
+   "owner": "test_mesh.Containment.test_m15_no_impersonation_of_real_products_or_mind",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/fabric.py",
+   "mutant": "MM25 evidence records the payload",
+   "owner": "test_mesh.Containment.test_m17_evidence_survives_restart_holds_no_secrets_and_refuses_tampering",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/core.py",
+   "mutant": "MM26 Digital Twin aliases live Core state",
+   "owner": "test_mesh.Octopus.test_m20_twin_is_descriptive_and_presence_is_exact",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "MM27 MIND arm ignores the Trust Graph",
+   "owner": "test_mesh.Containment.test_m22_revoking_the_mind_route_refuses_the_mind_arm",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/fabric.py",
+   "mutant": "MM28 fabricated bridge telemetry",
+   "owner": "test_mesh.Containment.test_m09_revoking_one_route_leaves_other_arms_intact",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM29 classification ignored",
+   "owner": "test_mesh.Octopus.test_m21_envelope_version_and_undeclared_fields_rejected",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/fabric.py",
+   "mutant": "MM30 Founder confirmation missing from the evidence order",
+   "owner": "test_mesh.Containment.test_m02_write_requires_founder_and_evidence_order_is_true",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MM31 Edge installs another Edge's policy",
+   "owner": "test_mesh.Octopus.test_m12_core_bypass_foreign_signatures_and_policy_schema",
    "verdict": "KILLED"
   }
  ]
