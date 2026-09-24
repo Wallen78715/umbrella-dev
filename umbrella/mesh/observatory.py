@@ -27,8 +27,9 @@ class Observatory:
         ev = self._txn_events(txid)
         if not ev:
             return None
-        first = ev[0]["detail"]
-        return {"transactionId": txid, "principal": ev[0]["principal"], "sourceNode": first.get("sourceNode"),
+        rec = next((e for e in ev if e["detail"]["state"] == "RECEIVED"), ev[0])
+        first = rec["detail"]
+        return {"transactionId": txid, "principal": rec["principal"], "sourceNode": first.get("sourceNode"),
                 "destinationNode": first.get("destinationNode"), "operation": first.get("operation"),
                 "capabilityId": first.get("capabilityId"), "payloadDigest": first.get("payloadDigest"),
                 "timeline": [{"state": e["detail"]["state"], "at": e["system"], "time": e["at"],
@@ -78,8 +79,23 @@ class Observatory:
                  and self._twin["nodes"][node_id]["state"] == "CONNECTED"}
                 for r in self._twin["routes"].values() if r["source"] == node_id and r["state"] == "ACTIVE"]
 
+    def export(self, generated_at, source):
+        """Everything a cockpit may draw, and nothing it may not: every transaction exactly as the evidence holds it,
+        every refusal, the graph snapshot. `source` names the code and run that produced the evidence."""
+        seen = []
+        for e in self._ledger.events():
+            if e["type"] == "TXN_STATE" and e["correlationId"] not in seen:
+                seen.append(e["correlationId"])
+        head = self._ledger.events()[-1]["hash"] if self._ledger.events() else None
+        return {"kind": "UMBRELLA TRUST MESH OBSERVATORY SNAPSHOT", "live": False, "generatedAt": generated_at,
+                "source": source, "evidenceHead": head, "network": self.network(),
+                "transactions": [dict(self.transaction(t), explanation=self.explain(t)) for t in seen],
+                "blocked": self.blocked(),
+                "writers": {n: self.who_can_write(n) for n in self._twin["nodes"]},
+                "reach": {n: self.reach(n) for n in self._twin["nodes"]}}
+
     def network(self):
-        nodes = {k: {"presence": v["presence"], "state": v["state"], "type": v["node_type"]}
+        nodes = {k: {"presence": v["presence"], "state": v["state"], "type": v["node_type"], "edgeId": v.get("edge_id")}
                  for k, v in self._twin["nodes"].items()}
         routes = {k: {"from": v["source"], "to": v["destination"], "state": v["state"]}
                   for k, v in self._twin["routes"].items()}

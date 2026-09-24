@@ -140,10 +140,10 @@ class Fabric:
     def originate(self, source_node, *, destination, operation, target, payload, capability, principal, workspace,
                   classification):
         txid, corr = "UBR-" + uuid.uuid4().hex, uuid.uuid4().hex
-        self._state(txid, "RECEIVED", at="FABRIC", principal=principal, sourceNode=source_node,
-                    destinationNode=destination, operation=operation, payloadDigest=digest(payload),
-                    capabilityId=capability.get("capId"))
         if source_node not in self.nodes or source_node not in self.edges:
+            self._state(txid, "RECEIVED", at="FABRIC", principal=principal, sourceNode=source_node,
+                        destinationNode=destination, operation=operation, payloadDigest=digest(payload),
+                        capabilityId=capability.get("capId"))
             self._state(txid, "UNAVAILABLE", at="FABRIC", why="SOURCE_UNAVAILABLE")
             return self._result(txid, "UNAVAILABLE", reasons=["SOURCE_UNAVAILABLE: %s" % source_node])
         try:
@@ -166,6 +166,10 @@ class Fabric:
         if v:
             self._state(txid, "REJECTED", at="FABRIC", why=v)
             return self._result(txid, "REJECTED", reasons=v)
+        # every presentation of an envelope is recorded with the identities it CLAIMS, before any Edge rules on them
+        self._state(txid, "RECEIVED", at="FABRIC", principal=txn["principal"], sourceNode=txn["sourceNode"],
+                    presentedBy=source_node, destinationNode=txn["destinationNode"], operation=txn["operation"],
+                    payloadDigest=txn["payloadDigest"], capabilityId=txn["capability"].get("capId"))
         src_edge = self.edges.get(source_node)
         try:
             out, _ = src_edge.call("outbound", {"txn": txn})

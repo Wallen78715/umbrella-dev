@@ -129,3 +129,17 @@ was done.
 - **F-U30** revised: performance is now MEASURED on the builder machine (evidence/performance.json): Edge-to-Edge
   read median 3.1 ms, Founder-confirmed write 4.4 ms of machine time, MIND ask through the WHITEBOXX gate 10.8 ms
   (n = 20 each; local pipes, no network). Degraded reads under expired policy are still not designed, so none exist.
+
+## Phase G (observatory page)
+- **F-U37** EVIDENCE DEFECT, found by the Phase G page: envelopes presented through `Fabric.dispatch()` (e.g. a
+  replay) got no RECEIVED record, so the evidence could not say who asked, from where, or to where -- the page
+  crashed on the missing fields. Fixed at the source: every presentation is recorded with the identities it CLAIMS,
+  before any Edge rules on them (a replayed transaction now shows two RECEIVED records). MG03 guards it. The page
+  also shows a missing field as "not recorded" instead of failing.
+- **F-U38** Caught in screenshot review, before publishing: the first page draft lit a corridor gold whose destination
+  was isolated (more confident than the machine), and its code described the Core as signing policy for MIND, which
+  it does not (MIND's arm is governed by the Trust Graph check). A corridor is now lit only if ACTIVE with both ends
+  CONNECTED; the dotted lines are labelled "governed by the Trust Core".
+- **F-U39** The page is a static snapshot of one recorded run, not live. Replay steps play at an even pace (recorded
+  times are in the evidence). Web fonts load from Google Fonts with system fallbacks. The MIND panel quotes values
+  captured from the run's result; the Phase 1A ledger holds only their digest.

@@ -264,6 +264,19 @@ MUTANTS = [
     ("MR09 revoked routes shown as writers", "umbrella/mesh/observatory.py",
      [('            if r["destination"] != node_id or r["state"] != "ACTIVE":', '            if r["destination"] != node_id:')],
      "Resilience.test_f01_observatory_reconstructs_and_explains_from_evidence"),
+]] + [(n, f, e, "test_mesh." + o) for n, f, e, o in [
+    ("MG01 the cockpit shows fewer refusals than the machine recorded", "umbrella/mesh/observatory.py",
+     [('                "blocked": self.blocked(),', '                "blocked": [],')],
+     "Resilience.test_g01_cockpit_export_is_exactly_the_evidence"),
+    ("MG02 the cockpit rewrites a timeline", "umbrella/mesh/observatory.py",
+     [('                "transactions": [dict(self.transaction(t), explanation=self.explain(t)) for t in seen],',
+       '                "transactions": [dict(self.transaction(t), explanation=self.explain(t), timeline=[{"state": "COMPLETE", "at": "FABRIC", "time": 0, "reasons": None}]) for t in seen],')],
+     "Resilience.test_g01_cockpit_export_is_exactly_the_evidence"),
+]] + [(n, f, e, "test_mesh." + o) for n, f, e, o in [
+    ("MG03 a presented envelope leaves no record of who asked", "umbrella/mesh/fabric.py",
+     [('        self._state(txid, "RECEIVED", at="FABRIC", principal=txn["principal"], sourceNode=txn["sourceNode"],',
+       '        if False: self._state(txid, "RECEIVED", at="FABRIC", principal=txn["principal"], sourceNode=txn["sourceNode"],')],
+     "Containment.test_m07_replay_and_usage_count"),
 ]]
 
 

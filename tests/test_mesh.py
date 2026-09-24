@@ -311,6 +311,13 @@ class Containment(unittest.TestCase):
         self.assertEqual(m.fabric.dispatch("TEST-NODE-A", txn)["outcome"], "COMPLETE")
         again = m.fabric.dispatch("TEST-NODE-A", txn)
         self.assertIn("REPLAY: transaction %s was already accepted here" % txn["transactionId"], again.get("reasons", []))
+        states = m.core.evidence.transaction(txn["transactionId"])        # each presentation is evidenced
+        self.assertEqual(states.count("RECEIVED"), 2)
+        self.assertEqual(states[0], "RECEIVED")
+        from umbrella.mesh.observatory import Observatory
+        seen = Observatory(m.core.evidence.path, m.core.twin()).transaction(txn["transactionId"])
+        self.assertEqual((seen["principal"], seen["sourceNode"], seen["destinationNode"]),
+                         ("op", "TEST-NODE-A", "TEST-NODE-B"))
         fresh = m.send("TEST-NODE-A", "TEST-NODE-B", cap)
         self.assertIn("CAPABILITY_EXHAUSTED: 1 of 1 uses", fresh.get("reasons", []))
 
@@ -557,6 +564,30 @@ class Resilience(unittest.TestCase):
         self.assertIn("UMBRELLA_ENFORCED", mind_writers[0]["requires"])
         self.assertEqual(obs.explain("UBR-never")["decision"], "UNKNOWN")
         self.assertEqual(obs.network()["nodes"]["CYBERKIDZ"]["presence"], "KNOWN_PRODUCT")
+
+    def test_g01_cockpit_export_is_exactly_the_evidence(self):
+        """THE VISUALISATION MAY NEVER BE MORE CONFIDENT THAN THE MACHINE: every timeline, every refusal, the graph."""
+        from umbrella.mesh.observatory import Observatory
+        m = self.mesh()
+        m.route("R-A-B", "TEST-NODE-A", "TEST-NODE-B")
+        ab = m.grant("R-A-B")
+        ok = m.send("TEST-NODE-A", "TEST-NODE-B", ab)
+        no = m.send("TEST-NODE-A", "TEST-NODE-B", ab, principal="intruder")
+        w = m.send("TEST-NODE-A", "TEST-NODE-B", ab, op="write_note", payload={"note": "EXPORT-SECRET"})
+        m.fabric.confirm(F.sign_challenge(m.fk, w["challenge"]))
+        snap = Observatory(m.core.evidence.path, m.core.twin()).export("t", {"umbrellaCommit": "test"})
+        self.assertIs(snap["live"], False)
+        for t in snap["transactions"]:
+            self.assertEqual([x["state"] for x in t["timeline"]], m.core.evidence.transaction(t["transactionId"]))
+        self.assertEqual([b["transactionId"] for b in snap["blocked"]], [no["transactionId"]])
+        self.assertEqual({k: v["state"] for k, v in snap["network"]["nodes"].items()},
+                         {k: v["state"] for k, v in m.core.graph.data["nodes"].items()})
+        for real in ("CYBERKIDZ", "HEALTHKIDZ", "LION_LAND", "CAPTAIN_COMMANDER", "HOLLYWOOD_ZERO", "HQ"):
+            self.assertEqual(snap["reach"][real], [])
+            self.assertEqual(snap["writers"][real], [])
+        self.assertEqual(snap["network"]["authority"], "NONE -- observation only")
+        self.assertNotIn("EXPORT-SECRET", json.dumps(snap))
+        self.assertIn(ok["transactionId"], [t["transactionId"] for t in snap["transactions"]])
 
     def test_f02_observatory_writes_nothing_and_holds_no_authority(self):
         import hashlib
