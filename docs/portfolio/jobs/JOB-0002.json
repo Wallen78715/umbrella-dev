@@ -3,6 +3,12 @@
   "docs/observatory/*",
   "evidence/experiments/ui/*"
  ],
+ "approval": {
+  "kind": "HUMAN_RECORD",
+  "ruling": "R-02-002",
+  "signed": false,
+  "sourceSha256": "8fce31b3fbd9f518cec5dfc41550fb1e2c6ba5979d7c0c02fdbb8c674426c1d2"
+ },
  "assignee": "BUILDER_OPUS_55",
  "authority": "FOUNDER_STANDING_BUILD_AUTHORITY (directive \u00a7107; USER_STATED)",
  "base": "daa68f9",
@@ -19,6 +25,22 @@
    "proof": "the page shows exactly the same recorded run (embedded snapshot byte-identical)"
   }
  ],
+ "execution": {
+  "action": "published (update in place)",
+  "approvedFileSha256": "86ca59612a7166a00c0d85c7ff010dd40e5d9cf0f3c23656ccdfa8dd7dd39c92",
+  "candidate1Touched": false,
+  "checksBeforePublication": [
+   "live page == JOB-0002 base (no drift)",
+   "live vs repaired = exactly the 5 approved colour lines",
+   "owning UI QA on the exact file: PASS 8/8 views, 0 problems"
+  ],
+  "fromCommit": "47052e5",
+  "fromLine": "umbrella-universal-01",
+  "fromTree": "820951d",
+  "publishedSha256": "86ca59612a7166a00c0d85c7ff010dd40e5d9cf0f3c23656ccdfa8dd7dd39c92",
+  "readBackIdentical": true,
+  "url": "https://claude.ai/artifact/E25SW2DRFNkuK9mmTSUriQ"
+ },
  "forbidden": [
   "umbrella/*",
   "tests/*",
@@ -35,6 +57,6 @@
   "the page shows exactly the same recorded run (embedded snapshot byte-identical)"
  ],
  "reviewer": "INDEPENDENT_REVIEWER (not yet appointed)",
- "status": "AWAITING_APPROVAL",
+ "status": "APPROVED_BY_RULING",
  "workClass": "repair"
 }

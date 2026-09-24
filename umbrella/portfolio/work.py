@@ -18,8 +18,9 @@ REVERSIBLE = ("repair", "refactor", "test", "document", "build", "analyze", "dia
 GATED = ("distribute", "publish", "deploy", "canon", "commerce", "external_communication", "freeze")
 STANDING = "FOUNDER_STANDING_BUILD_AUTHORITY (directive §107; USER_STATED)"
 STATUSES = ("QUEUED", "ASSIGNED", "IN_PROGRESS", "PROOF_RUNNING", "CANDIDATE_READY", "AWAITING_APPROVAL",
-            "APPROVED", "REJECTED", "FAILED", "SUPERSEDED")
-EVENTS = ("JOB_CREATED", "JOB_ASSIGNED", "JOB_STATUS", "JOB_PROOF", "JOB_SCOPE", "JOB_APPROVAL", "JOB_SUPERSEDED")
+            "APPROVED", "APPROVED_BY_RULING", "REJECTED", "FAILED", "SUPERSEDED")
+EVENTS = ("JOB_CREATED", "JOB_ASSIGNED", "JOB_STATUS", "JOB_PROOF", "JOB_SCOPE", "JOB_APPROVAL", "JOB_SUPERSEDED",
+          "JOB_APPROVED_BY_RULING", "JOB_EXECUTED")
 
 
 class WorkRefused(PermissionError):
@@ -85,6 +86,29 @@ def approve(queue, job, decision, founder_public_key, used=None):
         raise WorkRefused("approval refused: %s" % why)
     job["status"] = "APPROVED"
     queue.append("JOB_APPROVAL", correlation_id=job["jobId"], detail={"decisionId": decision["decision"]["decisionId"]})
+    return job
+
+
+def approve_by_ruling(queue, job, ruling):
+    """Order 02 §066: until a Founder key exists, a WRITTEN Founder ruling may approve work inside programme scope.
+    It is recorded as what it is -- a HUMAN_RECORD naming this exact job, identified by its source document's hash --
+    and its state (APPROVED_BY_RULING) can never be mistaken for a signed approval (APPROVED)."""
+    if job["status"] != "AWAITING_APPROVAL":
+        raise WorkRefused("only a job awaiting approval can be approved")
+    if not isinstance(ruling, dict) or not ruling.get("sourceSha256") or job["jobId"] not in ruling.get("ruling", ""):
+        raise WorkRefused("a ruling must name this job and carry its source document's hash")
+    job["status"], job["approval"] = "APPROVED_BY_RULING", {"ruling": ruling["id"], "sourceSha256": ruling["sourceSha256"],
+                                                             "kind": "HUMAN_RECORD", "signed": False}
+    queue.append("JOB_APPROVED_BY_RULING", correlation_id=job["jobId"], detail=job["approval"])
+    return job
+
+
+def record_execution(queue, job, detail):
+    """What was actually done after approval, with its evidence. Only approved jobs execute."""
+    if job["status"] not in ("APPROVED", "APPROVED_BY_RULING"):
+        raise WorkRefused("a %s job does not execute" % job["status"])
+    job["execution"] = dict(detail)
+    queue.append("JOB_EXECUTED", correlation_id=job["jobId"], detail=detail)
     return job
 
 

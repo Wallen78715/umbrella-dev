@@ -1,0 +1,17 @@
+{
+ "publications": [
+  {
+   "job": "JOB-0002",
+   "artifact": "Trust Mesh observatory",
+   "url": "https://claude.ai/artifact/E25SW2DRFNkuK9mmTSUriQ",
+   "sha256": "86ca59612a7166a00c0d85c7ff010dd40e5d9cf0f3c23656ccdfa8dd7dd39c92",
+   "approval": {
+    "kind": "HUMAN_RECORD",
+    "ruling": "R-02-002",
+    "signed": false,
+    "sourceSha256": "8fce31b3fbd9f518cec5dfc41550fb1e2c6ba5979d7c0c02fdbb8c674426c1d2"
+   },
+   "at": "2026-09-24T19:59:10Z"
+  }
+ ]
+}
