@@ -38,6 +38,10 @@
   },
   {
    "status": "PASSED",
+   "test": "test_mesh.Containment.test_m11b_expired_policy_is_not_installed"
+  },
+  {
+   "status": "PASSED",
    "test": "test_mesh.Containment.test_m15_no_impersonation_of_real_products_or_mind"
   },
   {
@@ -62,6 +66,26 @@
   },
   {
    "status": "PASSED",
+   "test": "test_mesh.Degraded.test_d01_network_split"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Degraded.test_d02_revocation_race_and_reconciliation"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Degraded.test_d03_only_low_risk_reads_may_opt_in"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Degraded.test_d04_observatory_reports_measured_mesh_states"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Degraded.test_d06_write_blocked_the_moment_the_core_process_dies"
+  },
+  {
+   "status": "PASSED",
    "test": "test_mesh.Octopus.test_m01_edge_to_edge_read_with_minimum_disclosure"
   },
   {
@@ -82,15 +106,23 @@
   },
   {
    "status": "PASSED",
-   "test": "test_mesh.Octopus.test_m20_twin_is_descriptive_and_presence_is_exact"
-  },
-  {
-   "status": "PASSED",
    "test": "test_mesh.Octopus.test_m21_envelope_version_and_undeclared_fields_rejected"
   },
   {
    "status": "PASSED",
-   "test": "test_mesh.Resilience.test_e01_core_down_data_plane_continues_and_control_plane_stops"
+   "test": "test_mesh.ProcessBoundary.test_p02_ipc_contract_version_malformed_oracle_and_timeout"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.ProcessBoundary.test_p03_edge_and_product_deaths_are_contained"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.ProcessBoundary.test_p04_two_replies_in_one_read_are_both_seen"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.ProcessBoundary.test_p05_building_a_twin_never_corrupts_the_core"
   },
   {
    "status": "PASSED",
@@ -242,7 +274,7 @@
   }
  ],
  "counts": {
-  "KILLED": 81
+  "KILLED": 102
  },
  "mutants": [
   {
@@ -592,7 +624,7 @@
    "detail": "FAILED (failures=1)",
    "file": "umbrella/workers/edge_host.py",
    "mutant": "MM12 expired policy installed",
-   "owner": "test_mesh.Containment.test_m11_stale_downgraded_and_expired_policy_fail_closed",
+   "owner": "test_mesh.Containment.test_m11b_expired_policy_is_not_installed",
    "verdict": "KILLED"
   },
   {
@@ -690,7 +722,7 @@
    "detail": "FAILED (failures=1)",
    "file": "umbrella/mesh/core.py",
    "mutant": "MM26 Digital Twin aliases live Core state",
-   "owner": "test_mesh.Octopus.test_m20_twin_is_descriptive_and_presence_is_exact",
+   "owner": "test_mesh.ProcessBoundary.test_p05_building_a_twin_never_corrupts_the_core",
    "verdict": "KILLED"
   },
   {
@@ -732,14 +764,14 @@
    "detail": "FAILED (failures=1)",
    "file": "umbrella/mesh/fabric.py",
    "mutant": "MR01 the Core back on the data path (policy version)",
-   "owner": "test_mesh.Resilience.test_e01_core_down_data_plane_continues_and_control_plane_stops",
+   "owner": "test_mesh.Degraded.test_d01_network_split",
    "verdict": "KILLED"
   },
   {
    "detail": "FAILED (failures=1)",
    "file": "umbrella/mesh/fabric.py",
-   "mutant": "MR02 the Core back on the data path (evidence)",
-   "owner": "test_mesh.Resilience.test_e01_core_down_data_plane_continues_and_control_plane_stops",
+   "mutant": "MR02 the data plane asks the Core for permission",
+   "owner": "test_mesh.Degraded.test_d01_network_split",
    "verdict": "KILLED"
   },
   {
@@ -810,6 +842,153 @@
    "file": "umbrella/mesh/fabric.py",
    "mutant": "MG03 a presented envelope leaves no record of who asked",
    "owner": "test_mesh.Containment.test_m07_replay_and_usage_count",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/fabric.py",
+   "mutant": "MP01 Edges never told the Core is gone",
+   "owner": "test_mesh.Degraded.test_d01_network_split",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MP02 stale policy treated as current (Core down ignored)",
+   "owner": "test_mesh.Degraded.test_d01_network_split",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MP03 degraded read on a route that did not opt in",
+   "owner": "test_mesh.Degraded.test_d01_network_split",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MP04 degraded write allowed",
+   "owner": "test_mesh.Degraded.test_d01_network_split",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MP05 protected action confirmed without a current Core",
+   "owner": "test_mesh.Degraded.test_d01_network_split",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MP06 degraded window ignored",
+   "owner": "test_mesh.Degraded.test_d01_network_split",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/fabric.py",
+   "mutant": "MP08 reconnection does not reconcile policy",
+   "owner": "test_mesh.Degraded.test_d02_revocation_race_and_reconciliation",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MP09 an old bundle restores CORE_ONLINE",
+   "owner": "test_mesh.Degraded.test_d01_network_split",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/fabric.py",
+   "mutant": "MP10 degraded reported as a normal completion",
+   "owner": "test_mesh.Degraded.test_d01_network_split",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/observatory.py",
+   "mutant": "MP11 Observatory reports the Core green while it is gone",
+   "owner": "test_mesh.Degraded.test_d04_observatory_reports_measured_mesh_states",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/fabric.py",
+   "mutant": "MP12 one Edge's death takes the other Edges down",
+   "owner": "test_mesh.ProcessBoundary.test_p03_edge_and_product_deaths_are_contained",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/fabric.py",
+   "mutant": "MP13 the Core's death takes the data plane down",
+   "owner": "test_mesh.Degraded.test_d01_network_split",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/core_client.py",
+   "mutant": "MP14 a Core speaking another protocol is accepted",
+   "owner": "test_mesh.ProcessBoundary.test_p02_ipc_contract_version_malformed_oracle_and_timeout",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/host_common.py",
+   "mutant": "MP15 a malformed message kills the process",
+   "owner": "test_mesh.ProcessBoundary.test_p02_ipc_contract_version_malformed_oracle_and_timeout",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/rpc.py",
+   "mutant": "MP16 a late reply is used as the answer",
+   "owner": "test_mesh.ProcessBoundary.test_p02_ipc_contract_version_malformed_oracle_and_timeout",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "MP17 the MIND arm degrades silently",
+   "owner": "test_mesh.Degraded.test_d01_network_split",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=2)",
+   "file": "umbrella/mesh/graph.py",
+   "mutant": "MP18 degraded reads allowed on writes or sensitive data",
+   "owner": "test_mesh.Degraded.test_d03_only_low_risk_reads_may_opt_in",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/graph.py",
+   "mutant": "MP19 degraded grace uncapped",
+   "owner": "test_mesh.Degraded.test_d03_only_low_risk_reads_may_opt_in",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/core_host.py",
+   "mutant": "MP20 the Core offers a signing oracle",
+   "owner": "test_mesh.ProcessBoundary.test_p02_ipc_contract_version_malformed_oracle_and_timeout",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/fabric.py",
+   "mutant": "MP21 a crashed Core goes unnoticed until the next probe",
+   "owner": "test_mesh.Degraded.test_d06_write_blocked_the_moment_the_core_process_dies",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/rpc.py",
+   "mutant": "MP22 a line already received is lost to the transport",
+   "owner": "test_mesh.ProcessBoundary.test_p04_two_replies_in_one_read_are_both_seen",
    "verdict": "KILLED"
   }
  ]

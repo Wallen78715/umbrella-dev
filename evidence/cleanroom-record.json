@@ -1,20 +1,24 @@
 {
  "ceiling": "reconstruction from artefacts proven; NOT independent assurance; synthetic nodes prove mechanics only",
+ "earlier_failed_clean_rooms": [
+  "bdf8bda: gate run 3 failed -- transport defect F-U49",
+  "da4e6eb: MM26 CRASH -- F-U50"
+ ],
  "gate": "PASS",
  "mind_bundle_expected": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
  "proofs_run_in_clean_room": [
-  "scripts/gate.py 3",
+  "scripts/gate.py 3 (includes the ProcessBoundary, Degraded, Resilience and Containment batteries)",
   "tests/mutation.py",
   "tests/reachability.py"
  ],
  "same_machine_same_builder": true,
  "source_bundles_sha256": {
   "MIND-MASTER.bundle": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
-  "umbrella-c943a1b.bundle": "e3ad1e195bf16d846b1b774df6d29331f11cfb83bb7f29a38a32e9ff4c9aa5aa",
+  "umbrella-ba3fc1c.bundle": "e1c80d52b5bd436ed9accfa15e869c5f9a1907728caad962be3ea84a78c9e0f3",
   "wbx/02_SOURCE/whiteboxx-pre-external-01.bundle": "81fb7ffeadbc7f0f7a444e4e598ececb6303512b5b7a6dbd7e4018d3ad685286"
  },
- "umbrella_commit_tested": "c943a1be2f802ab73b727f985c45e1a015551dc3",
- "what": "Reachability-audit clean-room reconstruction",
+ "umbrella_commit_tested": "ba3fc1c57aa113de29ad91128b033a504a00b309",
+ "what": "Phase 6 pre-product Trust Mesh clean-room reconstruction",
  "whiteboxx_handoff_checksums": "11/11 OK, re-extracted from the uploaded WHITEBOXX-1-AV-3.zip",
- "workspace": "/tmp/cleanroom-r (empty directory, created for this run)"
+ "workspace": "/tmp/cleanroom-6c (empty directory, created for this run)"
 }
