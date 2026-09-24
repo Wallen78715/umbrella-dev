@@ -2,15 +2,15 @@
  "open": [
   {
    "project": "UMBRELLA",
-   "item": "may MIND answer reads while WHITEBOXX is down? (Phase 0 ruling 2 vs Phase C \u00a7012)",
-   "because": "conflicting Founder rulings",
-   "source": "docs/federation/FEDERATION-EXTERNAL-BLOCKERS.md"
-  },
-  {
-   "project": "UMBRELLA",
    "item": "create a real Founder signing key",
    "because": "every signed decision so far used test keys",
    "source": "checkpoint report, universal consolidation 2"
+  }
+ ],
+ "resolved": [
+  {
+   "item": "may MIND answer reads while WHITEBOXX is down?",
+   "resolvedBy": "R-02-004"
   }
  ]
 }

@@ -1,0 +1,42 @@
+{
+ "register": "FOUNDER RULINGS -- HUMAN_RECORD (not derived, not cryptographically signed)",
+ "founderSigningKey": "NOT_CONFIGURED",
+ "note": "Each ruling below is the Founder's written instruction, identified by the SHA-256 of the document that carries it. None is a signature; signed workflows stay unavailable until a real Founder key is registered (Order 02 \u00a7065-\u00a7066).",
+ "rulings": [
+  {
+   "id": "R-02-001",
+   "source": "UMBRELLA_UNIVERSAL_FEDERATION_CONTINUATION_ORDER_02.docx",
+   "sourceSha256": "8fce31b3fbd9f518cec5dfc41550fb1e2c6ba5979d7c0c02fdbb8c674426c1d2",
+   "section": "\u00a7001",
+   "ruling": "Candidate 1 is recorded as FOUNDATION / FEDERATION REVIEW CANDIDATE; independent assurance NOT YET PERFORMED; do not strengthen this status"
+  },
+  {
+   "id": "R-02-002",
+   "source": "UMBRELLA_UNIVERSAL_FEDERATION_CONTINUATION_ORDER_02.docx",
+   "sourceSha256": "8fce31b3fbd9f518cec5dfc41550fb1e2c6ba5979d7c0c02fdbb8c674426c1d2",
+   "section": "\u00a7002",
+   "ruling": "JOB-0002 approved: publish the repaired Observatory page after verifying branch/tree, the exact approved diff and the owning visual/accessibility checks; record the published version/hash"
+  },
+  {
+   "id": "R-02-003",
+   "source": "UMBRELLA_UNIVERSAL_FEDERATION_CONTINUATION_ORDER_02.docx",
+   "sourceSha256": "8fce31b3fbd9f518cec5dfc41550fb1e2c6ba5979d7c0c02fdbb8c674426c1d2",
+   "section": "\u00a7003-\u00a7004",
+   "ruling": "JOB-0003 authorized; the review kit must be split into PACKAGE A (blind) and PACKAGE B (post-review reconciliation); no stale Candidate-07 identity may remain"
+  },
+  {
+   "id": "R-02-004",
+   "source": "UMBRELLA_UNIVERSAL_FEDERATION_CONTINUATION_ORDER_02.docx",
+   "sourceSha256": "8fce31b3fbd9f518cec5dfc41550fb1e2c6ba5979d7c0c02fdbb8c674426c1d2",
+   "section": "\u00a7006-\u00a7007",
+   "ruling": "MIND MAY OPERATE WHEN WHITEBOXX IS UNAVAILABLE: outputs UNVERIFIED_ADVISORY; verification-dependent actions never proceed on MIND's answer alone; resolves the conflict with Phase 0 ruling 2; test the degraded matrix"
+  },
+  {
+   "id": "R-02-005",
+   "source": "UMBRELLA_UNIVERSAL_FEDERATION_CONTINUATION_ORDER_02.docx",
+   "sourceSha256": "8fce31b3fbd9f518cec5dfc41550fb1e2c6ba5979d7c0c02fdbb8c674426c1d2",
+   "section": "\u00a7015, \u00a7067",
+   "ruling": "Candidate 1 stays the assurance specimen; universal work continues on a descendant (umbrella-universal-01)"
+  }
+ ]
+}
