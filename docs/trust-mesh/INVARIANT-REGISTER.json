@@ -1216,6 +1216,62 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "a killed bridge reconnects quietly",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PS01",
+  "owner_test": "test_safety.Safety.test_s01_kill_switch_tightens_fast_and_loosens_only_by_decision",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "a bridge restored without a Founder decision",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PS02",
+  "owner_test": "test_safety.Safety.test_s01_kill_switch_tightens_fast_and_loosens_only_by_decision",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "an open incident does not stop traffic",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PS03",
+  "owner_test": "test_safety.Safety.test_s02_tampered_evidence_opens_an_incident",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/ledger.py",
+  "invariant": "evidence on disk never compared with memory",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PS04",
+  "owner_test": "test_safety.Safety.test_s02_tampered_evidence_opens_an_incident",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/adapters.py",
+  "invariant": "a drifted frozen system goes unnoticed",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PS05",
+  "owner_test": "test_safety.Safety.test_s03_a_drifted_frozen_system_opens_an_incident",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/core_client.py",
+  "invariant": "the circuit breaker never opens",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PS06",
+  "owner_test": "test_safety.Safety.test_s04_circuit_breaker_stops_hammering_a_stalled_core",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/canonical.py",
+  "invariant": "NaN and Infinity silently encoded",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PS07",
+  "owner_test": "test_safety.Safety.test_s05_serialization_integrity",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

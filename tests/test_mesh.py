@@ -675,6 +675,7 @@ class ProcessBoundary(_Fresh):
         finally:
             os.kill(m.core.pid, signal.SIGCONT)
         w.timeout = 10.0
+        time.sleep(m.core.cooldown + 0.3)                                    # the circuit breaker's cool-down (§048)
         try:
             self.assertEqual(m.core.status()["state"], "CORE_ONLINE")        # the late reply is discarded, not used
         except Exception as ex:

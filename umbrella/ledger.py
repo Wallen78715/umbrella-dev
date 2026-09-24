@@ -14,7 +14,8 @@ GENESIS = "0" * 64
 EVENT_TYPES = ("MESSAGE_ACCEPTED", "MESSAGE_REJECTED", "SESSION_CHALLENGE_ISSUED", "SESSION_OPENED",
                "SESSION_REFUSED", "READ_REFUSED", "REASONING_RESULT", "PROTECTED_CHALLENGE_ISSUED",
                "PROTECTED_REFUSED", "PROTECTED_RESULT", "SYSTEM_CONNECTED", "SYSTEM_DISCONNECTED",
-               "SYSTEM_REFUSED_CONNECTION", "SYSTEM_UNAVAILABLE", "HEALTH", "CLAIM_ISSUED", "CLAIM_VERDICT")
+               "SYSTEM_REFUSED_CONNECTION", "SYSTEM_UNAVAILABLE", "HEALTH", "CLAIM_ISSUED", "CLAIM_VERDICT",
+               "KILL_SWITCH", "BRIDGE_RESTORED", "INCIDENT_OPENED", "INCIDENT_RESOLVED")
 
 
 class LedgerCorrupt(RuntimeError):
@@ -51,6 +52,22 @@ class Ledger:
                 return (i, "previous-hash mismatch")
             if digest(body) != e.get("hash"):
                 return (i, "event content altered")
+            prev = e["hash"]
+        return None
+
+    def verify_disk(self):
+        """The file on disk must still be exactly the chain held in memory: same length, same hashes, valid chain."""
+        try:
+            with open(self.path) as f:
+                disk = [json.loads(ln) for ln in f if ln.strip()]
+        except (OSError, ValueError) as e:
+            return "evidence file unreadable: %s" % e
+        if [e.get("hash") for e in disk] != [e["hash"] for e in self._events]:
+            return "evidence file differs from the chain in memory (%d on disk, %d in memory)" % (len(disk), len(self._events))
+        prev = GENESIS
+        for i, e in enumerate(disk):
+            if e.get("prev") != prev or digest({k: v for k, v in e.items() if k != "hash"}) != e.get("hash"):
+                return "evidence file chain broken at event %d" % i
             prev = e["hash"]
         return None
 

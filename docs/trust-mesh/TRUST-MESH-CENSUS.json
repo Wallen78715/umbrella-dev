@@ -1,16 +1,16 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at 1c0e19a",
+ "derived_from": "scripts/mesh_census.py over the repository at 2580b30",
  "last_evidence": {
   "controls": 73,
   "gate": "PASS",
   "mutants": {
    "KILLED": 110
   },
-  "tested_commit": "ecd972b",
+  "tested_commit": "1c0e19a",
   "tests_per_run": [
-   111,
-   111,
-   111
+   120,
+   120,
+   120
   ]
  },
  "nodes": {
@@ -69,7 +69,11 @@
    "SYSTEM_UNAVAILABLE",
    "HEALTH",
    "CLAIM_ISSUED",
-   "CLAIM_VERDICT"
+   "CLAIM_VERDICT",
+   "KILL_SWITCH",
+   "BRIDGE_RESTORED",
+   "INCIDENT_OPENED",
+   "INCIDENT_RESOLVED"
   ],
   "outcomes": [
    "ANSWERED",
@@ -101,7 +105,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 120,
+  "count": 125,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -161,6 +165,11 @@
    "test_portfolio.Portfolio.test_p04_configured_is_not_connected",
    "test_portfolio.Portfolio.test_p05_ai_lions_without_canon_cannot_receive_work",
    "test_portfolio.Portfolio.test_p06_the_seeded_portfolio_is_honest",
+   "test_safety.Safety.test_s01_kill_switch_tightens_fast_and_loosens_only_by_decision",
+   "test_safety.Safety.test_s02_tampered_evidence_opens_an_incident",
+   "test_safety.Safety.test_s03_a_drifted_frozen_system_opens_an_incident",
+   "test_safety.Safety.test_s04_circuit_breaker_stops_hammering_a_stalled_core",
+   "test_safety.Safety.test_s05_serialization_integrity",
    "test_synergy.Synergy.test_s01_mind_reasons_whiteboxx_adjudicates_founder_decides",
    "test_synergy.Synergy.test_s02_tampered_or_foreign_claims_are_refused",
    "test_synergy.Synergy.test_s03_stale_claims_are_expired_never_current",

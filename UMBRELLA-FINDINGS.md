@@ -240,3 +240,14 @@ was done.
   the test; the gate was not weakened. A recurring builder habit, now recorded three times. The next gate run then
   failed on f04, which still expected Captain to be BLOCKED_EXTERNAL -- true before Captain Mind was found, false now.
   The assertion was updated to the new truth; process slip: the full suite was not run before the gate.
+
+## Safety controls
+- **F-U62** Kill switches (§087) are asymmetric: disabling a bridge is immediate and keeps the system's state;
+  restoring needs a signed Founder decision scoped to exactly that bridge, used once. Incident mode (§088) opens when
+  the evidence file on disk differs from the chain in memory or a frozen checkout drifts from its pin; while open,
+  only health and capability requests are served, nothing is written onto doubtful evidence, and only a signed
+  Founder decision closes it. A circuit breaker (§048) makes the Core client fail fast after a timeout. `canonical()`
+  now refuses NaN and Infinity, which JSON cannot carry (§038).
+- **F-U63** PS02 first CRASHED (restoring without a decision dereferenced None): explicit refusals added, the same
+  pattern as PW05 (F-U59). A background clean-room run died silently when its tool call ended -- this environment ends
+  background processes between calls -- so it produced no result and none is claimed; clean rooms run synchronously.

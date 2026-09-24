@@ -28,7 +28,8 @@ def frozen_identity(root):
 
 class Rig:
     def __init__(self, *, challenge_ttl=120.0, capability_ttl=900.0, manifests=None, host_scripts=None, connect=True,
-                 state_dir=None, keys_dir=None, mind_project="demo", claim_valid_for=300.0, worker_timeout=60):
+                 state_dir=None, keys_dir=None, mind_project="demo", claim_valid_for=300.0, worker_timeout=60,
+                 mind_root=None):
         self.dir = keys_dir or tempfile.mkdtemp(prefix="umbrella-test-")
         self.founder_key = os.path.join(self.dir, "founder.key")
         self.guest_key = os.path.join(self.dir, "guest.key")
@@ -38,7 +39,7 @@ class Rig:
         self.principals = {"founder": {"publicKey": F.public_hex_of(self.founder_key), "role": "founder"},
                            "guest": {"publicKey": F.public_hex_of(self.guest_key), "role": "principal"}}
         self.state_dir = state_dir or os.path.join(self.dir, "state")
-        self.u = Umbrella(self.state_dir, mind_root=MIND_ROOT, wbx_root=WBX_ROOT, principals=self.principals,
+        self.u = Umbrella(self.state_dir, mind_root=mind_root or MIND_ROOT, wbx_root=WBX_ROOT, principals=self.principals,
                           manifests=manifests, host_scripts=host_scripts, challenge_ttl=challenge_ttl,
                           capability_ttl=capability_ttl, mind_project=mind_project, timeout=worker_timeout,
                           claim_valid_for=claim_valid_for)

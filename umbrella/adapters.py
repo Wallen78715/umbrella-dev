@@ -6,6 +6,7 @@ identity; anything else is INCOMPATIBLE and the worker is stopped. A disconnecte
 it never substitutes anything for the system it fronts.
 """
 import os
+import subprocess
 
 from .canonical import digest
 from .rpc import Worker, WorkerUnavailable, WorkerProtocolError
@@ -100,6 +101,19 @@ class Adapter:
 
     def candidate(self):
         return self.manifest["candidateIdentity"]["commit"]
+
+    def live_identity_violations(self):
+        """Re-read the frozen checkout NOW (a worker's handshake was computed once, at start)."""
+        root = next((v for k, v in self.env.items() if k.endswith("_ROOT")), None)
+        if root is None:
+            return ["no frozen root known for %s" % self.system_id]
+        g = lambda *a: subprocess.run(["git", *a], cwd=root, capture_output=True, text=True).stdout.strip()
+        pin, v = self.manifest["candidateIdentity"], []
+        if (g("rev-parse", "HEAD"), g("rev-parse", "HEAD^{tree}")) != (pin["commit"], pin["tree"]):
+            v.append("%s frozen checkout is no longer at its pinned commit and tree" % self.system_id)
+        if g("status", "--porcelain", "--untracked-files=no"):
+            v.append("%s frozen checkout has modified tracked files" % self.system_id)
+        return v
 
 
 class MindAdapter(Adapter):

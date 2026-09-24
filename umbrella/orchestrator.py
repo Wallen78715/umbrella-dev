@@ -79,12 +79,20 @@ class Umbrella:
                                          host_script=hs.get("WHITEBOXX"), timeout=timeout),
         }
         self.mesh = mesh                 # optional UMBRELLA TRUST CORE: MIND routes are then also Trust Graph routes
+        self._killed = {}                # §087 kill switches: system -> why; state is kept, the bridge is not used
+        self.incident = None             # §088 incident mode: while open, only health and capability requests pass
+        self._used_decisions = set()
         self._pending_payloads = {}      # challengeId -> action payload; also written to the ledger in full
         self._protected_outputs = {}     # ticket -> MIND output produced inside WHITEBOXX's execute()
 
     # ------------------------------------------------------------------------------------------ plug / unplug
     def connect(self, system_id):
         a = self.systems[system_id]
+        if system_id in self._killed:
+            r = {"state": "KILLED", "why": ["kill switch engaged: %s" % self._killed[system_id]["reason"],
+                                            "restoring needs a signed Founder decision"]}
+            self.ledger.append("SYSTEM_REFUSED_CONNECTION", system=system_id, detail=r)
+            return r
         r = a.connect()
         etype = "SYSTEM_CONNECTED" if r["state"] == "CONNECTED" else "SYSTEM_REFUSED_CONNECTION"
         self.ledger.append(etype, system=system_id, candidate=a.candidate(), detail=r)
@@ -94,6 +102,56 @@ class Umbrella:
         r = self.systems[system_id].disconnect()
         self.ledger.append("SYSTEM_DISCONNECTED", system=system_id, detail=r)
         return r
+
+    # ------------------------------------------------------------------------------------------ §087 / §088
+    def kill_bridge(self, system_id, reason, actor):
+        """TIGHTEN FAST: a bridge is disabled at once. Nothing the system owns is deleted."""
+        self._killed[system_id] = {"reason": reason, "actor": actor, "at": time.time()}
+        self.systems[system_id].disconnect()
+        self.ledger.append("KILL_SWITCH", system=system_id, detail={"reason": reason, "actor": actor})
+        return {"state": "KILLED"}
+
+    def restore_bridge(self, system_id, decision, founder_public_key):
+        """LOOSEN DELIBERATELY: only a signed Founder decision scoped to exactly this bridge restores it."""
+        from .federation.decision import verify_decision
+        if not decision:
+            raise PermissionError("restore refused: no decision object")
+        why = verify_decision(decision, founder_public_key, {"restoreBridge": system_id}, used=self._used_decisions)
+        if why:
+            raise PermissionError("restore refused: %s" % why)
+        self._used_decisions.add(decision["decision"]["decisionId"])
+        del self._killed[system_id]
+        self.ledger.append("BRIDGE_RESTORED", system=system_id, detail={"decisionId": decision["decision"]["decisionId"]})
+        return self.connect(system_id)
+
+    def check_integrity(self):
+        """If the evidence or a frozen system can no longer be trusted, open an incident and stop -- never continue
+        silently. Returns the problems found."""
+        problems = []
+        disk = self.ledger.verify_disk()
+        if disk:
+            problems.append(disk)
+        for sid, a in self.systems.items():
+            problems += a.live_identity_violations()
+        if problems and self.incident is None:
+            self.incident = {"incidentId": "INC-" + uuid.uuid4().hex[:12], "problems": problems, "at": time.time()}
+            if not disk:                               # never write onto evidence that is itself in doubt
+                self.ledger.append("INCIDENT_OPENED", detail=self.incident)
+        return problems
+
+    def resolve_incident(self, decision, founder_public_key):
+        from .federation.decision import verify_decision
+        if self.incident is None:
+            return None
+        if not decision:
+            raise PermissionError("incident stays open: no decision object")
+        why = verify_decision(decision, founder_public_key, {"resolveIncident": self.incident["incidentId"]},
+                              used=self._used_decisions)
+        if why:
+            raise PermissionError("incident stays open: %s" % why)
+        self._used_decisions.add(decision["decision"]["decisionId"])
+        closed, self.incident = self.incident, None
+        return closed
 
     def shutdown(self):
         for a in self.systems.values():
@@ -109,6 +167,9 @@ class Umbrella:
             self.ledger.append("MESSAGE_REJECTED", correlation_id=_safe(env, "correlationId"),
                                principal=_safe(env, "principal"), detail={"why": v, "messageId": _safe(env, "messageId")})
             return self._result(env, "REJECTED", reasons=v)
+        if self.incident is not None and env["messageType"] not in ("HEALTH_REQUEST", "CAPABILITY_REQUEST"):
+            return self._result(env, "REFUSED", reasons=["INCIDENT_MODE: %s; only health and capability requests are "
+                                                         "served until the Founder resolves it" % self.incident["incidentId"]])
         if self.ledger.seen(env["messageId"]):
             self.ledger.append("MESSAGE_REJECTED", correlation_id=env["correlationId"], principal=env["principal"],
                                detail={"why": ["REPLAY: messageId already accepted"], "messageId": env["messageId"]})

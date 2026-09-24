@@ -505,6 +505,27 @@ MUTANTS = [
     ("PW07 the ledger keeps a live reference to a caller's object", "umbrella/ledger.py",
      [("        detail = json.loads(json.dumps(detail or {}, sort_keys=True))", "        detail = detail or {}")],
      "test_w05_failed_proof_or_scope_fails_the_job"),
+]] + [(n, f, e, "test_safety.Safety." + o) for n, f, e, o in [
+    ("PS01 a killed bridge reconnects quietly", "umbrella/orchestrator.py",
+     [("        if system_id in self._killed:", "        if False:")], "test_s01_kill_switch_tightens_fast_and_loosens_only_by_decision"),
+    ("PS02 a bridge restored without a Founder decision", "umbrella/orchestrator.py",
+     [('        why = verify_decision(decision, founder_public_key, {"restoreBridge": system_id}, used=self._used_decisions)',
+       "        why = []")], "test_s01_kill_switch_tightens_fast_and_loosens_only_by_decision"),
+    ("PS03 an open incident does not stop traffic", "umbrella/orchestrator.py",
+     [('        if self.incident is not None and env["messageType"] not in ("HEALTH_REQUEST", "CAPABILITY_REQUEST"):',
+       "        if False:")], "test_s02_tampered_evidence_opens_an_incident"),
+    ("PS04 evidence on disk never compared with memory", "umbrella/ledger.py",
+     [('        if [e.get("hash") for e in disk] != [e["hash"] for e in self._events]:', "        if False:")],
+     "test_s02_tampered_evidence_opens_an_incident"),
+    ("PS05 a drifted frozen system goes unnoticed", "umbrella/adapters.py",
+     [('        if g("status", "--porcelain", "--untracked-files=no"):', "        if False:")],
+     "test_s03_a_drifted_frozen_system_opens_an_incident"),
+    ("PS06 the circuit breaker never opens", "umbrella/mesh/core_client.py",
+     [("            self._open_until = time.monotonic() + self.cooldown", "            pass")],
+     "test_s04_circuit_breaker_stops_hammering_a_stalled_core"),
+    ("PS07 NaN and Infinity silently encoded", "umbrella/canonical.py",
+     [("ensure_ascii=False, allow_nan=False)", "ensure_ascii=False, allow_nan=True)")],
+     "test_s05_serialization_integrity"),
 ]]
 
 
