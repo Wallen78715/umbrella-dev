@@ -104,3 +104,8 @@ was done.
   reads; none is designed, so none exists. Performance is not measured.
 - **F-U31** The Trust Core's signing key is a 0600 file in UMBRELLA's state directory; under root that mode is not
   enforced (see F-U1).
+- **F-U32** Found by the first mesh clean-room campaign (at `2612d80`): 11 of 69 mutants were CRASH, not KILLED —
+  MM03, MM05, MM06, MM09, MM10, MM11, MM12, MM13, MM15, MM29, MM31. Cause: when a mutant let a crossing succeed, the
+  owning test read `r["reasons"]` on a result that has none and raised `KeyError` before its assertion could fail.
+  A crash is not a kill, so those guards were unproven. All 28 such reads now use `.get("reasons", [])`; the 11 were
+  re-run individually and are KILLED on assertions, and the clean room was rebuilt from scratch.

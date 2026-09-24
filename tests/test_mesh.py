@@ -129,14 +129,14 @@ class Octopus(unittest.TestCase):
     def test_m05_cross_node_capability_reuse_wrong_destination_route_hopping(self):
         r = self.m.send("TEST-NODE-A", "TEST-NODE-C", self.cap_ab)          # route A->C exists; capability is A->B
         self.assertEqual(r["outcome"], "REFUSED")
-        self.assertIn("CAPABILITY_MISMATCH: destination", r["reasons"])
+        self.assertIn("CAPABILITY_MISMATCH: destination", r.get("reasons", []))
         r = self.m.send("TEST-NODE-B", "TEST-NODE-C", self.cap_ab)          # B forwards A's capability onwards
         self.assertEqual(r["outcome"], "REFUSED")
-        self.assertIn("CAPABILITY_MISMATCH: source", r["reasons"])
+        self.assertIn("CAPABILITY_MISMATCH: source", r.get("reasons", []))
         r = self.m.send("TEST-NODE-A", "TEST-NODE-B", self.cap_ab, principal="someone-else")
-        self.assertIn("CAPABILITY_MISMATCH: principal", r["reasons"])
+        self.assertIn("CAPABILITY_MISMATCH: principal", r.get("reasons", []))
         r = self.m.send("TEST-NODE-A", "TEST-NODE-B", self.cap_ab, workspace="w2")
-        self.assertIn("CAPABILITY_MISMATCH: workspace", r["reasons"])
+        self.assertIn("CAPABILITY_MISMATCH: workspace", r.get("reasons", []))
 
     def test_m12_core_bypass_foreign_signatures_and_policy_schema(self):
         other = TrustCore(os.path.join(self.m.dir, "rogue-core"), self.m.fpub)
@@ -145,17 +145,17 @@ class Octopus(unittest.TestCase):
         rogue.update(edgeId="UMBRELLA-EDGE-TEST-NODE-B", nodeId="TEST-NODE-B", corePublicKey=other.public_key)
         rogue["coreSignature"] = other.sign({k: v for k, v in rogue.items() if k != "coreSignature"})
         r, _ = edge.call("install_policy", {"bundle": rogue})
-        self.assertIn("POLICY_SIGNATURE_INVALID: not signed by the pinned Trust Core", r["reasons"])
+        self.assertIn("POLICY_SIGNATURE_INVALID: not signed by the pinned Trust Core", r.get("reasons", []))
         b = self.m.core.policy_for("TEST-NODE-B")
         b["schema"] = "2"
         b["coreSignature"] = self.m.core.sign({k: v for k, v in b.items() if k != "coreSignature"})
         r, _ = edge.call("install_policy", {"bundle": b})
-        self.assertIn("POLICY_SCHEMA_UNSUPPORTED: '2'", r["reasons"])
+        self.assertIn("POLICY_SCHEMA_UNSUPPORTED: '2'", r.get("reasons", []))
         r, _ = edge.call("install_policy", {"bundle": self.m.core.policy_for("TEST-NODE-A")})
-        self.assertIn("POLICY_FOR_ANOTHER_EDGE", r["reasons"])
+        self.assertIn("POLICY_FOR_ANOTHER_EDGE", r.get("reasons", []))
         forged = dict(self.cap_ab, expiresAt=time.time() + 10 ** 6)          # tampered after the Core signed it
         r = self.m.send("TEST-NODE-A", "TEST-NODE-B", forged)
-        self.assertIn("CAPABILITY_SIGNATURE_INVALID: not issued by the pinned Trust Core", r["reasons"])
+        self.assertIn("CAPABILITY_SIGNATURE_INVALID: not issued by the pinned Trust Core", r.get("reasons", []))
 
     def test_m13_edge_bypass_is_unavailable(self):
         with self.assertRaises(PermissionError):
@@ -200,9 +200,9 @@ class Octopus(unittest.TestCase):
         signed = signed["transaction"]
         tampered = dict(signed, target="another-target")                     # changed after the source Edge signed
         r, _ = self.m.fabric.edges["TEST-NODE-B"].call("inbound", {"txn": tampered})
-        self.assertIn("SOURCE_EDGE_SIGNATURE_INVALID: not signed by the source node's bound Edge", r["reasons"])
+        self.assertIn("SOURCE_EDGE_SIGNATURE_INVALID: not signed by the source node's bound Edge", r.get("reasons", []))
         r, _ = self.m.fabric.edges["TEST-NODE-C"].call("inbound", {"txn": signed})   # delivered to the wrong Edge
-        self.assertIn("DESTINATION_MISMATCH: this Edge guards TEST-NODE-C", r["reasons"])
+        self.assertIn("DESTINATION_MISMATCH: this Edge guards TEST-NODE-C", r.get("reasons", []))
 
     def test_m20_twin_is_descriptive_and_presence_is_exact(self):
         t = self.m.core.twin()
@@ -233,7 +233,7 @@ class Octopus(unittest.TestCase):
         self.assertEqual(self.m.fabric.dispatch("TEST-NODE-A", dict(txn, authorization="GRANTED"))["outcome"],
                          "REJECTED")
         r = self.m.send("TEST-NODE-A", "TEST-NODE-B", self.cap_ab, cls="PUBLIC")   # declared INTERNAL on the route
-        self.assertIn("CLASSIFICATION_MISMATCH", r["reasons"])
+        self.assertIn("CLASSIFICATION_MISMATCH", r.get("reasons", []))
 
 
 class Containment(unittest.TestCase):
@@ -272,13 +272,13 @@ class Containment(unittest.TestCase):
         cap = m.grant("R-A-B")
         r = m.send("TEST-NODE-A", "TEST-NODE-B", cap, op="write_note", payload={"note": "n"})
         bad = m.fabric.confirm(F.sign_challenge(m.gk, r["challenge"]))
-        self.assertIn("FOUNDER_SIGNATURE_INVALID: does not verify over the challenge this Edge issued", bad["reasons"])
+        self.assertIn("FOUNDER_SIGNATURE_INVALID: does not verify over the challenge this Edge issued", bad.get("reasons", []))
         good = F.sign_challenge(m.fk, r["challenge"])
         self.assertEqual(m.fabric.confirm(good)["outcome"], "COMPLETE")
         r2, _ = m.fabric.edges["TEST-NODE-B"].call("confirm", {"challengeId": good["challengeId"],
                                                                "signer": good["signer"],
                                                                "signature": good["signature"], "payload": {"note": "n"}})
-        self.assertIn("REPLAY: this Founder confirmation was already used", r2["reasons"])
+        self.assertIn("REPLAY: this Founder confirmation was already used", r2.get("reasons", []))
 
     def test_m04_payload_swapped_after_founder_confirmation(self):
         m = self.mesh(nodes=("TEST-NODE-A", "TEST-NODE-B"), with_mind=False)
@@ -289,7 +289,7 @@ class Containment(unittest.TestCase):
         signed["payload"] = {"note": "something else"}
         done = m.fabric.confirm(F.sign_challenge(m.fk, r["challenge"]))
         self.assertEqual(done["outcome"], "REFUSED")
-        self.assertTrue(any("manifest changed after the human saw it" in x for x in done["reasons"]))
+        self.assertTrue(any("manifest changed after the human saw it" in x for x in done.get("reasons", [])))
         self.assertNotIn("REMOTE_EXECUTING", done["states"])
 
     def test_m06_node_lying_about_its_identity(self):
@@ -298,7 +298,7 @@ class Containment(unittest.TestCase):
         r = m.send("TEST-NODE-L", "TEST-NODE-B", m.grant("R-L-B"))
         self.assertEqual(r["outcome"], "REFUSED")
         self.assertIn("SOURCE_IDENTITY_MISMATCH: this Edge guards TEST-NODE-L, the transaction claims MIND",
-                      r["reasons"])
+                      r.get("reasons", []))
 
     def test_m07_replay_and_usage_count(self):
         m = self.mesh(nodes=("TEST-NODE-A", "TEST-NODE-B"), with_mind=False)
@@ -310,9 +310,9 @@ class Containment(unittest.TestCase):
         txn, _ = m.fabric.nodes["TEST-NODE-A"].call("originate", args)
         self.assertEqual(m.fabric.dispatch("TEST-NODE-A", txn)["outcome"], "COMPLETE")
         again = m.fabric.dispatch("TEST-NODE-A", txn)
-        self.assertIn("REPLAY: transaction %s was already accepted here" % txn["transactionId"], again["reasons"])
+        self.assertIn("REPLAY: transaction %s was already accepted here" % txn["transactionId"], again.get("reasons", []))
         fresh = m.send("TEST-NODE-A", "TEST-NODE-B", cap)
-        self.assertIn("CAPABILITY_EXHAUSTED: 1 of 1 uses", fresh["reasons"])
+        self.assertIn("CAPABILITY_EXHAUSTED: 1 of 1 uses", fresh.get("reasons", []))
 
     def test_m08_expired_capability(self):
         m = self.mesh(nodes=("TEST-NODE-A", "TEST-NODE-B"), with_mind=False)
@@ -320,7 +320,7 @@ class Containment(unittest.TestCase):
         cap = m.grant("R-A-B", ttl=0.5)
         time.sleep(1.0)
         r = m.send("TEST-NODE-A", "TEST-NODE-B", cap)
-        self.assertIn("CAPABILITY_EXPIRED", r["reasons"])
+        self.assertIn("CAPABILITY_EXPIRED", r.get("reasons", []))
 
     def test_m09_revoking_one_route_leaves_other_arms_intact(self):
         m = self.mesh()
@@ -330,7 +330,7 @@ class Containment(unittest.TestCase):
         m.do({"kind": "REVOKE_ROUTE", "route_id": "R-A-B"})
         r = m.send("TEST-NODE-A", "TEST-NODE-B", ab)
         self.assertEqual(r["outcome"], "REFUSED")
-        self.assertIn("ROUTE_REVOKED", r["reasons"])
+        self.assertIn("ROUTE_REVOKED", r.get("reasons", []))
         self.assertEqual(r["states"][-1], "REFUSED")
         self.assertEqual(m.send("TEST-NODE-A", "TEST-NODE-C", ac)["outcome"], "COMPLETE")
         self.assertEqual(m.ask_mind()["outcome"], "ANSWERED")
@@ -342,13 +342,13 @@ class Containment(unittest.TestCase):
         ab, ac = m.grant("R-A-B"), m.grant("R-A-C")
         m.do({"kind": "ISOLATE_NODE", "node_id": "TEST-NODE-B"})
         r = m.send("TEST-NODE-A", "TEST-NODE-B", ab)
-        self.assertIn("NODE_ISOLATED: TEST-NODE-B", r["reasons"])
+        self.assertIn("NODE_ISOLATED: TEST-NODE-B", r.get("reasons", []))
         self.assertEqual(m.send("TEST-NODE-A", "TEST-NODE-C", ac)["outcome"], "COMPLETE")
         self.assertEqual(m.ask_mind()["outcome"], "ANSWERED")
         m.do({"kind": "ISOLATE_NODE", "node_id": "MIND"})
         r = m.ask_mind()
         self.assertEqual(r["outcome"], "READ_REFUSED")
-        self.assertIn("NODE_ISOLATED: MIND", r["reasons"])
+        self.assertIn("NODE_ISOLATED: MIND", r.get("reasons", []))
         self.assertEqual(r["systemResults"], [])
         self.assertEqual(m.send("TEST-NODE-A", "TEST-NODE-C", ac)["outcome"], "COMPLETE")
         m.do({"kind": "RESTORE_NODE", "node_id": "MIND"})
@@ -363,13 +363,13 @@ class Containment(unittest.TestCase):
         m.core.commit(F.sign_challenge(m.fk, c))
         m.fabric.edges["TEST-NODE-A"].call("install_policy", {"bundle": m.core.policy_for("TEST-NODE-A")})
         r = m.send("TEST-NODE-A", "TEST-NODE-B", cap)                        # B was never told about the change
-        self.assertTrue(any(x.startswith("POLICY_STALE_AT_EDGE") for x in r["reasons"]), r["reasons"])
+        self.assertTrue(any(x.startswith("POLICY_STALE_AT_EDGE") for x in r.get("reasons", [])), r.get("reasons", []))
         m.fabric.push_policies()
         r, _ = m.fabric.edges["TEST-NODE-B"].call("install_policy", {"bundle": old_b})
-        self.assertTrue(any(x.startswith("POLICY_DOWNGRADE") for x in r["reasons"]))
+        self.assertTrue(any(x.startswith("POLICY_DOWNGRADE") for x in r.get("reasons", [])))
         m.core.policy_ttl = -1
         r, _ = m.fabric.edges["TEST-NODE-B"].call("install_policy", {"bundle": m.core.policy_for("TEST-NODE-B")})
-        self.assertIn("POLICY_EXPIRED", r["reasons"])
+        self.assertIn("POLICY_EXPIRED", r.get("reasons", []))
 
     def test_m15_no_impersonation_of_real_products_or_mind(self):
         m = self.mesh(nodes=(), with_mind=False)
@@ -434,7 +434,7 @@ class Containment(unittest.TestCase):
         r = m.send("TEST-NODE-A", "TEST-NODE-M", m.grant("R-A-M"))
         self.assertEqual(r["outcome"], "REFUSED")
         self.assertIn("MALFORMED_RESPONSE: the destination did not return the declared fields ['movement_minutes']",
-                      r["reasons"])
+                      r.get("reasons", []))
         self.assertNotIn("response", r)
 
     def test_m19_unavailable_destination_and_node_removal(self):
@@ -447,7 +447,7 @@ class Containment(unittest.TestCase):
         m.fabric.nodes["TEST-NODE-B"].worker.proc.wait()
         down = m.send("TEST-NODE-A", "TEST-NODE-B", ab)
         self.assertEqual(down["outcome"], "REFUSED")
-        self.assertTrue(any(x.startswith("DESTINATION_FAILED") for x in down["reasons"]))
+        self.assertTrue(any(x.startswith("DESTINATION_FAILED") for x in down.get("reasons", [])))
         self.assertNotIn("COMPLETE", down["states"])
         m.do({"kind": "REMOVE_NODE", "node_id": "TEST-NODE-B"})
         self.assertEqual(m.core.graph.data["routes"]["R-A-B"]["state"], "REVOKED")
@@ -460,7 +460,7 @@ class Containment(unittest.TestCase):
         m.do({"kind": "REVOKE_ROUTE", "route_id": "R-FOUNDER-MIND"})
         r = m.ask_mind()
         self.assertEqual(r["outcome"], "READ_REFUSED")
-        self.assertIn("ROUTE_REVOKED: FOUNDER_CHANNEL -> MIND", r["reasons"])
+        self.assertIn("ROUTE_REVOKED: FOUNDER_CHANNEL -> MIND", r.get("reasons", []))
 
 
 if __name__ == "__main__":
