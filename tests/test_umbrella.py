@@ -596,6 +596,18 @@ class Fresh(unittest.TestCase):
         self.assertEqual(r["decision"], "REFUSED")
         self.assertIn("different principal", r["why"])
 
+    def test_h_capability_proof_bound_to_its_own_principal(self):
+        """The opposite inconsistency: a valid proof whose binding names ANOTHER principal must not authorize a
+        request executed for the session's principal. Only the capability's own principal check can see this."""
+        g = self.rig()
+        fs, _ = g.open_session("founder", scope=("mind.ask",))
+        env = g.envelope("REASONING_REQUEST", "guest", {"workspace": "w1", "question": "briefing"},
+                         session=fs, capability="mind.ask")                     # proof made over principal=guest
+        r, _ = g.u.systems["WHITEBOXX"].read_gate(fs, "founder", "w1", ["mind.ask"], SC.binding(env),
+                                                   env["sessionProof"])
+        self.assertEqual(r["decision"], "REFUSED")
+        self.assertIn("the proof is bound to another principal or session", r["why"])
+
     def test_r12_disconnect_reconnect_truthful(self):
         g = self.rig()
         s, _ = g.open_session()

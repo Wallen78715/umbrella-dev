@@ -142,7 +142,7 @@ MUTANTS = [
      HOS + "test_fu8_enforcement_is_labelled_umbrella_enforced"),
     ("M38 capability proof accepted for another principal", W,
      [('if bound.get("principal") != cap["principal"] or bound.get("session") != session:', "if False:")],
-     FR + "test_r11_principal_isolation"),
+     FR + "test_h_capability_proof_bound_to_its_own_principal"),
 ]
 
 
