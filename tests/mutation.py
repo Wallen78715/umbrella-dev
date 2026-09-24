@@ -56,7 +56,7 @@ MUTANTS = [
      HOS + "test_h_capability_fabrication"),
     ("M11 remove principal isolation", W,
      [('if meta["principal"] != principal:', "if False:")],
-     FR + "test_r11_principal_isolation"),
+     FR + "test_h_principal_isolation_at_the_authority_boundary"),
     ("M12 UMBRELLA authors a result when a system is gone", O,
      [('return self._result(env, "NOT_CONNECTED", reasons=[str(e)])',
        'return self._result(env, "ANSWERED", system_results=[{"system": "MIND", "candidate": "", "output": {"prose": "umbrella fallback"}}])')],
@@ -140,6 +140,9 @@ MUTANTS = [
     ("M37 claim MIND_ENFORCED", A,
      [('ENFORCEMENT = "UMBRELLA_ENFORCED"', 'ENFORCEMENT = "MIND_ENFORCED"')],
      HOS + "test_fu8_enforcement_is_labelled_umbrella_enforced"),
+    ("M38 capability proof accepted for another principal", W,
+     [('if bound.get("principal") != cap["principal"] or bound.get("session") != session:', "if False:")],
+     FR + "test_r11_principal_isolation"),
 ]
 
 

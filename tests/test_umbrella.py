@@ -584,6 +584,18 @@ class Fresh(unittest.TestCase):
         r = g.request_protected(gs, "mind.ask", {}, principal="guest")
         self.assertEqual(r["outcome"], "NOT_CAPABLE")
 
+    def test_h_principal_isolation_at_the_authority_boundary(self):
+        """WHITEBOXX's own session check must refuse a principal that differs from the session's, even when the
+        capability proof itself is valid -- i.e. when the router, not the client, is wrong."""
+        g = self.rig()
+        fs, _ = g.open_session("founder", scope=("mind.ask",))
+        env = g.envelope("REASONING_REQUEST", "founder", {"workspace": "w1", "question": "briefing"},
+                         session=fs, capability="mind.ask")
+        r, _ = g.u.systems["WHITEBOXX"].read_gate(fs, "guest", "w1", ["mind.ask"], SC.binding(env),
+                                                   env["sessionProof"])
+        self.assertEqual(r["decision"], "REFUSED")
+        self.assertIn("different principal", r["why"])
+
     def test_r12_disconnect_reconnect_truthful(self):
         g = self.rig()
         s, _ = g.open_session()

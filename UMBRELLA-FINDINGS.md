@@ -71,9 +71,12 @@ was done.
   payload, so a mutant removing payload binding (M30) would have survived on messageId binding alone. The attacker
   now keeps the messageId and swaps only the payload.
 - **F-U19** The new source-scan test leaked file handles (same class as F-U6); fixed before any gate run.
-- **F-U20** Two guards are deliberately NOT mutated because a second guard makes them unobservable: discarding a
-  write grant after its callback (a used grant is also refused), and the principal/session check inside the
-  capability verifier (the HMAC and WHITEBOXX's own principal check both refuse first). Both are defence in depth.
+- **F-U20** Found by the Phase 1A clean-room campaign: mutant M11 (WHITEBOXX's session principal check) SURVIVED,
+  because the new capability check refuses a cross-principal read first. My first draft of this finding had the
+  shadowing backwards. Fixed by a boundary test in which the proof is valid and the ROUTER passes the wrong
+  principal (`test_h_principal_isolation_at_the_authority_boundary`, now owner of M11), plus mutant M38 on the
+  capability's own principal check, owned by R11. One guard remains deliberately unmutated as unobservable
+  defence in depth: discarding a write grant after its callback (a used grant is refused anyway).
 - **F-U21** The reveal_secret success test uses a TEST ORACLE (`tests/fixtures/mind_oracle.py`) that opens the same
   MIND runtime read-only in a separate process to learn the secret id. UMBRELLA itself still has no such path.
 - **F-U22** Protocol 1.1.0 is a breaking change: 1.0.0 envelopes are refused, by design.
