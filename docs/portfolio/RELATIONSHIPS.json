@@ -1,0 +1,50 @@
+[
+ {
+  "evidence": "MIND-REPOSITORY-INDEPENDENCE.md; commit 3018537 is an ancestor of MIND 47f41a4",
+  "from": "CAPTAIN_MIND",
+  "to": "MIND",
+  "type": "BASE_OF"
+ },
+ {
+  "evidence": "CAPTAIN-MIND-EXECUTION-LEDGER.md (HZ boundary 648e632)",
+  "from": "CAPTAIN_MIND",
+  "to": "HOLLYWOOD_ZERO",
+  "type": "REFERENCES"
+ },
+ {
+  "evidence": "CAPTAIN-MIND-EXECUTION-LEDGER.md (HZ boundary 648e632)",
+  "from": "HOLLYWOOD_ZERO",
+  "to": "CAPTAIN_MIND",
+  "type": "REFERENCED_BY"
+ },
+ {
+  "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test_journeys.py (clean room evidence)",
+  "from": "MIND",
+  "to": "WHITEBOXX",
+  "type": "BRIDGES_TO"
+ },
+ {
+  "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test_journeys.py (clean room evidence)",
+  "from": "UMBRELLA",
+  "to": "MIND",
+  "type": "BRIDGES_TO"
+ },
+ {
+  "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test_journeys.py (clean room evidence)",
+  "from": "UMBRELLA",
+  "to": "WHITEBOXX",
+  "type": "BRIDGES_TO"
+ },
+ {
+  "evidence": "tests/test_captain.py C01-C04",
+  "from": "UMBRELLA",
+  "to": "CAPTAIN_MIND",
+  "type": "CONNECTS_READ_ONLY"
+ },
+ {
+  "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test_journeys.py (clean room evidence)",
+  "from": "WHITEBOXX",
+  "to": "MIND",
+  "type": "BRIDGES_TO"
+ }
+]

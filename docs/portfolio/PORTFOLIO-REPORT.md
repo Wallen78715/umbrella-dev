@@ -1,17 +1,27 @@
-# PORTFOLIO — WHERE WE STAND
+# PORTFOLIO COCKPIT (derived from the registry; nothing typed in)
 
-**What we own (registered):** 28 projects and agents. **Present here and verified:** Captain Commander Intelligence (Captain Mind CM-04B), MIND, WHITEBOXX. **Known but not supplied:** 16.
+**What do we own?** 29 registered entries.
+**What is verified here?** CAPTAIN_MIND, MIND, WHITEBOXX.
+**What is tested (own battery reproduced by intake)?** CAPTAIN_MIND, MIND.
+**What is connected, with proof?** MIND -> WHITEBOXX, WHITEBOXX -> MIND.
+**What is blocked externally?** 16 projects whose artefacts are not here: BRIGHTLIGHT_HQ, CAPTAIN_HQ, CC_TELEVISION, CC_UNIVERSE, CINEMATIC_MIND, COMMERCE, CYBERKIDZ, CYBERSENIOR, HEALTHKIDZ, HEARTAID, HOLLYWOOD_ZERO, LION_BEAT, LION_LAND, MEDICAL_MERCY, N8N, WATERCUBZ.
+**What is waiting on you?** 12 decisions:
+- AI_LION_01: confirm or supply this agent's role canon
+- AI_LION_02: confirm or supply this agent's role canon
+- AI_LION_03: confirm or supply this agent's role canon
+- AI_LION_04: confirm or supply this agent's role canon
+- AI_LION_05: confirm or supply this agent's role canon
+- AI_LION_06: confirm or supply this agent's role canon
+- AI_LION_07: confirm or supply this agent's role canon
+- AI_LION_08: confirm or supply this agent's role canon
+- CAPTAIN_MIND: UNKNOWN: later Captain Mind lineage, if any, is UNKNOWN in this session
+- UMBRELLA: may MIND answer reads while WHITEBOXX is down? (Phase 0 rule vs Phase C §012)
+- UMBRELLA: send the umbrella-07 review kit to an independent reviewer (JOB-0001)
+- UMBRELLA: create a real Founder signing key
 
-**Working, reproduced here:** MIND (1361 tests), WHITEBOXX (67 batteries), Captain Mind (707 tests ×3), Umbrella (gate, mutation and reachability in a clean room).
-
-**Connected, with proof:** MIND ↔ WHITEBOXX only. Everything else is NOT_CONNECTED, CONTRACT_READY or BLOCKED.
-
-**Waiting on you:**
-1. Upload the frozen artefacts you want onboarded next (Lion Beat Candidate 4 first, per §109).
-2. Confirm or supply the eight AI lions' roles (8 registered as ROLE_CANON_REQUIRED).
-3. Decide the open rule conflict: may MIND answer reads while WHITEBOXX is down?
-4. Decide whether the review kit should move from umbrella-06 to umbrella-07.
-
-**Blocked externally:** Brightlight HQ, Captain Commander HQ / Lion Empire HQ, Captain Commander television / trilogy, Captain Commander Universe / World, Cinematic Mind, Commerce / Etsy workflows, CyberKidz, CyberSenior, HealthKidz, HeartAid, Hollywood Zero, Lion Beat, Lion Land, Medical Mercy, n8n workflow automation, Watercubz.
-
-**What we can NOT truthfully claim:** that any product other than MIND is connected; that Captain can talk to people (its VOICE layer is NOT CONNECTED); that anything is independently reviewed; that Founder-stated statuses (e.g. CyberKidz FROZEN) are verified — they are USER_STATED until their artefacts arrive.
+**Work queued (nothing starts by itself):** repair 1, build 1, review 4, external_blocker 16, founder_decision 12.
+**Independently assured:** nothing. Builder testing is not independent assurance.
+**Opportunities the portfolio could exploit (advice, not decisions):**
+- UMBRELLA -> WHITEBOXX: re-run WHITEBOXX's own kernel mutation campaign under the reachability probe -- its 24 mutant receipts exist but were never re-run by anyone else (F-U51)
+- CAPTAIN_MIND -> UMBRELLA: a shared evidence-chain CONTRACT (not shared code) so UMBRELLA can cross-verify Captain's audit chain the way it verifies its own
+- CAPTAIN_MIND -> UMBRELLA (Founder decision objects): one Founder-authority contract so a Captain command could carry a signed Founder decision

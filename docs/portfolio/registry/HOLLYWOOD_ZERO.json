@@ -28,7 +28,13 @@
   "evidence": null,
   "value": null
  },
- "relationships": [],
+ "relationships": [
+  {
+   "evidence": "CAPTAIN-MIND-EXECUTION-LEDGER.md (HZ boundary 648e632)",
+   "target": "CAPTAIN_MIND",
+   "type": "REFERENCED_BY"
+  }
+ ],
  "review": {
   "class": "USER_STATED",
   "evidence": null,

@@ -3,9 +3,9 @@
   "read"
  ],
  "blockers": [
-  "VOICE and BODY layers NOT CONNECTED: Captain cannot yet communicate with people",
-  "in-tree CAPTAIN-MIND-CHECKPOINT.json is stale: it describes CM-01H (214 tests, FROZEN), the commit is CM-04B (707 tests); 'FROZEN' is not established for CM-04B",
-  "later Captain Mind lineage, if any, is UNKNOWN in this session"
+  "CAPABILITY_GAP: VOICE and BODY layers NOT CONNECTED: Captain cannot yet communicate with people",
+  "DOCUMENTATION: in-tree CAPTAIN-MIND-CHECKPOINT.json is stale: it describes CM-01H (214 tests, FROZEN), the commit is CM-04B (707 tests); 'FROZEN' is not established for CM-04B",
+  "UNKNOWN: later Captain Mind lineage, if any, is UNKNOWN in this session"
  ],
  "capabilities": [
   "identity kernel",
@@ -19,7 +19,7 @@
  "class": "BRAIN",
  "maturity": {
   "class": "OBSERVED",
-  "evidence": "own battery reproduced: ['Ran 707 tests in 10.350s / OK']",
+  "evidence": "own battery reproduced: ['Ran 707 tests in 10.189s / OK']",
   "value": "FUNCTIONAL"
  },
  "name": "Captain Commander Intelligence (Captain Mind CM-04B)",
@@ -37,9 +37,14 @@
  },
  "relationships": [
   {
-   "evidence": "MIND-REPOSITORY-INDEPENDENCE.md",
+   "evidence": "MIND-REPOSITORY-INDEPENDENCE.md; commit 3018537 is an ancestor of MIND 47f41a4",
    "target": "MIND",
-   "type": "SUCCESSOR_OF_BASE_OF"
+   "type": "BASE_OF"
+  },
+  {
+   "evidence": "CAPTAIN-MIND-EXECUTION-LEDGER.md (HZ boundary 648e632)",
+   "target": "HOLLYWOOD_ZERO",
+   "type": "REFERENCES"
   }
  ],
  "review": {
@@ -50,7 +55,7 @@
  "schema": "1.0.0",
  "source": {
   "class": "OBSERVED",
-  "evidence": "intake 1e4ebe8df944b7b1 (Captain Commander base preserved inside the MIND bundle)",
+  "evidence": "intake c4a44b9920ffc217 (Captain Commander base preserved inside the MIND bundle)",
   "value": {
    "commit": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
    "files": 87,

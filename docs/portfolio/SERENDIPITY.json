@@ -1,0 +1,29 @@
+[
+ {
+  "cheapestPrototype": "one mutant, one owner, one probe",
+  "destination": "WHITEBOXX",
+  "evidence": "evidence/kernel-requalification.json; tests/probe/sitecustomize.py",
+  "opportunity": "re-run WHITEBOXX's own kernel mutation campaign under the reachability probe -- its 24 mutant receipts exist but were never re-run by anyone else (F-U51)",
+  "risk": "none to WHITEBOXX: runs in a disposable clone",
+  "source": "UMBRELLA (tests/reachability.py, cross-process probe)",
+  "state": "ADVISORY"
+ },
+ {
+  "cheapestPrototype": "read Captain's chain head via status()",
+  "destination": "UMBRELLA",
+  "evidence": "captain status(): audit_entries verified; umbrella/ledger.py verify()/verify_disk()",
+  "opportunity": "a shared evidence-chain CONTRACT (not shared code) so UMBRELLA can cross-verify Captain's audit chain the way it verifies its own",
+  "risk": "coupling two chains; each must stay sovereign",
+  "source": "CAPTAIN_MIND (hash-chained audit ledger, verified by its own status())",
+  "state": "ADVISORY"
+ },
+ {
+  "cheapestPrototype": "none until the Founder rules",
+  "destination": "UMBRELLA (Founder decision objects)",
+  "evidence": "captain_mind/contract.py privilege check; umbrella/federation/decision.py",
+  "opportunity": "one Founder-authority contract so a Captain command could carry a signed Founder decision",
+  "risk": "authority confusion between two systems -- needs a Founder ruling before any prototype",
+  "source": "CAPTAIN_MIND (EBRAHIM-only command authority)",
+  "state": "ADVISORY"
+ }
+]

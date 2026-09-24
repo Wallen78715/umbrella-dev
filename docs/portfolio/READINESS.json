@@ -1,0 +1,263 @@
+{
+ "AI_LION_01": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "AI_LION_02": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "AI_LION_03": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "AI_LION_04": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "AI_LION_05": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "AI_LION_06": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "AI_LION_07": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "AI_LION_08": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "BRIGHTLIGHT_HQ": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "BUILDER_OPUS_55": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "READY",
+  "tests": "UNKNOWN"
+ },
+ "CAPTAIN_HQ": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "CAPTAIN_MIND": {
+  "external": "UNKNOWN",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "READY",
+  "security": "UNKNOWN",
+  "technology": "PARTIAL",
+  "tests": "READY"
+ },
+ "CC_TELEVISION": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "CC_UNIVERSE": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "CINEMATIC_MIND": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "COMMERCE": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "CYBERKIDZ": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "CYBERSENIOR": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "HEALTHKIDZ": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "HEARTAID": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "HOLLYWOOD_ZERO": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "LION_BEAT": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "LION_LAND": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "MEDICAL_MERCY": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "MIND": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "READY",
+  "security": "UNKNOWN",
+  "technology": "READY",
+  "tests": "READY"
+ },
+ "N8N": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "UMBRELLA": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "UNKNOWN",
+  "security": "UNKNOWN",
+  "technology": "READY",
+  "tests": "UNKNOWN"
+ },
+ "WATERCUBZ": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "WHITEBOXX": {
+  "external": "READY",
+  "independent_assurance": "NOT_READY",
+  "integration": "UNKNOWN",
+  "recoverability": "READY",
+  "security": "UNKNOWN",
+  "technology": "READY",
+  "tests": "UNKNOWN"
+ }
+}

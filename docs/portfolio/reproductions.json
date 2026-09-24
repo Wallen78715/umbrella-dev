@@ -1,0 +1,22 @@
+{
+ "CAPTAIN_MIND": {
+  "clean_after": true,
+  "command": "python3 -m unittest discover -s tests",
+  "runs": [
+   {
+    "returncode": 0,
+    "tail": "Ran 707 tests in 10.189s / OK"
+   }
+  ]
+ },
+ "MIND": {
+  "clean_after": true,
+  "command": "python3 -m unittest discover -s tests",
+  "runs": [
+   {
+    "returncode": 0,
+    "tail": "Ran 1361 tests in 54.979s / OK"
+   }
+  ]
+ }
+}

@@ -10,18 +10,22 @@ from umbrella import manifests as M  # noqa: E402
 MIND_BUNDLE = "/mnt/user-data/uploads/MIND-MASTER.bundle"
 CAPTAIN_MIND_COMMIT = "3018537ed5e2cc9ae651870de77bd1a2ae88b798"
 MISSING = "ARTIFACT_MISSING: no artefact for this project was supplied to this session"
+UMB_TESTS = "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test_journeys.py (clean room evidence)"
 
 
-def seed(out_dir, wbx_bundle, mind_bundle=MIND_BUNDLE, reproduce_captain=True):
+def seed(out_dir, wbx_bundle, mind_bundle=MIND_BUNDLE, reproduce_captain=True, reproduce_mind=False):
     reg = Registry(os.path.join(out_dir, "registry"))
     # ---------------------------------------------------------------- OBSERVED: artefacts that exist here
     mind = new_manifest("MIND", "MIND", "BRAIN", maturity="FROZEN")
     i = intake_git_bundle(mind_bundle, M.MIND_MANIFEST["candidateIdentity"]["commit"],
-                          M.MIND_MANIFEST["candidateIdentity"]["bundleSha256"])
+                          M.MIND_MANIFEST["candidateIdentity"]["bundleSha256"],
+                          test_command="python3 -m unittest discover -s tests" if reproduce_mind else None)
+    mind_repro = i.get("reproduction")
     observe(mind, "source", {k: i[k] for k in ("commit", "tree", "files", "tags", "sha256")}, "intake " + i["intakeDigest"][:16])
     observe(mind, "maturity", "FROZEN", "tag mind-realfilm-repair-01-candidate; 1361 tests reproduced (Phase 0)")
     observe(mind, "recovery", "MIND-MASTER.bundle + sha256 file", "sha256 matches the uploaded checksum file")
     mind["capabilities"] = ["reason", "analyze", "compare", "explain", "identify uncertainty (Platform API 1.3.0)"]
+    mind["relationships"] = [{"type": "BRIDGES_TO", "target": "WHITEBOXX", "evidence": UMB_TESTS}]
     reg.save(mind)
 
     wbx = new_manifest("WHITEBOXX", "WHITEBOXX", "BRAIN", maturity="FROZEN")
@@ -33,6 +37,7 @@ def seed(out_dir, wbx_bundle, mind_bundle=MIND_BUNDLE, reproduce_captain=True):
     observe(wbx, "recovery", "review bundle inside WHITEBOXX-PRE-EXTERNAL-01-HANDOFF.zip (11/11 checksums)",
             "handoff CHECKSUMS.sha256 verified")
     wbx["capabilities"] = ["authorize (backbone)", "adjudicate claim provenance and currentness (kernel, re-qualified)"]
+    wbx["relationships"] = [{"type": "BRIDGES_TO", "target": "MIND", "evidence": UMB_TESTS}]
     wbx["notes"] = ["two 'finals' exist: product-01-final a26eb16 (00_FINAL_FOUNDER_INDEX) and pre-external-01 "
                     "469293d; resolved by WHITEBOXX's own canonical index (PRE-EXTERNAL-01 CURRENT)",
                     "WHITEBOXX family packages in archives 2-3 (commercial, physical, cockpit, constellation, "
@@ -52,17 +57,23 @@ def seed(out_dir, wbx_bundle, mind_bundle=MIND_BUNDLE, reproduce_captain=True):
     cm["capabilities"] = ["identity kernel", "authority (EBRAHIM-only approvals)", "capability truth registry",
                           "memory core", "missions", "Commander Vault (VAULT layer NOT CONNECTED)",
                           "planning: LocalDeterministicPlanner (not an LLM)"]
-    cm["blockers"] = ["VOICE and BODY layers NOT CONNECTED: Captain cannot yet communicate with people",
-                      "in-tree CAPTAIN-MIND-CHECKPOINT.json is stale: it describes CM-01H (214 tests, FROZEN), the "
-                      "commit is CM-04B (707 tests); 'FROZEN' is not established for CM-04B",
-                      "later Captain Mind lineage, if any, is UNKNOWN in this session"]
-    cm["relationships"] = [{"type": "SUCCESSOR_OF_BASE_OF", "target": "MIND", "evidence": "MIND-REPOSITORY-INDEPENDENCE.md"}]
+    cm["blockers"] = ["CAPABILITY_GAP: VOICE and BODY layers NOT CONNECTED: Captain cannot yet communicate with people",
+                      "DOCUMENTATION: in-tree CAPTAIN-MIND-CHECKPOINT.json is stale: it describes CM-01H (214 tests, "
+                      "FROZEN), the commit is CM-04B (707 tests); 'FROZEN' is not established for CM-04B",
+                      "UNKNOWN: later Captain Mind lineage, if any, is UNKNOWN in this session"]
+    cm["relationships"] = [{"type": "BASE_OF", "target": "MIND", "evidence": "MIND-REPOSITORY-INDEPENDENCE.md; commit 3018537 is an ancestor of MIND 47f41a4"},
+                           {"type": "REFERENCES", "target": "HOLLYWOOD_ZERO", "evidence": "CAPTAIN-MIND-EXECUTION-LEDGER.md (HZ boundary 648e632)"}]
+    repro = {"CAPTAIN_MIND": i.get("reproduction"), "MIND": mind_repro}
     reg.save(cm)
 
     um = new_manifest("UMBRELLA", "Umbrella", "INFRASTRUCTURE", maturity="REVIEW_CANDIDATE")
     observe(um, "maturity", "REVIEW_CANDIDATE", "tags umbrella-01..07; review kit for umbrella-06 verified")
     um["capabilities"] = ["bridge", "trust mesh", "two-brain synergy", "federation law", "portfolio registry"]
+    um["relationships"] = [{"type": "BRIDGES_TO", "target": t, "evidence": UMB_TESTS} for t in ("MIND", "WHITEBOXX")] + \
+                          [{"type": "CONNECTS_READ_ONLY", "target": "CAPTAIN_MIND", "evidence": "tests/test_captain.py C01-C04"}]
     reg.save(um)
+    with open(os.path.join(out_dir, "reproductions.json"), "w") as f:     # OBSERVED test reproductions, by intake
+        json.dump({k: v for k, v in repro.items() if v}, f, indent=1, sort_keys=True)
     # ---------------------------------------------------------------- USER_STATED: stated, not present
     stated = [("CAPTAIN_HQ", "Captain Commander HQ / Lion Empire HQ", "OPERATIONS", "PARTIAL",
                ["Founder-stated historical modules (unverified): Command Bridge, Recon, Forge, Library, Vault, "
@@ -88,6 +99,9 @@ def seed(out_dir, wbx_bundle, mind_bundle=MIND_BUNDLE, reproduce_captain=True):
     for pid, name, cls, maturity, notes in stated:
         m = new_manifest(pid, name, cls, maturity=maturity, notes=[MISSING] + notes)
         m["blockers"] = [MISSING]
+        if pid == "HOLLYWOOD_ZERO":
+            m["relationships"] = [{"type": "REFERENCED_BY", "target": "CAPTAIN_MIND",
+                                   "evidence": "CAPTAIN-MIND-EXECUTION-LEDGER.md (HZ boundary 648e632)"}]
         reg.save(m)
     for n in range(1, 9):
         lion = new_manifest("AI_LION_%02d" % n, "AI Lion %02d" % n, "AGENT", maturity="ROLE_CANON_REQUIRED",
@@ -136,7 +150,7 @@ def report(reg, matrix, out_dir):
 
 if __name__ == "__main__":
     out = os.path.join(ROOT, "docs", "portfolio")
-    reg, matrix = seed(out, sys.argv[1])
+    reg, matrix = seed(out, sys.argv[1], reproduce_mind=True)
     report(reg, matrix, out)
     print(json.dumps({m["projectId"]: [m["maturity"]["value"], m["maturity"]["class"], m["source"]["class"]]
                       for m in reg.all()}))

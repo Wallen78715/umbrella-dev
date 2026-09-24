@@ -269,3 +269,14 @@ was done.
   authority, products may originate only OBSERVED / USER_STATED / UNKNOWN, a product owns its own state, and unknown
   recovery or test instructions keep it at REGISTERED. No declaration was invented for any real product; they get a
   template in which everything is UNKNOWN.
+
+## Portfolio knowledge
+- **F-U68** First drafts of the portfolio views would have overstated the portfolio: "tests READY" inferred by searching
+  evidence text for the word "tests"; Captain Mind shown as externally BLOCKED although its blockers are a capability
+  gap, a stale document and an unknown lineage; "what is connected" hard-coded. Replaced before commit: readiness reads
+  an OBSERVED reproduction record written by the intake (MIND 1361 tests and Captain Mind 707 tests reproduced; WHITEBOXX
+  stays UNKNOWN until an intake reproduces its batteries), blockers carry a class that routes them, and connections are
+  derived from the matrix's evidence cells. PK01-PK07.
+- **F-U69** The knowledge battery first failed to import (it did not load `harness`, which puts the repository on the
+  path), so every mutant "crashed" by inheriting that error; and PK05 was first written as a mutant that crashes instead
+  of one that invents an answer. Both fixed; a mutant must model a plausible regression, not a broken program.

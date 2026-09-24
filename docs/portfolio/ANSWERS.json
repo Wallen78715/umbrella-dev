@@ -1,0 +1,74 @@
+{
+ "what_is_blocked_externally": {
+  "answer": [
+   "BRIGHTLIGHT_HQ",
+   "CAPTAIN_HQ",
+   "CC_TELEVISION",
+   "CC_UNIVERSE",
+   "CINEMATIC_MIND",
+   "COMMERCE",
+   "CYBERKIDZ",
+   "CYBERSENIOR",
+   "HEALTHKIDZ",
+   "HEARTAID",
+   "HOLLYWOOD_ZERO",
+   "LION_BEAT",
+   "LION_LAND",
+   "MEDICAL_MERCY",
+   "N8N",
+   "WATERCUBZ"
+  ],
+  "derivedFrom": "docs/portfolio/registry (29 manifests)",
+  "question": "what_is_blocked_externally"
+ },
+ "what_is_connected": {
+  "answer": [
+   "MIND -> WHITEBOXX",
+   "WHITEBOXX -> MIND"
+  ],
+  "derivedFrom": "CONNECTION-MATRIX evidence cells",
+  "question": "what_is_connected"
+ },
+ "what_is_missing_independent_review": {
+  "answer": [
+   "BRIGHTLIGHT_HQ",
+   "CAPTAIN_HQ",
+   "CAPTAIN_MIND",
+   "CC_TELEVISION",
+   "CC_UNIVERSE",
+   "CINEMATIC_MIND",
+   "COMMERCE",
+   "CYBERKIDZ",
+   "CYBERSENIOR",
+   "HEALTHKIDZ",
+   "HEARTAID",
+   "HOLLYWOOD_ZERO",
+   "LION_BEAT",
+   "LION_LAND",
+   "MEDICAL_MERCY",
+   "MIND",
+   "N8N",
+   "UMBRELLA",
+   "WATERCUBZ",
+   "WHITEBOXX"
+  ],
+  "derivedFrom": "docs/portfolio/registry (29 manifests)",
+  "question": "what_is_missing_independent_review"
+ },
+ "what_is_verified_here": {
+  "answer": [
+   "CAPTAIN_MIND",
+   "MIND",
+   "WHITEBOXX"
+  ],
+  "derivedFrom": "docs/portfolio/registry (29 manifests)",
+  "question": "what_is_verified_here"
+ },
+ "which_agents_can_take_work": {
+  "answer": [
+   "BUILDER_OPUS_55"
+  ],
+  "derivedFrom": "docs/portfolio/registry (29 manifests)",
+  "question": "which_agents_can_take_work"
+ }
+}

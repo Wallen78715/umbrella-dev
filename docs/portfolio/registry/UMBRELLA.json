@@ -29,7 +29,23 @@
   "evidence": null,
   "value": null
  },
- "relationships": [],
+ "relationships": [
+  {
+   "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test_journeys.py (clean room evidence)",
+   "target": "MIND",
+   "type": "BRIDGES_TO"
+  },
+  {
+   "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test_journeys.py (clean room evidence)",
+   "target": "WHITEBOXX",
+   "type": "BRIDGES_TO"
+  },
+  {
+   "evidence": "tests/test_captain.py C01-C04",
+   "target": "CAPTAIN_MIND",
+   "type": "CONNECTS_READ_ONLY"
+  }
+ ],
  "review": {
   "class": "USER_STATED",
   "evidence": null,

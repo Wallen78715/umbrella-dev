@@ -29,7 +29,13 @@
   "evidence": "sha256 matches the uploaded checksum file",
   "value": "MIND-MASTER.bundle + sha256 file"
  },
- "relationships": [],
+ "relationships": [
+  {
+   "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test_journeys.py (clean room evidence)",
+   "target": "WHITEBOXX",
+   "type": "BRIDGES_TO"
+  }
+ ],
  "review": {
   "class": "USER_STATED",
   "evidence": null,
@@ -38,7 +44,7 @@
  "schema": "1.0.0",
  "source": {
   "class": "OBSERVED",
-  "evidence": "intake 07b34ce9584877f7",
+  "evidence": "intake b71f8686f3e988cf",
   "value": {
    "commit": "47f41a40c42bcfad96d158ea300e31cd4d3d77d2",
    "files": 624,

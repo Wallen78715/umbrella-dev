@@ -1,0 +1,219 @@
+{
+ "build": [
+  {
+   "because": "blocker class CAPABILITY_GAP",
+   "item": "CAPABILITY_GAP: VOICE and BODY layers NOT CONNECTED: Captain cannot yet communicate with people",
+   "project": "CAPTAIN_MIND",
+   "status": "QUEUED"
+  }
+ ],
+ "commercial": [],
+ "experiment": [],
+ "external_blocker": [
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "BRIGHTLIGHT_HQ",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "CAPTAIN_HQ",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "CC_TELEVISION",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "CC_UNIVERSE",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "CINEMATIC_MIND",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "COMMERCE",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "CYBERKIDZ",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "CYBERSENIOR",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "HEALTHKIDZ",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "HEARTAID",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "HOLLYWOOD_ZERO",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "LION_BEAT",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "LION_LAND",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "MEDICAL_MERCY",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "N8N",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "WATERCUBZ",
+   "status": "QUEUED"
+  }
+ ],
+ "founder_decision": [
+  {
+   "because": "maturity ROLE_CANON_REQUIRED",
+   "item": "confirm or supply this agent's role canon",
+   "project": "AI_LION_01",
+   "status": "QUEUED"
+  },
+  {
+   "because": "maturity ROLE_CANON_REQUIRED",
+   "item": "confirm or supply this agent's role canon",
+   "project": "AI_LION_02",
+   "status": "QUEUED"
+  },
+  {
+   "because": "maturity ROLE_CANON_REQUIRED",
+   "item": "confirm or supply this agent's role canon",
+   "project": "AI_LION_03",
+   "status": "QUEUED"
+  },
+  {
+   "because": "maturity ROLE_CANON_REQUIRED",
+   "item": "confirm or supply this agent's role canon",
+   "project": "AI_LION_04",
+   "status": "QUEUED"
+  },
+  {
+   "because": "maturity ROLE_CANON_REQUIRED",
+   "item": "confirm or supply this agent's role canon",
+   "project": "AI_LION_05",
+   "status": "QUEUED"
+  },
+  {
+   "because": "maturity ROLE_CANON_REQUIRED",
+   "item": "confirm or supply this agent's role canon",
+   "project": "AI_LION_06",
+   "status": "QUEUED"
+  },
+  {
+   "because": "maturity ROLE_CANON_REQUIRED",
+   "item": "confirm or supply this agent's role canon",
+   "project": "AI_LION_07",
+   "status": "QUEUED"
+  },
+  {
+   "because": "maturity ROLE_CANON_REQUIRED",
+   "item": "confirm or supply this agent's role canon",
+   "project": "AI_LION_08",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class UNKNOWN",
+   "item": "UNKNOWN: later Captain Mind lineage, if any, is UNKNOWN in this session",
+   "project": "CAPTAIN_MIND",
+   "status": "QUEUED"
+  },
+  {
+   "because": "conflicting Founder rulings",
+   "item": "may MIND answer reads while WHITEBOXX is down? (Phase 0 rule vs Phase C \u00a7012)",
+   "project": "UMBRELLA",
+   "status": "QUEUED"
+  },
+  {
+   "because": "gated work class: distribute",
+   "item": "send the umbrella-07 review kit to an independent reviewer (JOB-0001)",
+   "project": "UMBRELLA",
+   "status": "QUEUED"
+  },
+  {
+   "because": "all signed decisions so far used test keys",
+   "item": "create a real Founder signing key",
+   "project": "UMBRELLA",
+   "status": "QUEUED"
+  }
+ ],
+ "integration": [],
+ "repair": [
+  {
+   "because": "blocker class DOCUMENTATION",
+   "item": "DOCUMENTATION: in-tree CAPTAIN-MIND-CHECKPOINT.json is stale: it describes CM-01H (214 tests, FROZEN), the commit is CM-04B (707 tests); 'FROZEN' is not established for CM-04B",
+   "project": "CAPTAIN_MIND",
+   "status": "QUEUED"
+  }
+ ],
+ "review": [
+  {
+   "because": "NOT_STARTED",
+   "item": "independent review",
+   "project": "CAPTAIN_MIND",
+   "status": "QUEUED"
+  },
+  {
+   "because": "NOT_STARTED",
+   "item": "independent review",
+   "project": "MIND",
+   "status": "QUEUED"
+  },
+  {
+   "because": "READY_FOR_REVIEW",
+   "item": "independent review",
+   "project": "UMBRELLA",
+   "status": "QUEUED"
+  },
+  {
+   "because": "NOT_STARTED",
+   "item": "independent review",
+   "project": "WHITEBOXX",
+   "status": "QUEUED"
+  }
+ ]
+}
