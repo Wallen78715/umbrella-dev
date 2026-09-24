@@ -1,23 +1,31 @@
 {
  "candidate_unchanged": "umbrella-08-federation-candidate-1 -> f61c843",
  "ceiling": "reconstruction from artefacts proven; NOT independent assurance",
+ "claimCheckerOnThisRun": {
+  "killed": {
+   "CORRECT": 197
+  },
+  "reached": {
+   "CORRECT": 197
+  }
+ },
  "gate": "PASS",
- "materialized": "MIND 47f41a4, WHITEBOXX 469293d, Captain Mind 3018537 -- all unchanged, including ignored files, after the whole campaign",
+ "materialized": "MIND 47f41a4, WHITEBOXX 469293d, Captain Mind 3018537 -- unchanged incl. ignored files",
  "mind_bundle_expected": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
  "proofs_run_in_clean_room": [
   "scripts/requalify_kernel.py",
-  "scripts/gate.py 3 (14 batteries, 145 tests)",
-  "tests/mutation.py (193)",
-  "tests/reachability.py (193)"
+  "scripts/gate.py 3 (14 batteries, 148 tests)",
+  "tests/mutation.py (197)",
+  "tests/reachability.py (197)"
  ],
  "same_machine_same_builder": true,
  "source_bundles_sha256": {
   "MIND-MASTER.bundle": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
-  "umbrella-ee3b5f9.bundle": "89e3e3ba3b479d487f07360afb322b0282e977ec7ed5d379c6e20430766104e1",
+  "umbrella-8d6e2db.bundle": "c45401127846677c562cb481d96484d0c25704dcb2b17284052b4ac0b807ed17",
   "wbx/02_SOURCE/whiteboxx-pre-external-01.bundle": "81fb7ffeadbc7f0f7a444e4e598ececb6303512b5b7a6dbd7e4018d3ad685286"
  },
- "umbrella_commit_tested": "ee3b5f992dca18735303c4d968d77f9cf6c4aa18",
- "what": "umbrella-universal-01 checkpoint (Order 02: rulings, JOB-0002 publication, review packages, degraded MIND mode) clean-room reconstruction (not a candidate)",
+ "umbrella_commit_tested": "8d6e2dbd37fdaa336f2414184b318cc54aac94f6",
+ "what": "umbrella-universal-01 checkpoint 2 (discovery, lions, claim validation) clean-room reconstruction (not a candidate)",
  "whiteboxx_handoff_checksums": "11/11 OK",
- "workspace": "/tmp/cleanroom-u7 (empty; synchronous)"
+ "workspace": "/tmp/cleanroom-u8 (empty; synchronous)"
 }

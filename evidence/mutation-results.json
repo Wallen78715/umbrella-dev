@@ -106,6 +106,10 @@
   },
   {
    "status": "PASSED",
+   "test": "test_lab.Instruments.test_l02_reached_is_not_killed_and_unmeasured_is_not_correct"
+  },
+  {
+   "status": "PASSED",
    "test": "test_mesh.Containment.test_m02_write_requires_founder_and_evidence_order_is_true"
   },
   {
@@ -474,7 +478,7 @@
   }
  ],
  "counts": {
-  "KILLED": 193
+  "KILLED": 197
  },
  "mutants": [
   {
@@ -1826,6 +1830,34 @@
    "file": "umbrella/degraded.py",
    "mutant": "DG09 degraded mode without a configured Founder key",
    "owner": "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "scripts/portfolio_seed.py",
+   "mutant": "PF08 stale registry entries survive a re-seed",
+   "owner": "test_portfolio.Portfolio.test_p06_the_seeded_portfolio_is_honest",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/lab/claim_check.py",
+   "mutant": "CC01 an unmeasured claim reported as checked",
+   "owner": "test_lab.Instruments.test_l02_reached_is_not_killed_and_unmeasured_is_not_correct",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/lab/claim_check.py",
+   "mutant": "CC02 reachability counted as proof of the property",
+   "owner": "test_lab.Instruments.test_l02_reached_is_not_killed_and_unmeasured_is_not_correct",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/lab/claim_check.py",
+   "mutant": "CC03 mutation evidence accepted without the standard fields",
+   "owner": "test_lab.Instruments.test_l02_reached_is_not_killed_and_unmeasured_is_not_correct",
    "verdict": "KILLED"
   }
  ]

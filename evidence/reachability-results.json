@@ -1,6 +1,6 @@
 {
  "counts": {
-  "REACHED": 193
+  "REACHED": 197
  },
  "results": [
   {
@@ -1391,7 +1391,7 @@
    "file": "umbrella/portfolio/registry.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 157,
+   "guard_line": 158,
    "mutant": "PF05 configured reported as connected",
    "owner": "test_portfolio.Portfolio.test_p04_configured_is_not_connected",
    "owner_passed_unmutated": true,
@@ -1401,7 +1401,7 @@
    "file": "umbrella/portfolio/registry.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 150,
+   "guard_line": 151,
    "mutant": "PF06 an AI lion without canon receives work",
    "owner": "test_portfolio.Portfolio.test_p05_ai_lions_without_canon_cannot_receive_work",
    "owner_passed_unmutated": true,
@@ -1411,7 +1411,7 @@
    "file": "scripts/portfolio_seed.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 100,
+   "guard_line": 109,
    "mutant": "PF07 a missing product seeded as verified",
    "owner": "test_portfolio.Portfolio.test_p06_the_seeded_portfolio_is_honest",
    "owner_passed_unmutated": true,
@@ -1741,7 +1741,7 @@
    "file": "umbrella/portfolio/knowledge.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 126,
+   "guard_line": 125,
    "mutant": "PK05 an undeclared question answered",
    "owner": "test_knowledge.Knowledge.test_k03_questions_are_answered_only_from_evidence",
    "owner_passed_unmutated": true,
@@ -1751,7 +1751,7 @@
    "file": "umbrella/portfolio/knowledge.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 115,
+   "guard_line": 114,
    "mutant": "PK06 a connection counted without evidence",
    "owner": "test_knowledge.Knowledge.test_k03_questions_are_answered_only_from_evidence",
    "owner_passed_unmutated": true,
@@ -1936,6 +1936,46 @@
    "guard_line": 30,
    "mutant": "DG09 degraded mode without a configured Founder key",
    "owner": "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "scripts/portfolio_seed.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 21,
+   "mutant": "PF08 stale registry entries survive a re-seed",
+   "owner": "test_portfolio.Portfolio.test_p06_the_seeded_portfolio_is_honest",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/lab/claim_check.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 25,
+   "mutant": "CC01 an unmeasured claim reported as checked",
+   "owner": "test_lab.Instruments.test_l02_reached_is_not_killed_and_unmeasured_is_not_correct",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/lab/claim_check.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 36,
+   "mutant": "CC02 reachability counted as proof of the property",
+   "owner": "test_lab.Instruments.test_l02_reached_is_not_killed_and_unmeasured_is_not_correct",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/lab/claim_check.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 17,
+   "mutant": "CC03 mutation evidence accepted without the standard fields",
+   "owner": "test_lab.Instruments.test_l02_reached_is_not_killed_and_unmeasured_is_not_correct",
    "owner_passed_unmutated": true,
    "verdict": "REACHED"
   }
