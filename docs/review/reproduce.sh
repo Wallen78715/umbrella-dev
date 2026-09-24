@@ -7,8 +7,8 @@ set -euo pipefail
 MODE="${1:-quick}"
 WORK="${2:-$(mktemp -d)}"
 KIT="$(cd "$(dirname "$0")" && pwd)"
-TAG="umbrella-07-two-brain-synergy-candidate"
-TESTED="7af3823"                     # the tag's commit adds evidence on top of this tested code
+TAG="umbrella-08-federation-candidate-1"
+TESTED="fd9cdb6"                     # the tag's commit adds evidence on top of this tested code
 
 [ -z "$(ls -A "$WORK" 2>/dev/null)" ] || { echo "work dir must be empty: $WORK"; exit 2; }
 python3 -c "import cryptography" 2>/dev/null || { echo "missing Python package: cryptography"; exit 2; }
