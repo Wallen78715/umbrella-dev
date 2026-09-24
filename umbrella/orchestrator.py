@@ -48,7 +48,8 @@ def reasoning_source_ok(adapter) -> bool:
 
 class Umbrella:
     def __init__(self, state_dir, *, mind_root, wbx_root, principals, mind_project="demo",
-                 manifests=None, host_scripts=None, challenge_ttl=120.0, capability_ttl=900.0, timeout=60.0):
+                 manifests=None, host_scripts=None, challenge_ttl=120.0, capability_ttl=900.0, timeout=60.0,
+                 mesh=None):
         os.makedirs(state_dir, exist_ok=True)
         self.state_dir = state_dir
         self.ledger = Ledger(os.path.join(state_dir, "ledger.jsonl"))
@@ -73,6 +74,7 @@ class Umbrella:
                                                             "UMBRELLA_CAPABILITY_TTL": str(capability_ttl)},
                                          host_script=hs.get("WHITEBOXX"), timeout=timeout),
         }
+        self.mesh = mesh                 # optional UMBRELLA TRUST CORE: MIND routes are then also Trust Graph routes
         self._pending_payloads = {}      # challengeId -> action payload; also written to the ledger in full
         self._protected_outputs = {}     # ticket -> MIND output produced inside WHITEBOXX's execute()
 
@@ -175,6 +177,17 @@ class Umbrella:
             raise WorkerProtocolError("result candidate %r is not the pinned candidate" % result.get("candidate"))
         return dict(result, resultDigest=rdigest)      # the worker's result, verbatim, with the worker's digest
 
+    def _mesh_refusal(self, env, capability):
+        """With a Trust Core attached, a MIND route must also be ACTIVE in the Trust Graph and MIND not ISOLATED.
+        This only ever tightens the Phase 1A chain; it never grants anything."""
+        if self.mesh is None:
+            return None
+        why = self.mesh.route_permits("FOUNDER_CHANNEL", "MIND", capability)
+        if why:
+            self.ledger.append("PROTECTED_REFUSED", correlation_id=env["correlationId"], principal=env["principal"],
+                               system="UMBRELLA_TRUST_CORE", detail={"why": why})
+        return why or None
+
     def _authority(self, adapter, decision):
         if not authority_source_ok(adapter):
             raise WorkerProtocolError("%s is not an authority system; its output cannot carry authority"
@@ -225,6 +238,9 @@ class Umbrella:
             return self._result(env, "NOT_CAPABLE", reasons=[why])
         if not reasoning_source_ok(a):
             return self._result(env, "NOT_CAPABLE", reasons=["%s is not a reasoning system" % a.system_id])
+        mesh_why = self._mesh_refusal(env, env["capability"])
+        if mesh_why:
+            return self._result(env, "READ_REFUSED", reasons=mesh_why)
         if "workspace" not in env["payload"]:
             return self._result(env, "REJECTED", reasons=["payload needs workspace"])
         wbx = self._require("WHITEBOXX")
@@ -262,6 +278,9 @@ class Umbrella:
         a, cap, why = self._capability(env, ("PROTECTED_WRITE",))
         if why:
             return self._result(env, "NOT_CAPABLE", reasons=[why])
+        mesh_why = self._mesh_refusal(env, env["capability"])
+        if mesh_why:
+            return self._result(env, "REFUSED", reasons=mesh_why)
         if self._payload_fields(env, "workspace", "target", "actionPayload") or \
                 not isinstance(env["payload"].get("actionPayload"), dict):
             return self._result(env, "REJECTED", reasons=["payload needs workspace, target, actionPayload object"])
@@ -301,6 +320,12 @@ class Umbrella:
         payload = self._pending_payloads.get(p["challengeId"])
         if payload is None:
             return self._result(env, "REFUSED", reasons=["no pending protected action for that challenge"])
+        pending_cap = next((e["detail"]["challenge"]["action"] for e in reversed(self.ledger.events())
+                            if e["type"] == "PROTECTED_CHALLENGE_ISSUED"
+                            and e["detail"]["challenge"]["challengeId"] == p["challengeId"]), None)
+        mesh_why = self._mesh_refusal(env, pending_cap)       # the route may be revoked while the Founder decides
+        if mesh_why:
+            return self._result(env, "REFUSED", reasons=mesh_why)
         mind_ok = self.systems["MIND"].state == "CONNECTED"
         r, _ = wbx.protected_confirm(p["challengeId"], p["signer"], p["signature"], payload, mind_ok, self._on_callback)
         auth = self._authority(wbx, r)

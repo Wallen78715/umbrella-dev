@@ -22,8 +22,9 @@ class LedgerCorrupt(RuntimeError):
 
 
 class Ledger:
-    def __init__(self, path):
+    def __init__(self, path, event_types=EVENT_TYPES):
         self.path = path
+        self.event_types = tuple(event_types)
         self._events = []
         self._message_ids = set()
         if os.path.exists(path):
@@ -57,7 +58,7 @@ class Ledger:
         return message_id in self._message_ids
 
     def append(self, etype, *, correlation_id=None, principal=None, system=None, candidate=None, detail=None):
-        if etype not in EVENT_TYPES:
+        if etype not in self.event_types:
             raise ValueError("undeclared event type %r" % etype)
         body = {"seq": len(self._events), "prev": self._events[-1]["hash"] if self._events else GENESIS,
                 "at": time.time(), "type": etype, "correlationId": correlation_id, "principal": principal,

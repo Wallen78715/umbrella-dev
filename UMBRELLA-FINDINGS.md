@@ -83,3 +83,24 @@ was done.
 - **F-U22** Protocol 1.1.0 is a breaking change: 1.0.0 envelopes are refused, by design.
 - **F-U23** A fresh universe (`UMBRELLA_MIND_PROJECT=fresh:<id>`) is opened with `MindPlatform(root, id)` — the Platform
   API — not through the workstation's project registry.
+
+## Trust Mesh (Founder ruling: option (a), synthetic nodes, UMBRELLA-side federation)
+- **F-U24** The Trust Mesh is UMBRELLA-owned: UMBRELLA TRUST CORE, UMBRELLA EDGE GATE, UMBRELLA TRUST FABRIC, and an
+  UMBRELLA-owned federated evidence store. Edges import the frozen WHITEBOXX backbone unmodified and are labelled
+  "Powered by WHITEBOXX backbone 469293d". No artefact may name them WHITEBOXX CORE or WHITEBOXX EDGE (test m20).
+- **F-U25** OPEN: Edge signing keys live only in the Edge process. A restarted Edge has a new key, so peers refuse its
+  transactions until a Founder-confirmed re-bind — which is not yet a change kind. Fails closed, not silent.
+- **F-U26** MIND's arm is the Phase 1A chain, registered as UMBRELLA-EDGE-MIND with no Edge signing key. No
+  product-to-MIND route exists or is proven; the Trust Graph can only tighten the MIND arm (revoke, isolate).
+- **F-U27** SYNTHETIC PROOF CEILING: TEST-NODE-* prove generic mechanics only. Nothing here shows that CyberKidz,
+  HealthKidz, Lion Land, Captain Commander, Hollywood Zero or HQ is connected, or that any real data contract is right.
+- **F-U28** Builder defects caught before the gate: the Founder confirmation was first recorded after delivery
+  instead of before (evidence order); a meaningless line and an over-promising test name in the first test draft;
+  a source scanner that credited enclosing functions; a test that would have crashed rather than failed (crash is
+  not kill); a missing case for an Edge handed another Edge's policy.
+- **F-U29** Policy reaches Edges by Fabric push. An Edge that misses a push fails closed on the next transaction
+  (POLICY_STALE_AT_EDGE, proven). There is no pull/refresh yet.
+- **F-U30** When policy expires, every operation fails closed. The directive allows explicitly designed degraded
+  reads; none is designed, so none exists. Performance is not measured.
+- **F-U31** The Trust Core's signing key is a 0600 file in UMBRELLA's state directory; under root that mode is not
+  enforced (see F-U1).

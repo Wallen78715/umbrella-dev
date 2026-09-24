@@ -20,17 +20,18 @@ from umbrella.orchestrator import OUTCOMES  # noqa: E402
 import mutation as MU  # noqa: E402
 
 OUT = os.path.join(ROOT, "docs", "trust-mesh")
+# The ten discovery-phase proposals, with what now owns each (None = still unproven).
 PROPOSED_INVARIANTS = [
-    ("a product cannot bypass its Edge gate", "Phase A/B"),
-    ("route existence does not imply permission", "Phase A"),
-    ("permission for route A does not permit route B", "Phase A"),
-    ("one product cannot inherit another product's capability", "Phase C/D"),
-    ("isolating one product does not modify another product", "Phase E"),
-    ("removing a node preserves unrelated historical evidence", "Phase E"),
-    ("discovery never implies trust (DISCOVERED_UNTRUSTED)", "Phase A"),
-    ("an Edge with unverifiable policy fails closed for protected operations", "Phase A"),
-    ("the Digital Twin grants nothing", "Phase F"),
-    ("observability endpoints have no mutation authority", "Phase F"),
+    ("a product cannot bypass its Edge gate", "Phase A/B", "MM20"),
+    ("route existence does not imply permission", "Phase A", "MM04"),
+    ("permission for route A does not permit route B", "Phase A", "MM04"),
+    ("one product cannot inherit another product's capability", "Phase C/D (synthetic ceiling)", "MM04"),
+    ("isolating one product does not modify another product", "Phase E", "MM13"),
+    ("removing a node preserves unrelated historical evidence", "Phase E", None),
+    ("discovery never implies trust (DISCOVERED_UNTRUSTED)", "Phase A", None),
+    ("an Edge with unverifiable policy fails closed for protected operations", "Phase A", "MM11"),
+    ("the Digital Twin grants nothing", "Phase F", "MM26"),
+    ("observability endpoints have no mutation authority", "Phase F", None),
 ]
 NO_ARTEFACT = "no frozen artefact, interface contract or transport has been supplied to this programme"
 
@@ -40,10 +41,13 @@ def git(*a):
 
 
 def tests():
-    with open(os.path.join(ROOT, "tests", "test_umbrella.py")) as f:
-        tree = ast.parse(f.read())
-    return sorted("%s.%s" % (c.name, fn.name) for c in tree.body if isinstance(c, ast.ClassDef)
-                  for fn in c.body if isinstance(fn, ast.FunctionDef) and fn.name.startswith("test_"))
+    out = []
+    for mod in ("test_umbrella", "test_mesh"):
+        with open(os.path.join(ROOT, "tests", mod + ".py")) as f:
+            tree = ast.parse(f.read())
+        out += ["%s.%s.%s" % (mod, c.name, fn.name) for c in tree.body if isinstance(c, ast.ClassDef)
+                for fn in c.body if isinstance(fn, ast.FunctionDef) and fn.name.startswith("test_")]
+    return sorted(out)
 
 
 def node(pid, kind, state, why, **kw):
@@ -109,9 +113,12 @@ def main():
     killed = {m["mutant"].split(" ", 1)[0]: m["verdict"] for m in ev_mut["mutants"]}
     for inv in invariants:
         inv["last_verdict"] = killed.get(inv["mutant"], "NOT_RUN")
-    for text, phase in PROPOSED_INVARIANTS:
-        invariants.append({"invariant": text, "status": "PROPOSED", "owner_test": None, "mutant": None,
-                           "phase": phase, "last_verdict": "NOT_BUILT"})
+    owners = {name.split(" ", 1)[0]: owner for name, _, _, owner in MU.MUTANTS}
+    for text, phase, mutant in PROPOSED_INVARIANTS:
+        invariants.append({"invariant": text, "phase": phase, "mutant": mutant,
+                           "status": "ENFORCED" if mutant else "PROPOSED",
+                           "owner_test": owners.get(mutant), "origin": "discovery proposal",
+                           "last_verdict": killed.get(mutant, "NOT_RUN") if mutant else "NOT_BUILT"})
 
     census = {
         "derived_from": "scripts/mesh_census.py over the repository at %s" % git("rev-parse", "--short", "HEAD"),
