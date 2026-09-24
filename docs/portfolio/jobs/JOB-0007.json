@@ -9,7 +9,23 @@
  "authority": "FOUNDER_STANDING_BUILD_AUTHORITY (directive \u00a7107; USER_STATED)",
  "base": "b399054",
  "branch": "job/JOB-0007",
- "evidence": [],
+ "evidence": [
+  {
+   "evidence": "evidence/experiments/ui/cockpit-qa.json: PASS, 8 views, 0 problems",
+   "passed": true,
+   "proof": "UI QA passes at 4 widths x 2 themes"
+  },
+  {
+   "evidence": "tests/test_cockpit.py ck01 and ck03 pass on the job branch",
+   "passed": true,
+   "proof": "the page's counts equal the registry's (pinned by tests/test_cockpit.py)"
+  },
+  {
+   "evidence": "tests/test_cockpit.py ck02 passes; claim_law on the page returns []",
+   "passed": true,
+   "proof": "the claim law finds no unsupported absolute in the visible text"
+  }
+ ],
  "forbidden": [
   "umbrella/*",
   "docs/portfolio/*"
@@ -26,6 +42,6 @@
   "the claim law finds no unsupported absolute in the visible text"
  ],
  "reviewer": "INDEPENDENT_REVIEWER (not yet appointed)",
- "status": "ASSIGNED",
+ "status": "AWAITING_APPROVAL",
  "workClass": "build"
 }
