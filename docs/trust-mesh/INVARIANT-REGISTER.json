@@ -1072,6 +1072,62 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/portfolio/registry.py",
+  "invariant": "an observation without evidence accepted",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PF01",
+  "owner_test": "test_portfolio.Portfolio.test_p01_a_stated_status_never_passes_as_a_verified_one",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/registry.py",
+  "invariant": "a hand-promoted status passes validation",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PF02",
+  "owner_test": "test_portfolio.Portfolio.test_p01_a_stated_status_never_passes_as_a_verified_one",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/registry.py",
+  "invariant": "registration grants work",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PF03",
+  "owner_test": "test_portfolio.Portfolio.test_p02_registration_grants_no_work",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/registry.py",
+  "invariant": "intake ignores the checksum",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PF04",
+  "owner_test": "test_portfolio.Portfolio.test_p03_intake_is_verified_and_never_modifies_the_artefact",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/registry.py",
+  "invariant": "configured reported as connected",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PF05",
+  "owner_test": "test_portfolio.Portfolio.test_p04_configured_is_not_connected",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/registry.py",
+  "invariant": "an AI lion without canon receives work",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PF06",
+  "owner_test": "test_portfolio.Portfolio.test_p05_ai_lions_without_canon_cannot_receive_work",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "scripts/portfolio_seed.py",
+  "invariant": "a missing product seeded as verified",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PF07",
+  "owner_test": "test_portfolio.Portfolio.test_p06_the_seeded_portfolio_is_honest",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

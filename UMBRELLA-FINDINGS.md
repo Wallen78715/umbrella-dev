@@ -217,3 +217,11 @@ was done.
   a compromised UMBRELLA process could sign anything (the F-U8 in-process ceiling applies).
 - **F-U55** THIRD BRAIN NOT CONNECTED. Captain Commander has no frozen artefact or interface contract; every
   synergy result says so. Lion Beat and every other product likewise. Three-brain campaigns wait for artefacts.
+
+## Universal consolidation
+- **F-U56** The first gate run of the consolidation line FAILED although all 111 tests passed: the intake let git print
+  "fatal: Not a valid object name ..." (from the test that must refuse a commit the artefact does not hold) into the
+  test output, breaking one-result-line-per-test accounting. The intake now captures all git output. Same law as F-U6.
+- **F-U57** Captain Commander's intelligence kernel ("Captain Mind", CM-04B, `3018537`) was inside the MIND bundle all
+  along, preserved unmodified as MIND's base. Reproduced 707/707 x3. Its in-tree checkpoint file is stale (describes
+  CM-01H), and its VOICE and BODY layers are NOT CONNECTED: the Captain kernel exists; Captain's communication does not.

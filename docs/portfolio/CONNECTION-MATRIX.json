@@ -1,0 +1,332 @@
+{
+ "BRIGHTLIGHT_HQ": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "BLOCKED"
+  }
+ },
+ "CAPTAIN_HQ": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "BLOCKED"
+  }
+ },
+ "CAPTAIN_MIND": {
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "CONTRACT_READY"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "CONTRACT_READY"
+  }
+ },
+ "CC_TELEVISION": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "BLOCKED"
+  }
+ },
+ "CC_UNIVERSE": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "BLOCKED"
+  }
+ },
+ "CINEMATIC_MIND": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "BLOCKED"
+  }
+ },
+ "COMMERCE": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "BLOCKED"
+  }
+ },
+ "CYBERKIDZ": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "BLOCKED"
+  }
+ },
+ "CYBERSENIOR": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "BLOCKED"
+  }
+ },
+ "HEALTHKIDZ": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "BLOCKED"
+  }
+ },
+ "HEARTAID": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "BLOCKED"
+  }
+ },
+ "HOLLYWOOD_ZERO": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "BLOCKED"
+  }
+ },
+ "LION_BEAT": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "BLOCKED"
+  }
+ },
+ "LION_LAND": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "BLOCKED"
+  }
+ },
+ "MEDICAL_MERCY": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "BLOCKED"
+  }
+ },
+ "MIND": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "NOT_CONNECTED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py; clean room umbrella-07",
+   "state": "CONNECTED"
+  }
+ },
+ "N8N": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "BLOCKED"
+  }
+ },
+ "WATERCUBZ": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "BLOCKED"
+  }
+ },
+ "WHITEBOXX": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "NOT_CONNECTED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "BLOCKED"
+  },
+  "MIND": {
+   "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py; clean room umbrella-07",
+   "state": "CONNECTED"
+  }
+ }
+}

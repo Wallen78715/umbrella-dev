@@ -1,0 +1,62 @@
+{
+ "allowedOperations": [
+  "read"
+ ],
+ "blockers": [
+  "VOICE and BODY layers NOT CONNECTED: Captain cannot yet communicate with people",
+  "in-tree CAPTAIN-MIND-CHECKPOINT.json is stale: it describes CM-01H (214 tests, FROZEN), the commit is CM-04B (707 tests); 'FROZEN' is not established for CM-04B",
+  "later Captain Mind lineage, if any, is UNKNOWN in this session"
+ ],
+ "capabilities": [
+  "identity kernel",
+  "authority (EBRAHIM-only approvals)",
+  "capability truth registry",
+  "memory core",
+  "missions",
+  "Commander Vault (VAULT layer NOT CONNECTED)",
+  "planning: LocalDeterministicPlanner (not an LLM)"
+ ],
+ "class": "BRAIN",
+ "maturity": {
+  "class": "OBSERVED",
+  "evidence": "own battery reproduced: ['Ran 707 tests in 10.350s / OK']",
+  "value": "FUNCTIONAL"
+ },
+ "name": "Captain Commander Intelligence (Captain Mind CM-04B)",
+ "notes": [],
+ "prohibitedOperations": [
+  "write",
+  "deploy",
+  "publish"
+ ],
+ "projectId": "CAPTAIN_MIND",
+ "recovery": {
+  "class": "OBSERVED",
+  "evidence": "clone of the bundle at that commit",
+  "value": "commit 3018537 inside MIND-MASTER.bundle"
+ },
+ "relationships": [
+  {
+   "evidence": "MIND-REPOSITORY-INDEPENDENCE.md",
+   "target": "MIND",
+   "type": "SUCCESSOR_OF_BASE_OF"
+  }
+ ],
+ "review": {
+  "class": "USER_STATED",
+  "evidence": null,
+  "value": "NOT_STARTED"
+ },
+ "schema": "1.0.0",
+ "source": {
+  "class": "OBSERVED",
+  "evidence": "intake 1e4ebe8df944b7b1 (Captain Commander base preserved inside the MIND bundle)",
+  "value": {
+   "commit": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "files": 87,
+   "sha256": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
+   "tree": "5960465fa527f7f1c02279d3734e1982a070bd15"
+  }
+ },
+ "stage": "REGISTERED"
+}

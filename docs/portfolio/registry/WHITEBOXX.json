@@ -1,0 +1,52 @@
+{
+ "allowedOperations": [
+  "read"
+ ],
+ "blockers": [],
+ "capabilities": [
+  "authorize (backbone)",
+  "adjudicate claim provenance and currentness (kernel, re-qualified)"
+ ],
+ "class": "BRAIN",
+ "maturity": {
+  "class": "OBSERVED",
+  "evidence": "WHITEBOXX canonical index: PRE-EXTERNAL-01 CURRENT; 65/67 batteries as shipped, 67/67 with search-path fix (F-W1)",
+  "value": "FROZEN"
+ },
+ "name": "WHITEBOXX",
+ "notes": [
+  "two 'finals' exist: product-01-final a26eb16 (00_FINAL_FOUNDER_INDEX) and pre-external-01 469293d; resolved by WHITEBOXX's own canonical index (PRE-EXTERNAL-01 CURRENT)",
+  "WHITEBOXX family packages in archives 2-3 (commercial, physical, cockpit, constellation, three-brain stack, ...) are REGISTERED as lineage, not re-verified individually",
+  "canonical CURRENT items not present in this session: FULL-BUNDLE, START-BUNDLE, PART-1/2A/2B, ALL-COMPRESSED"
+ ],
+ "prohibitedOperations": [
+  "write",
+  "deploy",
+  "publish"
+ ],
+ "projectId": "WHITEBOXX",
+ "recovery": {
+  "class": "OBSERVED",
+  "evidence": "handoff CHECKSUMS.sha256 verified",
+  "value": "review bundle inside WHITEBOXX-PRE-EXTERNAL-01-HANDOFF.zip (11/11 checksums)"
+ },
+ "relationships": [],
+ "review": {
+  "class": "USER_STATED",
+  "evidence": null,
+  "value": "NOT_STARTED"
+ },
+ "schema": "1.0.0",
+ "source": {
+  "class": "OBSERVED",
+  "evidence": "intake faebae5b42317976",
+  "value": {
+   "commit": "469293d8642844288186b33772b48ec6c1871119",
+   "files": 658,
+   "sha256": "81fb7ffeadbc7f0f7a444e4e598ececb6303512b5b7a6dbd7e4018d3ad685286",
+   "tags": [],
+   "tree": "ac3f1c1a5b92e09a9c0314352c2a934961766d17"
+  }
+ },
+ "stage": "REGISTERED"
+}

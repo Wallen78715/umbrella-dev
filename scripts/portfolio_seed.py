@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""SEED THE PORTFOLIO REGISTRY from what exists (OBSERVED, by intake) and what the Founder stated (USER_STATED).
+Writes docs/portfolio/registry/*.json, CONNECTION-MATRIX.json and PORTFOLIO-REPORT.md. Artefacts are only read."""
+import json, os, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from umbrella.portfolio.registry import (Registry, new_manifest, observe, intake_git_bundle, matrix_cell, fact)  # noqa
+from umbrella import manifests as M  # noqa: E402
+
+MIND_BUNDLE = "/mnt/user-data/uploads/MIND-MASTER.bundle"
+CAPTAIN_MIND_COMMIT = "3018537ed5e2cc9ae651870de77bd1a2ae88b798"
+MISSING = "ARTIFACT_MISSING: no artefact for this project was supplied to this session"
+
+
+def seed(out_dir, wbx_bundle, mind_bundle=MIND_BUNDLE, reproduce_captain=True):
+    reg = Registry(os.path.join(out_dir, "registry"))
+    # ---------------------------------------------------------------- OBSERVED: artefacts that exist here
+    mind = new_manifest("MIND", "MIND", "BRAIN", maturity="FROZEN")
+    i = intake_git_bundle(mind_bundle, M.MIND_MANIFEST["candidateIdentity"]["commit"],
+                          M.MIND_MANIFEST["candidateIdentity"]["bundleSha256"])
+    observe(mind, "source", {k: i[k] for k in ("commit", "tree", "files", "tags", "sha256")}, "intake " + i["intakeDigest"][:16])
+    observe(mind, "maturity", "FROZEN", "tag mind-realfilm-repair-01-candidate; 1361 tests reproduced (Phase 0)")
+    observe(mind, "recovery", "MIND-MASTER.bundle + sha256 file", "sha256 matches the uploaded checksum file")
+    mind["capabilities"] = ["reason", "analyze", "compare", "explain", "identify uncertainty (Platform API 1.3.0)"]
+    reg.save(mind)
+
+    wbx = new_manifest("WHITEBOXX", "WHITEBOXX", "BRAIN", maturity="FROZEN")
+    i = intake_git_bundle(wbx_bundle, M.WHITEBOXX_MANIFEST["candidateIdentity"]["commit"],
+                          M.WHITEBOXX_MANIFEST["candidateIdentity"]["bundleSha256"])
+    observe(wbx, "source", {k: i[k] for k in ("commit", "tree", "files", "tags", "sha256")}, "intake " + i["intakeDigest"][:16])
+    observe(wbx, "maturity", "FROZEN", "WHITEBOXX canonical index: PRE-EXTERNAL-01 CURRENT; 65/67 batteries as shipped, "
+                                       "67/67 with search-path fix (F-W1)")
+    observe(wbx, "recovery", "review bundle inside WHITEBOXX-PRE-EXTERNAL-01-HANDOFF.zip (11/11 checksums)",
+            "handoff CHECKSUMS.sha256 verified")
+    wbx["capabilities"] = ["authorize (backbone)", "adjudicate claim provenance and currentness (kernel, re-qualified)"]
+    wbx["notes"] = ["two 'finals' exist: product-01-final a26eb16 (00_FINAL_FOUNDER_INDEX) and pre-external-01 "
+                    "469293d; resolved by WHITEBOXX's own canonical index (PRE-EXTERNAL-01 CURRENT)",
+                    "WHITEBOXX family packages in archives 2-3 (commercial, physical, cockpit, constellation, "
+                    "three-brain stack, ...) are REGISTERED as lineage, not re-verified individually",
+                    "canonical CURRENT items not present in this session: FULL-BUNDLE, START-BUNDLE, PART-1/2A/2B, "
+                    "ALL-COMPRESSED"]
+    reg.save(wbx)
+
+    cm = new_manifest("CAPTAIN_MIND", "Captain Commander Intelligence (Captain Mind CM-04B)", "BRAIN", maturity="FUNCTIONAL")
+    i = intake_git_bundle(mind_bundle, CAPTAIN_MIND_COMMIT,
+                          test_command="python3 -m unittest discover -s tests" if reproduce_captain else None)
+    observe(cm, "source", {k: i[k] for k in ("commit", "tree", "files", "sha256")},
+            "intake " + i["intakeDigest"][:16] + " (Captain Commander base preserved inside the MIND bundle)")
+    if reproduce_captain:
+        observe(cm, "maturity", "FUNCTIONAL", "own battery reproduced: %s" % [r["tail"] for r in i["reproduction"]["runs"]])
+    observe(cm, "recovery", "commit 3018537 inside MIND-MASTER.bundle", "clone of the bundle at that commit")
+    cm["capabilities"] = ["identity kernel", "authority (EBRAHIM-only approvals)", "capability truth registry",
+                          "memory core", "missions", "Commander Vault (VAULT layer NOT CONNECTED)",
+                          "planning: LocalDeterministicPlanner (not an LLM)"]
+    cm["blockers"] = ["VOICE and BODY layers NOT CONNECTED: Captain cannot yet communicate with people",
+                      "in-tree CAPTAIN-MIND-CHECKPOINT.json is stale: it describes CM-01H (214 tests, FROZEN), the "
+                      "commit is CM-04B (707 tests); 'FROZEN' is not established for CM-04B",
+                      "later Captain Mind lineage, if any, is UNKNOWN in this session"]
+    cm["relationships"] = [{"type": "SUCCESSOR_OF_BASE_OF", "target": "MIND", "evidence": "MIND-REPOSITORY-INDEPENDENCE.md"}]
+    reg.save(cm)
+
+    um = new_manifest("UMBRELLA", "Umbrella", "INFRASTRUCTURE", maturity="REVIEW_CANDIDATE")
+    observe(um, "maturity", "REVIEW_CANDIDATE", "tags umbrella-01..07; review kit for umbrella-06 verified")
+    um["capabilities"] = ["bridge", "trust mesh", "two-brain synergy", "federation law", "portfolio registry"]
+    reg.save(um)
+    # ---------------------------------------------------------------- USER_STATED: stated, not present
+    stated = [("CAPTAIN_HQ", "Captain Commander HQ / Lion Empire HQ", "OPERATIONS", "PARTIAL",
+               ["Founder-stated historical modules (unverified): Command Bridge, Recon, Forge, Library, Vault, "
+                "Broadcast Studio, Agent Network, Mission Board, Product Pipeline, Design Forge, ApprovalGate, Activity "
+                "Feed, Empire Mode, N8NHealthTile, ReadinessPanel, HealthCheckPanel, ProductFactoryPlus, CopyPackBuilder, "
+                "CommanderConsole"]),
+              ("CYBERKIDZ", "CyberKidz", "PRODUCT", "FROZEN", []), ("HEALTHKIDZ", "HealthKidz", "PRODUCT", "PARTIAL", []),
+              ("LION_BEAT", "Lion Beat", "PRODUCT", "REVIEW_CANDIDATE", ["Founder states Candidate 4"]),
+              ("LION_LAND", "Lion Land", "PRODUCT", "PARTIAL", []),
+              ("CC_UNIVERSE", "Captain Commander Universe / World", "PRODUCT", "PARTIAL", []),
+              ("HOLLYWOOD_ZERO", "Hollywood Zero", "PRODUCT", "EXPERIMENTAL",
+               ["identity known BY REFERENCE only: source 648e632, checkpoint eba9b11, tag hz-zero-x-sprint-01 "
+                "(recorded in MIND's and Captain Mind's ledgers)"]),
+              ("CINEMATIC_MIND", "Cinematic Mind", "PRODUCT", "PARTIAL", []),
+              ("CC_TELEVISION", "Captain Commander television / trilogy", "PRODUCT", "PARTIAL", []),
+              ("CYBERSENIOR", "CyberSenior", "PRODUCT", "PARTIAL", []),
+              ("HEARTAID", "HeartAid", "PRODUCT", "PARTIAL", ["stricter truth and authority ceilings required (§073)"]),
+              ("MEDICAL_MERCY", "Medical Mercy", "PRODUCT", "PARTIAL", []),
+              ("WATERCUBZ", "Watercubz", "PRODUCT", "PARTIAL", []),
+              ("BRIGHTLIGHT_HQ", "Brightlight HQ", "OPERATIONS", "PARTIAL", []),
+              ("COMMERCE", "Commerce / Etsy workflows", "EXTERNAL_ADAPTER", "PARTIAL", []),
+              ("N8N", "n8n workflow automation", "EXTERNAL_ADAPTER", "PARTIAL", [])]
+    for pid, name, cls, maturity, notes in stated:
+        m = new_manifest(pid, name, cls, maturity=maturity, notes=[MISSING] + notes)
+        m["blockers"] = [MISSING]
+        reg.save(m)
+    for n in range(1, 9):
+        lion = new_manifest("AI_LION_%02d" % n, "AI Lion %02d" % n, "AGENT", maturity="ROLE_CANON_REQUIRED",
+                            maturity_class="UNKNOWN", notes=["role canon not recoverable from any artefact here; "
+                                                             "the Founder must supply or confirm it"])
+        reg.save(lion)
+    # ---------------------------------------------------------------- connection matrix (§092)
+    proven = "tests/test_umbrella.py R01-R15 + tests/test_synergy.py; clean room umbrella-07"
+    matrix = {"MIND": {"WHITEBOXX": matrix_cell("CONNECTED", proven), "CAPTAIN": matrix_cell("NOT_CONNECTED"),
+                       "HQ": matrix_cell("BLOCKED")},
+              "WHITEBOXX": {"MIND": matrix_cell("CONNECTED", proven), "CAPTAIN": matrix_cell("NOT_CONNECTED"),
+                            "HQ": matrix_cell("BLOCKED")},
+              "CAPTAIN_MIND": {"MIND": matrix_cell("CONTRACT_READY"), "WHITEBOXX": matrix_cell("CONTRACT_READY"),
+                               "HQ": matrix_cell("BLOCKED")}}
+    for m in reg.all():
+        if m["projectId"] not in matrix and m["class"] in ("PRODUCT", "OPERATIONS", "EXTERNAL_ADAPTER"):
+            matrix[m["projectId"]] = {b: matrix_cell("BLOCKED") for b in ("MIND", "WHITEBOXX", "CAPTAIN", "HQ")}
+    with open(os.path.join(out_dir, "CONNECTION-MATRIX.json"), "w") as f:
+        json.dump(matrix, f, indent=1, sort_keys=True)
+    return reg, matrix
+
+
+def report(reg, matrix, out_dir):
+    ms = reg.all()
+    present = [m for m in ms if m["source"]["class"] == "OBSERVED"]
+    missing = [m for m in ms if any(b.startswith("ARTIFACT_MISSING") for b in m["blockers"])]
+    lions = [m for m in ms if m["class"] == "AGENT"]
+    L = ["# PORTFOLIO — WHERE WE STAND", "",
+         "**What we own (registered):** %d projects and agents. **Present here and verified:** %s. "
+         "**Known but not supplied:** %d." % (len(ms), ", ".join(m["name"] for m in present), len(missing)), "",
+         "**Working, reproduced here:** MIND (1361 tests), WHITEBOXX (67 batteries), Captain Mind (707 tests ×3), "
+         "Umbrella (gate, mutation and reachability in a clean room).", "",
+         "**Connected, with proof:** MIND ↔ WHITEBOXX only. Everything else is NOT_CONNECTED, CONTRACT_READY or BLOCKED.", "",
+         "**Waiting on you:**",
+         "1. Upload the frozen artefacts you want onboarded next (Lion Beat Candidate 4 first, per §109).",
+         "2. Confirm or supply the eight AI lions' roles (%d registered as ROLE_CANON_REQUIRED)." % len(lions),
+         "3. Decide the open rule conflict: may MIND answer reads while WHITEBOXX is down?",
+         "4. Decide whether the review kit should move from umbrella-06 to umbrella-07.", "",
+         "**Blocked externally:** %s." % ", ".join(m["name"] for m in missing), "",
+         "**What we can NOT truthfully claim:** that any product other than MIND is connected; that Captain can talk "
+         "to people (its VOICE layer is NOT CONNECTED); that anything is independently reviewed; that Founder-stated "
+         "statuses (e.g. CyberKidz FROZEN) are verified — they are USER_STATED until their artefacts arrive."]
+    with open(os.path.join(out_dir, "PORTFOLIO-REPORT.md"), "w") as f:
+        f.write("\n".join(L) + "\n")
+
+
+if __name__ == "__main__":
+    out = os.path.join(ROOT, "docs", "portfolio")
+    reg, matrix = seed(out, sys.argv[1])
+    report(reg, matrix, out)
+    print(json.dumps({m["projectId"]: [m["maturity"]["value"], m["maturity"]["class"], m["source"]["class"]]
+                      for m in reg.all()}))

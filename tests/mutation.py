@@ -447,6 +447,27 @@ MUTANTS = [
      [('    return {"layers": layers, "state": "COMPLETE" if all(layers.values()) else "PARTIAL"}',
        '    return {"layers": layers, "state": "COMPLETE"}')],
      "test_f09_stalls_time_out_to_partial_results_never_to_success"),
+]] + [(n, f, e, "test_portfolio.Portfolio." + o) for n, f, e, o in [
+    ("PF01 an observation without evidence accepted", "umbrella/portfolio/registry.py",
+     [('    if cls in ("OBSERVED", "DERIVED") and not evidence:', "    if False:")],
+     "test_p01_a_stated_status_never_passes_as_a_verified_one"),
+    ("PF02 a hand-promoted status passes validation", "umbrella/portfolio/registry.py",
+     [('        if f["class"] not in FACT_CLASSES or (f["class"] in ("OBSERVED", "DERIVED") and not f["evidence"]):',
+       '        if f["class"] not in FACT_CLASSES:')], "test_p01_a_stated_status_never_passes_as_a_verified_one"),
+    ("PF03 registration grants work", "umbrella/portfolio/registry.py",
+     [('    if stage in WORK_STAGES and not decision_ok:', "    if False:")], "test_p02_registration_grants_no_work"),
+    ("PF04 intake ignores the checksum", "umbrella/portfolio/registry.py",
+     [("    if expected_sha256 and sha != expected_sha256:", "    if False:")],
+     "test_p03_intake_is_verified_and_never_modifies_the_artefact"),
+    ("PF05 configured reported as connected", "umbrella/portfolio/registry.py",
+     [('    if state == "CONNECTED" and not evidence:', "    if False:")], "test_p04_configured_is_not_connected"),
+    ("PF06 an AI lion without canon receives work", "umbrella/portfolio/registry.py",
+     [('    return agent_manifest["class"] == "AGENT" and m["value"] != "ROLE_CANON_REQUIRED" and m["class"] != "UNKNOWN"',
+       '    return agent_manifest["class"] == "AGENT"')], "test_p05_ai_lions_without_canon_cannot_receive_work"),
+    ("PF07 a missing product seeded as verified", "scripts/portfolio_seed.py",
+     [('        m = new_manifest(pid, name, cls, maturity=maturity, notes=[MISSING] + notes)',
+       '        m = new_manifest(pid, name, cls, maturity=maturity, maturity_class="OBSERVED", maturity_evidence="assumed", notes=[MISSING] + notes)')],
+     "test_p06_the_seeded_portfolio_is_honest"),
 ]]
 
 

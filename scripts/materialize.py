@@ -78,6 +78,8 @@ def main(argv=None):
     w = materialize(WHITEBOXX_MANIFEST, a.wbx_bundle, a.dest)
     print("export UMBRELLA_MIND_ROOT=%s" % m)
     print("export UMBRELLA_WBX_ROOT=%s" % w)
+    print("export UMBRELLA_MIND_BUNDLE=%s" % os.path.abspath(a.mind_bundle))    # the portfolio battery reads the
+    print("export UMBRELLA_WBX_BUNDLE=%s" % os.path.abspath(a.wbx_bundle))      # artefacts, never a builder path
 
 
 if __name__ == "__main__":

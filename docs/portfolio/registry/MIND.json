@@ -1,0 +1,53 @@
+{
+ "allowedOperations": [
+  "read"
+ ],
+ "blockers": [],
+ "capabilities": [
+  "reason",
+  "analyze",
+  "compare",
+  "explain",
+  "identify uncertainty (Platform API 1.3.0)"
+ ],
+ "class": "BRAIN",
+ "maturity": {
+  "class": "OBSERVED",
+  "evidence": "tag mind-realfilm-repair-01-candidate; 1361 tests reproduced (Phase 0)",
+  "value": "FROZEN"
+ },
+ "name": "MIND",
+ "notes": [],
+ "prohibitedOperations": [
+  "write",
+  "deploy",
+  "publish"
+ ],
+ "projectId": "MIND",
+ "recovery": {
+  "class": "OBSERVED",
+  "evidence": "sha256 matches the uploaded checksum file",
+  "value": "MIND-MASTER.bundle + sha256 file"
+ },
+ "relationships": [],
+ "review": {
+  "class": "USER_STATED",
+  "evidence": null,
+  "value": "NOT_STARTED"
+ },
+ "schema": "1.0.0",
+ "source": {
+  "class": "OBSERVED",
+  "evidence": "intake 07b34ce9584877f7",
+  "value": {
+   "commit": "47f41a40c42bcfad96d158ea300e31cd4d3d77d2",
+   "files": 624,
+   "sha256": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
+   "tags": [
+    "mind-realfilm-repair-01-candidate"
+   ],
+   "tree": "3f6158e212a92d7d952a1628354ab629a7da6c9c"
+  }
+ },
+ "stage": "REGISTERED"
+}

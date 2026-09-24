@@ -45,3 +45,9 @@ yields a fresh answer. FD22–FD24.
 | §026 UMBRELLA cannot author | f06, FD21, M12 |
 | §029 human authority (AI approval, forged, expired, reused, other scope) | f02, f08, R02, FU7, FD06–FD09 |
 | §030 cross-product leakage | mesh m05, m06, m14 (synthetic nodes; capability, identity, destination binding) |
+
+## Universal consolidation (line `umbrella-universal-federation`, from `ecd972b`)
+Registry schema 1.0.0 with provenance-classed facts (OBSERVED / USER_STATED / DERIVED / UNKNOWN); 28 entries seeded:
+MIND, WHITEBOXX and Captain Mind by real intake (Captain Mind CM-04B found inside the MIND bundle at `3018537` and
+reproduced 707/707 x3); Umbrella; 16 Founder-named projects USER_STATED + ARTIFACT_MISSING; 8 AI lions
+ROLE_CANON_REQUIRED. Connection matrix: CONNECTED only MIND <-> WHITEBOXX, with evidence. PF01-PF07.

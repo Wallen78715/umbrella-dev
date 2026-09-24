@@ -1,0 +1,84 @@
+"""PORTFOLIO REGISTRY battery: every project in any condition, and never a stated status passing as a verified one."""
+import json
+import os
+import subprocess
+import tempfile
+import unittest
+
+from harness import F
+from umbrella.portfolio import registry as R
+
+WBX_BUNDLE = os.environ.get("UMBRELLA_WBX_BUNDLE", "/home/claude/wbx/pe/02_SOURCE/whiteboxx-pre-external-01.bundle")
+MIND_BUNDLE = os.environ.get("UMBRELLA_MIND_BUNDLE", "/mnt/user-data/uploads/MIND-MASTER.bundle")
+
+
+class Portfolio(unittest.TestCase):
+    def test_p01_a_stated_status_never_passes_as_a_verified_one(self):
+        with self.assertRaises(R.RegistryViolation):
+            R.fact("FROZEN", "OBSERVED")                                  # an observation without evidence
+        m = R.new_manifest("CYBERKIDZ", "CyberKidz", "PRODUCT", maturity="FROZEN")
+        self.assertEqual(m["maturity"]["class"], "USER_STATED")
+        m["maturity"] = {"value": "FROZEN", "class": "OBSERVED", "evidence": None}   # hand-edited promotion
+        with self.assertRaises(R.RegistryViolation):
+            R.validate(m)
+        with self.assertRaises(R.RegistryViolation):
+            R.observe(R.new_manifest("X", "X", "PRODUCT", maturity="PARTIAL"), "maturity", "FROZEN", None)
+
+    def test_p02_registration_grants_no_work(self):
+        m = R.new_manifest("HEALTHKIDZ", "HealthKidz", "PRODUCT", maturity="PARTIAL")
+        self.assertEqual((m["stage"], m["allowedOperations"]), ("REGISTERED", ["read"]))
+        with self.assertRaises(R.RegistryViolation):
+            R.enable_work(m, "WORK_ENABLED", decision_ok=False)
+        R.enable_work(m, "CONNECTED_READONLY", decision_ok=False)          # read-only stages need no decision
+        R.enable_work(m, "WORK_ENABLED", decision_ok=True)
+        self.assertIn("branch", m["allowedOperations"])
+        self.assertIn("deploy", m["prohibitedOperations"])                 # work never implies deployment
+
+    def test_p03_intake_is_verified_and_never_modifies_the_artefact(self):
+        before = subprocess.run(["sha256sum", MIND_BUNDLE], capture_output=True, text=True).stdout.split()[0]
+        i = R.intake_git_bundle(MIND_BUNDLE, "3018537ed5e2cc9ae651870de77bd1a2ae88b798")
+        self.assertEqual((i["commit"][:7], i["files"]), ("3018537", 87))
+        with self.assertRaises(R.RegistryViolation):
+            R.intake_git_bundle(MIND_BUNDLE, "3018537ed5e2cc9ae651870de77bd1a2ae88b798", expected_sha256="0" * 64)
+        with self.assertRaises(R.RegistryViolation):
+            R.intake_git_bundle(MIND_BUNDLE, "0" * 40)                     # a commit the artefact does not hold
+        after = subprocess.run(["sha256sum", MIND_BUNDLE], capture_output=True, text=True).stdout.split()[0]
+        self.assertEqual(before, after)
+
+    def test_p04_configured_is_not_connected(self):
+        with self.assertRaises(R.RegistryViolation):
+            R.matrix_cell("CONNECTED")
+        self.assertEqual(R.matrix_cell("CONNECTED", "a passing test id")["state"], "CONNECTED")
+        with self.assertRaises(R.RegistryViolation):
+            R.matrix_cell("LIVE")
+
+    def test_p05_ai_lions_without_canon_cannot_receive_work(self):
+        lion = R.new_manifest("AI_LION_01", "AI Lion 01", "AGENT", maturity="ROLE_CANON_REQUIRED",
+                              maturity_class="UNKNOWN")
+        self.assertFalse(R.assignable(lion))
+        product = R.new_manifest("LION_BEAT", "Lion Beat", "PRODUCT", maturity="REVIEW_CANDIDATE")
+        self.assertFalse(R.assignable(product))                            # only agents take work
+
+    def test_p06_the_seeded_portfolio_is_honest(self):
+        import sys
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+        import portfolio_seed as S
+        out = tempfile.mkdtemp()
+        reg, matrix = S.seed(out, WBX_BUNDLE, MIND_BUNDLE, reproduce_captain=False)
+        ms = {m["projectId"]: m for m in reg.all()}
+        for pid in ("MIND", "WHITEBOXX", "CAPTAIN_MIND"):
+            self.assertEqual(ms[pid]["source"]["class"], "OBSERVED")
+            self.assertTrue(ms[pid]["source"]["evidence"])
+        for pid, m in ms.items():
+            if any(b.startswith("ARTIFACT_MISSING") for b in m["blockers"]):
+                self.assertIn(m["maturity"]["class"], ("USER_STATED", "UNKNOWN"), pid)
+                self.assertNotEqual(m["source"]["class"], "OBSERVED", pid)
+        connected = [(a, b) for a, row in matrix.items() for b, c in row.items() if c["state"] == "CONNECTED"]
+        self.assertEqual(sorted(connected), [("MIND", "WHITEBOXX"), ("WHITEBOXX", "MIND")])
+        self.assertTrue(all(c["evidence"] for row in matrix.values() for c in row.values() if c["state"] == "CONNECTED"))
+        self.assertEqual(sum(1 for m in ms.values() if m["maturity"]["value"] == "ROLE_CANON_REQUIRED"), 8)
+        self.assertIn("VOICE and BODY layers NOT CONNECTED", " ".join(ms["CAPTAIN_MIND"]["blockers"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

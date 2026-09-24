@@ -1,0 +1,44 @@
+{
+ "allowedOperations": [
+  "read"
+ ],
+ "blockers": [
+  "ARTIFACT_MISSING: no artefact for this project was supplied to this session"
+ ],
+ "capabilities": [],
+ "class": "OPERATIONS",
+ "maturity": {
+  "class": "USER_STATED",
+  "evidence": null,
+  "value": "PARTIAL"
+ },
+ "name": "Captain Commander HQ / Lion Empire HQ",
+ "notes": [
+  "ARTIFACT_MISSING: no artefact for this project was supplied to this session",
+  "Founder-stated historical modules (unverified): Command Bridge, Recon, Forge, Library, Vault, Broadcast Studio, Agent Network, Mission Board, Product Pipeline, Design Forge, ApprovalGate, Activity Feed, Empire Mode, N8NHealthTile, ReadinessPanel, HealthCheckPanel, ProductFactoryPlus, CopyPackBuilder, CommanderConsole"
+ ],
+ "prohibitedOperations": [
+  "write",
+  "deploy",
+  "publish"
+ ],
+ "projectId": "CAPTAIN_HQ",
+ "recovery": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "relationships": [],
+ "review": {
+  "class": "USER_STATED",
+  "evidence": null,
+  "value": "NOT_STARTED"
+ },
+ "schema": "1.0.0",
+ "source": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "stage": "REGISTERED"
+}

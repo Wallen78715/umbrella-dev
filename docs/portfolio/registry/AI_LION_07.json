@@ -1,0 +1,41 @@
+{
+ "allowedOperations": [
+  "read"
+ ],
+ "blockers": [],
+ "capabilities": [],
+ "class": "AGENT",
+ "maturity": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": "ROLE_CANON_REQUIRED"
+ },
+ "name": "AI Lion 07",
+ "notes": [
+  "role canon not recoverable from any artefact here; the Founder must supply or confirm it"
+ ],
+ "prohibitedOperations": [
+  "write",
+  "deploy",
+  "publish"
+ ],
+ "projectId": "AI_LION_07",
+ "recovery": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "relationships": [],
+ "review": {
+  "class": "USER_STATED",
+  "evidence": null,
+  "value": "NOT_STARTED"
+ },
+ "schema": "1.0.0",
+ "source": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "stage": "REGISTERED"
+}

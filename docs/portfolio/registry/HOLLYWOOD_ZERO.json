@@ -1,0 +1,44 @@
+{
+ "allowedOperations": [
+  "read"
+ ],
+ "blockers": [
+  "ARTIFACT_MISSING: no artefact for this project was supplied to this session"
+ ],
+ "capabilities": [],
+ "class": "PRODUCT",
+ "maturity": {
+  "class": "USER_STATED",
+  "evidence": null,
+  "value": "EXPERIMENTAL"
+ },
+ "name": "Hollywood Zero",
+ "notes": [
+  "ARTIFACT_MISSING: no artefact for this project was supplied to this session",
+  "identity known BY REFERENCE only: source 648e632, checkpoint eba9b11, tag hz-zero-x-sprint-01 (recorded in MIND's and Captain Mind's ledgers)"
+ ],
+ "prohibitedOperations": [
+  "write",
+  "deploy",
+  "publish"
+ ],
+ "projectId": "HOLLYWOOD_ZERO",
+ "recovery": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "relationships": [],
+ "review": {
+  "class": "USER_STATED",
+  "evidence": null,
+  "value": "NOT_STARTED"
+ },
+ "schema": "1.0.0",
+ "source": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "stage": "REGISTERED"
+}

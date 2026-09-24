@@ -1,0 +1,45 @@
+{
+ "allowedOperations": [
+  "read"
+ ],
+ "blockers": [],
+ "capabilities": [
+  "bridge",
+  "trust mesh",
+  "two-brain synergy",
+  "federation law",
+  "portfolio registry"
+ ],
+ "class": "INFRASTRUCTURE",
+ "maturity": {
+  "class": "OBSERVED",
+  "evidence": "tags umbrella-01..07; review kit for umbrella-06 verified",
+  "value": "REVIEW_CANDIDATE"
+ },
+ "name": "Umbrella",
+ "notes": [],
+ "prohibitedOperations": [
+  "write",
+  "deploy",
+  "publish"
+ ],
+ "projectId": "UMBRELLA",
+ "recovery": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "relationships": [],
+ "review": {
+  "class": "USER_STATED",
+  "evidence": null,
+  "value": "NOT_STARTED"
+ },
+ "schema": "1.0.0",
+ "source": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "stage": "REGISTERED"
+}
