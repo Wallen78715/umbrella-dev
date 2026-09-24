@@ -324,3 +324,11 @@ was done.
   nothing prevented a failed job from reaching the line. Remedy without rewriting history: the merge was reverted by
   a new commit; `scripts/merge_job.py` is now the only merge path and refuses any job that is not mergeable or whose
   real diff leaves its scope (it refused JOB-0004); the work is redone as JOB-0005 with a correctly recorded base.
+- **F-U77** SECOND PROCESS FAILURE while remedying F-U76 (builder): `git revert -q` is not a valid invocation; it failed
+  inside an `&&` chain, so the revert and the creation of `scripts/merge_job.py` were silently skipped, a following
+  `|| echo "(expected ...)"` printed a misleading success-looking line, and commit 804ebc3 was made with a message
+  claiming a revert and a merge script that did not exist. The builder also edited JOB-0005's base directly in its
+  JSON file, bypassing the work engine, so file and ledger disagreed. Corrected by new commits (history not rewritten):
+  the revert was performed and verified, `merge_job.py` was created and refused the failed JOB-0004 (exit 2), JOB-0005
+  was restored from its ledger record and SUPERSEDED through the engine. Rules adopted: no chained step may hide a
+  failure; every step's result is checked explicitly; job records change only through the engine.
