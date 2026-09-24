@@ -50,6 +50,18 @@
   },
   {
    "status": "PASSED",
+   "test": "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_journeys.Journeys.test_j02_a_communicator_cannot_hide_a_failed_record"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_journeys.Journeys.test_j03_the_answer_changes_when_verification_fails"
+  },
+  {
+   "status": "PASSED",
    "test": "test_mesh.Containment.test_m02_write_requires_founder_and_evidence_order_is_true"
   },
   {
@@ -191,6 +203,14 @@
   {
    "status": "PASSED",
    "test": "test_mesh.Resilience.test_g01_cockpit_export_is_exactly_the_evidence"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_portfolio.AdapterContract.test_p08_unknown_recovery_keeps_a_product_registered"
   },
   {
    "status": "PASSED",
@@ -406,7 +426,7 @@
   }
  ],
  "counts": {
-  "KILLED": 159
+  "KILLED": 169
  },
  "mutants": [
   {
@@ -1520,6 +1540,76 @@
    "file": "umbrella/canonical.py",
    "mutant": "PS07 NaN and Infinity silently encoded",
    "owner": "test_safety.Safety.test_s05_serialization_integrity",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "FJ01 WHITEBOXX accepts a record the product never signed",
+   "owner": "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "mutant": "FJ02 a stale record verified as current",
+   "owner": "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/journey.py",
+   "mutant": "FJ03 an unverified record reaches MIND",
+   "owner": "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/communicator.py",
+   "mutant": "FJ04 a communicator may stay silent about records",
+   "owner": "test_journeys.Journeys.test_j02_a_communicator_cannot_hide_a_failed_record",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/journey.py",
+   "mutant": "FJ05 a record from an unregistered product admitted",
+   "owner": "test_journeys.Journeys.test_j03_the_answer_changes_when_verification_fails",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/adapter_contract.py",
+   "mutant": "PA01 overlapping surfaces admitted",
+   "owner": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/adapter_contract.py",
+   "mutant": "PA02 a product originates VERIFIED",
+   "owner": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/adapter_contract.py",
+   "mutant": "PA03 Umbrella declared as a product's state owner",
+   "owner": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/adapter_contract.py",
+   "mutant": "PA04 unknown recovery still connects",
+   "owner": "test_portfolio.AdapterContract.test_p08_unknown_recovery_keeps_a_product_registered",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/adapter_contract.py",
+   "mutant": "PA05 a writable surface without authority admitted",
+   "owner": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract",
    "verdict": "KILLED"
   }
  ]

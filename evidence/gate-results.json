@@ -1,6 +1,11 @@
 {
- "at": "2026-09-24 13:27:02",
+ "at": "2026-09-24 16:50:50",
  "frozen_after": {
+  "CAPTAIN_MIND": {
+   "commit": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "status": "",
+   "tree": "5960465fa527f7f1c02279d3734e1982a070bd15"
+  },
   "MIND": {
    "commit": "47f41a40c42bcfad96d158ea300e31cd4d3d77d2",
    "status": "",
@@ -13,6 +18,11 @@
   }
  },
  "frozen_before": {
+  "CAPTAIN_MIND": {
+   "commit": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
+   "status": "",
+   "tree": "5960465fa527f7f1c02279d3734e1982a070bd15"
+  },
   "MIND": {
    "commit": "47f41a40c42bcfad96d158ea300e31cd4d3d77d2",
    "status": "",
@@ -28,26 +38,26 @@
  "gate": "PASS",
  "runs": [
   {
-   "ok": 125,
-   "ran": 125,
-   "result_lines": 125,
+   "ok": 130,
+   "ran": 130,
+   "result_lines": 130,
    "returncode": 0,
    "tail": "OK"
   },
   {
-   "ok": 125,
-   "ran": 125,
-   "result_lines": 125,
+   "ok": 130,
+   "ran": 130,
+   "result_lines": 130,
    "returncode": 0,
    "tail": "OK"
   },
   {
-   "ok": 125,
-   "ran": 125,
-   "result_lines": 125,
+   "ok": 130,
+   "ran": 130,
+   "result_lines": 130,
    "returncode": 0,
    "tail": "OK"
   }
  ],
- "umbrella_head_at_run": "0c385e3093e9119caecec99b85974053813a8893"
+ "umbrella_head_at_run": "467e7de7d2618b9a02ab20f8696bfe17e79e0e2b"
 }

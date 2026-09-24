@@ -1,6 +1,6 @@
 {
  "counts": {
-  "REACHED": 159
+  "REACHED": 169
  },
  "results": [
   {
@@ -1241,7 +1241,7 @@
    "file": "umbrella/federation/communicator.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 55,
+   "guard_line": 61,
    "mutant": "FD14 a communicator strengthens wording",
    "owner": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
    "owner_passed_unmutated": true,
@@ -1251,7 +1251,7 @@
    "file": "umbrella/federation/communicator.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 52,
+   "guard_line": 58,
    "mutant": "FD15 a communicator restates a state",
    "owner": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
    "owner_passed_unmutated": true,
@@ -1261,7 +1261,7 @@
    "file": "umbrella/federation/communicator.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 61,
+   "guard_line": 67,
    "mutant": "FD16 a communicator drops an unknown or a warning",
    "owner": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
    "owner_passed_unmutated": true,
@@ -1271,7 +1271,7 @@
    "file": "umbrella/federation/communicator.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 44,
+   "guard_line": 50,
    "mutant": "FD17 a communicator impersonates Captain Commander",
    "owner": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
    "owner_passed_unmutated": true,
@@ -1281,7 +1281,7 @@
    "file": "umbrella/federation/journey.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 138,
+   "guard_line": 154,
    "mutant": "FD18 a decision attached without verification",
    "owner": "test_federation.Federation_.test_f08_only_a_signed_founder_decision_decides",
    "owner_passed_unmutated": true,
@@ -1321,7 +1321,7 @@
    "file": "umbrella/federation/journey.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 125,
+   "guard_line": 141,
    "mutant": "FD22 a timed-out explanation reported as faithful",
    "owner": "test_federation.Federation_.test_f09_stalls_time_out_to_partial_results_never_to_success",
    "owner_passed_unmutated": true,
@@ -1341,7 +1341,7 @@
    "file": "umbrella/federation/journey.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 68,
+   "guard_line": 84,
    "mutant": "FD24 a partial result reported as complete",
    "owner": "test_federation.Federation_.test_f09_stalls_time_out_to_partial_results_never_to_success",
    "owner_passed_unmutated": true,
@@ -1441,7 +1441,7 @@
    "file": "umbrella/federation/journey.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 104,
+   "guard_line": 120,
    "mutant": "PC03 an unreachable Captain assumed able to communicate",
    "owner": "test_captain.Captain.test_c03_experiment_02_captain_decides_what_captain_can_do",
    "owner_passed_unmutated": true,
@@ -1594,6 +1594,106 @@
    "guard_line": 9,
    "mutant": "PS07 NaN and Infinity silently encoded",
    "owner": "test_safety.Safety.test_s05_serialization_integrity",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 299,
+   "mutant": "FJ01 WHITEBOXX accepts a record the product never signed",
+   "owner": "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/workers/whiteboxx_host.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 308,
+   "mutant": "FJ02 a stale record verified as current",
+   "owner": "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/federation/journey.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 74,
+   "mutant": "FJ03 an unverified record reaches MIND",
+   "owner": "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/federation/communicator.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 64,
+   "mutant": "FJ04 a communicator may stay silent about records",
+   "owner": "test_journeys.Journeys.test_j02_a_communicator_cannot_hide_a_failed_record",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/federation/journey.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 68,
+   "mutant": "FJ05 a record from an unregistered product admitted",
+   "owner": "test_journeys.Journeys.test_j03_the_answer_changes_when_verification_fails",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/adapter_contract.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 25,
+   "mutant": "PA01 overlapping surfaces admitted",
+   "owner": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/adapter_contract.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 32,
+   "mutant": "PA02 a product originates VERIFIED",
+   "owner": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/adapter_contract.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 34,
+   "mutant": "PA03 Umbrella declared as a product's state owner",
+   "owner": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/adapter_contract.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 45,
+   "mutant": "PA04 unknown recovery still connects",
+   "owner": "test_portfolio.AdapterContract.test_p08_unknown_recovery_keeps_a_product_registered",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/adapter_contract.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 29,
+   "mutant": "PA05 a writable surface without authority admitted",
+   "owner": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract",
    "owner_passed_unmutated": true,
    "verdict": "REACHED"
   }
