@@ -78,6 +78,10 @@
   },
   {
    "status": "PASSED",
+   "test": "test_lab.Instruments.test_l01_wcag_contrast_is_computed_correctly"
+  },
+  {
+   "status": "PASSED",
    "test": "test_mesh.Containment.test_m02_write_requires_founder_and_evidence_order_is_true"
   },
   {
@@ -442,7 +446,7 @@
   }
  ],
  "counts": {
-  "KILLED": 176
+  "KILLED": 177
  },
  "mutants": [
   {
@@ -1675,6 +1679,13 @@
    "file": "umbrella/portfolio/knowledge.py",
    "mutant": "PK07 a relationship recorded without evidence",
    "owner": "test_knowledge.Knowledge.test_k04_relationships_and_opportunities_carry_their_evidence",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/lab/ui_qa.py",
+   "mutant": "PL01 the contrast instrument uses the wrong luminance formula",
+   "owner": "test_lab.Instruments.test_l01_wcag_contrast_is_computed_correctly",
    "verdict": "KILLED"
   }
  ]

@@ -1,6 +1,6 @@
 {
  "counts": {
-  "REACHED": 176
+  "REACHED": 177
  },
  "results": [
   {
@@ -1764,6 +1764,16 @@
    "guard_line": 90,
    "mutant": "PK07 a relationship recorded without evidence",
    "owner": "test_knowledge.Knowledge.test_k04_relationships_and_opportunities_carry_their_evidence",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/lab/ui_qa.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 21,
+   "mutant": "PL01 the contrast instrument uses the wrong luminance formula",
+   "owner": "test_lab.Instruments.test_l01_wcag_contrast_is_computed_correctly",
    "owner_passed_unmutated": true,
    "verdict": "REACHED"
   }

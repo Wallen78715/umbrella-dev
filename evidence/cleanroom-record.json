@@ -1,22 +1,23 @@
 {
- "ceiling": "reconstruction from artefacts proven; NOT independent assurance",
+ "ceiling": "reconstruction from artefacts proven; NOT independent assurance; only MIND<->WHITEBOXX connected; Captain read-only; products synthetic",
  "gate": "PASS",
  "materialized": "MIND 47f41a4, WHITEBOXX 469293d, Captain Mind 3018537 -- all three checked unchanged by the gate",
  "mind_bundle_expected": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
+ "not_in_clean_room": "lab experiments X-01 and X-02 are recorded separately in evidence/experiments/ (builder runs)",
  "proofs_run_in_clean_room": [
   "scripts/requalify_kernel.py",
-  "scripts/gate.py 3 (11 batteries, 134 tests)",
-  "tests/mutation.py (176)",
-  "tests/reachability.py (176)"
+  "scripts/gate.py 3 (12 batteries, 135 tests)",
+  "tests/mutation.py (177)",
+  "tests/reachability.py (177)"
  ],
  "same_machine_same_builder": true,
  "source_bundles_sha256": {
   "MIND-MASTER.bundle": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
-  "umbrella-4c0b5cf.bundle": "021924cc2a5c052b047a18765c77baa7e010f9aab9e249f04b0c20e0da34d8e5",
+  "umbrella-fd9cdb6.bundle": "f5a1353fae7fc38dd846dbf496fa89aa933b62880f8ee285c8c8bdc5d50dc148",
   "wbx/02_SOURCE/whiteboxx-pre-external-01.bundle": "81fb7ffeadbc7f0f7a444e4e598ececb6303512b5b7a6dbd7e4018d3ad685286"
  },
- "umbrella_commit_tested": "4c0b5cfe097fcbb57eb3977b21c2a503a5cedea0",
- "what": "Universal consolidation checkpoint 4 (portfolio knowledge) clean-room reconstruction (not a candidate)",
+ "umbrella_commit_tested": "fd9cdb65ef079dfffbf84ee407f1d9d37fabd308",
+ "what": "UMBRELLA FEDERATION CANDIDATE 1 clean-room reconstruction",
  "whiteboxx_handoff_checksums": "11/11 OK, re-extracted from the uploaded WHITEBOXX-1-AV-3.zip",
- "workspace": "/tmp/cleanroom-u4 (empty directory, created for this run; synchronous)"
+ "workspace": "/tmp/cleanroom-u5 (empty directory; synchronous)"
 }
