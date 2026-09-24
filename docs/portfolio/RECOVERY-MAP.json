@@ -1,0 +1,170 @@
+{
+ "BRIGHTLIGHT_HQ": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "UNKNOWN",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "CAPTAIN_COMMAND_BRIDGE": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "EXPECTED d4f24c3 (not verified)",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "CAPTAIN_HQ": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "UNKNOWN",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "CAPTAIN_MIND": {
+  "artifactAvailable": "YES",
+  "canonicalCandidate": "KNOWN 3018537",
+  "checksum": "f54f6cbc06aeccb3",
+  "currentAction": "repair: DOCUMENTATION: in-tree CAPTAIN-MIND-CHECKPOINT.json is stale: it descr",
+  "recovery": "RECOVERABLE",
+  "tests": "READY"
+ },
+ "CC_TELEVISION": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "UNKNOWN",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "CC_UNIVERSE": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "UNKNOWN",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "CINEMATIC_MIND": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "UNKNOWN",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "COMMERCE": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "UNKNOWN",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "CYBERKIDZ": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "UNKNOWN",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "CYBERSENIOR": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "UNKNOWN",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "HEALTHKIDZ": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "UNKNOWN",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "HEARTAID": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "UNKNOWN",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "HOLLYWOOD_ZERO": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "EXPECTED hz-zero-x-sprint-01 (not verified)",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "LION_BEAT": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "EXPECTED lion-beat-nextgen-candidate-4 (not verified)",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "LION_LAND": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "UNKNOWN",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "MEDICAL_MERCY": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "UNKNOWN",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "MIND": {
+  "artifactAvailable": "YES",
+  "canonicalCandidate": "KNOWN 47f41a4",
+  "checksum": "f54f6cbc06aeccb3",
+  "currentAction": "review: independent review",
+  "recovery": "RECOVERABLE",
+  "tests": "READY"
+ },
+ "N8N": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "UNKNOWN",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "UMBRELLA": {
+  "artifactAvailable": "YES",
+  "canonicalCandidate": "KNOWN f61c843",
+  "checksum": "UNKNOWN",
+  "currentAction": "review: independent review",
+  "recovery": "RECOVERABLE",
+  "tests": "UNKNOWN"
+ },
+ "WATERCUBZ": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "UNKNOWN",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "WHITEBOXX": {
+  "artifactAvailable": "YES",
+  "canonicalCandidate": "KNOWN 469293d",
+  "checksum": "81fb7ffeadbc7f0f",
+  "currentAction": "review: independent review",
+  "recovery": "RECOVERABLE",
+  "tests": "UNKNOWN"
+ }
+}

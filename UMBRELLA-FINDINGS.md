@@ -392,3 +392,15 @@ was done.
   and oversize members hold it before RECOVERED; running the project's own tests (TESTED) needs an explicit intake
   policy. Proven on the real MIND bundle (INVENTORIED; identity 47f41a4), on the MIND bundle presented as Lion Beat
   (CANDIDATE_MISMATCH) and on a hostile archive (every escape flagged, nothing extracted). IN01-IN06.
+
+## Order 02 §035-§036, §053-§055, §079-§080
+- **F-U86** Connection matrix under Order 02's nine states and five columns, derived: every READ_ONLY, CONNECTED,
+  WORK_ENABLED or EXPERIMENTAL cell must cite a passing test (6 CONNECTED, 4 EXPERIMENTAL for lab X-03, 2 READ_ONLY
+  for Captain status, 88 ARTIFACT_REQUIRED). Recovery map derived per project; RECOVERABLE only on an OBSERVED recovery;
+  expected identities (Lion Beat tag; Command Bridge and Hollywood Zero by reference) shown as EXPECTED, never as
+  available. Job lifecycle aligned with §036: every state change goes through one legal-transition table and is
+  written to the job ledger (ASSIGNED -> RUNNING -> TESTING -> EVIDENCE_READY -> CANDIDATE_READY/AWAITING_APPROVAL);
+  no one-line success; completing an unassigned job is refused. Experiment register (X0-X7) with evidence-backed
+  maturity (four experiments X4, proof-carrying work X3) and a capability graph from observed evidence only.
+  Registry correction found by the cockpit's own count: Umbrella's source had never been recorded as OBSERVED.
+  PK09, PW10, PK10; PW04 retargeted.

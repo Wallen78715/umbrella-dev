@@ -46,9 +46,11 @@ class Portfolio(unittest.TestCase):
         self.assertEqual(before, after)
 
     def test_p04_configured_is_not_connected(self):
-        with self.assertRaises(R.RegistryViolation):
-            R.matrix_cell("CONNECTED")
+        for state in ("CONNECTED", "READ_ONLY", "WORK_ENABLED", "EXPERIMENTAL"):
+            with self.subTest(state), self.assertRaises(R.RegistryViolation):
+                R.matrix_cell(state)                                          # contact is proven, never configured
         self.assertEqual(R.matrix_cell("CONNECTED", "a passing test id")["state"], "CONNECTED")
+        self.assertEqual(R.matrix_cell("CONTRACT_READY")["state"], "CONTRACT_READY")
         with self.assertRaises(R.RegistryViolation):
             R.matrix_cell("LIVE")
 
@@ -80,7 +82,11 @@ class Portfolio(unittest.TestCase):
                     self.assertIn(m["maturity"]["class"], ("USER_STATED", "UNKNOWN"), pid)   # a status claim is not
                 self.assertNotEqual(m["source"]["class"], "OBSERVED", pid)
         connected = [(a, b) for a, row in matrix.items() for b, c in row.items() if c["state"] == "CONNECTED"]
-        self.assertEqual(sorted(connected), [("MIND", "WHITEBOXX"), ("WHITEBOXX", "MIND")])
+        self.assertEqual(sorted(connected), [("MIND", "UMBRELLA"), ("MIND", "WHITEBOXX"), ("UMBRELLA", "MIND"),
+                                             ("UMBRELLA", "WHITEBOXX"), ("WHITEBOXX", "MIND"), ("WHITEBOXX", "UMBRELLA")])
+        for pid, row in matrix.items():                                       # no product without its artefact
+            if any(b.startswith("ARTIFACT_MISSING") for b in ms[pid]["blockers"]):  # claims any contact at all
+                self.assertTrue(all(c["state"] in ("ARTIFACT_REQUIRED", "NOT_NEEDED") for c in row.values()), pid)
         self.assertTrue(all(c["evidence"] for row in matrix.values() for c in row.values() if c["state"] == "CONNECTED"))
         hq = sorted(m["name"] for m in ms.values() if m["projectId"].startswith("HQ_LION_"))
         self.assertEqual(hq, sorted(["STRATEGY_LION", "PRODUCT_LION", "EDUCATION_LION", "HEALTH_LION", "SAFETY_LION",

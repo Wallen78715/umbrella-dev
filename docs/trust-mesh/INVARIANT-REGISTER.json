@@ -1656,6 +1656,30 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/portfolio/knowledge.py",
+  "invariant": "recovery claimed without being observed",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PK09",
+  "owner_test": "test_knowledge.Knowledge.test_k06_recovery_is_observed_never_assumed",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/work.py",
+  "invariant": "a job jumps states without a legal transition",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PW10",
+  "owner_test": "test_work.Work.test_w07_no_one_line_success_and_no_illegal_transition",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "scripts/portfolio_experiments.py",
+  "invariant": "an experiment claims hostile testing without evidence",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PK10",
+  "owner_test": "test_knowledge.Knowledge.test_k07_experiment_maturity_needs_its_evidence",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

@@ -1,0 +1,58 @@
+{
+ "experiments": [
+  {
+   "id": "X-01",
+   "name": "Umbrella measures another system's claim about itself (WHITEBOXX kernel reachability)",
+   "maturity": "X4_TESTED",
+   "evidence": [
+    "evidence/experiments/wbx-kernel-mutants.json"
+   ],
+   "hostileEvidence": [],
+   "result": "WHITEBOXX claim CORRECT (343/343); historically asserted, not measured; negative control passed"
+  },
+  {
+   "id": "PATTERN-001",
+   "name": "External claim validation, project-agnostic",
+   "maturity": "X4_TESTED",
+   "evidence": [
+    "evidence/experiments/claim-validation.json",
+    "tests/test_lab.py"
+   ],
+   "hostileEvidence": [],
+   "result": "WHITEBOXX 343/343 and Umbrella 193+/all CORRECT; can say FALSE and INCOMPLETE"
+  },
+  {
+   "id": "X-02",
+   "name": "UI autorepair: visual QA -> job -> branch -> minimal fix -> QA -> approval -> publication",
+   "maturity": "X4_TESTED",
+   "evidence": [
+    "evidence/experiments/ui/qa-before.json",
+    "evidence/experiments/ui/qa-after.json",
+    "evidence/publications.json"
+   ],
+   "hostileEvidence": [],
+   "result": "24 contrast failures fixed in 5 CSS lines; published byte-identical after Founder ruling R-02-002"
+  },
+  {
+   "id": "X-03",
+   "name": "Captain explains a federation packet with its real world model (throwaway instance)",
+   "maturity": "X4_TESTED",
+   "evidence": [
+    "tests/test_captain.py"
+   ],
+   "hostileEvidence": [],
+   "result": "provenance VERIFIED, advice ASSERTED and not sure, unknowns kept; without WHITEBOXX sure of nothing"
+  },
+  {
+   "id": "X-04",
+   "name": "Proof-carrying work: every job leaves base, branch, scope check, proofs and trail",
+   "maturity": "X3_PROTOTYPE",
+   "evidence": [
+    "docs/portfolio/jobs/queue.jsonl"
+   ],
+   "hostileEvidence": [],
+   "result": "records exist for JOB-0001..0006; not yet a packet another system verifies without prose"
+  }
+ ],
+ "problems": []
+}

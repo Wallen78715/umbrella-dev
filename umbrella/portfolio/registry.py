@@ -25,8 +25,9 @@ STAGES = ("DISCOVERED", "REGISTERED", "REPRODUCED", "CONNECTED_READONLY", "WORK_
           "BUILD_ENABLED", "RELEASE_PIPELINE_ENABLED")
 WORK_STAGES = STAGES[STAGES.index("WORK_ENABLED"):]
 CLASSES = ("BRAIN", "INFRASTRUCTURE", "OPERATIONS", "AGENT", "PRODUCT", "EXTERNAL_ADAPTER", "COMPONENT")
-CELL_STATES = ("NOT_NEEDED", "CONTRACT_READY", "READ_ONLY", "CONNECTED", "BLOCKED", "PROHIBITED", "EXPERIMENTAL",
-               "NOT_CONNECTED")
+CELL_STATES = ("NOT_NEEDED", "ARTIFACT_REQUIRED", "CONTRACT_READY", "READ_ONLY", "CONNECTED", "WORK_ENABLED",
+               "BLOCKED", "PROHIBITED", "EXPERIMENTAL")           # Order 02 §080
+EVIDENCED_CELLS = ("READ_ONLY", "CONNECTED", "WORK_ENABLED", "EXPERIMENTAL")   # contact must be proven, not configured
 
 
 class RegistryViolation(ValueError):
@@ -152,9 +153,10 @@ def assignable(agent_manifest):
 
 
 def matrix_cell(state, evidence=None):
-    """§088/§092: CONNECTED only with evidence of a passing probe or test -- configured is not connected."""
+    """§080/§088: any cell claiming contact (read-only, connected, work-enabled, experimental) needs evidence of a
+    passing probe or test -- configured is not connected, and a contract is not contact."""
     if state not in CELL_STATES:
         raise RegistryViolation("undeclared cell state %r" % state)
-    if state == "CONNECTED" and not evidence:
-        raise RegistryViolation("CONNECTED requires evidence of a passing probe")
+    if state in EVIDENCED_CELLS and not evidence:
+        raise RegistryViolation("%s requires evidence of a passing probe or test" % state)
     return {"state": state, "evidence": evidence}

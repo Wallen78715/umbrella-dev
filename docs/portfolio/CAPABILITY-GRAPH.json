@@ -1,0 +1,143 @@
+{
+ "capabilities": {
+  "AI reasoning": {
+   "demonstratedBy": [
+    {
+     "project": "MIND",
+     "evidence": "1361 tests reproduced at intake; Platform API 1.3.0"
+    }
+   ],
+   "unknownFor": "every project whose artefact is not here"
+  },
+  "verification / provenance": {
+   "demonstratedBy": [
+    {
+     "project": "WHITEBOXX",
+     "evidence": "kernel re-qualified 24/24; claim verdicts"
+    },
+    {
+     "project": "UMBRELLA",
+     "evidence": "signed claims, hash-chained ledgers"
+    }
+   ],
+   "unknownFor": "every project whose artefact is not here"
+  },
+  "mutation testing": {
+   "demonstratedBy": [
+    {
+     "project": "UMBRELLA",
+     "evidence": "mutation + reachability campaigns"
+    },
+    {
+     "project": "WHITEBOXX",
+     "evidence": "343 kernel mutants re-killed (X-01)"
+    },
+    {
+     "project": "CAPTAIN_MIND",
+     "evidence": "mutation counts recorded in its ledger (claims, not reproduced)"
+    }
+   ],
+   "unknownFor": "every project whose artefact is not here"
+  },
+  "recovery / clean room": {
+   "demonstratedBy": [
+    {
+     "project": "UMBRELLA",
+     "evidence": "clean rooms from three bundles; standing intake order"
+    }
+   ],
+   "unknownFor": "every project whose artefact is not here"
+  },
+  "accessibility": {
+   "demonstratedBy": [
+    {
+     "project": "UMBRELLA",
+     "evidence": "UI QA instrument with tested WCAG contrast (X-02)"
+    }
+   ],
+   "unknownFor": "every project whose artefact is not here"
+  },
+  "workflow automation": {
+   "demonstratedBy": [
+    {
+     "project": "UMBRELLA",
+     "evidence": "work engine with gates, scope and trails"
+    }
+   ],
+   "unknownFor": "every project whose artefact is not here"
+  },
+  "structured explanation": {
+   "demonstratedBy": [
+    {
+     "project": "CAPTAIN_MIND",
+     "evidence": "world.explain()/unknowns() (X-03)"
+    }
+   ],
+   "unknownFor": "every project whose artefact is not here"
+  },
+  "child AI safety": {
+   "demonstratedBy": [],
+   "unknownFor": "every project whose artefact is not here"
+  },
+  "localization": {
+   "demonstratedBy": [],
+   "unknownFor": "every project whose artefact is not here"
+  },
+  "offline operation": {
+   "demonstratedBy": [],
+   "unknownFor": "every project whose artefact is not here"
+  },
+  "content lifecycle": {
+   "demonstratedBy": [],
+   "unknownFor": "every project whose artefact is not here"
+  },
+  "sensor simulation": {
+   "demonstratedBy": [],
+   "unknownFor": "every project whose artefact is not here"
+  },
+  "commerce": {
+   "demonstratedBy": [],
+   "unknownFor": "every project whose artefact is not here"
+  }
+ },
+ "projects": [
+  "BRIGHTLIGHT_HQ",
+  "BUILDER_OPUS_55",
+  "CAPTAIN_COMMAND_BRIDGE",
+  "CAPTAIN_HQ",
+  "CAPTAIN_MIND",
+  "CC_TELEVISION",
+  "CC_UNIVERSE",
+  "CINEMATIC_MIND",
+  "COMMERCE",
+  "CYBERKIDZ",
+  "CYBERSENIOR",
+  "HEALTHKIDZ",
+  "HEARTAID",
+  "HOLLYWOOD_ZERO",
+  "HQ_LION_EDUCATION",
+  "HQ_LION_HEALTH",
+  "HQ_LION_OPERATIONS",
+  "HQ_LION_PRODUCT",
+  "HQ_LION_RESEARCH",
+  "HQ_LION_SAFETY",
+  "HQ_LION_STORY",
+  "HQ_LION_STRATEGY",
+  "HZ_LION_EDIT",
+  "HZ_LION_PIPELINE",
+  "HZ_LION_PREVIS",
+  "HZ_LION_RELEASE",
+  "HZ_LION_RENDER",
+  "HZ_LION_SCRIPT",
+  "HZ_LION_SOUND",
+  "HZ_LION_VFX",
+  "LION_BEAT",
+  "LION_LAND",
+  "MEDICAL_MERCY",
+  "MIND",
+  "N8N",
+  "UMBRELLA",
+  "WATERCUBZ",
+  "WHITEBOXX"
+ ]
+}

@@ -25,9 +25,9 @@
  ],
  "projectId": "UMBRELLA",
  "recovery": {
-  "class": "UNKNOWN",
-  "evidence": null,
-  "value": null
+  "class": "OBSERVED",
+  "evidence": "fresh-clone gate on every delivered bundle",
+  "value": "umbrella-orchestrator.bundle (all refs)"
  },
  "relationships": [
   {
@@ -53,9 +53,13 @@
  },
  "schema": "1.0.0",
  "source": {
-  "class": "UNKNOWN",
-  "evidence": null,
-  "value": null
+  "class": "OBSERVED",
+  "evidence": "this repository's candidate tag",
+  "value": {
+   "commit": "f61c8430f8a4c2bfb75f2150c4bf1144390e9fa3",
+   "tag": "umbrella-08-federation-candidate-1",
+   "tree": "1631ca36faa76b03a0aab1cf4b2a76da8d9a3ec1"
+  }
  },
  "stage": "REGISTERED"
 }

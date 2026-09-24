@@ -318,7 +318,7 @@
   "external": "READY",
   "independent_assurance": "NOT_READY",
   "integration": "UNKNOWN",
-  "recoverability": "UNKNOWN",
+  "recoverability": "READY",
   "security": "UNKNOWN",
   "technology": "READY",
   "tests": "UNKNOWN"

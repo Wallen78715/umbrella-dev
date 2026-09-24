@@ -24,8 +24,12 @@
  },
  "what_is_connected": {
   "answer": [
+   "MIND -> UMBRELLA",
    "MIND -> WHITEBOXX",
-   "WHITEBOXX -> MIND"
+   "UMBRELLA -> MIND",
+   "UMBRELLA -> WHITEBOXX",
+   "WHITEBOXX -> MIND",
+   "WHITEBOXX -> UMBRELLA"
   ],
   "derivedFrom": "CONNECTION-MATRIX evidence cells",
   "question": "what_is_connected"
@@ -61,6 +65,7 @@
   "answer": [
    "CAPTAIN_MIND",
    "MIND",
+   "UMBRELLA",
    "WHITEBOXX"
   ],
   "derivedFrom": "docs/portfolio/registry (38 manifests)",

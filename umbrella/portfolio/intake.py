@@ -114,7 +114,10 @@ def receive(project_id, path, quarantine_dir, expected=None):
     if expected:
         tag, commit = expected.get("tag"), expected.get("commit")
         have = inv.get("tags", {}) if k == "GIT_BUNDLE" else {}
-        ok = (expected.get("sha256") in (None, digest)) and (tag is None or (tag in have and (commit is None or have[tag].startswith(commit))))
+        commits = inv.get("headCommits", []) + list(have.values())
+        ok = (expected.get("sha256") in (None, digest)) and \
+            (tag is None or (tag in have and (commit is None or have[tag].startswith(commit)))) and \
+            (tag is not None or commit is None or any(c.startswith(commit) for c in commits))   # commit-only identity
         if not ok:
             rec["holds"].append("CANDIDATE_MISMATCH: expected %s" % json.dumps(expected, sort_keys=True))
             return rec                                        # identity not verified: the intake stops here

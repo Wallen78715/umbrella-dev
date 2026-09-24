@@ -94,9 +94,9 @@ class Work(unittest.TestCase):
         self.assertEqual(W.approve(self.q, j, real, pub)["status"], "APPROVED")
 
     def test_w05_failed_proof_or_scope_fails_the_job(self):
-        j = job(self.q)
+        j = W.assign(self.q, job(self.q), agent(), "REVIEWER")
         self.assertEqual(W.complete(self.q, j, [{"proof": "tests pass", "passed": False}], [])["status"], "FAILED")
-        j2 = job(self.q, job_id="JOB-S")
+        j2 = W.assign(self.q, job(self.q, job_id="JOB-S"), agent(), "REVIEWER")
         self.assertEqual(W.complete(self.q, j2, [{"proof": "tests pass", "passed": True}], ["src/b.py"])["status"],
                          "FAILED")
         self.assertIsNone(self.q.verify())                    # the job ledger is chained, and callers mutating
@@ -117,6 +117,22 @@ class Work(unittest.TestCase):
             g("tag", t)
         d = W.diagnose_review_kit(r)
         self.assertEqual((d["newestCandidate"], d["stale"]), ("umbrella-08-federation-candidate-1", True))
+
+
+    def test_w07_no_one_line_success_and_no_illegal_transition(self):
+        j = job(self.q, job_id="JOB-L")
+        with self.assertRaises(W.WorkRefused):
+            W.complete(self.q, j, [{"proof": "tests pass", "passed": True}], [])      # nobody was assigned
+        W.assign(self.q, j, agent(), "REVIEWER")
+        W.complete(self.q, j, [{"proof": "tests pass", "passed": True}], [])
+        trail = [e["detail"]["status"] for e in self.q.events("JOB-L") if e["type"] == "JOB_STATUS"]
+        self.assertEqual(trail, ["ASSIGNED", "RUNNING", "TESTING", "EVIDENCE_READY", "CANDIDATE_READY"])
+        for bad in ("APPROVED", "RUNNING", "QUEUED"):
+            with self.subTest(bad), self.assertRaises(W.WorkRefused):
+                W._to(self.q, dict(j), bad)                                              # no jumping back or ahead
+        self.assertEqual(W.close(self.q, j, "done")["status"], "CLOSED")
+        with self.assertRaises(W.WorkRefused):
+            W._to(self.q, j, "RUNNING")                                                  # CLOSED is final
 
 
 if __name__ == "__main__":

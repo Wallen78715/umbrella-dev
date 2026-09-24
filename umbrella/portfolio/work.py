@@ -17,14 +17,37 @@ from .registry import assignable
 REVERSIBLE = ("repair", "refactor", "test", "document", "build", "analyze", "diagnose")
 GATED = ("distribute", "publish", "deploy", "canon", "commerce", "external_communication", "freeze")
 STANDING = "FOUNDER_STANDING_BUILD_AUTHORITY (directive §107; USER_STATED)"
-STATUSES = ("QUEUED", "ASSIGNED", "IN_PROGRESS", "PROOF_RUNNING", "CANDIDATE_READY", "AWAITING_APPROVAL",
-            "APPROVED", "APPROVED_BY_RULING", "REJECTED", "FAILED", "SUPERSEDED")
+STATUSES = ("PROPOSED", "QUEUED", "AUTHORIZED", "ASSIGNED", "RUNNING", "BLOCKED", "TESTING", "EVIDENCE_READY",
+            "CANDIDATE_READY", "AWAITING_APPROVAL", "APPROVED", "APPROVED_BY_RULING", "REJECTED", "FAILED",
+            "SUPERSEDED", "CLOSED")                                      # Order 02 §036 (+ ruling, superseded)
+TRANSITIONS = {                                                         # nothing jumps; every step is recorded
+    "PROPOSED": {"QUEUED", "REJECTED", "CLOSED"},
+    "QUEUED": {"AUTHORIZED", "ASSIGNED", "BLOCKED", "SUPERSEDED", "CLOSED"},
+    "AUTHORIZED": {"ASSIGNED", "BLOCKED", "SUPERSEDED"},
+    "ASSIGNED": {"RUNNING", "BLOCKED", "SUPERSEDED"},
+    "RUNNING": {"TESTING", "BLOCKED", "FAILED"},
+    "BLOCKED": {"QUEUED", "ASSIGNED", "RUNNING", "FAILED", "CLOSED"},
+    "TESTING": {"EVIDENCE_READY", "FAILED"},
+    "EVIDENCE_READY": {"CANDIDATE_READY", "AWAITING_APPROVAL", "FAILED"},
+    "CANDIDATE_READY": {"AWAITING_APPROVAL", "SUPERSEDED", "CLOSED"},
+    "AWAITING_APPROVAL": {"APPROVED", "APPROVED_BY_RULING", "REJECTED", "SUPERSEDED"},
+    "APPROVED": {"CLOSED"}, "APPROVED_BY_RULING": {"CLOSED"}, "REJECTED": {"CLOSED"}, "FAILED": {"CLOSED"},
+    "SUPERSEDED": {"CLOSED"}, "CLOSED": set()}
 EVENTS = ("JOB_CREATED", "JOB_ASSIGNED", "JOB_STATUS", "JOB_PROOF", "JOB_SCOPE", "JOB_APPROVAL", "JOB_SUPERSEDED",
           "JOB_APPROVED_BY_RULING", "JOB_EXECUTED")
 
 
 class WorkRefused(PermissionError):
     pass
+
+
+def _to(queue, job, new, **detail):
+    """The ONLY way a job changes state: legal transitions only, each one written to the job ledger."""
+    if new not in TRANSITIONS.get(job["status"], set()):
+        raise WorkRefused("illegal job transition %s -> %s" % (job["status"], new))
+    job["status"] = new
+    queue.append("JOB_STATUS", correlation_id=job["jobId"], detail=dict(detail, status=new))
+    return job
 
 
 def create_job(queue, *, job_id, project, objective, origin, work_class, base, branch, allowed, forbidden,
@@ -51,9 +74,9 @@ def assign(queue, job, agent_manifest, reviewer_id):
         raise WorkRefused("%s cannot receive work (%s)" % (agent_manifest["projectId"], agent_manifest["maturity"]["value"]))
     if reviewer_id == agent_manifest["projectId"]:
         raise WorkRefused("no agent reviews its own work (§099)")
-    job.update(assignee=agent_manifest["projectId"], reviewer=reviewer_id, status="ASSIGNED")
+    job.update(assignee=agent_manifest["projectId"], reviewer=reviewer_id)
     queue.append("JOB_ASSIGNED", correlation_id=job["jobId"], detail={"assignee": job["assignee"], "reviewer": reviewer_id})
-    return job
+    return _to(queue, job, "ASSIGNED")
 
 
 def scope_violations(repo, base, branch, allowed, forbidden):
@@ -69,13 +92,17 @@ def scope_violations(repo, base, branch, allowed, forbidden):
 
 def complete(queue, job, proofs, scope_problems):
     """Proofs and scope decide. A gated job stops at AWAITING_APPROVAL; the engine never approves."""
+    if job["status"] == "ASSIGNED":
+        _to(queue, job, "RUNNING")
+    _to(queue, job, "TESTING")
     job["evidence"] = list(proofs)
     queue.append("JOB_PROOF", correlation_id=job["jobId"], detail={"proofs": proofs})
     queue.append("JOB_SCOPE", correlation_id=job["jobId"], detail={"violations": scope_problems})
     ok = all(p["passed"] for p in proofs) and len(proofs) >= len(job["requiredProof"]) and not scope_problems
-    job["status"] = ("AWAITING_APPROVAL" if job["gated"] else "CANDIDATE_READY") if ok else "FAILED"
-    queue.append("JOB_STATUS", correlation_id=job["jobId"], detail={"status": job["status"]})
-    return job
+    if not ok:
+        return _to(queue, job, "FAILED")
+    _to(queue, job, "EVIDENCE_READY")
+    return _to(queue, job, "AWAITING_APPROVAL" if job["gated"] else "CANDIDATE_READY")
 
 
 def approve(queue, job, decision, founder_public_key, used=None):
@@ -86,9 +113,8 @@ def approve(queue, job, decision, founder_public_key, used=None):
     why = verify_decision(decision, founder_public_key, {"jobId": job["jobId"]}, used=used)
     if why:
         raise WorkRefused("approval refused: %s" % why)
-    job["status"] = "APPROVED"
     queue.append("JOB_APPROVAL", correlation_id=job["jobId"], detail={"decisionId": decision["decision"]["decisionId"]})
-    return job
+    return _to(queue, job, "APPROVED")
 
 
 def approve_by_ruling(queue, job, ruling):
@@ -99,10 +125,10 @@ def approve_by_ruling(queue, job, ruling):
         raise WorkRefused("only a job awaiting approval can be approved")
     if not isinstance(ruling, dict) or not ruling.get("sourceSha256") or job["jobId"] not in ruling.get("ruling", ""):
         raise WorkRefused("a ruling must name this job and carry its source document's hash")
-    job["status"], job["approval"] = "APPROVED_BY_RULING", {"ruling": ruling["id"], "sourceSha256": ruling["sourceSha256"],
-                                                             "kind": "HUMAN_RECORD", "signed": False}
+    job["approval"] = {"ruling": ruling["id"], "sourceSha256": ruling["sourceSha256"], "kind": "HUMAN_RECORD",
+                       "signed": False}
     queue.append("JOB_APPROVED_BY_RULING", correlation_id=job["jobId"], detail=job["approval"])
-    return job
+    return _to(queue, job, "APPROVED_BY_RULING")
 
 
 def record_execution(queue, job, detail):
@@ -118,9 +144,17 @@ def supersede(queue, job, by_job_id):
     """A newer job replaces an unapproved one -- recorded, never silently dropped. Approved work is never superseded."""
     if job["status"] not in ("AWAITING_APPROVAL", "CANDIDATE_READY", "QUEUED", "ASSIGNED"):
         raise WorkRefused("a %s job cannot be superseded" % job["status"])
-    job["status"], job["supersededBy"] = "SUPERSEDED", by_job_id
+    job["supersededBy"] = by_job_id
     queue.append("JOB_SUPERSEDED", correlation_id=job["jobId"], detail={"by": by_job_id})
-    return job
+    return _to(queue, job, "SUPERSEDED")
+
+
+def block(queue, job, why):
+    return _to(queue, job, "BLOCKED", why=why)
+
+
+def close(queue, job, why):
+    return _to(queue, job, "CLOSED", why=why)
 
 
 def queue_at(path):

@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at f131bcd",
+ "derived_from": "scripts/mesh_census.py over the repository at d881e77",
  "last_evidence": {
   "controls": 125,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 155,
+  "count": 158,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -145,6 +145,8 @@
    "test_knowledge.Knowledge.test_k03_questions_are_answered_only_from_evidence",
    "test_knowledge.Knowledge.test_k04_relationships_and_opportunities_carry_their_evidence",
    "test_knowledge.Knowledge.test_k05_approvals_are_derived_from_jobs_and_superseded_jobs_drop_out",
+   "test_knowledge.Knowledge.test_k06_recovery_is_observed_never_assumed",
+   "test_knowledge.Knowledge.test_k07_experiment_maturity_needs_its_evidence",
    "test_lab.Instruments.test_l01_wcag_contrast_is_computed_correctly",
    "test_lab.Instruments.test_l02_reached_is_not_killed_and_unmeasured_is_not_correct",
    "test_lab.Instruments.test_l03_the_same_checker_validates_two_projects_and_can_say_false",
@@ -263,7 +265,8 @@
    "test_work.Work.test_w03_scope_is_the_real_diff",
    "test_work.Work.test_w04_the_engine_never_opens_a_gate",
    "test_work.Work.test_w05_failed_proof_or_scope_fails_the_job",
-   "test_work.Work.test_w06_the_self_check_sees_every_candidate_tag"
+   "test_work.Work.test_w06_the_self_check_sees_every_candidate_tag",
+   "test_work.Work.test_w07_no_one_line_success_and_no_illegal_transition"
   ]
  },
  "umbrella_tags": {

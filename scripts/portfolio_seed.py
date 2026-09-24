@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SEED THE PORTFOLIO REGISTRY from what exists (OBSERVED, by intake) and what the Founder stated (USER_STATED).
 Writes docs/portfolio/registry/*.json, CONNECTION-MATRIX.json and PORTFOLIO-REPORT.md. Artefacts are only read."""
-import json, os, sys
+import json, os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
@@ -76,6 +76,11 @@ def seed(out_dir, wbx_bundle, mind_bundle=MIND_BUNDLE, reproduce_captain=True, r
     reg.save(cm)
 
     um = new_manifest("UMBRELLA", "Umbrella", "INFRASTRUCTURE", maturity="REVIEW_CANDIDATE")
+    g = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    observe(um, "source", {"commit": g("rev-parse", "umbrella-08-federation-candidate-1^{commit}"),
+                           "tree": g("rev-parse", "umbrella-08-federation-candidate-1^{tree}"),
+                           "tag": "umbrella-08-federation-candidate-1"}, "this repository's candidate tag")
+    observe(um, "recovery", "umbrella-orchestrator.bundle (all refs)", "fresh-clone gate on every delivered bundle")
     observe(um, "maturity", "REVIEW_CANDIDATE", "tags umbrella-01..07; review kit for umbrella-06 verified")
     um["capabilities"] = ["bridge", "trust mesh", "two-brain synergy", "federation law", "portfolio registry"]
     um["relationships"] = [{"type": "BRIDGES_TO", "target": t, "evidence": UMB_TESTS} for t in ("MIND", "WHITEBOXX")] + \
@@ -140,17 +145,35 @@ def seed(out_dir, wbx_bundle, mind_bundle=MIND_BUNDLE, reproduce_captain=True, r
     ccb["notes"] = ["known BY REFERENCE from CAPTAIN-MIND-EXECUTION-LEDGER.md CM-02A, which records 57/57 tests and "
                     "24/24 mutants (claims, not reproduced here)"]
     reg.save(ccb)
-    # ---------------------------------------------------------------- connection matrix (§092)
-    proven = "tests/test_umbrella.py R01-R15 + tests/test_synergy.py; clean room umbrella-07"
-    matrix = {"MIND": {"WHITEBOXX": matrix_cell("CONNECTED", proven), "CAPTAIN": matrix_cell("NOT_CONNECTED"),
-                       "HQ": matrix_cell("BLOCKED")},
-              "WHITEBOXX": {"MIND": matrix_cell("CONNECTED", proven), "CAPTAIN": matrix_cell("NOT_CONNECTED"),
-                            "HQ": matrix_cell("BLOCKED")},
-              "CAPTAIN_MIND": {"MIND": matrix_cell("CONTRACT_READY"), "WHITEBOXX": matrix_cell("CONTRACT_READY"),
-                               "HQ": matrix_cell("BLOCKED")}}
+    # ---------------------------------------------------------------- connection matrix (Order 02 §080), derived
+    proven = "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test_journeys.py (clean room evidence)"
+    x03 = "tests/test_captain.py c05-c07 (lab X-03: real Captain explains in a throwaway instance)"
+    cols = ("MIND", "WHITEBOXX", "CAPTAIN", "HQ", "UMBRELLA")
+    known = {
+        ("MIND", "WHITEBOXX"): ("CONNECTED", proven), ("WHITEBOXX", "MIND"): ("CONNECTED", proven),
+        ("MIND", "UMBRELLA"): ("CONNECTED", proven), ("WHITEBOXX", "UMBRELLA"): ("CONNECTED", proven),
+        ("UMBRELLA", "MIND"): ("CONNECTED", proven), ("UMBRELLA", "WHITEBOXX"): ("CONNECTED", proven),
+        ("MIND", "CAPTAIN"): ("EXPERIMENTAL", x03), ("CAPTAIN_MIND", "MIND"): ("EXPERIMENTAL", x03),
+        ("WHITEBOXX", "CAPTAIN"): ("EXPERIMENTAL", x03), ("CAPTAIN_MIND", "WHITEBOXX"): ("EXPERIMENTAL", x03),
+        ("CAPTAIN_MIND", "UMBRELLA"): ("READ_ONLY", "tests/test_captain.py c01-c04 (status() only)"),
+        ("UMBRELLA", "CAPTAIN"): ("READ_ONLY", "tests/test_captain.py c01-c04 (status() only)")}
+    self_col = {"MIND": "MIND", "WHITEBOXX": "WHITEBOXX", "CAPTAIN_MIND": "CAPTAIN", "CAPTAIN_HQ": "HQ", "UMBRELLA": "UMBRELLA"}
+    matrix = {}
     for m in reg.all():
-        if m["projectId"] not in matrix and m["class"] in ("PRODUCT", "OPERATIONS", "EXTERNAL_ADAPTER"):
-            matrix[m["projectId"]] = {b: matrix_cell("BLOCKED") for b in ("MIND", "WHITEBOXX", "CAPTAIN", "HQ")}
+        if m["class"] in ("AGENT",):
+            continue
+        pid, row = m["projectId"], {}
+        missing = any(b.startswith("ARTIFACT_MISSING") for b in m["blockers"])
+        for c in cols:
+            if self_col.get(pid) == c:
+                row[c] = matrix_cell("NOT_NEEDED")
+            elif (pid, c) in known:
+                row[c] = matrix_cell(*known[(pid, c)])
+            elif missing or c == "HQ":
+                row[c] = matrix_cell("ARTIFACT_REQUIRED")   # its own artefact, or HQ's, is not here
+            else:
+                row[c] = matrix_cell("CONTRACT_READY")      # a contract exists; no contact has been proven
+        matrix[pid] = row
     with open(os.path.join(out_dir, "CONNECTION-MATRIX.json"), "w") as f:
         json.dump(matrix, f, indent=1, sort_keys=True)
     return reg, matrix

@@ -1,9 +1,9 @@
 # PORTFOLIO COCKPIT (derived from the registry; nothing typed in)
 
 **What do we own?** 38 registered entries.
-**What is verified here?** CAPTAIN_MIND, MIND, WHITEBOXX.
+**What is verified here?** CAPTAIN_MIND, MIND, UMBRELLA, WHITEBOXX.
 **What is tested (own battery reproduced by intake)?** CAPTAIN_MIND, MIND.
-**What is connected, with proof?** MIND -> WHITEBOXX, WHITEBOXX -> MIND.
+**What is connected, with proof?** MIND -> UMBRELLA, MIND -> WHITEBOXX, UMBRELLA -> MIND, UMBRELLA -> WHITEBOXX, WHITEBOXX -> MIND, WHITEBOXX -> UMBRELLA.
 **What is blocked externally?** 17 projects whose artefacts are not here: BRIGHTLIGHT_HQ, CAPTAIN_COMMAND_BRIDGE, CAPTAIN_HQ, CC_TELEVISION, CC_UNIVERSE, CINEMATIC_MIND, COMMERCE, CYBERKIDZ, CYBERSENIOR, HEALTHKIDZ, HEARTAID, HOLLYWOOD_ZERO, LION_BEAT, LION_LAND, MEDICAL_MERCY, N8N, WATERCUBZ.
 **What is waiting on you?** 5 decisions:
 - UMBRELLA: approve JOB-0006 (distribute): split the Candidate 1 review kit into PACKAGE A (blind first pass) and PACKAGE B (post-review reconciliation)

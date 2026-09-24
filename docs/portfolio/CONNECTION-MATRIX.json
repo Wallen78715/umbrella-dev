@@ -2,331 +2,463 @@
  "BRIGHTLIGHT_HQ": {
   "CAPTAIN": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   },
   "WHITEBOXX": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  }
+ },
+ "CAPTAIN_COMMAND_BRIDGE": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   }
  },
  "CAPTAIN_HQ": {
   "CAPTAIN": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "NOT_NEEDED"
   },
   "MIND": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   },
   "WHITEBOXX": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   }
  },
  "CAPTAIN_MIND": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "NOT_NEEDED"
+  },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
-   "evidence": null,
-   "state": "CONTRACT_READY"
+   "evidence": "tests/test_captain.py c05-c07 (lab X-03: real Captain explains in a throwaway instance)",
+   "state": "EXPERIMENTAL"
+  },
+  "UMBRELLA": {
+   "evidence": "tests/test_captain.py c01-c04 (status() only)",
+   "state": "READ_ONLY"
   },
   "WHITEBOXX": {
-   "evidence": null,
-   "state": "CONTRACT_READY"
+   "evidence": "tests/test_captain.py c05-c07 (lab X-03: real Captain explains in a throwaway instance)",
+   "state": "EXPERIMENTAL"
   }
  },
  "CC_TELEVISION": {
   "CAPTAIN": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   },
   "WHITEBOXX": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   }
  },
  "CC_UNIVERSE": {
   "CAPTAIN": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   },
   "WHITEBOXX": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   }
  },
  "CINEMATIC_MIND": {
   "CAPTAIN": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   },
   "WHITEBOXX": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   }
  },
  "COMMERCE": {
   "CAPTAIN": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   },
   "WHITEBOXX": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   }
  },
  "CYBERKIDZ": {
   "CAPTAIN": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   },
   "WHITEBOXX": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   }
  },
  "CYBERSENIOR": {
   "CAPTAIN": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   },
   "WHITEBOXX": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   }
  },
  "HEALTHKIDZ": {
   "CAPTAIN": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   },
   "WHITEBOXX": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   }
  },
  "HEARTAID": {
   "CAPTAIN": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   },
   "WHITEBOXX": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   }
  },
  "HOLLYWOOD_ZERO": {
   "CAPTAIN": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   },
   "WHITEBOXX": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   }
  },
  "LION_BEAT": {
   "CAPTAIN": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   },
   "WHITEBOXX": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   }
  },
  "LION_LAND": {
   "CAPTAIN": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   },
   "WHITEBOXX": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   }
  },
  "MEDICAL_MERCY": {
   "CAPTAIN": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   },
   "WHITEBOXX": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   }
  },
  "MIND": {
   "CAPTAIN": {
-   "evidence": null,
-   "state": "NOT_CONNECTED"
+   "evidence": "tests/test_captain.py c05-c07 (lab X-03: real Captain explains in a throwaway instance)",
+   "state": "EXPERIMENTAL"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "NOT_NEEDED"
+  },
+  "UMBRELLA": {
+   "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test_journeys.py (clean room evidence)",
+   "state": "CONNECTED"
   },
   "WHITEBOXX": {
-   "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py; clean room umbrella-07",
+   "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test_journeys.py (clean room evidence)",
    "state": "CONNECTED"
   }
  },
  "N8N": {
   "CAPTAIN": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   },
   "WHITEBOXX": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  }
+ },
+ "UMBRELLA": {
+  "CAPTAIN": {
+   "evidence": "tests/test_captain.py c01-c04 (status() only)",
+   "state": "READ_ONLY"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "MIND": {
+   "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test_journeys.py (clean room evidence)",
+   "state": "CONNECTED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "NOT_NEEDED"
+  },
+  "WHITEBOXX": {
+   "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test_journeys.py (clean room evidence)",
+   "state": "CONNECTED"
   }
  },
  "WATERCUBZ": {
   "CAPTAIN": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
   },
   "WHITEBOXX": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   }
  },
  "WHITEBOXX": {
   "CAPTAIN": {
-   "evidence": null,
-   "state": "NOT_CONNECTED"
+   "evidence": "tests/test_captain.py c05-c07 (lab X-03: real Captain explains in a throwaway instance)",
+   "state": "EXPERIMENTAL"
   },
   "HQ": {
    "evidence": null,
-   "state": "BLOCKED"
+   "state": "ARTIFACT_REQUIRED"
   },
   "MIND": {
-   "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py; clean room umbrella-07",
+   "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test_journeys.py (clean room evidence)",
    "state": "CONNECTED"
+  },
+  "UMBRELLA": {
+   "evidence": "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test_journeys.py (clean room evidence)",
+   "state": "CONNECTED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "NOT_NEEDED"
   }
  }
 }

@@ -155,3 +155,31 @@ OPPORTUNITIES = [
 
 def serendipity():
     return [dict(o) for o in OPPORTUNITIES]
+
+
+def recovery_map(reg, reproductions=None, expectations=None, queue=None):
+    """Order 02 §079 / §022: can each project be reproduced from artefacts alone? Every column is derived; RECOVERABLE
+    needs an OBSERVED recovery, "files exist" is never enough, and an expected identity is not an available one."""
+    out = {}
+    first_action = {}
+    for group, items in (queue or {}).items():
+        for i in items:
+            first_action.setdefault(i["project"], "%s: %s" % (group, i["item"][:70]))
+    for m in reg.all():
+        if m["class"] == "AGENT":
+            continue
+        pid, src = m["projectId"], m["source"]
+        observed = src["class"] == "OBSERVED"
+        exp = (expectations or {}).get(pid)
+        out[pid] = {
+            "artifactAvailable": "YES" if observed else ("NO" if _missing(m) else "UNKNOWN"),
+            "canonicalCandidate": ("KNOWN %s" % src["value"]["commit"][:7]) if observed and isinstance(src["value"], dict)
+                                  and src["value"].get("commit") else (("EXPECTED %s (not verified)" % (exp.get("tag") or exp.get("commit")))
+                                  if exp and (exp.get("tag") or exp.get("commit")) else "UNKNOWN"),
+            "recovery": "RECOVERABLE" if m["recovery"]["class"] == "OBSERVED" else
+                        ("NOT_RECOVERABLE_HERE" if _missing(m) else "UNKNOWN"),
+            "checksum": (src["value"].get("sha256", "")[:16] or "UNKNOWN") if observed and isinstance(src["value"], dict)
+                        else "UNKNOWN",
+            "tests": readiness(m, reproductions)["tests"],
+            "currentAction": first_action.get(pid, "none queued")}
+    return out

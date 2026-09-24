@@ -83,5 +83,32 @@ class Knowledge(unittest.TestCase):
         self.assertEqual(items, ["approve J2 (publish): page"])
 
 
+    def test_k06_recovery_is_observed_never_assumed(self):
+        import tempfile
+        reg = R.Registry(tempfile.mkdtemp())
+        reg.save(observed("HERE"))
+        reg.save(product("AWAITED", blockers=["ARTIFACT_MISSING: not supplied"]))
+        m = K.recovery_map(reg, {}, {"AWAITED": {"tag": "awaited-candidate-4"}}, {})
+        self.assertEqual((m["HERE"]["artifactAvailable"], m["HERE"]["recovery"]), ("YES", "RECOVERABLE"))
+        self.assertEqual((m["AWAITED"]["artifactAvailable"], m["AWAITED"]["recovery"]), ("NO", "NOT_RECOVERABLE_HERE"))
+        self.assertEqual(m["AWAITED"]["canonicalCandidate"], "EXPECTED awaited-candidate-4 (not verified)")
+        claimed = product("CLAIMED")
+        claimed["recovery"] = {"value": "bundle somewhere", "class": "USER_STATED", "evidence": None}
+        reg.save(claimed)
+        self.assertEqual(K.recovery_map(reg)["CLAIMED"]["recovery"], "UNKNOWN")   # a stated recovery is not one
+
+
+    def test_k07_experiment_maturity_needs_its_evidence(self):
+        import os, sys
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+        import portfolio_experiments as X
+        self.assertEqual(X.check(X.EXPERIMENTS), [])
+        bad = [dict(X.EXPERIMENTS[0], maturity="X5_HOSTILE_TESTED"),
+               dict(X.EXPERIMENTS[0], id="X-99", maturity="X7_PRODUCT_CAPABILITY", hostileEvidence=["x"]),
+               dict(X.EXPERIMENTS[0], id="X-98", evidence=["evidence/does-not-exist.json"])]
+        v = X.check(bad)
+        self.assertEqual(len(v), 3, v)                                    # no hostile evidence, no Founder, no file
+
+
 if __name__ == "__main__":
     unittest.main()
