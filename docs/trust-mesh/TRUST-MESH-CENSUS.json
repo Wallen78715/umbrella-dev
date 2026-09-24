@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at d881e77",
+ "derived_from": "scripts/mesh_census.py over the repository at 80da077",
  "last_evidence": {
   "controls": 125,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 158,
+  "count": 161,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -116,6 +116,9 @@
    "test_captain.Captain.test_c05_x03_captain_explains_and_keeps_advice_below_verified",
    "test_captain.Captain.test_c06_x03_without_whiteboxx_captain_is_sure_of_nothing",
    "test_captain.Captain.test_c07_the_mapping_never_upgrades",
+   "test_cockpit.Cockpit.test_ck01_the_page_says_what_the_registry_says",
+   "test_cockpit.Cockpit.test_ck02_the_claim_law_reads_what_people_read",
+   "test_cockpit.Cockpit.test_ck03_the_committed_page_is_the_generated_page",
    "test_degraded.Matrix.test_dm01_whiteboxx_down_mind_reasons_unverified",
    "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature",
    "test_degraded.Matrix.test_dm03_degraded_mode_never_bypasses_an_available_or_killed_whiteboxx",

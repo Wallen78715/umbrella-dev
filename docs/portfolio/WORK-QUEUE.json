@@ -265,6 +265,12 @@
    "status": "QUEUED"
   },
   {
+   "because": "job AWAITING_APPROVAL",
+   "item": "approve JOB-0007 (publish): Observatory 2.0: the Founder's portfolio cockpit, derived from the registry, counts not slogans, accessible in both themes",
+   "project": "UMBRELLA",
+   "status": "QUEUED"
+  },
+  {
    "because": "blocker class UNKNOWN",
    "item": "UNKNOWN: later Captain Mind lineage, if any, is UNKNOWN in this session",
    "project": "CAPTAIN_MIND",

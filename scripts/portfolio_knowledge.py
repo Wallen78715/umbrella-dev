@@ -4,6 +4,7 @@ serendipity, and the cockpit answers (§025). Every number is derived; nothing i
 import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from umbrella.portfolio.registry import Registry  # noqa: E402
 from umbrella.portfolio import knowledge as K  # noqa: E402
 
@@ -34,6 +35,12 @@ def main(out):
             json.dump(obj, f, indent=1, sort_keys=True)
     cockpit(out, queue, ready, views["ANSWERS.json"], views["SERENDIPITY.json"])
     tables(out, recovery, matrix)
+    import render_cockpit                                   # the cockpit is a VIEW: regenerated with the others
+    doc = render_cockpit.page(render_cockpit.model())
+    if render_cockpit.claim_law(doc):
+        raise SystemExit("REFUSED: the cockpit would make unsupported claims")
+    with open(os.path.join(ROOT, "docs", "observatory", "portfolio.html"), "w") as f:
+        f.write(doc)
     counts = {g: len(v) for g, v in queue.items() if v}
     print(json.dumps({"queue": counts, "tests_ready": sorted(p for p, r in ready.items() if r["tests"] == "READY"),
                       "connected": K.connected(matrix), "relationships": len(views["RELATIONSHIPS.json"])}))

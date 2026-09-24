@@ -1680,6 +1680,22 @@
   "status": "ENFORCED"
  },
  {
+  "file": "scripts/render_cockpit.py",
+  "invariant": "the cockpit publishes an unsupported absolute",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CK01",
+  "owner_test": "test_cockpit.Cockpit.test_ck02_the_claim_law_reads_what_people_read",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "scripts/render_cockpit.py",
+  "invariant": "the cockpit counts everything as here",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CK02",
+  "owner_test": "test_cockpit.Cockpit.test_ck01_the_page_says_what_the_registry_says",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",
