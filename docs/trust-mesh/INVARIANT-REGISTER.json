@@ -1464,6 +1464,14 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/portfolio/work.py",
+  "invariant": "a renamed forbidden file escapes the scope check",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PW09",
+  "owner_test": "test_work.Work.test_w03_scope_is_the_real_diff",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

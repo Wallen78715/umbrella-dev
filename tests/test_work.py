@@ -71,6 +71,10 @@ class Work(unittest.TestCase):
         self.assertEqual(W.scope_violations(r, "master", "job", ["docs/*"], ["src/*"])[0], ["src/b.py"])
         # a path the ALLOWED globs admit is still refused if it is FORBIDDEN (the forbid check is not a shadow)
         self.assertEqual(W.scope_violations(r, "master", "job", ["*"], ["src/*"])[0], ["src/b.py"])
+        g("checkout", "-q", "-b", "mover", "master")
+        g("mv", "src/b.py", "docs/b.py")                      # a forbidden file carried into the allowed area
+        g("commit", "-qm", "move")
+        self.assertEqual(W.scope_violations(r, "master", "mover", ["docs/*"], ["src/*"])[0], ["src/b.py"])
 
     def test_w04_the_engine_never_opens_a_gate(self):
         pub = F.generate_keypair(os.path.join(self.d, "f.key"))

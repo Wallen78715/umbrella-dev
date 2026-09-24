@@ -58,8 +58,10 @@ def assign(queue, job, agent_manifest, reviewer_id):
 
 def scope_violations(repo, base, branch, allowed, forbidden):
     """The job's REAL diff, checked against its scope -- what was changed, not what was intended."""
-    names = subprocess.run(["git", "diff", "--name-only", "%s..%s" % (base, branch)], cwd=repo, capture_output=True,
-                           text=True, check=True).stdout.split()
+    # --no-renames: a moved file appears as its deletion AND its addition, so a job cannot carry a forbidden file out of
+    # its place by renaming it into an allowed one (F-U78; --name-only showed only the new name of a rename)
+    names = sorted(set(subprocess.run(["git", "diff", "--name-only", "--no-renames", "%s..%s" % (base, branch)], cwd=repo,
+                                      capture_output=True, text=True, check=True).stdout.split()))
     v = [n for n in names if not any(fnmatch.fnmatch(n, a) for a in allowed)]
     v += [n for n in names if any(fnmatch.fnmatch(n, f) for f in forbidden)]
     return sorted(set(v)), names

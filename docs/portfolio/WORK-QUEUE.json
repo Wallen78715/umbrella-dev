@@ -110,13 +110,7 @@
  "founder_decision": [
   {
    "because": "job AWAITING_APPROVAL",
-   "item": "approve JOB-0002 (publish): make every text on the Observatory page meet WCAG contrast in both themes, without changing what it shows",
-   "project": "UMBRELLA",
-   "status": "QUEUED"
-  },
-  {
-   "because": "job AWAITING_APPROVAL",
-   "item": "approve JOB-0003 (distribute): make the independent-review kit reproduce UMBRELLA FEDERATION CANDIDATE 1 (umbrella-08)",
+   "item": "approve JOB-0006 (distribute): split the Candidate 1 review kit into PACKAGE A (blind first pass) and PACKAGE B (post-review reconciliation)",
    "project": "UMBRELLA",
    "status": "QUEUED"
   },
@@ -172,13 +166,6 @@
    "because": "blocker class UNKNOWN",
    "item": "UNKNOWN: later Captain Mind lineage, if any, is UNKNOWN in this session",
    "project": "CAPTAIN_MIND",
-   "status": "QUEUED"
-  },
-  {
-   "because": "conflicting Founder rulings",
-   "item": "may MIND answer reads while WHITEBOXX is down? (Phase 0 ruling 2 vs Phase C \u00a7012)",
-   "project": "UMBRELLA",
-   "source": "docs/federation/FEDERATION-EXTERNAL-BLOCKERS.md",
    "status": "QUEUED"
   },
   {

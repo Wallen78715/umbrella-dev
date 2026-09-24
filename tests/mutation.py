@@ -609,6 +609,11 @@ MUTANTS = [
     ("FK04 the kit signs anything it is handed", "founder-kit/founder_tool.py",
      [('    if not isinstance(d, dict) or "decisionId" not in d:', "    if False:")],
      "test_fk02_the_key_is_private_and_never_replaced"),
+]] + [(n, f, e, "test_work.Work." + o) for n, f, e, o in [
+    ("PW09 a renamed forbidden file escapes the scope check", "umbrella/portfolio/work.py",
+     [('    names = sorted(set(subprocess.run(["git", "diff", "--name-only", "--no-renames", "%s..%s" % (base, branch)], cwd=repo,',
+       '    names = sorted(set(subprocess.run(["git", "diff", "--name-only", "-M", "%s..%s" % (base, branch)], cwd=repo,')],
+     "test_w03_scope_is_the_real_diff"),
 ]]
 
 

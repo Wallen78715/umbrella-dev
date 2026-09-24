@@ -332,3 +332,7 @@ was done.
   the revert was performed and verified, `merge_job.py` was created and refused the failed JOB-0004 (exit 2), JOB-0005
   was restored from its ledger record and SUPERSEDED through the engine. Rules adopted: no chained step may hide a
   failure; every step's result is checked explicitly; job records change only through the engine.
+- **F-U78** SCOPE-CHECK HOLE found while reading JOB-0006's result: `git diff --name-only` reports a rename by its NEW
+  path only, so a job could carry a forbidden file (say `umbrella/x.py`) into an allowed area undetected. The check now
+  uses `--no-renames`, so both the deletion and the addition are judged; test w03 moves a forbidden file into the
+  allowed area; mutant PW09 restores rename detection and is killed. Re-checked JOB-0006 with the fixed check below.
