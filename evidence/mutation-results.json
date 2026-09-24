@@ -110,6 +110,10 @@
   },
   {
    "status": "PASSED",
+   "test": "test_mesh.Resilience.test_g01_cockpit_export_is_exactly_the_evidence"
+  },
+  {
+   "status": "PASSED",
    "test": "test_umbrella.Fresh.test_fu7_capability_expiry_and_stale_timestamp"
   },
   {
@@ -238,7 +242,7 @@
   }
  ],
  "counts": {
-  "KILLED": 78
+  "KILLED": 81
  },
  "mutants": [
   {
@@ -785,6 +789,27 @@
    "file": "umbrella/mesh/observatory.py",
    "mutant": "MR09 revoked routes shown as writers",
    "owner": "test_mesh.Resilience.test_f01_observatory_reconstructs_and_explains_from_evidence",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/observatory.py",
+   "mutant": "MG01 the cockpit shows fewer refusals than the machine recorded",
+   "owner": "test_mesh.Resilience.test_g01_cockpit_export_is_exactly_the_evidence",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/observatory.py",
+   "mutant": "MG02 the cockpit rewrites a timeline",
+   "owner": "test_mesh.Resilience.test_g01_cockpit_export_is_exactly_the_evidence",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/fabric.py",
+   "mutant": "MG03 a presented envelope leaves no record of who asked",
+   "owner": "test_mesh.Containment.test_m07_replay_and_usage_count",
    "verdict": "KILLED"
   }
  ]

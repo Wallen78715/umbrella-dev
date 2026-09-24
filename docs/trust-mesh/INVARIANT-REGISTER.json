@@ -626,7 +626,7 @@
  {
   "file": "umbrella/mesh/observatory.py",
   "invariant": "the cockpit shows fewer refusals than the machine recorded",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MG01",
   "owner_test": "test_mesh.Resilience.test_g01_cockpit_export_is_exactly_the_evidence",
   "status": "ENFORCED"
@@ -634,7 +634,7 @@
  {
   "file": "umbrella/mesh/observatory.py",
   "invariant": "the cockpit rewrites a timeline",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MG02",
   "owner_test": "test_mesh.Resilience.test_g01_cockpit_export_is_exactly_the_evidence",
   "status": "ENFORCED"
@@ -642,7 +642,7 @@
  {
   "file": "umbrella/mesh/fabric.py",
   "invariant": "a presented envelope leaves no record of who asked",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MG03",
   "owner_test": "test_mesh.Containment.test_m07_replay_and_usage_count",
   "status": "ENFORCED"

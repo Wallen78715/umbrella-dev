@@ -1,0 +1,759 @@
+{
+ "blocked": [
+  {
+   "capabilityId": "cap-f4bc7a6fae4a2ed376522a91",
+   "decision": "DENIED",
+   "from": "TEST-NODE-A",
+   "gate": "UMBRELLA-EDGE-TEST-NODE-A",
+   "operation": "read_summary",
+   "policyVersion": null,
+   "principal": "intruder",
+   "reasons": [
+    "CAPABILITY_MISMATCH: principal"
+   ],
+   "route": [
+    "RECEIVED",
+    "REFUSED"
+   ],
+   "to": "TEST-NODE-B",
+   "transactionId": "UBR-da17388157af45bb85274508c628b470"
+  },
+  {
+   "capabilityId": "cap-f4bc7a6fae4a2ed376522a91",
+   "decision": "DENIED",
+   "from": "TEST-NODE-A",
+   "gate": "UMBRELLA-EDGE-TEST-NODE-B",
+   "operation": "read_summary",
+   "policyVersion": 12,
+   "principal": "op",
+   "reasons": [
+    "REPLAY: transaction UBR-0c1361c25b98af003c63ba1d9e52a29b was already accepted here"
+   ],
+   "route": [
+    "RECEIVED",
+    "SOURCE_EDGE_AUTHORIZED",
+    "DISPATCHED",
+    "REMOTE_EXECUTING",
+    "DESTINATION_RESPONDED",
+    "RESPONSE_VALIDATED",
+    "COMPLETE",
+    "RECEIVED",
+    "SOURCE_EDGE_AUTHORIZED",
+    "DISPATCHED",
+    "REFUSED"
+   ],
+   "to": "TEST-NODE-B",
+   "transactionId": "UBR-0c1361c25b98af003c63ba1d9e52a29b"
+  },
+  {
+   "capabilityId": "cap-0e3330ced40d8039ee865ffa",
+   "decision": "DENIED",
+   "from": "TEST-NODE-B",
+   "gate": "UMBRELLA-EDGE-TEST-NODE-B",
+   "operation": "read_summary",
+   "policyVersion": null,
+   "principal": "op",
+   "reasons": [
+    "ROUTE_REVOKED"
+   ],
+   "route": [
+    "RECEIVED",
+    "REFUSED"
+   ],
+   "to": "TEST-NODE-C",
+   "transactionId": "UBR-dc79d76b645441bc85771cbb4e9bd1e4"
+  },
+  {
+   "capabilityId": "cap-fe7a123e27491ba0b8d61f8f",
+   "decision": "DENIED",
+   "from": "TEST-NODE-A",
+   "gate": "UMBRELLA-EDGE-TEST-NODE-A",
+   "operation": "read_summary",
+   "policyVersion": null,
+   "principal": "op",
+   "reasons": [
+    "NODE_ISOLATED: TEST-NODE-C"
+   ],
+   "route": [
+    "RECEIVED",
+    "REFUSED"
+   ],
+   "to": "TEST-NODE-C",
+   "transactionId": "UBR-a8f88c28df794e3eafc44fd93a8e2036"
+  }
+ ],
+ "evidenceHead": "ceaf64f22d6d3c0dc7e38aa94c555b1ed60028c91617b5e356517baa60ca21e7",
+ "generatedAt": "2026-09-24 07:46 UTC",
+ "kind": "UMBRELLA TRUST MESH OBSERVATORY SNAPSHOT",
+ "live": false,
+ "mind": {
+  "authorityBy": {
+   "candidate": "469293d8642844288186b33772b48ec6c1871119",
+   "decision": "READ_PERMITTED",
+   "system": "WHITEBOXX"
+  },
+  "coverage": [
+   {
+    "scene_ref": "S1",
+    "state": "OBSERVED"
+   },
+   {
+    "scene_ref": "S2",
+    "state": "UNKNOWN_NOTHING_ENTERED"
+   },
+   {
+    "scene_ref": "S3",
+    "state": "UNKNOWN_NOTHING_ENTERED"
+   }
+  ],
+  "note": "values copied verbatim from MIND's output in this run; the Phase 1A ledger holds its digest",
+  "outcome": "ANSWERED",
+  "producedBy": [
+   {
+    "candidate": "47f41a40c42bcfad96d158ea300e31cd4d3d77d2",
+    "system": "MIND"
+   }
+  ],
+  "question": "what is the coverage status?",
+  "resultDigest": "e360e7e7efca3bf93badd9f3551cb7919e8a76edd37b448a3eb575169fd1a238"
+ },
+ "network": {
+  "authority": "NONE -- observation only",
+  "evidenceChain": "VERIFIED",
+  "nodes": {
+   "CAPTAIN_COMMANDER": {
+    "edgeId": null,
+    "presence": "KNOWN_PRODUCT",
+    "state": "NOT_CONNECTED",
+    "type": "REAL_PRODUCT"
+   },
+   "CYBERKIDZ": {
+    "edgeId": null,
+    "presence": "KNOWN_PRODUCT",
+    "state": "NOT_CONNECTED",
+    "type": "REAL_PRODUCT"
+   },
+   "FOUNDER_CHANNEL": {
+    "edgeId": null,
+    "presence": "CONNECTED_NODE",
+    "state": "CONNECTED",
+    "type": "PRINCIPAL_CHANNEL"
+   },
+   "HEALTHKIDZ": {
+    "edgeId": null,
+    "presence": "KNOWN_PRODUCT",
+    "state": "NOT_CONNECTED",
+    "type": "REAL_PRODUCT"
+   },
+   "HOLLYWOOD_ZERO": {
+    "edgeId": null,
+    "presence": "KNOWN_PRODUCT",
+    "state": "NOT_CONNECTED",
+    "type": "REAL_PRODUCT"
+   },
+   "HQ": {
+    "edgeId": null,
+    "presence": "KNOWN_PRODUCT",
+    "state": "NOT_CONNECTED",
+    "type": "REAL_PRODUCT"
+   },
+   "LION_LAND": {
+    "edgeId": null,
+    "presence": "KNOWN_PRODUCT",
+    "state": "NOT_CONNECTED",
+    "type": "REAL_PRODUCT"
+   },
+   "MIND": {
+    "edgeId": "UMBRELLA-EDGE-MIND",
+    "presence": "VERIFIED_NODE",
+    "state": "CONNECTED",
+    "type": "REAL_PRODUCT"
+   },
+   "TEST-NODE-A": {
+    "edgeId": "UMBRELLA-EDGE-TEST-NODE-A",
+    "presence": "CONNECTED_NODE",
+    "state": "CONNECTED",
+    "type": "SYNTHETIC_TEST_NODE"
+   },
+   "TEST-NODE-B": {
+    "edgeId": "UMBRELLA-EDGE-TEST-NODE-B",
+    "presence": "CONNECTED_NODE",
+    "state": "CONNECTED",
+    "type": "SYNTHETIC_TEST_NODE"
+   },
+   "TEST-NODE-C": {
+    "edgeId": "UMBRELLA-EDGE-TEST-NODE-C",
+    "presence": "ISOLATED",
+    "state": "ISOLATED",
+    "type": "SYNTHETIC_TEST_NODE"
+   }
+  },
+  "policyVersion": 14,
+  "poweredBy": "Powered by WHITEBOXX backbone 469293d",
+  "routes": {
+   "R-A-B": {
+    "from": "TEST-NODE-A",
+    "state": "ACTIVE",
+    "to": "TEST-NODE-B"
+   },
+   "R-A-C": {
+    "from": "TEST-NODE-A",
+    "state": "ACTIVE",
+    "to": "TEST-NODE-C"
+   },
+   "R-B-C": {
+    "from": "TEST-NODE-B",
+    "state": "REVOKED",
+    "to": "TEST-NODE-C"
+   },
+   "R-FOUNDER-MIND": {
+    "from": "FOUNDER_CHANNEL",
+    "state": "ACTIVE",
+    "to": "MIND"
+   }
+  }
+ },
+ "reach": {
+  "CAPTAIN_COMMANDER": [],
+  "CYBERKIDZ": [],
+  "FOUNDER_CHANNEL": [
+   {
+    "destination": "MIND",
+    "destinationState": "CONNECTED",
+    "operations": [
+     "mind.anchor",
+     "mind.ask",
+     "mind.ingest",
+     "mind.register_source",
+     "mind.report",
+     "mind.reveal_secret"
+    ],
+    "route": "R-FOUNDER-MIND",
+    "usable": true
+   }
+  ],
+  "HEALTHKIDZ": [],
+  "HOLLYWOOD_ZERO": [],
+  "HQ": [],
+  "LION_LAND": [],
+  "MIND": [],
+  "TEST-NODE-A": [
+   {
+    "destination": "TEST-NODE-B",
+    "destinationState": "CONNECTED",
+    "operations": [
+     "read_summary",
+     "write_note"
+    ],
+    "route": "R-A-B",
+    "usable": true
+   },
+   {
+    "destination": "TEST-NODE-C",
+    "destinationState": "ISOLATED",
+    "operations": [
+     "read_summary",
+     "write_note"
+    ],
+    "route": "R-A-C",
+    "usable": false
+   }
+  ],
+  "TEST-NODE-B": [],
+  "TEST-NODE-C": []
+ },
+ "source": {
+  "scenario": "scripts/observatory_scenario.py",
+  "umbrellaCommit": "0446861"
+ },
+ "transactions": [
+  {
+   "capabilityId": "cap-f4bc7a6fae4a2ed376522a91",
+   "destinationNode": "TEST-NODE-B",
+   "evidenceRefs": [
+    "76f1240ddcea3116abc93ba8625d34c3576c989ab995b3a1b46aaf803ef714e0",
+    "cba13ecc10fa3423143d59d5c02cef45b7616422281a28aed27c9efb524c8f19",
+    "fdcc939709171d822b7d96d7d8f6bcad037b5db5f0a636a76f87a1567243a460",
+    "80be6256b6816c9b8d2427480e4b1d0c4a0d669ea048b1b6e3c419d5696eaa33",
+    "51c9d97d6444f871ee824968af30898c05203a382728ee1c10988c2cb64c0554",
+    "a4c9e4e18ed9715a19f59446155b69339c755b4c307d191691f4aea111952b72",
+    "4de0b18e1511e5b26052ce3ccddc5b300f9d3b5a713e076588c45cc1e56f8b83"
+   ],
+   "explanation": {
+    "capabilityId": "cap-f4bc7a6fae4a2ed376522a91",
+    "decision": "ALLOWED",
+    "from": "TEST-NODE-A",
+    "gate": "FABRIC",
+    "operation": "read_summary",
+    "policyVersion": 12,
+    "principal": "op",
+    "reasons": [],
+    "route": [
+     "RECEIVED",
+     "SOURCE_EDGE_AUTHORIZED",
+     "DISPATCHED",
+     "REMOTE_EXECUTING",
+     "DESTINATION_RESPONDED",
+     "RESPONSE_VALIDATED",
+     "COMPLETE"
+    ],
+    "to": "TEST-NODE-B",
+    "transactionId": "UBR-5a8cea22cd9848b79906d30c5ff3772f"
+   },
+   "operation": "read_summary",
+   "payloadDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "principal": "op",
+   "sourceNode": "TEST-NODE-A",
+   "timeline": [
+    {
+     "at": "FABRIC",
+     "reasons": null,
+     "state": "RECEIVED",
+     "time": 1790236012.4288452
+    },
+    {
+     "at": "UMBRELLA-EDGE-TEST-NODE-A",
+     "reasons": null,
+     "state": "SOURCE_EDGE_AUTHORIZED",
+     "time": 1790236012.4296975
+    },
+    {
+     "at": "FABRIC",
+     "reasons": null,
+     "state": "DISPATCHED",
+     "time": 1790236012.4299366
+    },
+    {
+     "at": "TEST-NODE-B",
+     "reasons": null,
+     "state": "REMOTE_EXECUTING",
+     "time": 1790236012.431303
+    },
+    {
+     "at": "TEST-NODE-B",
+     "reasons": null,
+     "state": "DESTINATION_RESPONDED",
+     "time": 1790236012.4316716
+    },
+    {
+     "at": "UMBRELLA-EDGE-TEST-NODE-B",
+     "reasons": null,
+     "state": "RESPONSE_VALIDATED",
+     "time": 1790236012.4321136
+    },
+    {
+     "at": "FABRIC",
+     "reasons": null,
+     "state": "COMPLETE",
+     "time": 1790236012.4323158
+    }
+   ],
+   "transactionId": "UBR-5a8cea22cd9848b79906d30c5ff3772f"
+  },
+  {
+   "capabilityId": "cap-f4bc7a6fae4a2ed376522a91",
+   "destinationNode": "TEST-NODE-B",
+   "evidenceRefs": [
+    "3bfd3034e2b5c5900c0de37cf00bb1edd91ea8244e644575ac196f0be8a0e66b",
+    "9c8c8c329b77c1d0a13dd9e5374ac665344a0fd42fb2485e133fe34618c11f27",
+    "7de5d04728ae9c2af2e968c80eb4c2462caa94ac7ae4305354bdfc1d960f24ec",
+    "9fcb7bb91e448fed285151e7436ad97debbf895bdddd5b0ba95c0d1a315efd22",
+    "bf137ab55d5bbb8ac2e0c71cc6de147009824830b38ef5415cc61230ae1706e1",
+    "d61014da20ccf5b045d7ef8bf09b67d9f791d656e2d83d46b3850aff43839dd7",
+    "5a78e638cec0442dbc282c21efa8939711a70a7d7627184183583f45d4f6c758",
+    "85ea7e98bd976983b38bb90d89f44ed0c276006caf2e20bffeaeb8bff4578afe",
+    "a6105b7289c1824bcb12428ad4658cd401b6f452501b25f5678eea32cc1db02a"
+   ],
+   "explanation": {
+    "capabilityId": "cap-f4bc7a6fae4a2ed376522a91",
+    "decision": "ALLOWED",
+    "from": "TEST-NODE-A",
+    "gate": "FABRIC",
+    "operation": "write_note",
+    "policyVersion": 12,
+    "principal": "op",
+    "reasons": [],
+    "route": [
+     "RECEIVED",
+     "SOURCE_EDGE_AUTHORIZED",
+     "DISPATCHED",
+     "FOUNDER_CONFIRMATION_REQUIRED",
+     "FOUNDER_CONFIRMATION_ENTERED",
+     "REMOTE_EXECUTING",
+     "DESTINATION_RESPONDED",
+     "RESPONSE_VALIDATED",
+     "COMPLETE"
+    ],
+    "to": "TEST-NODE-B",
+    "transactionId": "UBR-de275fee974c4952a544db1dc2caaa36"
+   },
+   "operation": "write_note",
+   "payloadDigest": "498207608015e1c6ea99b40748b3ecefd7d9035d5c0a70817902058823362be6",
+   "principal": "op",
+   "sourceNode": "TEST-NODE-A",
+   "timeline": [
+    {
+     "at": "FABRIC",
+     "reasons": null,
+     "state": "RECEIVED",
+     "time": 1790236012.433008
+    },
+    {
+     "at": "UMBRELLA-EDGE-TEST-NODE-A",
+     "reasons": null,
+     "state": "SOURCE_EDGE_AUTHORIZED",
+     "time": 1790236012.433732
+    },
+    {
+     "at": "FABRIC",
+     "reasons": null,
+     "state": "DISPATCHED",
+     "time": 1790236012.4339318
+    },
+    {
+     "at": "UMBRELLA-EDGE-TEST-NODE-B",
+     "reasons": null,
+     "state": "FOUNDER_CONFIRMATION_REQUIRED",
+     "time": 1790236012.4350643
+    },
+    {
+     "at": "UMBRELLA-EDGE-TEST-NODE-B",
+     "reasons": null,
+     "state": "FOUNDER_CONFIRMATION_ENTERED",
+     "time": 1790236012.436036
+    },
+    {
+     "at": "TEST-NODE-B",
+     "reasons": null,
+     "state": "REMOTE_EXECUTING",
+     "time": 1790236012.4362211
+    },
+    {
+     "at": "TEST-NODE-B",
+     "reasons": null,
+     "state": "DESTINATION_RESPONDED",
+     "time": 1790236012.4365659
+    },
+    {
+     "at": "UMBRELLA-EDGE-TEST-NODE-B",
+     "reasons": null,
+     "state": "RESPONSE_VALIDATED",
+     "time": 1790236012.436984
+    },
+    {
+     "at": "FABRIC",
+     "reasons": null,
+     "state": "COMPLETE",
+     "time": 1790236012.4371712
+    }
+   ],
+   "transactionId": "UBR-de275fee974c4952a544db1dc2caaa36"
+  },
+  {
+   "capabilityId": "cap-f4bc7a6fae4a2ed376522a91",
+   "destinationNode": "TEST-NODE-B",
+   "evidenceRefs": [
+    "72c6155dc2d753296899bcda750a1b37cbb55863ff0fb90eb98cc65c205de669",
+    "5f6f1b15012803434ff9f9bc6ae69580c3e4ad70e754156a0cfd8692b2308ae7"
+   ],
+   "explanation": {
+    "capabilityId": "cap-f4bc7a6fae4a2ed376522a91",
+    "decision": "DENIED",
+    "from": "TEST-NODE-A",
+    "gate": "UMBRELLA-EDGE-TEST-NODE-A",
+    "operation": "read_summary",
+    "policyVersion": null,
+    "principal": "intruder",
+    "reasons": [
+     "CAPABILITY_MISMATCH: principal"
+    ],
+    "route": [
+     "RECEIVED",
+     "REFUSED"
+    ],
+    "to": "TEST-NODE-B",
+    "transactionId": "UBR-da17388157af45bb85274508c628b470"
+   },
+   "operation": "read_summary",
+   "payloadDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "principal": "intruder",
+   "sourceNode": "TEST-NODE-A",
+   "timeline": [
+    {
+     "at": "FABRIC",
+     "reasons": null,
+     "state": "RECEIVED",
+     "time": 1790236012.4377024
+    },
+    {
+     "at": "UMBRELLA-EDGE-TEST-NODE-A",
+     "reasons": [
+      "CAPABILITY_MISMATCH: principal"
+     ],
+     "state": "REFUSED",
+     "time": 1790236012.4381897
+    }
+   ],
+   "transactionId": "UBR-da17388157af45bb85274508c628b470"
+  },
+  {
+   "capabilityId": "cap-f4bc7a6fae4a2ed376522a91",
+   "destinationNode": "TEST-NODE-B",
+   "evidenceRefs": [
+    "a0b019691cc467c4b259c2228fdd8e3d1f2260661c97f98145c478741a9efd6c",
+    "1794cb7e35a30f56ef4f3ec70c7d5315a8326bf769ab6c4cc27f836ac6c05de2",
+    "798277bfea5b4c49b622a44c1b855315d970f41831e9fcd39d2c1928dee41aae",
+    "e9c80b6571a61b4ba5940ec0919131f0ad19a398024883137219f8d411b96d6b",
+    "b537cd025ef516653c37385585d4b05d864eb2ae42e3376db4708aa337b694af",
+    "abdfe794f4b08173067604d724b7f600bc99ae623a8e2c07f7cfd7858a0f7336",
+    "e6758a85d6d6cb6175b81f09baff9767cb5a95092e73a166cf497eaece90b211",
+    "520dbb98c667628120f231d5a3f3d42893c66667826488982b53910328a15ffa",
+    "e91a04f0565a171c4b28c1d83a874f85e85da1eca35247dbcbf5f37fc770efd1",
+    "6e323d4f400be5d008c50a6ab1c4a2b1a19839102bcd02cad5eda7ec5df5ace9",
+    "f05b95a6a3f87aa044e252126441e3f1b97f41cdf40052969674cdf410f602c2"
+   ],
+   "explanation": {
+    "capabilityId": "cap-f4bc7a6fae4a2ed376522a91",
+    "decision": "DENIED",
+    "from": "TEST-NODE-A",
+    "gate": "UMBRELLA-EDGE-TEST-NODE-B",
+    "operation": "read_summary",
+    "policyVersion": 12,
+    "principal": "op",
+    "reasons": [
+     "REPLAY: transaction UBR-0c1361c25b98af003c63ba1d9e52a29b was already accepted here"
+    ],
+    "route": [
+     "RECEIVED",
+     "SOURCE_EDGE_AUTHORIZED",
+     "DISPATCHED",
+     "REMOTE_EXECUTING",
+     "DESTINATION_RESPONDED",
+     "RESPONSE_VALIDATED",
+     "COMPLETE",
+     "RECEIVED",
+     "SOURCE_EDGE_AUTHORIZED",
+     "DISPATCHED",
+     "REFUSED"
+    ],
+    "to": "TEST-NODE-B",
+    "transactionId": "UBR-0c1361c25b98af003c63ba1d9e52a29b"
+   },
+   "operation": "read_summary",
+   "payloadDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "principal": "op",
+   "sourceNode": "TEST-NODE-A",
+   "timeline": [
+    {
+     "at": "FABRIC",
+     "reasons": null,
+     "state": "RECEIVED",
+     "time": 1790236012.4386692
+    },
+    {
+     "at": "UMBRELLA-EDGE-TEST-NODE-A",
+     "reasons": null,
+     "state": "SOURCE_EDGE_AUTHORIZED",
+     "time": 1790236012.439283
+    },
+    {
+     "at": "FABRIC",
+     "reasons": null,
+     "state": "DISPATCHED",
+     "time": 1790236012.4395204
+    },
+    {
+     "at": "TEST-NODE-B",
+     "reasons": null,
+     "state": "REMOTE_EXECUTING",
+     "time": 1790236012.4406192
+    },
+    {
+     "at": "TEST-NODE-B",
+     "reasons": null,
+     "state": "DESTINATION_RESPONDED",
+     "time": 1790236012.440893
+    },
+    {
+     "at": "UMBRELLA-EDGE-TEST-NODE-B",
+     "reasons": null,
+     "state": "RESPONSE_VALIDATED",
+     "time": 1790236012.4413388
+    },
+    {
+     "at": "FABRIC",
+     "reasons": null,
+     "state": "COMPLETE",
+     "time": 1790236012.441543
+    },
+    {
+     "at": "FABRIC",
+     "reasons": null,
+     "state": "RECEIVED",
+     "time": 1790236012.4417362
+    },
+    {
+     "at": "UMBRELLA-EDGE-TEST-NODE-A",
+     "reasons": null,
+     "state": "SOURCE_EDGE_AUTHORIZED",
+     "time": 1790236012.4423847
+    },
+    {
+     "at": "FABRIC",
+     "reasons": null,
+     "state": "DISPATCHED",
+     "time": 1790236012.4426394
+    },
+    {
+     "at": "UMBRELLA-EDGE-TEST-NODE-B",
+     "reasons": [
+      "REPLAY: transaction UBR-0c1361c25b98af003c63ba1d9e52a29b was already accepted here"
+     ],
+     "state": "REFUSED",
+     "time": 1790236012.443294
+    }
+   ],
+   "transactionId": "UBR-0c1361c25b98af003c63ba1d9e52a29b"
+  },
+  {
+   "capabilityId": "cap-0e3330ced40d8039ee865ffa",
+   "destinationNode": "TEST-NODE-C",
+   "evidenceRefs": [
+    "d896c4aae95bfcf92ae696cd50f97ba0568889b30827f656aab41bd3c2079ce9",
+    "89d7a8b5aaa6d1c98fe140f4f2120e87b3d3f624eba960e43d3f44bd093a415e"
+   ],
+   "explanation": {
+    "capabilityId": "cap-0e3330ced40d8039ee865ffa",
+    "decision": "DENIED",
+    "from": "TEST-NODE-B",
+    "gate": "UMBRELLA-EDGE-TEST-NODE-B",
+    "operation": "read_summary",
+    "policyVersion": null,
+    "principal": "op",
+    "reasons": [
+     "ROUTE_REVOKED"
+    ],
+    "route": [
+     "RECEIVED",
+     "REFUSED"
+    ],
+    "to": "TEST-NODE-C",
+    "transactionId": "UBR-dc79d76b645441bc85771cbb4e9bd1e4"
+   },
+   "operation": "read_summary",
+   "payloadDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "principal": "op",
+   "sourceNode": "TEST-NODE-B",
+   "timeline": [
+    {
+     "at": "FABRIC",
+     "reasons": null,
+     "state": "RECEIVED",
+     "time": 1790236012.4472015
+    },
+    {
+     "at": "UMBRELLA-EDGE-TEST-NODE-B",
+     "reasons": [
+      "ROUTE_REVOKED"
+     ],
+     "state": "REFUSED",
+     "time": 1790236012.447748
+    }
+   ],
+   "transactionId": "UBR-dc79d76b645441bc85771cbb4e9bd1e4"
+  },
+  {
+   "capabilityId": "cap-fe7a123e27491ba0b8d61f8f",
+   "destinationNode": "TEST-NODE-C",
+   "evidenceRefs": [
+    "ce498d248dc09ad886d702bb487cbcbc41cfd8c38429ba173786ebe0f2906660",
+    "ceaf64f22d6d3c0dc7e38aa94c555b1ed60028c91617b5e356517baa60ca21e7"
+   ],
+   "explanation": {
+    "capabilityId": "cap-fe7a123e27491ba0b8d61f8f",
+    "decision": "DENIED",
+    "from": "TEST-NODE-A",
+    "gate": "UMBRELLA-EDGE-TEST-NODE-A",
+    "operation": "read_summary",
+    "policyVersion": null,
+    "principal": "op",
+    "reasons": [
+     "NODE_ISOLATED: TEST-NODE-C"
+    ],
+    "route": [
+     "RECEIVED",
+     "REFUSED"
+    ],
+    "to": "TEST-NODE-C",
+    "transactionId": "UBR-a8f88c28df794e3eafc44fd93a8e2036"
+   },
+   "operation": "read_summary",
+   "payloadDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+   "principal": "op",
+   "sourceNode": "TEST-NODE-A",
+   "timeline": [
+    {
+     "at": "FABRIC",
+     "reasons": null,
+     "state": "RECEIVED",
+     "time": 1790236012.4516516
+    },
+    {
+     "at": "UMBRELLA-EDGE-TEST-NODE-A",
+     "reasons": [
+      "NODE_ISOLATED: TEST-NODE-C"
+     ],
+     "state": "REFUSED",
+     "time": 1790236012.452275
+    }
+   ],
+   "transactionId": "UBR-a8f88c28df794e3eafc44fd93a8e2036"
+  }
+ ],
+ "writers": {
+  "CAPTAIN_COMMANDER": [],
+  "CYBERKIDZ": [],
+  "FOUNDER_CHANNEL": [],
+  "HEALTHKIDZ": [],
+  "HOLLYWOOD_ZERO": [],
+  "HQ": [],
+  "LION_LAND": [],
+  "MIND": [
+   {
+    "operations": [
+     "mind.anchor",
+     "mind.ingest",
+     "mind.register_source",
+     "mind.reveal_secret"
+    ],
+    "requires": "session capability + WHITEBOXX authorization + FOUNDER_CONFIRMATION_ENTERED; UMBRELLA_ENFORCED",
+    "route": "R-FOUNDER-MIND",
+    "source": "FOUNDER_CHANNEL",
+    "sourceState": "CONNECTED"
+   }
+  ],
+  "TEST-NODE-A": [],
+  "TEST-NODE-B": [
+   {
+    "operations": [
+     "write_note"
+    ],
+    "requires": "Core-signed capability + FOUNDER_CONFIRMATION_ENTERED at the destination Edge",
+    "route": "R-A-B",
+    "source": "TEST-NODE-A",
+    "sourceState": "CONNECTED"
+   }
+  ],
+  "TEST-NODE-C": [
+   {
+    "operations": [
+     "write_note"
+    ],
+    "requires": "Core-signed capability + FOUNDER_CONFIRMATION_ENTERED at the destination Edge",
+    "route": "R-A-C",
+    "source": "TEST-NODE-A",
+    "sourceState": "CONNECTED"
+   }
+  ]
+ }
+}

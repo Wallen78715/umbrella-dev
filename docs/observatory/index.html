@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trust Mesh observatory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Saira+Semi+Condensed:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F6; --ink:#13233A; --muted:#51647A; --line:#C9D3DE; --gold:#B7862A; --coral:#D2463A;
+  --violet:#6B4FD8; --ghost:#9AAABB; --panel:#E3E9F0;
+  --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans:"Saira Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#13233A; --ink:#E8EEF5; --muted:#9FB2C6; --line:#2C4260; --gold:#F2C66D; --coral:#FF7A6B;
+    --violet:#B69CFF; --ghost:#5E738A; --panel:#1A2E49;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13233A; --ink:#E8EEF5; --muted:#9FB2C6; --line:#2C4260; --gold:#F2C66D; --coral:#FF7A6B;
+  --violet:#B69CFF; --ghost:#5E738A; --panel:#1A2E49;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--sans)}
+main{max-width:640px;margin:0 auto;padding:28px 20px 40px}
+h1{font:400 clamp(44px,12vw,72px)/0.95 var(--serif);margin:0 0 10px;letter-spacing:-0.5px}
+.lede{color:var(--muted);margin:0 0 18px;max-width:34em}
+.map{width:100%;max-width:560px;display:block;margin:0 auto}
+.map text{font-family:var(--sans);fill:var(--ink)}
+.small{font-size:10px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 16px;margin:10px 0 26px;
+  color:var(--muted);font-size:14px}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend svg{flex:none}
+h2{font:600 19px/1.3 var(--sans);margin:26px 0 8px}
+.txs{display:flex;flex-direction:column;gap:6px}
+.tx{all:unset;display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 12px;border-left:3px solid var(--line);
+  background:var(--panel);cursor:pointer;border-radius:2px}
+.tx:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tx[aria-pressed="true"]{border-left-color:var(--gold)}
+.tx .route{font-weight:600}
+.tx .verdict{justify-self:end;font-weight:600}
+.tx .verdict.denied{color:var(--coral)} .tx .verdict.allowed{color:var(--gold)}
+.tx .op{color:var(--muted);font-size:15px}
+.steps{list-style:none;margin:12px 0 0;padding:0;border-left:1px solid var(--line)}
+.steps li{padding:4px 0 4px 14px;position:relative;color:var(--muted)}
+.steps li.on{color:var(--ink)}
+.steps li.on::before{content:"";position:absolute;left:-4px;top:12px;width:7px;height:7px;background:var(--gold);border-radius:50%}
+.steps li.stop.on::before{background:var(--coral)}
+.steps code{font:600 14px var(--sans);letter-spacing:.2px}
+.steps .why{display:block;color:var(--coral);font-size:14px}
+.mind{background:var(--panel);padding:14px 14px 10px;border-left:3px solid var(--violet)}
+.mind table{border-collapse:collapse;width:100%;margin-top:8px}
+.mind td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
+.mind td:first-child{white-space:nowrap;padding-right:12px}
+.mind td+td{text-align:right;font-weight:600;overflow-wrap:anywhere}
+.unknown{color:var(--violet)}
+footer{margin-top:30px;color:var(--muted);font-size:14px}
+footer p{margin:4px 0}
+.hash{overflow-wrap:anywhere}
+@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<main>
+  <h1>Trust Mesh</h1>
+  <p class="lede" id="lede"></p>
+  <svg class="map" id="map" viewBox="0 0 400 400" role="img" aria-labelledby="maptitle">
+    <title id="maptitle">Trust Mesh nodes, Edge gates and corridors at the moment of the snapshot</title>
+  </svg>
+  <div class="legend" id="legend"></div>
+
+  <h2>Transactions in this run</h2>
+  <p class="lede">Tap one to replay what the evidence recorded, at the gate where it happened. Steps play at an even pace; the recorded times are in the evidence.</p>
+  <div class="txs" id="txs"></div>
+  <ol class="steps" id="steps" aria-live="polite"></ol>
+
+  <h2>MIND answered, and kept its unknowns</h2>
+  <div class="mind" id="mind"></div>
+
+  <footer id="foot"></footer>
+</main>
+<script>
+const SNAP = {"blocked": [{"capabilityId": "cap-f4bc7a6fae4a2ed376522a91", "decision": "DENIED", "from": "TEST-NODE-A", "gate": "UMBRELLA-EDGE-TEST-NODE-A", "operation": "read_summary", "policyVersion": null, "principal": "intruder", "reasons": ["CAPABILITY_MISMATCH: principal"], "route": ["RECEIVED", "REFUSED"], "to": "TEST-NODE-B", "transactionId": "UBR-da17388157af45bb85274508c628b470"}, {"capabilityId": "cap-f4bc7a6fae4a2ed376522a91", "decision": "DENIED", "from": "TEST-NODE-A", "gate": "UMBRELLA-EDGE-TEST-NODE-B", "operation": "read_summary", "policyVersion": 12, "principal": "op", "reasons": ["REPLAY: transaction UBR-0c1361c25b98af003c63ba1d9e52a29b was already accepted here"], "route": ["RECEIVED", "SOURCE_EDGE_AUTHORIZED", "DISPATCHED", "REMOTE_EXECUTING", "DESTINATION_RESPONDED", "RESPONSE_VALIDATED", "COMPLETE", "RECEIVED", "SOURCE_EDGE_AUTHORIZED", "DISPATCHED", "REFUSED"], "to": "TEST-NODE-B", "transactionId": "UBR-0c1361c25b98af003c63ba1d9e52a29b"}, {"capabilityId": "cap-0e3330ced40d8039ee865ffa", "decision": "DENIED", "from": "TEST-NODE-B", "gate": "UMBRELLA-EDGE-TEST-NODE-B", "operation": "read_summary", "policyVersion": null, "principal": "op", "reasons": ["ROUTE_REVOKED"], "route": ["RECEIVED", "REFUSED"], "to": "TEST-NODE-C", "transactionId": "UBR-dc79d76b645441bc85771cbb4e9bd1e4"}, {"capabilityId": "cap-fe7a123e27491ba0b8d61f8f", "decision": "DENIED", "from": "TEST-NODE-A", "gate": "UMBRELLA-EDGE-TEST-NODE-A", "operation": "read_summary", "policyVersion": null, "principal": "op", "reasons": ["NODE_ISOLATED: TEST-NODE-C"], "route": ["RECEIVED", "REFUSED"], "to": "TEST-NODE-C", "transactionId": "UBR-a8f88c28df794e3eafc44fd93a8e2036"}], "evidenceHead": "ceaf64f22d6d3c0dc7e38aa94c555b1ed60028c91617b5e356517baa60ca21e7", "generatedAt": "2026-09-24 07:46 UTC", "kind": "UMBRELLA TRUST MESH OBSERVATORY SNAPSHOT", "live": false, "mind": {"authorityBy": {"candidate": "469293d8642844288186b33772b48ec6c1871119", "decision": "READ_PERMITTED", "system": "WHITEBOXX"}, "coverage": [{"scene_ref": "S1", "state": "OBSERVED"}, {"scene_ref": "S2", "state": "UNKNOWN_NOTHING_ENTERED"}, {"scene_ref": "S3", "state": "UNKNOWN_NOTHING_ENTERED"}], "note": "values copied verbatim from MIND's output in this run; the Phase 1A ledger holds its digest", "outcome": "ANSWERED", "producedBy": [{"candidate": "47f41a40c42bcfad96d158ea300e31cd4d3d77d2", "system": "MIND"}], "question": "what is the coverage status?", "resultDigest": "e360e7e7efca3bf93badd9f3551cb7919e8a76edd37b448a3eb575169fd1a238"}, "network": {"authority": "NONE -- observation only", "evidenceChain": "VERIFIED", "nodes": {"CAPTAIN_COMMANDER": {"edgeId": null, "presence": "KNOWN_PRODUCT", "state": "NOT_CONNECTED", "type": "REAL_PRODUCT"}, "CYBERKIDZ": {"edgeId": null, "presence": "KNOWN_PRODUCT", "state": "NOT_CONNECTED", "type": "REAL_PRODUCT"}, "FOUNDER_CHANNEL": {"edgeId": null, "presence": "CONNECTED_NODE", "state": "CONNECTED", "type": "PRINCIPAL_CHANNEL"}, "HEALTHKIDZ": {"edgeId": null, "presence": "KNOWN_PRODUCT", "state": "NOT_CONNECTED", "type": "REAL_PRODUCT"}, "HOLLYWOOD_ZERO": {"edgeId": null, "presence": "KNOWN_PRODUCT", "state": "NOT_CONNECTED", "type": "REAL_PRODUCT"}, "HQ": {"edgeId": null, "presence": "KNOWN_PRODUCT", "state": "NOT_CONNECTED", "type": "REAL_PRODUCT"}, "LION_LAND": {"edgeId": null, "presence": "KNOWN_PRODUCT", "state": "NOT_CONNECTED", "type": "REAL_PRODUCT"}, "MIND": {"edgeId": "UMBRELLA-EDGE-MIND", "presence": "VERIFIED_NODE", "state": "CONNECTED", "type": "REAL_PRODUCT"}, "TEST-NODE-A": {"edgeId": "UMBRELLA-EDGE-TEST-NODE-A", "presence": "CONNECTED_NODE", "state": "CONNECTED", "type": "SYNTHETIC_TEST_NODE"}, "TEST-NODE-B": {"edgeId": "UMBRELLA-EDGE-TEST-NODE-B", "presence": "CONNECTED_NODE", "state": "CONNECTED", "type": "SYNTHETIC_TEST_NODE"}, "TEST-NODE-C": {"edgeId": "UMBRELLA-EDGE-TEST-NODE-C", "presence": "ISOLATED", "state": "ISOLATED", "type": "SYNTHETIC_TEST_NODE"}}, "policyVersion": 14, "poweredBy": "Powered by WHITEBOXX backbone 469293d", "routes": {"R-A-B": {"from": "TEST-NODE-A", "state": "ACTIVE", "to": "TEST-NODE-B"}, "R-A-C": {"from": "TEST-NODE-A", "state": "ACTIVE", "to": "TEST-NODE-C"}, "R-B-C": {"from": "TEST-NODE-B", "state": "REVOKED", "to": "TEST-NODE-C"}, "R-FOUNDER-MIND": {"from": "FOUNDER_CHANNEL", "state": "ACTIVE", "to": "MIND"}}}, "reach": {"CAPTAIN_COMMANDER": [], "CYBERKIDZ": [], "FOUNDER_CHANNEL": [{"destination": "MIND", "destinationState": "CONNECTED", "operations": ["mind.anchor", "mind.ask", "mind.ingest", "mind.register_source", "mind.report", "mind.reveal_secret"], "route": "R-FOUNDER-MIND", "usable": true}], "HEALTHKIDZ": [], "HOLLYWOOD_ZERO": [], "HQ": [], "LION_LAND": [], "MIND": [], "TEST-NODE-A": [{"destination": "TEST-NODE-B", "destinationState": "CONNECTED", "operations": ["read_summary", "write_note"], "route": "R-A-B", "usable": true}, {"destination": "TEST-NODE-C", "destinationState": "ISOLATED", "operations": ["read_summary", "write_note"], "route": "R-A-C", "usable": false}], "TEST-NODE-B": [], "TEST-NODE-C": []}, "source": {"scenario": "scripts/observatory_scenario.py", "umbrellaCommit": "0446861"}, "transactions": [{"capabilityId": "cap-f4bc7a6fae4a2ed376522a91", "destinationNode": "TEST-NODE-B", "evidenceRefs": ["76f1240ddcea3116abc93ba8625d34c3576c989ab995b3a1b46aaf803ef714e0", "cba13ecc10fa3423143d59d5c02cef45b7616422281a28aed27c9efb524c8f19", "fdcc939709171d822b7d96d7d8f6bcad037b5db5f0a636a76f87a1567243a460", "80be6256b6816c9b8d2427480e4b1d0c4a0d669ea048b1b6e3c419d5696eaa33", "51c9d97d6444f871ee824968af30898c05203a382728ee1c10988c2cb64c0554", "a4c9e4e18ed9715a19f59446155b69339c755b4c307d191691f4aea111952b72", "4de0b18e1511e5b26052ce3ccddc5b300f9d3b5a713e076588c45cc1e56f8b83"], "explanation": {"capabilityId": "cap-f4bc7a6fae4a2ed376522a91", "decision": "ALLOWED", "from": "TEST-NODE-A", "gate": "FABRIC", "operation": "read_summary", "policyVersion": 12, "principal": "op", "reasons": [], "route": ["RECEIVED", "SOURCE_EDGE_AUTHORIZED", "DISPATCHED", "REMOTE_EXECUTING", "DESTINATION_RESPONDED", "RESPONSE_VALIDATED", "COMPLETE"], "to": "TEST-NODE-B", "transactionId": "UBR-5a8cea22cd9848b79906d30c5ff3772f"}, "operation": "read_summary", "payloadDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "principal": "op", "sourceNode": "TEST-NODE-A", "timeline": [{"at": "FABRIC", "reasons": null, "state": "RECEIVED", "time": 1790236012.4288452}, {"at": "UMBRELLA-EDGE-TEST-NODE-A", "reasons": null, "state": "SOURCE_EDGE_AUTHORIZED", "time": 1790236012.4296975}, {"at": "FABRIC", "reasons": null, "state": "DISPATCHED", "time": 1790236012.4299366}, {"at": "TEST-NODE-B", "reasons": null, "state": "REMOTE_EXECUTING", "time": 1790236012.431303}, {"at": "TEST-NODE-B", "reasons": null, "state": "DESTINATION_RESPONDED", "time": 1790236012.4316716}, {"at": "UMBRELLA-EDGE-TEST-NODE-B", "reasons": null, "state": "RESPONSE_VALIDATED", "time": 1790236012.4321136}, {"at": "FABRIC", "reasons": null, "state": "COMPLETE", "time": 1790236012.4323158}], "transactionId": "UBR-5a8cea22cd9848b79906d30c5ff3772f"}, {"capabilityId": "cap-f4bc7a6fae4a2ed376522a91", "destinationNode": "TEST-NODE-B", "evidenceRefs": ["3bfd3034e2b5c5900c0de37cf00bb1edd91ea8244e644575ac196f0be8a0e66b", "9c8c8c329b77c1d0a13dd9e5374ac665344a0fd42fb2485e133fe34618c11f27", "7de5d04728ae9c2af2e968c80eb4c2462caa94ac7ae4305354bdfc1d960f24ec", "9fcb7bb91e448fed285151e7436ad97debbf895bdddd5b0ba95c0d1a315efd22", "bf137ab55d5bbb8ac2e0c71cc6de147009824830b38ef5415cc61230ae1706e1", "d61014da20ccf5b045d7ef8bf09b67d9f791d656e2d83d46b3850aff43839dd7", "5a78e638cec0442dbc282c21efa8939711a70a7d7627184183583f45d4f6c758", "85ea7e98bd976983b38bb90d89f44ed0c276006caf2e20bffeaeb8bff4578afe", "a6105b7289c1824bcb12428ad4658cd401b6f452501b25f5678eea32cc1db02a"], "explanation": {"capabilityId": "cap-f4bc7a6fae4a2ed376522a91", "decision": "ALLOWED", "from": "TEST-NODE-A", "gate": "FABRIC", "operation": "write_note", "policyVersion": 12, "principal": "op", "reasons": [], "route": ["RECEIVED", "SOURCE_EDGE_AUTHORIZED", "DISPATCHED", "FOUNDER_CONFIRMATION_REQUIRED", "FOUNDER_CONFIRMATION_ENTERED", "REMOTE_EXECUTING", "DESTINATION_RESPONDED", "RESPONSE_VALIDATED", "COMPLETE"], "to": "TEST-NODE-B", "transactionId": "UBR-de275fee974c4952a544db1dc2caaa36"}, "operation": "write_note", "payloadDigest": "498207608015e1c6ea99b40748b3ecefd7d9035d5c0a70817902058823362be6", "principal": "op", "sourceNode": "TEST-NODE-A", "timeline": [{"at": "FABRIC", "reasons": null, "state": "RECEIVED", "time": 1790236012.433008}, {"at": "UMBRELLA-EDGE-TEST-NODE-A", "reasons": null, "state": "SOURCE_EDGE_AUTHORIZED", "time": 1790236012.433732}, {"at": "FABRIC", "reasons": null, "state": "DISPATCHED", "time": 1790236012.4339318}, {"at": "UMBRELLA-EDGE-TEST-NODE-B", "reasons": null, "state": "FOUNDER_CONFIRMATION_REQUIRED", "time": 1790236012.4350643}, {"at": "UMBRELLA-EDGE-TEST-NODE-B", "reasons": null, "state": "FOUNDER_CONFIRMATION_ENTERED", "time": 1790236012.436036}, {"at": "TEST-NODE-B", "reasons": null, "state": "REMOTE_EXECUTING", "time": 1790236012.4362211}, {"at": "TEST-NODE-B", "reasons": null, "state": "DESTINATION_RESPONDED", "time": 1790236012.4365659}, {"at": "UMBRELLA-EDGE-TEST-NODE-B", "reasons": null, "state": "RESPONSE_VALIDATED", "time": 1790236012.436984}, {"at": "FABRIC", "reasons": null, "state": "COMPLETE", "time": 1790236012.4371712}], "transactionId": "UBR-de275fee974c4952a544db1dc2caaa36"}, {"capabilityId": "cap-f4bc7a6fae4a2ed376522a91", "destinationNode": "TEST-NODE-B", "evidenceRefs": ["72c6155dc2d753296899bcda750a1b37cbb55863ff0fb90eb98cc65c205de669", "5f6f1b15012803434ff9f9bc6ae69580c3e4ad70e754156a0cfd8692b2308ae7"], "explanation": {"capabilityId": "cap-f4bc7a6fae4a2ed376522a91", "decision": "DENIED", "from": "TEST-NODE-A", "gate": "UMBRELLA-EDGE-TEST-NODE-A", "operation": "read_summary", "policyVersion": null, "principal": "intruder", "reasons": ["CAPABILITY_MISMATCH: principal"], "route": ["RECEIVED", "REFUSED"], "to": "TEST-NODE-B", "transactionId": "UBR-da17388157af45bb85274508c628b470"}, "operation": "read_summary", "payloadDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "principal": "intruder", "sourceNode": "TEST-NODE-A", "timeline": [{"at": "FABRIC", "reasons": null, "state": "RECEIVED", "time": 1790236012.4377024}, {"at": "UMBRELLA-EDGE-TEST-NODE-A", "reasons": ["CAPABILITY_MISMATCH: principal"], "state": "REFUSED", "time": 1790236012.4381897}], "transactionId": "UBR-da17388157af45bb85274508c628b470"}, {"capabilityId": "cap-f4bc7a6fae4a2ed376522a91", "destinationNode": "TEST-NODE-B", "evidenceRefs": ["a0b019691cc467c4b259c2228fdd8e3d1f2260661c97f98145c478741a9efd6c", "1794cb7e35a30f56ef4f3ec70c7d5315a8326bf769ab6c4cc27f836ac6c05de2", "798277bfea5b4c49b622a44c1b855315d970f41831e9fcd39d2c1928dee41aae", "e9c80b6571a61b4ba5940ec0919131f0ad19a398024883137219f8d411b96d6b", "b537cd025ef516653c37385585d4b05d864eb2ae42e3376db4708aa337b694af", "abdfe794f4b08173067604d724b7f600bc99ae623a8e2c07f7cfd7858a0f7336", "e6758a85d6d6cb6175b81f09baff9767cb5a95092e73a166cf497eaece90b211", "520dbb98c667628120f231d5a3f3d42893c66667826488982b53910328a15ffa", "e91a04f0565a171c4b28c1d83a874f85e85da1eca35247dbcbf5f37fc770efd1", "6e323d4f400be5d008c50a6ab1c4a2b1a19839102bcd02cad5eda7ec5df5ace9", "f05b95a6a3f87aa044e252126441e3f1b97f41cdf40052969674cdf410f602c2"], "explanation": {"capabilityId": "cap-f4bc7a6fae4a2ed376522a91", "decision": "DENIED", "from": "TEST-NODE-A", "gate": "UMBRELLA-EDGE-TEST-NODE-B", "operation": "read_summary", "policyVersion": 12, "principal": "op", "reasons": ["REPLAY: transaction UBR-0c1361c25b98af003c63ba1d9e52a29b was already accepted here"], "route": ["RECEIVED", "SOURCE_EDGE_AUTHORIZED", "DISPATCHED", "REMOTE_EXECUTING", "DESTINATION_RESPONDED", "RESPONSE_VALIDATED", "COMPLETE", "RECEIVED", "SOURCE_EDGE_AUTHORIZED", "DISPATCHED", "REFUSED"], "to": "TEST-NODE-B", "transactionId": "UBR-0c1361c25b98af003c63ba1d9e52a29b"}, "operation": "read_summary", "payloadDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "principal": "op", "sourceNode": "TEST-NODE-A", "timeline": [{"at": "FABRIC", "reasons": null, "state": "RECEIVED", "time": 1790236012.4386692}, {"at": "UMBRELLA-EDGE-TEST-NODE-A", "reasons": null, "state": "SOURCE_EDGE_AUTHORIZED", "time": 1790236012.439283}, {"at": "FABRIC", "reasons": null, "state": "DISPATCHED", "time": 1790236012.4395204}, {"at": "TEST-NODE-B", "reasons": null, "state": "REMOTE_EXECUTING", "time": 1790236012.4406192}, {"at": "TEST-NODE-B", "reasons": null, "state": "DESTINATION_RESPONDED", "time": 1790236012.440893}, {"at": "UMBRELLA-EDGE-TEST-NODE-B", "reasons": null, "state": "RESPONSE_VALIDATED", "time": 1790236012.4413388}, {"at": "FABRIC", "reasons": null, "state": "COMPLETE", "time": 1790236012.441543}, {"at": "FABRIC", "reasons": null, "state": "RECEIVED", "time": 1790236012.4417362}, {"at": "UMBRELLA-EDGE-TEST-NODE-A", "reasons": null, "state": "SOURCE_EDGE_AUTHORIZED", "time": 1790236012.4423847}, {"at": "FABRIC", "reasons": null, "state": "DISPATCHED", "time": 1790236012.4426394}, {"at": "UMBRELLA-EDGE-TEST-NODE-B", "reasons": ["REPLAY: transaction UBR-0c1361c25b98af003c63ba1d9e52a29b was already accepted here"], "state": "REFUSED", "time": 1790236012.443294}], "transactionId": "UBR-0c1361c25b98af003c63ba1d9e52a29b"}, {"capabilityId": "cap-0e3330ced40d8039ee865ffa", "destinationNode": "TEST-NODE-C", "evidenceRefs": ["d896c4aae95bfcf92ae696cd50f97ba0568889b30827f656aab41bd3c2079ce9", "89d7a8b5aaa6d1c98fe140f4f2120e87b3d3f624eba960e43d3f44bd093a415e"], "explanation": {"capabilityId": "cap-0e3330ced40d8039ee865ffa", "decision": "DENIED", "from": "TEST-NODE-B", "gate": "UMBRELLA-EDGE-TEST-NODE-B", "operation": "read_summary", "policyVersion": null, "principal": "op", "reasons": ["ROUTE_REVOKED"], "route": ["RECEIVED", "REFUSED"], "to": "TEST-NODE-C", "transactionId": "UBR-dc79d76b645441bc85771cbb4e9bd1e4"}, "operation": "read_summary", "payloadDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "principal": "op", "sourceNode": "TEST-NODE-B", "timeline": [{"at": "FABRIC", "reasons": null, "state": "RECEIVED", "time": 1790236012.4472015}, {"at": "UMBRELLA-EDGE-TEST-NODE-B", "reasons": ["ROUTE_REVOKED"], "state": "REFUSED", "time": 1790236012.447748}], "transactionId": "UBR-dc79d76b645441bc85771cbb4e9bd1e4"}, {"capabilityId": "cap-fe7a123e27491ba0b8d61f8f", "destinationNode": "TEST-NODE-C", "evidenceRefs": ["ce498d248dc09ad886d702bb487cbcbc41cfd8c38429ba173786ebe0f2906660", "ceaf64f22d6d3c0dc7e38aa94c555b1ed60028c91617b5e356517baa60ca21e7"], "explanation": {"capabilityId": "cap-fe7a123e27491ba0b8d61f8f", "decision": "DENIED", "from": "TEST-NODE-A", "gate": "UMBRELLA-EDGE-TEST-NODE-A", "operation": "read_summary", "policyVersion": null, "principal": "op", "reasons": ["NODE_ISOLATED: TEST-NODE-C"], "route": ["RECEIVED", "REFUSED"], "to": "TEST-NODE-C", "transactionId": "UBR-a8f88c28df794e3eafc44fd93a8e2036"}, "operation": "read_summary", "payloadDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "principal": "op", "sourceNode": "TEST-NODE-A", "timeline": [{"at": "FABRIC", "reasons": null, "state": "RECEIVED", "time": 1790236012.4516516}, {"at": "UMBRELLA-EDGE-TEST-NODE-A", "reasons": ["NODE_ISOLATED: TEST-NODE-C"], "state": "REFUSED", "time": 1790236012.452275}], "transactionId": "UBR-a8f88c28df794e3eafc44fd93a8e2036"}], "writers": {"CAPTAIN_COMMANDER": [], "CYBERKIDZ": [], "FOUNDER_CHANNEL": [], "HEALTHKIDZ": [], "HOLLYWOOD_ZERO": [], "HQ": [], "LION_LAND": [], "MIND": [{"operations": ["mind.anchor", "mind.ingest", "mind.register_source", "mind.reveal_secret"], "requires": "session capability + WHITEBOXX authorization + FOUNDER_CONFIRMATION_ENTERED; UMBRELLA_ENFORCED", "route": "R-FOUNDER-MIND", "source": "FOUNDER_CHANNEL", "sourceState": "CONNECTED"}], "TEST-NODE-A": [], "TEST-NODE-B": [{"operations": ["write_note"], "requires": "Core-signed capability + FOUNDER_CONFIRMATION_ENTERED at the destination Edge", "route": "R-A-B", "source": "TEST-NODE-A", "sourceState": "CONNECTED"}], "TEST-NODE-C": [{"operations": ["write_note"], "requires": "Core-signed capability + FOUNDER_CONFIRMATION_ENTERED at the destination Edge", "route": "R-A-C", "source": "TEST-NODE-A", "sourceState": "CONNECTED"}]}};
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("map");
+const C = {x: 200, y: 200};
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; };
+const short = id => id ? id.replace("TEST-NODE-", "").replace("FOUNDER_CHANNEL", "Founder").replace(/_/g, " ")
+                        : "not recorded";                      // a gap is shown as a gap, never hidden
+const nodes = SNAP.network.nodes;
+const inner = Object.keys(nodes).filter(k => nodes[k].presence !== "KNOWN_PRODUCT")
+  .sort((a, b) => (a === "FOUNDER_CHANNEL" ? -1 : b === "FOUNDER_CHANNEL" ? 1 : a.localeCompare(b)));
+const outer = Object.keys(nodes).filter(k => nodes[k].presence === "KNOWN_PRODUCT").sort();
+const P = {};
+inner.forEach((k, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / inner.length;
+  P[k] = {x: C.x + 118 * Math.cos(a), y: C.y + 118 * Math.sin(a), r: 15}; });
+outer.forEach((k, i) => { const a = -Math.PI / 2 + (i + 0.5) * 2 * Math.PI / outer.length;
+  P[k] = {x: C.x + 178 * Math.cos(a), y: C.y + 178 * Math.sin(a), r: 6}; });
+
+function curve(a, b) {                        // corridors bow AWAY from the Core: it is not on the data path
+  const m = {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2};
+  let dx = m.x - C.x, dy = m.y - C.y, d = Math.hypot(dx, dy);
+  if (d < 1) { dx = -(b.y - a.y); dy = b.x - a.x; d = Math.hypot(dx, dy); }
+  const k = 70;
+  return {x: m.x + dx / d * k, y: m.y + dy / d * k};
+}
+const bez = (a, c, b, t) => ({x: (1 - t) ** 2 * a.x + 2 * (1 - t) * t * c.x + t * t * b.x,
+                              y: (1 - t) ** 2 * a.y + 2 * (1 - t) * t * c.y + t * t * b.y});
+const cs = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+let G = {};
+function draw() {
+  svg.querySelectorAll(":scope > :not(title)").forEach(n => n.remove());
+  G = {ctl: el("g", {}), cor: el("g", {}), nodes: el("g", {}), top: el("g", {})};   // drawing order = layers
+  // control plane: every node with a gate is GOVERNED by the Trust Core (synthetic Edges by signed policy,
+  // MIND's arm by the Trust Graph check); the Core carries no payload
+  Object.keys(nodes).forEach(k => { if (nodes[k].edgeId && nodes[k].type !== "PRINCIPAL_CHANNEL")
+    el("line", {x1: C.x, y1: C.y, x2: P[k].x, y2: P[k].y, stroke: cs("--muted"), "stroke-dasharray": "1 4", opacity: 0.7}, G.ctl); });
+  el("circle", {cx: C.x, cy: C.y, r: 13, fill: cs("--bg"), stroke: cs("--muted")}, G.nodes);
+  el("text", {x: C.x, y: C.y + 28, "text-anchor": "middle", class: "small"}, G.nodes).textContent = "Trust Core";
+  // data plane: a corridor is lit only if the graph holds it ACTIVE and both ends are CONNECTED
+  Object.values(SNAP.network.routes).forEach(r => {
+    const a = P[r.from], b = P[r.to]; if (!a || !b) return; const c = curve(a, b);
+    const usable = r.state === "ACTIVE" && nodes[r.from].state === "CONNECTED" && nodes[r.to].state === "CONNECTED";
+    const held = r.state === "ACTIVE" && !usable;
+    el("path", {d: `M${a.x},${a.y} Q${c.x},${c.y} ${b.x},${b.y}`, fill: "none",
+      stroke: usable ? cs("--gold") : held ? cs("--coral") : cs("--ghost"),
+      "stroke-width": usable ? 2 : 1.5, "stroke-dasharray": usable ? "" : held ? "1 4" : "5 5",
+      "stroke-linecap": "round", opacity: usable ? 0.9 : 0.85}, G.cor);
+  });
+  Object.keys(P).forEach(k => {
+    const n = nodes[k], p = P[k];
+    if (n.presence === "KNOWN_PRODUCT") {
+      el("circle", {cx: p.x, cy: p.y, r: p.r, fill: "none", stroke: cs("--ghost")}, G.nodes);
+    } else {
+      if (n.edgeId) el("circle", {cx: p.x, cy: p.y, r: p.r + 7, fill: cs("--bg"), stroke: cs("--ink"), "stroke-opacity": 0.35}, G.nodes);
+      const iso = n.state !== "CONNECTED";
+      el("circle", {cx: p.x, cy: p.y, r: p.r,
+        fill: n.presence === "VERIFIED_NODE" ? cs("--violet") : cs("--bg"),
+        stroke: iso ? cs("--coral") : n.presence === "VERIFIED_NODE" ? cs("--violet") : cs("--ink"),
+        "stroke-width": 1.6, "stroke-dasharray": n.type === "SYNTHETIC_TEST_NODE" ? "3 2" : ""}, G.nodes);
+    }
+    const side = n.presence === "KNOWN_PRODUCT" && Math.abs(p.y - C.y) < 60;
+    const t = el("text", {x: side ? p.x + (p.x > C.x ? 9 : -9) : p.x,
+      y: side ? p.y + 4 : p.y + (p.y < C.y ? -p.r - 12 : p.r + 20),
+      "text-anchor": side ? (p.x > C.x ? "end" : "start") : "middle",
+      class: n.presence === "KNOWN_PRODUCT" ? "small" : ""}, G.nodes);
+    if (side) t.setAttribute("y", p.y + 18);
+    if (n.presence === "KNOWN_PRODUCT" && !side) t.setAttribute("y", p.y < C.y ? p.y - 10 : p.y + 18);
+    t.textContent = short(k) + (n.state !== "CONNECTED" && n.presence !== "KNOWN_PRODUCT" ? " (" + n.state.toLowerCase() + ")" : "");
+    if (n.presence === "KNOWN_PRODUCT") t.setAttribute("opacity", "0.75");
+  });
+}
+
+function where(at, tx) {                       // the evidence says where each state happened
+  const a = P[tx.sourceNode], b = P[tx.destinationNode], c = curve(a, b);
+  const ring = (k, toward) => { const p = P[k], d = Math.hypot(toward.x - p.x, toward.y - p.y) || 1;
+    return {x: p.x + (toward.x - p.x) / d * (p.r + 7), y: p.y + (toward.y - p.y) / d * (p.r + 7)}; };
+  if (!at || at === "FABRIC") return bez(a, c, b, 0.5);
+  if (at.startsWith("UMBRELLA-EDGE-")) { const k = at.slice(14); return ring(k, c); }
+  if (P[at]) return {x: P[at].x, y: P[at].y};
+  return bez(a, c, b, 0.5);
+}
+const STOP = ["REFUSED", "REJECTED", "UNAVAILABLE"];
+const GLOSS = {RECEIVED: "received by the fabric", SOURCE_EDGE_AUTHORIZED: "source Edge checked and signed it",
+  DISPATCHED: "carried across the corridor", FOUNDER_CONFIRMATION_REQUIRED: "stopped until the Founder confirms",
+  FOUNDER_CONFIRMATION_ENTERED: "Founder confirmation entered and verified", REMOTE_EXECUTING: "destination working",
+  DESTINATION_RESPONDED: "destination answered", RESPONSE_VALIDATED: "destination Edge released only declared fields",
+  COMPLETE: "answer returned to the source", REFUSED: "stopped here", REJECTED: "rejected as malformed", UNAVAILABLE: "not reachable"};
+
+let timer = null, pulse = null;
+function replay(tx, button) {
+  if (!P[tx.sourceNode] || !P[tx.destinationNode]) return;   // nothing to draw that the evidence does not place
+  document.querySelectorAll(".tx").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+  draw(); clearTimeout(timer);
+  const a = P[tx.sourceNode], b = P[tx.destinationNode], c = curve(a, b);
+  el("path", {d: `M${a.x},${a.y} Q${c.x},${c.y} ${b.x},${b.y}`, fill: "none", stroke: cs("--gold"), "stroke-width": 5,
+    "stroke-linecap": "round", opacity: 0.3}, G.cor);
+  pulse = el("circle", {r: 6, fill: cs("--gold"), cx: a.x, cy: a.y, style: reduce ? "" : "transition:cx .42s ease, cy .42s ease"}, G.top);
+  const list = document.getElementById("steps"); list.innerHTML = "";
+  const items = tx.timeline.map(s => { const li = document.createElement("li");
+    li.innerHTML = `<code></code> <span></span>`; li.querySelector("code").textContent = s.state;
+    li.querySelector("span").textContent = GLOSS[s.state] || "";
+    if (STOP.includes(s.state)) { li.classList.add("stop"); (s.reasons || []).forEach(r => {
+      const w = document.createElement("span"); w.className = "why"; w.textContent = r; li.appendChild(w); }); }
+    list.appendChild(li); return li; });
+  let i = 0;
+  const step = () => {
+    const s = tx.timeline[i]; items.forEach((li, j) => li.classList.toggle("on", j === i));
+    const p = s.state === "COMPLETE" ? {x: a.x, y: a.y} : where(s.at, tx);
+    pulse.setAttribute("cx", p.x); pulse.setAttribute("cy", p.y);
+    if (STOP.includes(s.state)) { pulse.setAttribute("fill", cs("--coral"));
+      el("rect", {x: p.x - 9, y: p.y - 2, width: 18, height: 4, fill: cs("--coral")}, G.top); }
+    else if (s.state === "FOUNDER_CONFIRMATION_REQUIRED") el("rect", {x: p.x - 5, y: p.y - 5, width: 10, height: 10, fill: "none", stroke: cs("--gold")}, G.top);
+    else pulse.setAttribute("fill", cs("--gold"));
+    if (++i < tx.timeline.length) timer = setTimeout(step, reduce ? 0 : 560);
+  };
+  step();
+}
+
+function build() {
+  document.getElementById("lede").textContent =
+    "A recorded run, replayed from its evidence. This page is not live: it shows exactly what the machine recorded at " +
+    SNAP.generatedAt + ", and nothing it did not.";
+  const L = document.getElementById("legend");
+  const item = (svgMarkup, text) => { const s = document.createElement("span"); s.innerHTML = svgMarkup;
+    s.appendChild(document.createTextNode(text)); L.appendChild(s); };
+  item(`<svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="${cs("--gold")}" stroke-width="2"/></svg>`, "Active corridor");
+  item(`<svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="${cs("--coral")}" stroke-dasharray="1 4" stroke-linecap="round" stroke-width="1.5"/></svg>`, "Corridor held: one end is isolated");
+  item(`<svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="${cs("--ghost")}" stroke-dasharray="5 5" stroke-width="1.5"/></svg>`, "Revoked corridor");
+  item(`<svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="${cs("--muted")}" stroke-dasharray="1 4"/></svg>`, "Governed by the Trust Core, which carries no payload");
+  item(`<svg width="22" height="22"><circle cx="11" cy="11" r="6" fill="none" stroke="${cs("--ink")}"/><circle cx="11" cy="11" r="10" fill="none" stroke="${cs("--ink")}" opacity=".35"/></svg>`,
+       "Edge gate, " + SNAP.network.poweredBy.replace("Powered by", "powered by"));
+  item(`<svg width="22" height="22"><circle cx="11" cy="11" r="7" fill="none" stroke="${cs("--ink")}" stroke-dasharray="3 2"/></svg>`, "Synthetic test node");
+  item(`<svg width="22" height="22"><circle cx="11" cy="11" r="7" fill="${cs("--violet")}"/></svg>`, "Verified real node");
+  item(`<svg width="22" height="22"><circle cx="11" cy="11" r="5" fill="none" stroke="${cs("--ghost")}"/></svg>`, "Known product, not connected");
+  const box = document.getElementById("txs");
+  SNAP.transactions.forEach(t => {
+    const b = document.createElement("button"); b.className = "tx"; b.setAttribute("aria-pressed", "false");
+    const ex = t.explanation, gate = ex.decision === "DENIED" && ex.gate ? " at " + short(ex.gate.replace("UMBRELLA-EDGE-", "")) + "'s Edge" : "";
+    const twice = t.timeline.filter(s => s.state === "SOURCE_EDGE_AUTHORIZED").length > 1 ? " (presented twice)" : "";
+    b.innerHTML = `<span class="route"></span><span class="verdict"></span><span class="op"></span>`;
+    b.querySelector(".route").textContent = short(t.sourceNode) + " to " + short(t.destinationNode) + twice;
+    const v = b.querySelector(".verdict"); v.textContent = ex.decision === "ALLOWED" ? "Allowed" : ex.decision === "DENIED" ? "Stopped" + gate : ex.decision.toLowerCase();
+    v.classList.add(ex.decision === "ALLOWED" ? "allowed" : "denied");
+    b.querySelector(".op").textContent = (t.operation || "operation not recorded") + " by " + (t.principal || "principal not recorded");
+    b.addEventListener("click", () => replay(t, b)); box.appendChild(b);
+  });
+  const m = SNAP.mind, mind = document.getElementById("mind");
+  mind.innerHTML = `<div></div><table><tbody></tbody></table><p class="small" style="margin:8px 0 0;color:var(--muted)"></p>`;
+  mind.querySelector("div").textContent = "“" + m.question + "” — " + m.outcome.toLowerCase() + " by MIND " +
+    m.producedBy[0].candidate.slice(0, 7) + ", read permitted by WHITEBOXX " + m.authorityBy.candidate.slice(0, 7) + ".";
+  m.coverage.forEach(r => { const tr = document.createElement("tr");
+    tr.innerHTML = `<td></td><td></td>`; tr.children[0].textContent = "Scene " + r.scene_ref;
+    tr.children[1].textContent = r.state; if (r.state.startsWith("UNKNOWN")) tr.children[1].classList.add("unknown");
+    mind.querySelector("tbody").appendChild(tr); });
+  mind.querySelector("p").textContent = "Values copied verbatim from MIND's output. UMBRELLA and WHITEBOXX carried them; neither changed them.";
+  const f = document.getElementById("foot");
+  [["Evidence chain: " + SNAP.network.evidenceChain + ", head ", SNAP.evidenceHead],
+   ["Produced by UMBRELLA commit ", SNAP.source.umbrellaCommit + " running " + SNAP.source.scenario],
+   ["", "Test nodes A, B and C are synthetic. They prove how the mesh behaves, not that any real product is connected."],
+   ["", "Builder-tested by Claude Opus 5.5. Not independently assured."]].forEach(([a, b]) => {
+    const p = document.createElement("p"); p.className = "hash"; p.textContent = a + b; f.appendChild(p); });
+  draw();
+}
+build();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+</script>
+</body>
+</html>
