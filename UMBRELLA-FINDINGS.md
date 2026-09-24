@@ -253,4 +253,5 @@ was done.
   background processes between calls -- so it produced no result and none is claimed; clean rooms run synchronously.
 - **F-U64** GAP found while reading the clean-room result at `0c385e3`: `scripts/gate.py` checks that MIND and WHITEBOXX
   are unchanged before and after every run, but not Captain Mind, whose checkout is verified only inside test c02. Not
-  patched retroactively into that run's evidence; it is the first item of the next step.
+  patched retroactively into that run's evidence. FIXED in the next commit: the gate now checks all three frozen
+  systems (MIND, WHITEBOXX, Captain Mind) before and after, and fails if any has drifted.

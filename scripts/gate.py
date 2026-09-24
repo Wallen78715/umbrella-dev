@@ -5,7 +5,7 @@ and both frozen checkouts are exactly their pinned identity afterwards."""
 import json, os, re, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tests"))
-from harness import frozen_identity, MIND_ROOT, WBX_ROOT  # noqa: E402
+from harness import frozen_identity, MIND_ROOT, WBX_ROOT, CAPTAIN_ROOT  # noqa: E402
 from umbrella import manifests as M  # noqa: E402
 
 def run():
@@ -18,9 +18,10 @@ def run():
             "tail": p.stderr.strip().splitlines()[-1]}
 
 runs = int(sys.argv[1]) if len(sys.argv) > 1 else 3
-before = {"MIND": frozen_identity(MIND_ROOT), "WHITEBOXX": frozen_identity(WBX_ROOT)}
+FROZEN = {"MIND": MIND_ROOT, "WHITEBOXX": WBX_ROOT, "CAPTAIN_MIND": CAPTAIN_ROOT}   # F-U64: every frozen system
+before = {s: frozen_identity(r) for s, r in FROZEN.items()}
 results = [run() for _ in range(runs)]
-after = {"MIND": frozen_identity(MIND_ROOT), "WHITEBOXX": frozen_identity(WBX_ROOT)}
+after = {s: frozen_identity(r) for s, r in FROZEN.items()}
 pins_ok = all((after[s]["commit"], after[s]["tree"]) == (M.get(s)["candidateIdentity"]["commit"],
               M.get(s)["candidateIdentity"]["tree"]) and after[s]["status"] == "" for s in after)
 ok = (all(r["returncode"] == 0 and r["ok"] == r["ran"] == r["result_lines"] for r in results)
