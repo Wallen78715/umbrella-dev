@@ -1408,6 +1408,14 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/lab/ui_qa.py",
+  "invariant": "the contrast instrument uses the wrong luminance formula",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PL01",
+  "owner_test": "test_lab.Instruments.test_l01_wcag_contrast_is_computed_correctly",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at 4c0b5cf",
+ "derived_from": "scripts/mesh_census.py over the repository at 0f38f15",
  "last_evidence": {
   "controls": 110,
   "gate": "PASS",
@@ -105,7 +105,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 134,
+  "count": 135,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -127,6 +127,7 @@
    "test_knowledge.Knowledge.test_k02_the_queue_never_starts_itself_and_routes_by_blocker_class",
    "test_knowledge.Knowledge.test_k03_questions_are_answered_only_from_evidence",
    "test_knowledge.Knowledge.test_k04_relationships_and_opportunities_carry_their_evidence",
+   "test_lab.Instruments.test_l01_wcag_contrast_is_computed_correctly",
    "test_mesh.Containment.test_m02_write_requires_founder_and_evidence_order_is_true",
    "test_mesh.Containment.test_m03_forged_and_replayed_founder_confirmation_at_the_edge",
    "test_mesh.Containment.test_m04_payload_swapped_after_founder_confirmation",

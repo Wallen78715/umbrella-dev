@@ -294,3 +294,9 @@ was done.
   Two builder errors corrected on the way: a hand estimate claimed the dark theme's product labels failed (they are
   drawn in the text colour, not the grey; the instrument was right), and the first "content unchanged" check looked
   for a script block that does not exist -- a proof that cannot find its object was replaced by the real diff.
+- **F-U72** The first mechanical component inventory over-reported: it listed each system's own modules (WHITEBOXX's
+  namespace packages, Umbrella's worker loads of the frozen systems) as third-party dependencies, because "local" was
+  checked only at the top of each tree and only for packages with `__init__.py`. Corrected before any gate: own
+  modules are found anywhere in the tree, including namespace packages, and Umbrella's loads of other systems are
+  their own category. Result: UMBRELLA uses cryptography and playwright (lab only); MIND uses flask
+  (mind_workstation/app.py) and defusedxml (Final Draft import); WHITEBOXX uses cryptography; Captain Mind uses none.
