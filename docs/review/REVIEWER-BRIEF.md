@@ -17,13 +17,15 @@ authority itself; synthetic test nodes prove mesh mechanics only — **no produc
 |---|---|---|
 | MIND | commit `47f41a4`, tree `3f6158e2…` | reasoning; frozen; run read-only |
 | WHITEBOXX | commit `469293d`, tree `ac3f1c1a…` | authority backbone; frozen; run read-only |
-| UMBRELLA | tag `umbrella-06-pre-product-trust-mesh-candidate`, tested code `ba3fc1c` | bridge, Trust Core, Edge Gates, Fabric |
+| UMBRELLA | tag `umbrella-07-two-brain-synergy-candidate`, tested code `7af3823` | bridge, Trust Core, Edge Gates, Fabric, two-brain synergy |
+| WHITEBOXX kernel | frozen `469293d`, classified HISTORICAL by WHITEBOXX; re-qualified before use | adjudicates provenance and currentness of claims, never truth |
 
 ## 3. Reproduce first (one command)
 `./reproduce.sh quick` — inputs verified, everything rebuilt from the three bundles, gate ×3.
 `./reproduce.sh full` — also the mutation campaign and the reachability audit.
-The builder's results: gate PASS ×3 at 88 tests with both frozen systems unchanged; 102/102 mutants KILLED with 68
-controls passing; 102/102 mutant guards REACHED (`builder-evidence/`). A difference is itself a finding.
+The builder's results: WHITEBOXX kernel re-qualified (24/24 batteries, 377 checks); gate PASS ×3 at 96 tests with both
+frozen systems unchanged; 110/110 mutants KILLED with 73 controls passing; 110/110 mutant guards REACHED
+(`builder-evidence/`). A difference is itself a finding.
 
 ## 4. Where the builder is most likely wrong — attack these first
 1. **The in-process trust boundary.** The single MIND write gateway and the Edge-delivery rule are enforced inside
