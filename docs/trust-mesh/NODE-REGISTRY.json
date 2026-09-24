@@ -43,7 +43,8 @@
     "umbrella-04-observatory-candidate": "394a2ba",
     "umbrella-05-reachability-candidate": "278ae78",
     "umbrella-06-pre-product-trust-mesh-candidate": "f630b1f",
-    "umbrella-07-two-brain-synergy-candidate": "95b2488"
+    "umbrella-07-two-brain-synergy-candidate": "95b2488",
+    "umbrella-08-federation-candidate-1": "f61c843"
    }
   },
   "mesh_state": "PRESENT",

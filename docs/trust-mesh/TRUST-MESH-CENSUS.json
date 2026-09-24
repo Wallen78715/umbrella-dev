@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at fd9cdb6",
+ "derived_from": "scripts/mesh_census.py over the repository at 2061f8e",
  "last_evidence": {
   "controls": 111,
   "gate": "PASS",
@@ -105,7 +105,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 135,
+  "count": 136,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -241,7 +241,8 @@
    "test_work.Work.test_w02_assignment",
    "test_work.Work.test_w03_scope_is_the_real_diff",
    "test_work.Work.test_w04_the_engine_never_opens_a_gate",
-   "test_work.Work.test_w05_failed_proof_or_scope_fails_the_job"
+   "test_work.Work.test_w05_failed_proof_or_scope_fails_the_job",
+   "test_work.Work.test_w06_the_self_check_sees_every_candidate_tag"
   ]
  },
  "umbrella_tags": {
@@ -253,6 +254,7 @@
   "umbrella-04-observatory-candidate": "394a2ba",
   "umbrella-05-reachability-candidate": "278ae78",
   "umbrella-06-pre-product-trust-mesh-candidate": "f630b1f",
-  "umbrella-07-two-brain-synergy-candidate": "95b2488"
+  "umbrella-07-two-brain-synergy-candidate": "95b2488",
+  "umbrella-08-federation-candidate-1": "f61c843"
  }
 }

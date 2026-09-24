@@ -4,6 +4,7 @@
   "destination": "WHITEBOXX",
   "evidence": "evidence/kernel-requalification.json; tests/probe/sitecustomize.py",
   "opportunity": "re-run WHITEBOXX's own kernel mutation campaign under the reachability probe -- its 24 mutant receipts exist but were never re-run by anyone else (F-U51)",
+  "result": "EXECUTED as X-01: 343/343 kernel mutants re-killed by WHITEBOXX's own harness, identical to its receipts; 343/343 targets MEASURED reachable (the receipts assert it as a literal). Advice to WHITEBOXX: measure it.",
   "risk": "none to WHITEBOXX: runs in a disposable clone",
   "source": "UMBRELLA (tests/reachability.py, cross-process probe)",
   "state": "ADVISORY"
