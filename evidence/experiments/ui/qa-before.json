@@ -1,0 +1,246 @@
+{
+ "state": "FAIL",
+ "problems": [
+  {
+   "kind": "CONTRAST",
+   "where": "light 320px",
+   "detail": {
+    "text": "Allowed",
+    "ratio": 2.66,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 320px",
+   "detail": {
+    "text": "Allowed",
+    "ratio": 2.66,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 320px",
+   "detail": {
+    "text": "Stopped at A's Edge",
+    "ratio": 3.67,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 320px",
+   "detail": {
+    "text": "Stopped at B's Edge",
+    "ratio": 3.67,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 320px",
+   "detail": {
+    "text": "Stopped at B's Edge",
+    "ratio": 3.67,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 320px",
+   "detail": {
+    "text": "Stopped at A's Edge",
+    "ratio": 3.67,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 390px",
+   "detail": {
+    "text": "Allowed",
+    "ratio": 2.66,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 390px",
+   "detail": {
+    "text": "Allowed",
+    "ratio": 2.66,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 390px",
+   "detail": {
+    "text": "Stopped at A's Edge",
+    "ratio": 3.67,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 390px",
+   "detail": {
+    "text": "Stopped at B's Edge",
+    "ratio": 3.67,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 390px",
+   "detail": {
+    "text": "Stopped at B's Edge",
+    "ratio": 3.67,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 390px",
+   "detail": {
+    "text": "Stopped at A's Edge",
+    "ratio": 3.67,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 768px",
+   "detail": {
+    "text": "Allowed",
+    "ratio": 2.66,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 768px",
+   "detail": {
+    "text": "Allowed",
+    "ratio": 2.66,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 768px",
+   "detail": {
+    "text": "Stopped at A's Edge",
+    "ratio": 3.67,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 768px",
+   "detail": {
+    "text": "Stopped at B's Edge",
+    "ratio": 3.67,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 768px",
+   "detail": {
+    "text": "Stopped at B's Edge",
+    "ratio": 3.67,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 768px",
+   "detail": {
+    "text": "Stopped at A's Edge",
+    "ratio": 3.67,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 1280px",
+   "detail": {
+    "text": "Allowed",
+    "ratio": 2.66,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 1280px",
+   "detail": {
+    "text": "Allowed",
+    "ratio": 2.66,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 1280px",
+   "detail": {
+    "text": "Stopped at A's Edge",
+    "ratio": 3.67,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 1280px",
+   "detail": {
+    "text": "Stopped at B's Edge",
+    "ratio": 3.67,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 1280px",
+   "detail": {
+    "text": "Stopped at B's Edge",
+    "ratio": 3.67,
+    "needed": 4.5,
+    "size": 17
+   }
+  },
+  {
+   "kind": "CONTRAST",
+   "where": "light 1280px",
+   "detail": {
+    "text": "Stopped at A's Edge",
+    "ratio": 3.67,
+    "needed": 4.5,
+    "size": 17
+   }
+  }
+ ],
+ "measured": 8
+}
