@@ -255,3 +255,17 @@ was done.
   are unchanged before and after every run, but not Captain Mind, whose checkout is verified only inside test c02. Not
   patched retroactively into that run's evidence. FIXED in the next commit: the gate now checks all three frozen
   systems (MIND, WHITEBOXX, Captain Mind) before and after, and fails if any has drifted.
+
+## Journeys 2-3 and the product adapter contract
+- **F-U65** VERIFY FIRST, REASON SECOND, with real MIND and WHITEBOXX: a synthetic product's valid, corrupted and stale
+  records are told apart by WHITEBOXX itself (signature check, then the re-qualified kernel's currentness):
+  VERIFIED / FAILED / STALE. Only the verified record reaches MIND, through a Founder-confirmed protected write, and
+  MIND's answer changes with it: "no recorded knowledge for MARA yet" (it knows MARA exists) versus "I couldn't
+  identify that character uniquely. I won't guess." A communicator can neither launder nor omit a record's fate.
+- **F-U66** Builder-quality slips caught before they counted: a no-op assertion line and a vacuous assertion in the
+  first draft of j03 (rewritten to MIND's exact answers), and FJ05 first CRASHED because an unregistered product
+  failed by exception instead of an explicit FAILED (§013) -- the test now requires a clean refusal.
+- **F-U67** Universal product adapter contract 1.0.0: surfaces may not overlap, every writable surface needs declared
+  authority, products may originate only OBSERVED / USER_STATED / UNKNOWN, a product owns its own state, and unknown
+  recovery or test instructions keep it at REGISTERED. No declaration was invented for any real product; they get a
+  template in which everything is UNKNOWN.

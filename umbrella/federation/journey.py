@@ -59,6 +59,22 @@ def build_packet(result, question, now=None):
                            {"step": "verify", "by": verification["by"] if verification else "(not performed)"}]}
 
 
+def admit_records(whiteboxx, envelopes, product_keys):
+    """JOURNEYS 2-3 (§022, §023): WHITEBOXX adjudicates every product record first; only VERIFIED ones may be
+    reasoned on. Every record keeps its own state -- none is flattened into another's."""
+    out = []
+    for env in envelopes:
+        key = product_keys.get(env.get("caller")) if isinstance(env, dict) else None
+        if key is None:
+            out.append({"messageId": (env or {}).get("messageId"), "state": "FAILED", "why": ["unknown product"],
+                        "eligible": False})
+            continue
+        v, _ = whiteboxx.verify_product_record(env, key)
+        out.append({"messageId": env.get("messageId"), "state": v["state"], "why": v.get("why", []),
+                    "eligible": v["state"] == "VERIFIED", "verdictBy": "WHITEBOXX %s" % v["candidate"][:7]})
+    return out
+
+
 def completeness(packet):
     """§043: say exactly which layers are present. Never 'complete' unless every layer is."""
     layers = {"reasoning": packet["mind"]["state"] not in ("UNAVAILABLE", "BLOCKED_EXTERNAL"),

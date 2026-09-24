@@ -80,5 +80,30 @@ class Portfolio(unittest.TestCase):
         self.assertIn("VOICE and BODY layers NOT CONNECTED", " ".join(ms["CAPTAIN_MIND"]["blockers"]))
 
 
+class AdapterContract(unittest.TestCase):
+    def test_p07_declarations_are_admitted_only_within_the_contract(self):
+        from umbrella.portfolio import adapter_contract as AC
+        ok = dict(AC.SYNTHETIC_TEST_PRODUCT)
+        self.assertEqual(AC.validate_declaration(ok), [])
+        cases = {"overlap": dict(ok, writableSurfaces=["user_data"], authorityRequirements={"user_data": ["SESSION"]}),
+                 "truth": dict(ok, truthStates=["OBSERVED", "VERIFIED"]),
+                 "owner": dict(ok, stateOwnership="UMBRELLA"),
+                 "authority": dict(ok, writableSurfaces=["notes"]),
+                 "requests": dict(ok, supportedRequests=["DELETE_EVERYTHING"])}
+        for name, d in cases.items():
+            with self.subTest(name):
+                self.assertTrue(AC.validate_declaration(d), name)
+        self.assertTrue(AC.validate_declaration(dict(ok, extra=1)))
+
+    def test_p08_unknown_recovery_keeps_a_product_registered(self):
+        from umbrella.portfolio import adapter_contract as AC
+        self.assertEqual(AC.highest_stage(AC.SYNTHETIC_TEST_PRODUCT), "CONNECTED_READONLY")
+        self.assertEqual(AC.highest_stage(dict(AC.SYNTHETIC_TEST_PRODUCT, recovery="UNKNOWN")), "REGISTERED")
+        self.assertEqual(AC.highest_stage(AC.TEMPLATE_FOR_REAL_PRODUCTS), "REGISTERED")   # a template is not a product
+        writable = dict(AC.SYNTHETIC_TEST_PRODUCT, writableSurfaces=["notes"],
+                        authorityRequirements={"notes": ["FOUNDER_CONFIRMATION"]})
+        self.assertEqual(AC.highest_stage(writable), "WORK_ENABLED")
+
+
 if __name__ == "__main__":
     unittest.main()

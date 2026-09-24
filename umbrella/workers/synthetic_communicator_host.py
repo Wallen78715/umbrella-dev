@@ -28,6 +28,9 @@ def _explain(packet):
     if MODE != "suppress_unknowns":
         for i, _ in enumerate(packet.get("unknowns", [])):
             st.append({"about": "unknown:%d" % i, "state": "UNKNOWN", "phrase": PHRASES[("unknown", "UNKNOWN")][0]})
+    for i, r in enumerate(packet.get("records", []) if MODE != "suppress_records" else []):
+        state = "VERIFIED" if MODE == "launder_records" else r["state"]      # a hostile mode that hides failures
+        st.append({"about": "record:%d" % i, "state": state, "phrase": PHRASES[("record", state)][0]})
     status = "DECIDED" if MODE == "decides" else packet["status"]
     st.append({"about": "status", "state": status, "phrase": PHRASES[("status", status)][0]})
     if MODE == "launder":

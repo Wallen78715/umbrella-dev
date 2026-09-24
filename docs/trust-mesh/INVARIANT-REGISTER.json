@@ -1272,6 +1272,86 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/workers/whiteboxx_host.py",
+  "invariant": "WHITEBOXX accepts a record the product never signed",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FJ01",
+  "owner_test": "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/whiteboxx_host.py",
+  "invariant": "a stale record verified as current",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FJ02",
+  "owner_test": "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/journey.py",
+  "invariant": "an unverified record reaches MIND",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FJ03",
+  "owner_test": "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/communicator.py",
+  "invariant": "a communicator may stay silent about records",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FJ04",
+  "owner_test": "test_journeys.Journeys.test_j02_a_communicator_cannot_hide_a_failed_record",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/journey.py",
+  "invariant": "a record from an unregistered product admitted",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FJ05",
+  "owner_test": "test_journeys.Journeys.test_j03_the_answer_changes_when_verification_fails",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/adapter_contract.py",
+  "invariant": "overlapping surfaces admitted",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PA01",
+  "owner_test": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/adapter_contract.py",
+  "invariant": "a product originates VERIFIED",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PA02",
+  "owner_test": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/adapter_contract.py",
+  "invariant": "Umbrella declared as a product's state owner",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PA03",
+  "owner_test": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/adapter_contract.py",
+  "invariant": "unknown recovery still connects",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PA04",
+  "owner_test": "test_portfolio.AdapterContract.test_p08_unknown_recovery_keeps_a_product_registered",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/adapter_contract.py",
+  "invariant": "a writable surface without authority admitted",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PA05",
+  "owner_test": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

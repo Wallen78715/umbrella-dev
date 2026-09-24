@@ -51,3 +51,7 @@ Registry schema 1.0.0 with provenance-classed facts (OBSERVED / USER_STATED / DE
 MIND, WHITEBOXX and Captain Mind by real intake (Captain Mind CM-04B found inside the MIND bundle at `3018537` and
 reproduced 707/707 x3); Umbrella; 16 Founder-named projects USER_STATED + ARTIFACT_MISSING; 8 AI lions
 ROLE_CANON_REQUIRED. Connection matrix: CONNECTED only MIND <-> WHITEBOXX, with evidence. PF01-PF07.
+
+## Universal consolidation checkpoint 3
+Safety controls (kill switches, incident mode, circuit breaker, NaN refusal); gate checks all three frozen systems
+(F-U64); journeys 2-3 verify-first with real MIND and WHITEBOXX (F-U65); universal product adapter contract (F-U67).

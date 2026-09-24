@@ -20,6 +20,10 @@ PHRASES = {
     ("verification", "TIMEOUT"): ("Verification did not finish in time; nothing was verified.",),
     ("verification", "MALFORMED"): ("The claim could not be checked; nothing was verified.",),
     ("unknown", "UNKNOWN"): ("It is not known:",),
+    ("record", "VERIFIED"): ("This record was verified and used.",),
+    ("record", "FAILED"): ("This record failed verification and was not used.",),
+    ("record", "STALE"): ("This record was too old to be used.",),
+    ("record", "INSUFFICIENT_EVIDENCE"): ("This record could not be verified and was not used.",),
     ("status", "RECOMMENDATION"): ("This is a recommendation, not a decision.",),
     ("status", "NOT_VERIFIED"): ("This is not verified; treat it as a recommendation only.",),
     ("status", "DECIDED"): ("The Founder has decided.",),
@@ -33,6 +37,8 @@ def packet_items(packet):
         items["verification"] = packet["verification"]["state"]
     for i, _ in enumerate(packet.get("unknowns", [])):
         items["unknown:%d" % i] = "UNKNOWN"
+    for i, r in enumerate(packet.get("records", [])):
+        items["record:%d" % i] = r["state"]
     return items
 
 
@@ -55,7 +61,7 @@ def validate_explanation(packet, explanation, allowed_communicators):
         if phrase not in PHRASES.get((kind, state), ()):
             v.append("PHRASE_NOT_APPROVED: %r is not an approved way to state %s %s" % (phrase, kind, state))
         covered.add(about)
-    for must in [k for k in items if k.startswith("unknown:")] + ["status"] + \
+    for must in [k for k in items if k.startswith(("unknown:", "record:"))] + ["status"] + \
             (["verification"] if "verification" in items else []):
         if must not in covered:
             v.append("OMITTED: %s must be explained" % must)

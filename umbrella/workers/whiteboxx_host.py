@@ -285,6 +285,31 @@ def verify_claim(claim):
             "candidate": IDENTITY["commit"]}
 
 
-H.serve({"hello": hello, "verify_claim": verify_claim, "session_challenge": session_challenge, "session_confirm": session_confirm,
+def verify_product_record(envelope, publicKey):
+    """JOURNEYS 2-3: WHITEBOXX adjudicates a PRODUCT's signed record before anything reasons on it.
+      FAILED     the record is not what the product signed (altered, or signed by someone else)
+      STALE      signed and intact, but older than the freshness window the product itself declared
+      VERIFIED   intact and current (provenance and currentness -- never truth)
+    The kernel sees only an opaque reference to the record (its digest), never the record."""
+    base = {"authoritySystem": "WHITEBOXX", "engine": KERNEL_ENGINE, "candidate": IDENTITY["commit"],
+            "isTrue": None, "messageId": (envelope or {}).get("messageId")}
+    if not isinstance(envelope, dict) or not isinstance(envelope.get("integrity"), dict):
+        return dict(base, state="FAILED", why=["not a signed record"])
+    body = {k: v for k, v in envelope.items() if k != "integrity"}
+    if not F.verify_signature(publicKey, body, envelope["integrity"].get("signature", "")):
+        return dict(base, state="FAILED", why=["the record is not what the product signed"])
+    ref = WK_CEILING.make_reference(str(envelope.get("caller")), "EVIDENCE", digest(envelope.get("body")),
+                                    label=str(envelope.get("purpose"))[:60], channel="MEDIATION")
+    if not ref.get("ok"):
+        return dict(base, state="FAILED", why=["KERNEL_REFUSED_REFERENCE: %s" % ref.get("why", ref.get("error"))])
+    cur = WK.accept_claim({"reference_id": ref["reference"]["reference_id"], "source": str(envelope["caller"]),
+                           "asserted_at": envelope.get("timestamp"), "valid_for_seconds": envelope.get("freshnessWindow"),
+                           "domain_id": str(envelope["caller"])})
+    state = {"CURRENT": "VERIFIED", "EXPIRED": "STALE"}.get(cur["currentness"], "INSUFFICIENT_EVIDENCE")
+    return dict(base, state=state, currentness=cur["currentness"], reference=ref["reference"],
+                verified=cur.get("verified", False))
+
+
+H.serve({"hello": hello, "verify_claim": verify_claim, "verify_product_record": verify_product_record, "session_challenge": session_challenge, "session_confirm": session_confirm,
          "end_session": end_session, "read_gate": read_gate, "protected_challenge": protected_challenge,
          "protected_confirm": protected_confirm})

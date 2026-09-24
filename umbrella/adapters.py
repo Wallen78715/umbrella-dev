@@ -185,6 +185,9 @@ class WhiteboxAdapter(Adapter):
     def verify_claim(self, claim):
         return self.call("verify_claim", {"claim": claim})
 
+    def verify_product_record(self, envelope, public_key):
+        return self.call("verify_product_record", {"envelope": envelope, "publicKey": public_key})
+
     def protected_challenge(self, session, principal, workspace, action, target, scope, payload_digest, bound, proof):
         return self.call("protected_challenge", {"session": session, "principal": principal, "workspace": workspace,
                                                  "action": action, "target": target, "scope": scope,
