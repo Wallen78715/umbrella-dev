@@ -1,16 +1,15 @@
 {
  "ceiling": "reconstruction from artefacts proven; NOT independent assurance; synthetic nodes prove mechanics only",
- "earlier_failed_campaign": "at 2612d80: 11 mutants CRASH (F-U32); fixed and rebuilt from scratch",
  "gate": "PASS",
  "mind_bundle_expected": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
  "same_machine_same_builder": true,
  "source_bundles_sha256": {
   "MIND-MASTER.bundle": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
-  "umbrella-4deb7bb.bundle": "49e5017953bf3aebe6b3f4d2ca498fcf420d4bacfce6b46c4b339abca57d2908",
+  "umbrella-5417f81.bundle": "192524a21b834507c9377a5f2b2b415f811846a509e0051742844c92ede6933f",
   "wbx/02_SOURCE/whiteboxx-pre-external-01.bundle": "81fb7ffeadbc7f0f7a444e4e598ececb6303512b5b7a6dbd7e4018d3ad685286"
  },
- "umbrella_commit_tested": "4deb7bb77373a70ad8a685dba010ab93863e795f",
- "what": "Trust Mesh clean-room reconstruction",
+ "umbrella_commit_tested": "5417f8146af4fc041d3660d4e5eaf4776bd18d94",
+ "what": "Trust Mesh Phase E/F clean-room reconstruction",
  "whiteboxx_handoff_checksums": "11/11 OK, re-extracted from the uploaded WHITEBOXX-1-AV-3.zip",
- "workspace": "/tmp/cleanroom-mesh2 (empty directory, created for this run)"
+ "workspace": "/tmp/cleanroom-ef (empty directory, created for this run)"
 }

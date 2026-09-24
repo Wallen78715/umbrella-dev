@@ -54,6 +54,10 @@
   },
   {
    "status": "PASSED",
+   "test": "test_mesh.Containment.test_m19_unavailable_destination_and_node_removal"
+  },
+  {
+   "status": "PASSED",
    "test": "test_mesh.Containment.test_m22_revoking_the_mind_route_refuses_the_mind_arm"
   },
   {
@@ -83,6 +87,26 @@
   {
    "status": "PASSED",
    "test": "test_mesh.Octopus.test_m21_envelope_version_and_undeclared_fields_rejected"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Resilience.test_e01_core_down_data_plane_continues_and_control_plane_stops"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Resilience.test_e02_restarted_edge_is_refused_until_founder_rebind"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Resilience.test_e03_discovered_node_is_not_trusted"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Resilience.test_f01_observatory_reconstructs_and_explains_from_evidence"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mesh.Resilience.test_f02_observatory_writes_nothing_and_holds_no_authority"
   },
   {
    "status": "PASSED",
@@ -214,7 +238,7 @@
   }
  ],
  "counts": {
-  "KILLED": 69
+  "KILLED": 78
  },
  "mutants": [
   {
@@ -698,6 +722,69 @@
    "file": "umbrella/workers/edge_host.py",
    "mutant": "MM31 Edge installs another Edge's policy",
    "owner": "test_mesh.Octopus.test_m12_core_bypass_foreign_signatures_and_policy_schema",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/fabric.py",
+   "mutant": "MR01 the Core back on the data path (policy version)",
+   "owner": "test_mesh.Resilience.test_e01_core_down_data_plane_continues_and_control_plane_stops",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/fabric.py",
+   "mutant": "MR02 the Core back on the data path (evidence)",
+   "owner": "test_mesh.Resilience.test_e01_core_down_data_plane_continues_and_control_plane_stops",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/graph.py",
+   "mutant": "MR03 re-bind accepts a different node",
+   "owner": "test_mesh.Resilience.test_e02_restarted_edge_is_refused_until_founder_rebind",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/workers/edge_host.py",
+   "mutant": "MR04 replay records lost on Edge restart",
+   "owner": "test_mesh.Resilience.test_e02_restarted_edge_is_refused_until_founder_rebind",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/graph.py",
+   "mutant": "MR05 a discovered node may take routes",
+   "owner": "test_mesh.Resilience.test_e03_discovered_node_is_not_trusted",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/graph.py",
+   "mutant": "MR06 removing a node revokes unrelated routes",
+   "owner": "test_mesh.Containment.test_m19_unavailable_destination_and_node_removal",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/observatory.py",
+   "mutant": "MR07 the Observatory writes to the evidence",
+   "owner": "test_mesh.Resilience.test_f02_observatory_writes_nothing_and_holds_no_authority",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/observatory.py",
+   "mutant": "MR08 the Observatory more confident than the machine",
+   "owner": "test_mesh.Resilience.test_f01_observatory_reconstructs_and_explains_from_evidence",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/mesh/observatory.py",
+   "mutant": "MR09 revoked routes shown as writers",
+   "owner": "test_mesh.Resilience.test_f01_observatory_reconstructs_and_explains_from_evidence",
    "verdict": "KILLED"
   }
  ]
