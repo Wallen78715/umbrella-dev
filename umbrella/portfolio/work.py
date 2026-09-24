@@ -54,15 +54,17 @@ def create_job(queue, *, job_id, project, objective, origin, work_class, base, b
                required_proof, gate=None, decision=None, founder_public_key=None):
     if work_class not in REVERSIBLE + GATED:
         raise WorkRefused("undeclared work class %r" % work_class)
-    gated = work_class in GATED or gate in GATED
-    if work_class in GATED:
+    from .policy import standing_authority_allowed
+    gated = work_class in GATED or gate in GATED or not standing_authority_allowed(project)   # §049 high assurance
+    if work_class in GATED or not standing_authority_allowed(project):
         why = verify_decision(decision, founder_public_key, {"jobId": job_id}) if decision else ["NO_FOUNDER_DECISION"]
         if why:
             raise WorkRefused("a %s job needs a signed Founder decision: %s" % (work_class, why))
     if not allowed or not required_proof:
         raise WorkRefused("a job needs an allowed scope and a required proof")
     job = {"jobId": job_id, "project": project, "objective": objective, "origin": origin, "workClass": work_class,
-           "authority": "FOUNDER_DECISION" if work_class in GATED else STANDING, "base": base, "branch": branch,
+           "authority": "FOUNDER_DECISION" if (work_class in GATED or not standing_authority_allowed(project)) else STANDING,
+           "base": base, "branch": branch,
            "allowed": list(allowed), "forbidden": list(forbidden), "requiredProof": list(required_proof),
            "gate": gate, "gated": gated, "assignee": None, "reviewer": None, "status": "QUEUED", "evidence": []}
     queue.append("JOB_CREATED", correlation_id=job_id, detail=job)
@@ -131,10 +133,22 @@ def approve_by_ruling(queue, job, ruling):
     return _to(queue, job, "APPROVED_BY_RULING")
 
 
+EXTERNAL_ACTIONS = ("email_sent", "listing_published", "artifact_published", "deployed", "manufactured",
+                    "payment_made", "console_certified", "message_posted")
+
+
 def record_execution(queue, job, detail):
-    """What was actually done after approval, with its evidence. Only approved jobs execute."""
+    """What was actually done after approval, with its evidence. Only approved jobs execute. An EXTERNAL action
+    (§084) counts as done only with a receipt from a real connector -- its response and how it was checked."""
     if job["status"] not in ("APPROVED", "APPROVED_BY_RULING"):
         raise WorkRefused("a %s job does not execute" % job["status"])
+    if detail.get("externalAction") is not None:
+        if detail["externalAction"] not in EXTERNAL_ACTIONS:
+            raise WorkRefused("undeclared external action %r" % detail["externalAction"])
+        r = detail.get("receipt")
+        if not isinstance(r, dict) or not r.get("connector") or not r.get("response") or not r.get("verifiedBy"):
+            raise WorkRefused("%s is not done without a connector receipt (connector, response, verifiedBy)"
+                              % detail["externalAction"])
     job["execution"] = dict(detail)
     queue.append("JOB_EXECUTED", correlation_id=job["jobId"], detail=detail)
     return job

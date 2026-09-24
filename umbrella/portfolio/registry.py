@@ -11,6 +11,7 @@ registered project is read-only until a signed Founder decision enables work.
 """
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 
@@ -83,6 +84,13 @@ def intake_git_bundle(bundle, commit, expected_sha256=None, test_command=None, r
     if expected_sha256 and sha != expected_sha256:
         raise RegistryViolation("bundle sha256 %s does not match the expected %s" % (sha, expected_sha256))
     work = tempfile.mkdtemp(prefix="intake-")
+    try:
+        return _intake_in(work, bundle, commit, obs, test_command, runs)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)       # F-U89: a clone per intake, never left behind
+
+
+def _intake_in(work, bundle, commit, obs, test_command, runs):
     repo = os.path.join(work, "r")
     subprocess.run(["git", "clone", "-q", bundle, repo], check=True, capture_output=True)
     if subprocess.run(["git", "cat-file", "-e", commit + "^{commit}"], cwd=repo, capture_output=True).returncode != 0:

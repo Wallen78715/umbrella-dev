@@ -1,0 +1,51 @@
+{
+ "allowed": [
+  "docs/review/*",
+  "scripts/build_review_packages.py"
+ ],
+ "approval": null,
+ "base": "4d9acd89d827d37fb8c83fb6f8fd85183f99745f",
+ "changedFiles": [
+  "docs/review/RESULT-TEMPLATE.md",
+  "docs/review/REVIEWER-BRIEF.md",
+  "docs/review/package-a/BLINDNESS.md",
+  "docs/review/package-a/CONTRACT.md",
+  "docs/review/package-a/RESULT-TEMPLATE.md",
+  "docs/review/package-a/reproduce.sh",
+  "docs/review/package-b/RECONCILIATION.md",
+  "docs/review/package-b/SUSPECTED-WEAKNESSES.md",
+  "docs/review/reproduce.sh",
+  "scripts/build_review_packages.py"
+ ],
+ "diffDigest": "6b90dd25f37cc6f7ea699e723189aa4a9676e390d7baabdebb5248bc100bcc1f",
+ "evidenceSha256": {
+  "docs/review/package-a/CONTRACT.md": "2028d1815424ee5519119b2d5085d29c8948f480b464f68f24b24d63101a9085",
+  "docs/review/package-a/reproduce.sh": "79302cc9560fbee76710e9011de7b406bfd078347e9d2a18ffbe5d5391d7829b",
+  "scripts/build_review_packages.py": "7f4023344ae96caea3ddf30d1e9369336d741ec07773d305ee4e4ddeadbafa1f"
+ },
+ "forbidden": [
+  "umbrella/*",
+  "tests/*",
+  "evidence/*",
+  "docs/portfolio/*"
+ ],
+ "head": "dd9260f038d4404cad3842fdc8140a8ebba092e3",
+ "jobId": "JOB-0006",
+ "outstandingUncertainty": [
+  "reviewer: INDEPENDENT_REVIEWER (not yet appointed)",
+  "gated: awaiting the Founder"
+ ],
+ "packetDigest": "f7b0a37dc130f84929eafd9331cfe9f9770aac6c8955bb81e9d5330cc4f0b544",
+ "project": "UMBRELLA",
+ "proofs": [
+  "package check: A carries no builder pointers, findings or builder evidence; B carries them verbatim; no Candidate-07 identity",
+  "Package A reproduces Candidate 1 (kernel + gate x3)",
+  "a tampered input is refused"
+ ],
+ "scopeViolations": [],
+ "status": "AWAITING_APPROVAL",
+ "trail": [
+  "AWAITING_APPROVAL"
+ ],
+ "workClass": "document"
+}

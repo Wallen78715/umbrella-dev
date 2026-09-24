@@ -404,3 +404,26 @@ was done.
   maturity (four experiments X4, proof-carrying work X3) and a capability graph from observed evidence only.
   Registry correction found by the cockpit's own count: Umbrella's source had never been recorded as OBSERVED.
   PK09, PW10, PK10; PW04 retargeted.
+
+## Data policy and external-action truth (Order 02 §049-§052, §084)
+- **F-U87** Minimum sharing, default deny: a project reaches another's data only with a bridge contract naming exactly
+  (requester, owner, class, purpose); CHILD_DATA and HEALTH_DATA additionally need a SIGNED Founder decision, verified
+  inside the policy -- a first draft accepted any dict that merely claimed the right scope, caught by the builder's
+  own test run before commit. Umbrella holds metadata only (§052). HeartAid work can never run under standing build
+  authority (§049). Expected data classes per product are recorded as USER_STATED by grouping, to be confirmed at
+  intake. An external action (email, listing, publication, deployment, payment ...) is recorded as done only with a
+  connector receipt: connector, response, how it was verified. JOB-0002's record predates this rule; it holds every
+  element of a receipt (URL, read-back identical sha256) but not the structured form, and is not rewritten.
+  PO01 first crashed (a mutant that crashed instead of modelling "allow without contract"); retargeted. PO01-PO04.
+- **F-U88** X-04 PROOF-CARRYING WORK reaches X4 TESTED: a job packet names exact commits, the digest of the job's
+  whole diff, its changed files, scope result, evidence hashes, ledger trail and approval; `packet.verify()` recomputes
+  every checkable field from the repository and the ledger. Packets for JOB-0002, JOB-0006 and JOB-0007 verify; a
+  forger who alters a packet and RE-SEALS its digest is still caught on each field, because nothing is trusted that can
+  be recomputed. PX01-PX03 (first numbered PK01-PK03, colliding with the knowledge mutants; renamed, and test l05 now
+  requires every mutant ID to be unique).
+- **F-U89** RESOURCE LEAK -> DISK EXHAUSTED -> GATE FAILED (117 errors). The registry intake cloned a whole bundle on every
+  call and never removed it; lion discovery did the same; test s03 left a MIND clone per run; Captain tests left state
+  directories; old clean rooms accumulated. /tmp reached 9.9 GB and the disk 100%, so every test needing a temporary
+  directory failed. Freed 9.8 GB (only this session's own leftovers); the leaks are fixed at their source (try/finally
+  cleanup), heavy tests clean up, test i05 MEASURES that intake and discovery leave nothing behind (RL01), and the gate
+  now refuses up front when less than 2 GB is free instead of failing in a hundred places.

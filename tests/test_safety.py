@@ -81,6 +81,8 @@ class Safety(unittest.TestCase):
 
     def test_s03_a_drifted_frozen_system_opens_an_incident(self):
         copy = tempfile.mkdtemp(prefix="mind-copy-")
+        import shutil
+        self.cleanup.append(lambda: shutil.rmtree(copy, ignore_errors=True))     # F-U89
         subprocess.run(["git", "clone", "-q", "/mnt/user-data/uploads/MIND-MASTER.bundle"
                         if not os.environ.get("UMBRELLA_MIND_BUNDLE") else os.environ["UMBRELLA_MIND_BUNDLE"],
                         copy + "/m"], check=True, capture_output=True)

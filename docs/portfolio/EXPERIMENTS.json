@@ -46,12 +46,13 @@
   {
    "id": "X-04",
    "name": "Proof-carrying work: every job leaves base, branch, scope check, proofs and trail",
-   "maturity": "X3_PROTOTYPE",
+   "maturity": "X4_TESTED",
    "evidence": [
-    "docs/portfolio/jobs/queue.jsonl"
+    "docs/portfolio/packets/JOB-0007.json",
+    "tests/test_packets.py"
    ],
    "hostileEvidence": [],
-   "result": "records exist for JOB-0001..0006; not yet a packet another system verifies without prose"
+   "result": "packets for JOB-0002, 0006, 0007 verify by recomputation; a re-sealed forgery (diff, files, scope, evidence hash, trail) is caught; a packet with unknown commits is refused"
   }
  ],
  "problems": []

@@ -68,5 +68,12 @@ class Instruments(unittest.TestCase):
         self.assertEqual(leaks, [])
 
 
+    def test_l05_every_mutant_id_is_unique(self):
+        """An ID that means two things has no place in an audit trail (PK01-PK03 once collided)."""
+        import mutation
+        ids = [name.split()[0] for name, _, _, _ in mutation.MUTANTS]
+        self.assertEqual(sorted(i for i in set(ids) if ids.count(i) > 1), [])
+
+
 if __name__ == "__main__":
     unittest.main()

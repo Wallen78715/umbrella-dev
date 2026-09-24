@@ -2,14 +2,15 @@
 """UMBRELLA GATE -- runs the battery N times, checks both frozen systems before and after, and writes
 evidence/gate-results.json. It may say PASS only if every run passed, the test count is identical across runs,
 and both frozen checkouts are exactly their pinned identity afterwards."""
-import json, os, re, subprocess, sys, time
+import json
+import tempfile, os, re, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tests"))
 from harness import frozen_identity, MIND_ROOT, WBX_ROOT, CAPTAIN_ROOT  # noqa: E402
 from umbrella import manifests as M  # noqa: E402
 
 def run():
-    p = subprocess.run([sys.executable, "-W", "error::ResourceWarning", "-m", "unittest", "-v", "test_umbrella", "test_mesh", "test_synergy", "test_federation", "test_portfolio", "test_captain", "test_work", "test_safety", "test_journeys", "test_knowledge", "test_lab", "test_founder_kit", "test_degraded", "test_intake", "test_cockpit"],
+    p = subprocess.run([sys.executable, "-W", "error::ResourceWarning", "-m", "unittest", "-v", "test_umbrella", "test_mesh", "test_synergy", "test_federation", "test_portfolio", "test_captain", "test_work", "test_safety", "test_journeys", "test_knowledge", "test_lab", "test_founder_kit", "test_degraded", "test_intake", "test_cockpit", "test_policy", "test_packets"],
                        cwd=os.path.join(ROOT, "tests"), capture_output=True, text=True, timeout=1800)
     lines = [l for l in p.stderr.splitlines() if re.search(r" \.\.\. (ok|FAIL|ERROR|skipped)", l)]
     ran = re.search(r"Ran (\d+) tests", p.stderr)
@@ -18,6 +19,11 @@ def run():
             "tail": p.stderr.strip().splitlines()[-1]}
 
 runs = int(sys.argv[1]) if len(sys.argv) > 1 else 3
+import shutil as _sh
+_free = _sh.disk_usage(tempfile.gettempdir()).free
+if _free < 2 * 1024 ** 3:                               # F-U89: refuse clearly instead of failing in a hundred places
+    print("UMBRELLA GATE: REFUSED | only %.1f GB free in %s; free space before gating" % (_free / 1024 ** 3, tempfile.gettempdir()))
+    sys.exit(2)
 FROZEN = {"MIND": MIND_ROOT, "WHITEBOXX": WBX_ROOT, "CAPTAIN_MIND": CAPTAIN_ROOT}   # F-U64: every frozen system
 before = {s: frozen_identity(r) for s, r in FROZEN.items()}
 results = [run() for _ in range(runs)]

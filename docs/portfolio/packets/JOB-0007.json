@@ -1,0 +1,51 @@
+{
+ "allowed": [
+  "docs/observatory/portfolio.html",
+  "scripts/render_cockpit.py",
+  "tests/test_cockpit.py",
+  "evidence/experiments/ui/cockpit-*"
+ ],
+ "approval": null,
+ "base": "b39905493432a14f77e2c94b8895d1ee5a11f965",
+ "changedFiles": [
+  "docs/observatory/portfolio.html",
+  "evidence/experiments/ui/cockpit-390-dark.png",
+  "evidence/experiments/ui/cockpit-390-light.png",
+  "evidence/experiments/ui/cockpit-qa.json",
+  "scripts/render_cockpit.py",
+  "tests/test_cockpit.py"
+ ],
+ "diffDigest": "ccb921684d3968e11dd71273a4be350c6b4bbd0147d0db6ed6a18f4a7ef3c65f",
+ "evidenceSha256": {
+  "docs/observatory/portfolio.html": "e1e4e5a7b3ba457466eacfb5e4efe97ade29404ed884ba0f9871c99f4e6505fa",
+  "evidence/experiments/ui/cockpit-qa.json": "9d9f969931227a76dad8e03599f167903297e5f552c668ae3ce610600de924e7",
+  "tests/test_cockpit.py": "14694fa3bb072bf1704e557605bf434488f0a0050ce6d0baf04905777664b4d9"
+ },
+ "forbidden": [
+  "umbrella/*",
+  "docs/portfolio/*"
+ ],
+ "head": "3f41388c67698f94bcb5ec0bbbdec451277e6400",
+ "jobId": "JOB-0007",
+ "outstandingUncertainty": [
+  "reviewer: INDEPENDENT_REVIEWER (not yet appointed)",
+  "gated: awaiting the Founder"
+ ],
+ "packetDigest": "1e85f98d54012e819348e154613e1a3f56c6be2f8963648f770164ea05eb901f",
+ "project": "UMBRELLA",
+ "proofs": [
+  "UI QA passes at 4 widths x 2 themes",
+  "the page's counts equal the registry's (pinned by tests/test_cockpit.py)",
+  "the claim law finds no unsupported absolute in the visible text"
+ ],
+ "scopeViolations": [],
+ "status": "AWAITING_APPROVAL",
+ "trail": [
+  "ASSIGNED",
+  "RUNNING",
+  "TESTING",
+  "EVIDENCE_READY",
+  "AWAITING_APPROVAL"
+ ],
+ "workClass": "build"
+}

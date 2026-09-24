@@ -1,0 +1,10 @@
+{"register": "EXPECTED data classes per project -- derived from the Founder's portfolio grouping (Order 02 §007, §017, §047-§052); each is confirmed or corrected at intake, when the product's own declaration arrives",
+ "class": "USER_STATED (by grouping), not OBSERVED",
+ "expected": {
+  "MIND": ["INTERNAL", "PRODUCT"], "WHITEBOXX": ["INTERNAL", "SECURITY_SENSITIVE"], "CAPTAIN_MIND": ["INTERNAL"],
+  "UMBRELLA": ["INTERNAL", "SECURITY_SENSITIVE"],
+  "CYBERKIDZ": ["PRODUCT", "USER_DATA", "CHILD_DATA"], "HEALTHKIDZ": ["PRODUCT", "USER_DATA", "CHILD_DATA", "HEALTH_DATA"],
+  "LION_BEAT": ["PRODUCT", "USER_DATA", "CHILD_DATA"], "LION_LAND": ["PRODUCT", "USER_DATA", "CHILD_DATA"],
+  "CC_UNIVERSE": ["PRODUCT", "CANON_RESTRICTED"], "HOLLYWOOD_ZERO": ["PRODUCT", "CANON_RESTRICTED"],
+  "HEARTAID": ["PRODUCT", "USER_DATA", "HEALTH_DATA"], "MEDICAL_MERCY": ["PRODUCT", "HEALTH_DATA"],
+  "CYBERSENIOR": ["PRODUCT", "USER_DATA"], "COMMERCE": ["PRODUCT", "USER_DATA", "SECRET"], "N8N": ["INTERNAL", "SECRET"]}}

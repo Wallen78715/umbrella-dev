@@ -21,7 +21,10 @@ class Captain(unittest.TestCase):
             c()
 
     def captain(self, manifest=None):
-        a = CaptainMindAdapter(CAPTAIN_ROOT, tempfile.mkdtemp(prefix="captain-state-"))
+        state = tempfile.mkdtemp(prefix="captain-state-")
+        import shutil
+        self.cleanup.append(lambda: shutil.rmtree(state, ignore_errors=True))    # F-U89
+        a = CaptainMindAdapter(CAPTAIN_ROOT, state)
         if manifest is not None:
             a.manifest = manifest
         self.cleanup.append(a.disconnect)

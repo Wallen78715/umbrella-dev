@@ -1,0 +1,48 @@
+{
+ "allowed": [
+  "docs/observatory/*",
+  "evidence/experiments/ui/*"
+ ],
+ "approval": {
+  "kind": "HUMAN_RECORD",
+  "ruling": "R-02-002",
+  "signed": false,
+  "sourceSha256": "8fce31b3fbd9f518cec5dfc41550fb1e2c6ba5979d7c0c02fdbb8c674426c1d2"
+ },
+ "base": "daa68f93c62874723b6777b03147d90a3acc73c6",
+ "changedFiles": [
+  "docs/observatory/index.html",
+  "docs/observatory/template.html",
+  "evidence/experiments/ui/after-390-dark.png",
+  "evidence/experiments/ui/after-390-light.png",
+  "evidence/experiments/ui/qa-after.json",
+  "evidence/experiments/ui/qa-before.json"
+ ],
+ "diffDigest": "c6dd51fc7643925dd05b92a98741f8b5573c7def81975650f277ce9559618914",
+ "evidenceSha256": {
+  "docs/observatory/index.html": "86ca59612a7166a00c0d85c7ff010dd40e5d9cf0f3c23656ccdfa8dd7dd39c92",
+  "evidence/experiments/ui/qa-after.json": "9d9f969931227a76dad8e03599f167903297e5f552c668ae3ce610600de924e7"
+ },
+ "forbidden": [
+  "umbrella/*",
+  "tests/*",
+  "scripts/*"
+ ],
+ "head": "e5ca0d79cb31169f62188167135a9d367e992cad",
+ "jobId": "JOB-0002",
+ "outstandingUncertainty": [
+  "reviewer: INDEPENDENT_REVIEWER (not yet appointed)"
+ ],
+ "packetDigest": "4eca263fcff778cbe4090edc3171d33e4ba2a202edc4eb2f6765e7a20ffeb628",
+ "project": "UMBRELLA",
+ "proofs": [
+  "UI QA passes at 4 widths x 2 themes (overflow, contrast, lang, button names)",
+  "the page shows exactly the same recorded run (embedded snapshot byte-identical)"
+ ],
+ "scopeViolations": [],
+ "status": "APPROVED_BY_RULING",
+ "trail": [
+  "AWAITING_APPROVAL"
+ ],
+ "workClass": "repair"
+}

@@ -14,6 +14,13 @@ from umbrella.portfolio import intake as I
 MIND_BUNDLE = os.environ.get("UMBRELLA_MIND_BUNDLE", "/mnt/user-data/uploads/MIND-MASTER.bundle")
 
 
+def tmp(case):
+    import shutil
+    d = tempfile.mkdtemp(prefix="intake-test-")
+    case.addCleanup(shutil.rmtree, d, True)                                    # F-U89: quarantine copies are removed
+    return d
+
+
 class Intake(unittest.TestCase):
     def test_i01_the_state_machine_never_skips_or_executes_without_policy(self):
         r = {"stage": "KNOWN", "history": [], "holds": []}
@@ -31,7 +38,7 @@ class Intake(unittest.TestCase):
 
     def test_i02_a_real_artefact_is_fingerprinted_and_left_untouched(self):
         before = I.sha256(MIND_BUNDLE)
-        q = tempfile.mkdtemp()
+        q = tmp(self)
         r = I.receive("MIND", MIND_BUNDLE, q, {"tag": "mind-realfilm-repair-01-candidate", "commit": "47f41a4"})
         self.assertEqual((r["stage"], r["holds"]), ("INVENTORIED", []))
         self.assertEqual(r["fingerprint"]["fileSha256"], before)
@@ -41,7 +48,7 @@ class Intake(unittest.TestCase):
         self.assertFalse(os.stat(qc).st_mode & 0o222)                               # the quarantined copy is read-only
 
     def test_i03_a_hostile_archive_is_flagged_never_extracted_and_held(self):
-        d = tempfile.mkdtemp()
+        d = tmp(self)
         hostile = os.path.join(d, "hostile.zip")
         with zipfile.ZipFile(hostile, "w") as z:
             z.writestr("ok/readme.txt", "hello")
@@ -65,11 +72,25 @@ class Intake(unittest.TestCase):
             I.advance(r, "RECOVERED", "cloned")
 
     def test_i04_an_artefact_is_what_it_is_expected_to_be_or_it_waits(self):
-        r = I.receive("LION_BEAT", MIND_BUNDLE, tempfile.mkdtemp(), {"tag": "lion-beat-nextgen-candidate-4"})
+        r = I.receive("LION_BEAT", MIND_BUNDLE, tmp(self), {"tag": "lion-beat-nextgen-candidate-4"})
         self.assertEqual(r["stage"], "ARTIFACT_RECEIVED")
         self.assertTrue(r["holds"][0].startswith("CANDIDATE_MISMATCH"))
-        r = I.receive("SOMEONE", MIND_BUNDLE, tempfile.mkdtemp(), None)
+        r = I.receive("SOMEONE", MIND_BUNDLE, tmp(self), None)
         self.assertEqual((r["stage"], r["holds"][0][:20]), ("ARTIFACT_RECEIVED", "IDENTITY_UNVERIFIED:"))
+
+
+    def test_i05_intake_and_discovery_leave_nothing_behind(self):
+        """F-U89: leaked clones filled the disk. Measure it: no intake-* or lions-* directory survives a call."""
+        import sys
+        from umbrella.portfolio import registry as R
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+        import portfolio_discovery as PD
+        root = tempfile.gettempdir()
+        count = lambda: sum(1 for n in os.listdir(root) if n.startswith(("intake-", "lions-")) and not n.startswith("intake-test-"))
+        before = count()
+        R.intake_git_bundle(MIND_BUNDLE, "3018537ed5e2cc9ae651870de77bd1a2ae88b798")
+        PD.lions(MIND_BUNDLE)
+        self.assertEqual(count(), before)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 """HQ / AI-LION / CAPTAIN DISCOVERY (Order 02 §027-§032), from artefacts only. Every classification carries the
 evidence it rests on; MISSING means "not found in any artefact supplied to this session", never "never existed".
 Writes docs/portfolio/discovery.json; the Markdown views are derived from it."""
-import ast, json, os, subprocess, sys, tempfile
+import ast, json, os, shutil, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MIND_BUNDLE = os.environ.get("UMBRELLA_MIND_BUNDLE", "/mnt/user-data/uploads/MIND-MASTER.bundle")
 CAPTAIN = "3018537ed5e2cc9ae651870de77bd1a2ae88b798"
@@ -12,9 +12,12 @@ SEARCHED = ("MIND bundle: all 123 refs / 284 commits (file names in all history,
 
 def lions(bundle=MIND_BUNDLE):
     work = tempfile.mkdtemp(prefix="lions-")
-    subprocess.run(["git", "clone", "-q", "--mirror", bundle, work + "/m.git"], check=True, capture_output=True)
-    src = subprocess.run(["git", "--git-dir", work + "/m.git", "show", CAPTAIN + ":captain_mind/capability_engine.py"],
-                         capture_output=True, text=True, check=True).stdout
+    try:
+        subprocess.run(["git", "clone", "-q", "--mirror", bundle, work + "/m.git"], check=True, capture_output=True)
+        src = subprocess.run(["git", "--git-dir", work + "/m.git", "show", CAPTAIN + ":captain_mind/capability_engine.py"],
+                             capture_output=True, text=True, check=True).stdout
+    finally:
+        shutil.rmtree(work, ignore_errors=True)       # F-U89
     found = {}
     for node in ast.parse(src).body:
         if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") in ("HQ_LIONS", "HZ_LIONS"):
