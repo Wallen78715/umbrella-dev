@@ -39,6 +39,7 @@ _SK = Ed25519PrivateKey.generate()                   # this Edge's identity; nev
 EDGE_KEY = _SK.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw).hex()
 POLICY = None
 PENDING = {}
+CORE_STATE = {"state": "CORE_ONLINE", "since": None}
 
 
 def _load(name):
@@ -89,15 +90,28 @@ def install_policy(bundle):
     if why:
         return refused(*why)
     POLICY = bundle
-    return {"decision": "POLICY_INSTALLED", "policyVersion": bundle["policyVersion"], "edgeId": EDGE_ID}
+    if CORE_STATE["state"] == "CORE_UNAVAILABLE" and bundle["issuedAt"] > CORE_STATE["since"]:
+        CORE_STATE.update(state="CORE_ONLINE", since=None)     # reconciled: a Core-signed policy issued AFTER the outage
+    return {"decision": "POLICY_INSTALLED", "policyVersion": bundle["policyVersion"], "edgeId": EDGE_ID,
+            "coreState": CORE_STATE["state"]}
+
+
+def core_unavailable(since):
+    """TIGHTEN-ONLY. Anyone may tell this Edge the Core is gone; nothing but a Core-signed policy issued after the
+    outage began can bring it back (install_policy)."""
+    if CORE_STATE["state"] == "CORE_ONLINE":
+        CORE_STATE.update(state="CORE_UNAVAILABLE", since=float(since))
+    return status()
 
 
 def _policy_checks(txn):
+    """(reasons, degraded). With the Core unreachable or the policy expired, this Edge knows only what its cached,
+    Core-signed policy said: LAST_KNOWN_POLICY_PERMITTED, never CURRENTLY_AUTHORIZED."""
     if POLICY is None:
-        return ["POLICY_MISSING: fail closed"]
-    why = []
-    if time.time() > POLICY["expiresAt"]:
-        why.append("POLICY_EXPIRED: fail closed")
+        return ["POLICY_MISSING: fail closed"], None
+    why, now = [], time.time()
+    expired = now > POLICY["expiresAt"]
+    core_down = CORE_STATE["state"] == "CORE_UNAVAILABLE" or expired
     if txn.get("policyVersion", 0) > POLICY["policyVersion"]:
         why.append("POLICY_STALE_AT_EDGE: this Edge holds v%s, the transaction was authorized at v%s; fail closed"
                    % (POLICY["policyVersion"], txn.get("policyVersion")))
@@ -119,7 +133,24 @@ def _policy_checks(txn):
         why.append("OPERATION_NOT_ON_ROUTE: %s" % txn.get("operation"))
     elif active[0]["operations"][txn["operation"]]["classification"] != txn.get("classification"):
         why.append("CLASSIFICATION_MISMATCH")
-    return why
+    degraded = None
+    if core_down and not why:
+        spec = active[0]["operations"][txn["operation"]]
+        reason = "CORE_UNAVAILABLE" if CORE_STATE["state"] == "CORE_UNAVAILABLE" else "POLICY_EXPIRED"
+        since = min(x for x in (CORE_STATE["since"], POLICY["expiresAt"] if expired else None) if x is not None)
+        grace = spec.get("degraded_read_seconds", 0)
+        if spec["kind"] == "WRITE":
+            why.append("WRITE_BLOCKED_NO_CORE: writes and protected actions fail closed without a current Trust Core")
+        elif not grace:
+            why.append("DEGRADED_READ_NOT_PERMITTED: %s and this route did not opt in to degraded reads" % reason)
+        elif now > since + grace:
+            why.append("DEGRADED_WINDOW_EXPIRED: the degraded allowance ended %.1f s ago" % (now - since - grace))
+        else:
+            degraded = {"mode": "DEGRADED_READ", "why": reason, "basis": "LAST_KNOWN_POLICY_PERMITTED",
+                        "cachedPolicyVersion": POLICY["policyVersion"], "lastConfirmed": POLICY["issuedAt"],
+                        "degradedSince": since, "allowanceExpiresAt": since + grace, "operation": txn["operation"],
+                        "ceiling": "revocations issued after the cached policy cannot be seen by this Edge"}
+    return why, degraded
 
 
 def _capability_checks(txn):
@@ -158,12 +189,13 @@ def outbound(txn):
                    % (NODE_ID, txn.get("sourceNode")))
     if txn.get("payloadDigest") != digest(txn.get("payload")):
         why.append("PAYLOAD_DIGEST_MISMATCH")
-    why += _policy_checks(txn) + _capability_checks(txn)
+    pw, degraded = _policy_checks(txn)
+    why += pw + _capability_checks(txn)
     if why:
         return refused(*why)
     signed = dict(txn, sourceEdge=EDGE_ID)
     signed["sourceEdgeSignature"] = _SK.sign(canonical(_unsigned(signed, "payload"))).hex()
-    return {"decision": "SOURCE_EDGE_AUTHORIZED", "transaction": signed, "edgeId": EDGE_ID}
+    return {"decision": "SOURCE_EDGE_AUTHORIZED", "transaction": signed, "edgeId": EDGE_ID, "degraded": degraded}
 
 
 # ------------------------------------------------------------------------------------------------ destination side
@@ -182,7 +214,8 @@ def _inbound_checks(txn):
         why.append("SOURCE_EDGE_SIGNATURE_INVALID: not signed by the source node's bound Edge")
     if txn.get("transactionId") in SEEN:
         why.append("REPLAY: transaction %s was already accepted here" % txn.get("transactionId"))
-    return why + _policy_checks(txn) + _capability_checks(txn)
+    pw, degraded = _policy_checks(txn)
+    return why + pw + _capability_checks(txn), degraded
 
 
 def _account(txn):
@@ -217,16 +250,16 @@ def _request(txn, path):
     return req
 
 
-def _done(txn, response, backbone):
+def _done(txn, response, backbone, degraded=None):
     released, withheld, why = _release(txn, response)
     if why:
         return refused(*why)
     return {"decision": "DELIVERED", "edgeId": EDGE_ID, "response": released, "responseDigest": digest(released),
-            "withheldFields": withheld, "backbone": backbone, "poweredBy": POWERED_BY}
+            "withheldFields": withheld, "backbone": backbone, "poweredBy": POWERED_BY, "degraded": degraded}
 
 
 def inbound(txn):
-    why = _inbound_checks(txn)
+    why, degraded = _inbound_checks(txn)
     if why:
         return refused(*why)
     spec = _route_op(txn)
@@ -247,7 +280,7 @@ def inbound(txn):
         response = _deliver(txn)
     except Exception as e:
         return refused("DESTINATION_FAILED: %s" % e)
-    return _done(txn, response, {"path": req["path"], "scope": sorted(req["observation_scope"])})
+    return _done(txn, response, {"path": req["path"], "scope": sorted(req["observation_scope"])}, degraded)
 
 
 def confirm(challengeId, signer, signature, payload):
@@ -263,7 +296,7 @@ def confirm(challengeId, signer, signature, payload):
     _append("founder-nonces.jsonl", {"nonce": c["nonce"]})
     if time.time() > c["expiresAt"]:
         return refused("EXPIRED: the Founder confirmation arrived after the challenge expired")
-    why = _policy_checks(txn)                        # policy may have changed while the Founder was deciding
+    why, _ = _policy_checks(txn)                     # policy -- or the Core -- may have changed while the Founder decided
     if why:
         return refused(*why)
     req = _request(txn, "WRITE")
@@ -292,8 +325,13 @@ def confirm(challengeId, signer, signature, payload):
 
 
 def status():
-    return {"edgeId": EDGE_ID, "policyVersion": POLICY["policyVersion"] if POLICY else 0,
-            "policyExpiresAt": POLICY["expiresAt"] if POLICY else None}
+    now = time.time()
+    policy_state = ("POLICY_MISSING" if POLICY is None else "POLICY_EXPIRED" if now > POLICY["expiresAt"]
+                    else "POLICY_CACHED_ONLY" if CORE_STATE["state"] == "CORE_UNAVAILABLE" else "POLICY_CURRENT")
+    return {"edgeId": EDGE_ID, "pid": os.getpid(), "policyVersion": POLICY["policyVersion"] if POLICY else 0,
+            "policyExpiresAt": POLICY["expiresAt"] if POLICY else None, "policyState": policy_state,
+            "coreState": CORE_STATE["state"], "coreUnavailableSince": CORE_STATE["since"],
+            "nodeState": (POLICY or {}).get("nodes", {}).get(NODE_ID, {}).get("state")}
 
 
 def hello():
@@ -301,5 +339,5 @@ def hello():
             "backbone": H.git_identity(WBX)}
 
 
-H.serve({"hello": hello, "status": status, "install_policy": install_policy, "outbound": outbound, "inbound": inbound,
+H.serve({"hello": hello, "status": status, "install_policy": install_policy, "core_unavailable": core_unavailable, "outbound": outbound, "inbound": inbound,
          "confirm": confirm})

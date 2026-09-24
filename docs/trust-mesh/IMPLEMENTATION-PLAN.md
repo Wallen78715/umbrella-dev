@@ -38,3 +38,14 @@ product exists? If not, those phases wait for a real artefact.
 | E — resilience | BUILT: Core down (in-process), Edge restart + Founder re-bind, revocation, isolation, removal, expiry |
 | F — observatory data | BUILT: read-only model from evidence + twin snapshot; explains, lists blocked, answers who can write |
 | G — beauty | NOT STARTED, by design |
+
+## Status after Phase 6 (separate Core, degraded reads)
+| item | status |
+|---|---|
+| Trust Core as its own process behind a versioned IPC contract | BUILT (F-U43) |
+| Edges and products survive Core, Edge and product deaths independently | PROVEN (p01, p03) |
+| Writes and protected actions fail closed without a current Core | PROVEN (d01, d06) |
+| Opt-in, capped degraded reads with LAST_KNOWN_POLICY_PERMITTED basis | PROVEN on synthetic routes (d01-d05) |
+| Revocation race acknowledged; reconciliation removes stale allowances | PROVEN (d02) |
+| Measured mesh states for the Observatory | BUILT (d04) |
+| NEXT: Phase C -- first real product beyond MIND | WAITING for a frozen artefact and interface contract |

@@ -12,7 +12,7 @@ import copy
 from ..ledger import Ledger
 from .evidence import MESH_EVENTS
 
-TERMINAL = ("COMPLETE", "REFUSED", "REJECTED", "UNAVAILABLE")
+TERMINAL = ("COMPLETE", "COMPLETE_DEGRADED", "REFUSED", "REJECTED", "UNAVAILABLE")
 
 
 class Observatory:
@@ -43,7 +43,7 @@ class Observatory:
         last = t["timeline"][-1]
         policy = next((e["detail"].get("policyVersion") for e in self._txn_events(txid)
                        if e["detail"]["state"] == "SOURCE_EDGE_AUTHORIZED"), None)
-        decision = {"COMPLETE": "ALLOWED", "REFUSED": "DENIED", "REJECTED": "REJECTED",
+        decision = {"COMPLETE": "ALLOWED", "COMPLETE_DEGRADED": "ALLOWED_DEGRADED", "REFUSED": "DENIED", "REJECTED": "REJECTED",
                     "UNAVAILABLE": "NOT_COMPLETED", "FOUNDER_CONFIRMATION_REQUIRED": "WAITING_FOR_FOUNDER"
                     }.get(last["state"], "IN_PROGRESS")
         return {"transactionId": txid, "decision": decision, "gate": last["at"], "reasons": last["reasons"] or [],
@@ -88,11 +88,33 @@ class Observatory:
                 seen.append(e["correlationId"])
         head = self._ledger.events()[-1]["hash"] if self._ledger.events() else None
         return {"kind": "UMBRELLA TRUST MESH OBSERVATORY SNAPSHOT", "live": False, "generatedAt": generated_at,
-                "source": source, "evidenceHead": head, "network": self.network(),
+                "source": source, "evidenceHead": head, "network": self.network(), "health": self.health(),
                 "transactions": [dict(self.transaction(t), explanation=self.explain(t)) for t in seen],
                 "blocked": self.blocked(),
                 "writers": {n: self.who_can_write(n) for n in self._twin["nodes"]},
                 "reach": {n: self.reach(n) for n in self._twin["nodes"]}}
+
+    def health(self):
+        """The last MEASURED state of the Core, every Edge and every route's last crossing. Nothing is inferred as
+        healthy: no measurement means UNKNOWN."""
+        snaps = [e for e in self._ledger.events() if e["type"] == "MESH_HEALTH"]
+        if not snaps:
+            return {"core": "UNKNOWN", "edges": {}, "routes": {}, "asOf": None}
+        h = snaps[-1]["detail"]
+        core = "CORE_ONLINE" if h["core"]["state"] == "CORE_ONLINE" else "CORE_UNAVAILABLE"
+        edges = {n: {"state": e["state"],
+                     "policy": "POLICY_CURRENT" if e.get("policyState") == "POLICY_CURRENT" else "POLICY_STALE"}
+                 for n, e in h["edges"].items()}
+        routes = {}
+        for t in [self.transaction(x) for x in dict.fromkeys(e["correlationId"] for e in self._ledger.events()
+                                                               if e["type"] == "TXN_STATE")]:
+            last = t["timeline"][-1]
+            why = " ".join(last["reasons"] or [])
+            key = "%s->%s:%s" % (t["sourceNode"], t["destinationNode"], t["operation"])
+            routes[key] = ("DEGRADED_READ_ACTIVE" if last["state"] == "COMPLETE_DEGRADED" else
+                           "DEGRADED_WINDOW_EXPIRED" if "DEGRADED_WINDOW_EXPIRED" in why else
+                           "WRITE_BLOCKED_NO_CORE" if "WRITE_BLOCKED_NO_CORE" in why else last["state"])
+        return {"core": core, "edges": edges, "routes": routes, "asOf": h["measuredAt"]}
 
     def network(self):
         nodes = {k: {"presence": v["presence"], "state": v["state"], "type": v["node_type"], "edgeId": v.get("edge_id")}

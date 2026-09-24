@@ -47,7 +47,13 @@ def serve(ops):
     for line in sys.stdin:
         if not line.strip():
             continue
-        req = json.loads(line)
+        try:
+            req = json.loads(line)
+            if not isinstance(req, dict) or not isinstance(req.get("id"), int):
+                raise ValueError("not a request object")
+        except ValueError:
+            send({"id": None, "ok": False, "error": "MALFORMED_MESSAGE: refused, not executed"})
+            continue                       # a malformed line is refused; it never takes the process down
         try:
             fn = ops.get(req.get("op"))
             if fn is None:

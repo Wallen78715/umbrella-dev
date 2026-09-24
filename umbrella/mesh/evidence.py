@@ -7,7 +7,7 @@ appended BEFORE the next stage runs, so a crash cannot erase the evidence that a
 from ..ledger import Ledger
 
 MESH_EVENTS = ("CORE_CHANGE_PROPOSED", "CORE_CHANGE_COMMITTED", "CORE_CHANGE_REFUSED", "POLICY_ISSUED",
-               "CAPABILITY_ISSUED", "EDGE_BOUND", "EDGE_REFUSED", "TXN_STATE")
+               "CAPABILITY_ISSUED", "EDGE_BOUND", "EDGE_REFUSED", "TXN_STATE", "CORE_STATUS", "MESH_HEALTH")
 
 
 class MeshEvidence(Ledger):

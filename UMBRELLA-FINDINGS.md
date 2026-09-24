@@ -159,3 +159,26 @@ was done.
   rewrites). That line is unreachable in the unmutated program precisely because M17's guard -- the first edit,
   which IS reached -- refuses first. The rule is now explicit: a mutant's first edit is its GUARD and must be
   reached; later edits are GLUE, reported when unreached rather than hidden. Only M17 has glue today.
+
+## Phase 6 (separate Core, degraded reads)
+- **F-U43** The UMBRELLA TRUST CORE is now its own OS process (`workers/core_host.py`) behind a versioned IPC contract
+  (`mesh/core_client.py`, protocol 1.0.0): version mismatch refused, malformed messages refused without harming the
+  process, timeouts become CORE_UNAVAILABLE, late replies discarded. It exposes no operation that signs caller-supplied
+  material (a signing oracle would be a Core bypass). Evidence is split: the Core process keeps control-plane
+  evidence, the Fabric keeps data-plane evidence -- two processes never append to one chain.
+- **F-U44** BEHAVIOUR CHANGE BY FOUNDER DIRECTIVE: Phase E proved reads AND writes continue with the Core down (old
+  test e01). Phase 6 requires writes and protected actions to fail closed without a current Core; e01 was replaced
+  by the network-split test d01. Reads continue only as explicitly labelled DEGRADED_READ on opted-in routes.
+- **F-U45** HARNESS DEFECT: the mutation classifier read only the last stderr line, so a warning printed at
+  interpreter exit (by a mutant that leaked a Core process) turned a genuine failure into CRASH (MP14). It now reads
+  the unittest summary line. The defect under-counted kills; every verdict was re-run under the fixed classifier.
+- **F-U46** SHADOWING, again (the F-U20 pattern): MP09 (an old bundle restores CORE_ONLINE at Edge A) survived because
+  Edge B independently still blocked the write. The test now asserts Edge A's own state and which gate refused.
+- **F-U47** Not mutated separately, with reasons: "local revocation ignored in degraded mode" is the shared route
+  check MM14 already owns; "a Core restart resurrects a change" is doubly guarded (pending proposals are lost on
+  restart AND nonces persist), so neither half is observable alone.
+- **F-U48** Degraded reads: opt-in per route operation, READ only, PUBLIC or INTERNAL only, capped at 60 s (bounds
+  the revocation race to one minute of low-risk reads). Their basis is LAST_KNOWN_POLICY_PERMITTED, never current
+  authorization; the MIND arm never degrades. CEILING: a CRASHED Core is noticed at once (a local process check
+  before every dispatch, MP21); a STALLED Core is noticed only when the next health check or policy push times out,
+  and until then Edges act on their still-valid cached policy.

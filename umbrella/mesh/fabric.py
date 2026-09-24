@@ -10,18 +10,22 @@ The Fabric never decides: the Edges decide. The only path to a node's `handle` o
 delivery callback (`_on_edge_callback`), mirroring the MIND write gateway.
 """
 import os
+import time
 import uuid
 
 from .. import manifests as M
 from ..canonical import digest
 from ..rpc import Worker, WorkerUnavailable, WorkerProtocolError
 from . import POWERED_BY
+from .core_client import CoreUnavailable
 from .envelope import validate
+from .evidence import MeshEvidence
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EDGE_HOST = os.path.join(HERE, "workers", "edge_host.py")
 NODE_HOST = os.path.join(HERE, "workers", "synthetic_node_host.py")
-OUTCOMES = ("COMPLETE", "REFUSED", "FOUNDER_CONFIRMATION_REQUIRED", "UNAVAILABLE", "REJECTED", "FAILED")
+OUTCOMES = ("COMPLETE", "COMPLETE_DEGRADED", "REFUSED", "FOUNDER_CONFIRMATION_REQUIRED", "UNAVAILABLE", "REJECTED",
+            "FAILED")
 
 
 class _NodeWorker:
@@ -39,8 +43,11 @@ class _NodeWorker:
 class Fabric:
     def __init__(self, core, state_dir, *, wbx_root, founder_public_key, edge_challenge_ttl=120.0):
         self.core, self.dir, self.wbx_root = core, state_dir, wbx_root
-        self.evidence = core.evidence    # UMBRELLA's federated evidence store, shared with -- not owned by -- the Core
+        # UMBRELLA's federated DATA-PLANE evidence. The Core process keeps its own control-plane evidence: two
+        # processes never append to one hash chain.
+        self.evidence = MeshEvidence(os.path.join(state_dir, "mesh-evidence.jsonl"))
         self.core_public_key = core.public_key   # pinned once: an Edge can be (re)started while the Core is down
+        self.core_state, self.core_since = "CORE_ONLINE", None
         self.founder_pub, self.edge_challenge_ttl = founder_public_key, edge_challenge_ttl
         self.edges, self.nodes, self._pending = {}, {}, {}
         self._confirming = None
@@ -87,16 +94,57 @@ class Fabric:
                              detail={"nodeId": node_id, "restart": True, "poweredBy": POWERED_BY})
         return {"kind": "REBIND_EDGE", "node_id": node_id, "edge_key": edge_hello["edgeKey"], "identity": node_hello}
 
+    def _core_down(self, why):
+        """The Core could not be reached. Tell every Edge -- a tighten-only notice -- and record it once."""
+        if self.core_state == "CORE_ONLINE":
+            self.core_state, self.core_since = "CORE_UNAVAILABLE", time.time()
+            self.evidence.append("CORE_STATUS", correlation_id="CORE",
+                                 detail={"state": "CORE_UNAVAILABLE", "since": self.core_since, "why": why})
+        for edge in self.edges.values():
+            try:
+                edge.call("core_unavailable", {"since": self.core_since})
+            except (WorkerUnavailable, WorkerProtocolError):
+                pass
+        return {"core": "CORE_UNAVAILABLE", "since": self.core_since}
+
     def push_policies(self):
+        try:
+            twin = self.core.twin()
+            bundles = {n: self.core.policy_for(n) for n in self.edges
+                       if twin["nodes"].get(n, {}).get("state") in ("CONNECTED", "ISOLATED", "REMOVED")
+                       and twin["nodes"][n].get("edge_id")}
+        except CoreUnavailable as e:
+            return self._core_down(str(e))
+        if self.core_state != "CORE_ONLINE":
+            self.evidence.append("CORE_STATUS", correlation_id="CORE",
+                                 detail={"state": "CORE_ONLINE", "reconnectedAfter": self.core_since})
+            self.core_state, self.core_since = "CORE_ONLINE", None
         out = {}
-        for node_id, edge in self.edges.items():
-            if self.core.graph.node(node_id)["state"] in ("CONNECTED", "ISOLATED", "REMOVED") and \
-                    self.core.graph.node(node_id)["edge_id"]:
-                try:
-                    out[node_id] = edge.call("install_policy", {"bundle": self.core.policy_for(node_id)})[0]
-                except (WorkerUnavailable, WorkerProtocolError) as e:
-                    out[node_id] = {"decision": "UNAVAILABLE", "why": str(e)}
+        for node_id, bundle in bundles.items():
+            try:
+                out[node_id] = self.edges[node_id].call("install_policy", {"bundle": bundle})[0]
+            except (WorkerUnavailable, WorkerProtocolError) as e:
+                out[node_id] = {"decision": "UNAVAILABLE", "why": str(e)}
         return out
+
+    def health(self):
+        """Live states of the Core and every Edge, measured now and written to evidence for the Observatory."""
+        try:
+            core = {"state": self.core.status()["state"]}
+        except CoreUnavailable:
+            self._core_down("health check could not reach the Trust Core")
+            core = {"state": "CORE_UNAVAILABLE", "since": self.core_since}
+        edges = {}
+        for node_id, edge in self.edges.items():
+            try:
+                st, _ = edge.call("status")
+                edges[node_id] = {"state": "EDGE_ISOLATED" if st["nodeState"] == "ISOLATED" else "EDGE_ONLINE",
+                                  "policyState": st["policyState"], "coreState": st["coreState"], "pid": st["pid"]}
+            except (WorkerUnavailable, WorkerProtocolError):
+                edges[node_id] = {"state": "EDGE_UNAVAILABLE"}
+        snap = {"core": core, "edges": edges, "measuredAt": time.time()}
+        self.evidence.append("MESH_HEALTH", correlation_id="MESH", detail=snap)
+        return snap
 
     def detach(self, node_id):
         for d in (self.nodes, self.edges):
@@ -162,6 +210,8 @@ class Fabric:
         """Carry an envelope produced by `source_node` through its own Edge and the destination Edge."""
         txid = txn.get("transactionId") if isinstance(txn, dict) else None
         txid = txid if isinstance(txid, str) and txid.startswith("UBR-") else "UBR-" + uuid.uuid4().hex
+        if not self.core.alive():          # a local process check, not a Core call: a crashed Core is known at once
+            self._core_down("the Trust Core process is not running")
         v = validate(txn)
         if v:
             self._state(txid, "REJECTED", at="FABRIC", why=v)
@@ -180,7 +230,11 @@ class Fabric:
             self._state(txid, "REFUSED", at=out["edgeId"], why=out["reasons"])
             return self._result(txid, "REFUSED", refusedAt=out["edgeId"], reasons=out["reasons"])
         signed = out["transaction"]
-        self._state(txid, "SOURCE_EDGE_AUTHORIZED", at=out["edgeId"], policyVersion=signed["policyVersion"])
+        if out.get("degraded"):
+            self._state(txid, "SOURCE_EDGE_DEGRADED_READ", at=out["edgeId"], policyVersion=signed["policyVersion"],
+                        degraded=out["degraded"])
+        else:
+            self._state(txid, "SOURCE_EDGE_AUTHORIZED", at=out["edgeId"], policyVersion=signed["policyVersion"])
         dest = signed["destinationNode"]
         dest_edge = self.edges.get(dest)
         if dest_edge is None or dest not in self.nodes:
@@ -208,11 +262,14 @@ class Fabric:
         if r["decision"] != "DELIVERED":
             self._state(txid, "REFUSED", at=r["edgeId"], why=r["reasons"])
             return self._result(txid, "REFUSED", refusedAt=r["edgeId"], reasons=r["reasons"], provenance=prov)
+        if r.get("degraded"):
+            self._state(txid, "DEGRADED_READ", at=r["edgeId"], degraded=r["degraded"])
         self._state(txid, "RESPONSE_VALIDATED", at=r["edgeId"], responseDigest=r["responseDigest"],
                     withheldFields=r["withheldFields"])
-        self._state(txid, "COMPLETE", at="FABRIC")
-        return self._result(txid, "COMPLETE", response=r["response"], responseDigest=r["responseDigest"],
-                            withheldFields=r["withheldFields"], provenance=prov,
+        outcome = "COMPLETE_DEGRADED" if r.get("degraded") else "COMPLETE"
+        self._state(txid, outcome, at="FABRIC")
+        return self._result(txid, outcome, response=r["response"], responseDigest=r["responseDigest"],
+                            withheldFields=r["withheldFields"], provenance=prov, degraded=r.get("degraded"),
                             confirmationStatus=r.get("confirmationStatus"))
 
     def confirm(self, confirmation):

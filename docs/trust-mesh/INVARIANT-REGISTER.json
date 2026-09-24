@@ -396,7 +396,7 @@
   "invariant": "expired policy installed",
   "last_verdict": "KILLED",
   "mutant": "MM12",
-  "owner_test": "test_mesh.Containment.test_m11_stale_downgraded_and_expired_policy_fail_closed",
+  "owner_test": "test_mesh.Containment.test_m11b_expired_policy_is_not_installed",
   "status": "ENFORCED"
  },
  {
@@ -556,15 +556,15 @@
   "invariant": "the Core back on the data path (policy version)",
   "last_verdict": "KILLED",
   "mutant": "MR01",
-  "owner_test": "test_mesh.Resilience.test_e01_core_down_data_plane_continues_and_control_plane_stops",
+  "owner_test": "test_mesh.Degraded.test_d01_network_split",
   "status": "ENFORCED"
  },
  {
   "file": "umbrella/mesh/fabric.py",
-  "invariant": "the Core back on the data path (evidence)",
+  "invariant": "the data plane asks the Core for permission",
   "last_verdict": "KILLED",
   "mutant": "MR02",
-  "owner_test": "test_mesh.Resilience.test_e01_core_down_data_plane_continues_and_control_plane_stops",
+  "owner_test": "test_mesh.Degraded.test_d01_network_split",
   "status": "ENFORCED"
  },
  {
@@ -645,6 +645,166 @@
   "last_verdict": "KILLED",
   "mutant": "MG03",
   "owner_test": "test_mesh.Containment.test_m07_replay_and_usage_count",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/fabric.py",
+  "invariant": "Edges never told the Core is gone",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP01",
+  "owner_test": "test_mesh.Degraded.test_d01_network_split",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/edge_host.py",
+  "invariant": "stale policy treated as current (Core down ignored)",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP02",
+  "owner_test": "test_mesh.Degraded.test_d01_network_split",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/edge_host.py",
+  "invariant": "degraded read on a route that did not opt in",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP03",
+  "owner_test": "test_mesh.Degraded.test_d01_network_split",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/edge_host.py",
+  "invariant": "degraded write allowed",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP04",
+  "owner_test": "test_mesh.Degraded.test_d01_network_split",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/edge_host.py",
+  "invariant": "protected action confirmed without a current Core",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP05",
+  "owner_test": "test_mesh.Degraded.test_d01_network_split",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/edge_host.py",
+  "invariant": "degraded window ignored",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP06",
+  "owner_test": "test_mesh.Degraded.test_d01_network_split",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/fabric.py",
+  "invariant": "reconnection does not reconcile policy",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP08",
+  "owner_test": "test_mesh.Degraded.test_d02_revocation_race_and_reconciliation",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/edge_host.py",
+  "invariant": "an old bundle restores CORE_ONLINE",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP09",
+  "owner_test": "test_mesh.Degraded.test_d01_network_split",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/fabric.py",
+  "invariant": "degraded reported as a normal completion",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP10",
+  "owner_test": "test_mesh.Degraded.test_d01_network_split",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/observatory.py",
+  "invariant": "Observatory reports the Core green while it is gone",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP11",
+  "owner_test": "test_mesh.Degraded.test_d04_observatory_reports_measured_mesh_states",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/fabric.py",
+  "invariant": "one Edge's death takes the other Edges down",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP12",
+  "owner_test": "test_mesh.ProcessBoundary.test_p03_edge_and_product_deaths_are_contained",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/fabric.py",
+  "invariant": "the Core's death takes the data plane down",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP13",
+  "owner_test": "test_mesh.Degraded.test_d01_network_split",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/core_client.py",
+  "invariant": "a Core speaking another protocol is accepted",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP14",
+  "owner_test": "test_mesh.ProcessBoundary.test_p02_ipc_contract_version_malformed_oracle_and_timeout",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/host_common.py",
+  "invariant": "a malformed message kills the process",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP15",
+  "owner_test": "test_mesh.ProcessBoundary.test_p02_ipc_contract_version_malformed_oracle_and_timeout",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/rpc.py",
+  "invariant": "a late reply is used as the answer",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP16",
+  "owner_test": "test_mesh.ProcessBoundary.test_p02_ipc_contract_version_malformed_oracle_and_timeout",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "the MIND arm degrades silently",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP17",
+  "owner_test": "test_mesh.Degraded.test_d01_network_split",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/graph.py",
+  "invariant": "degraded reads allowed on writes or sensitive data",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP18",
+  "owner_test": "test_mesh.Degraded.test_d03_only_low_risk_reads_may_opt_in",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/graph.py",
+  "invariant": "degraded grace uncapped",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP19",
+  "owner_test": "test_mesh.Degraded.test_d03_only_low_risk_reads_may_opt_in",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/core_host.py",
+  "invariant": "the Core offers a signing oracle",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP20",
+  "owner_test": "test_mesh.ProcessBoundary.test_p02_ipc_contract_version_malformed_oracle_and_timeout",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/fabric.py",
+  "invariant": "a crashed Core goes unnoticed until the next probe",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MP21",
+  "owner_test": "test_mesh.Degraded.test_d06_write_blocked_the_moment_the_core_process_dies",
   "status": "ENFORCED"
  },
  {

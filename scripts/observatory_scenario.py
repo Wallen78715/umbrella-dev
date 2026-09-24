@@ -41,7 +41,7 @@ try:
                 walk(v)
     walk(mind["systemResults"][0]["output"]["structured"])
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    snap = Observatory(m.core.evidence.path, m.core.twin()).export(
+    snap = Observatory(m.fabric.evidence.path, m.core.twin()).export(
         time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), {"umbrellaCommit": head, "scenario": "scripts/observatory_scenario.py"})
     snap["mind"] = {"question": "what is the coverage status?", "outcome": mind["outcome"],
                     "producedBy": mind["provenance"]["producedBy"], "authorityBy": mind["provenance"]["authorityBy"],

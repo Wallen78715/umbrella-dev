@@ -40,7 +40,8 @@
     "umbrella-01-phase1b-candidate": "db38ce4",
     "umbrella-02-trust-mesh-candidate": "d58cafc",
     "umbrella-03-mesh-resilience-candidate": "d9efb17",
-    "umbrella-04-observatory-candidate": "394a2ba"
+    "umbrella-04-observatory-candidate": "394a2ba",
+    "umbrella-05-reachability-candidate": "278ae78"
    }
   },
   "mesh_state": "PRESENT",

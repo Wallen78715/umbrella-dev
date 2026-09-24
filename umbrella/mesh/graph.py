@@ -13,6 +13,11 @@ CLASSIFICATIONS = ("PUBLIC", "INTERNAL", "PROTECTED", "SENSITIVE", "FOUNDER_CONT
                    "SECURITY_MATERIAL")
 OP_KINDS = ("READ", "WRITE")                       # every WRITE requires Founder confirmation at the destination Edge
 SYNTHETIC_ID = re.compile(r"^TEST-NODE-[A-Z0-9]{1,16}$")
+# DEGRADED READS (Founder directive, Phase 6): opt-in per route operation, READ only, PUBLIC or INTERNAL only.
+# Cap: 60 s. It bounds the revocation race -- an Edge cut off from the Core may act on a revocation it cannot see for
+# at most one minute, and only for low-risk reads -- while covering a Core restart. Writes never degrade.
+MAX_DEGRADED_READ_SECONDS = 60
+DEGRADABLE_CLASSIFICATIONS = ("PUBLIC", "INTERNAL")
 
 
 class GraphError(ValueError):
@@ -86,6 +91,13 @@ class TrustGraph:
                 raise GraphError("operation %s needs a kind in %s and a classification" % (op, OP_KINDS))
             if not isinstance(spec.get("response_fields"), list):
                 raise GraphError("operation %s must declare the response fields it may release" % op)
+            grace = spec.get("degraded_read_seconds", 0)
+            if grace:
+                if spec["kind"] != "READ" or spec["classification"] not in DEGRADABLE_CLASSIFICATIONS:
+                    raise GraphError("degraded reads are only for low-risk READ operations (PUBLIC or INTERNAL): %s" % op)
+                if isinstance(grace, bool) or not isinstance(grace, (int, float)) or \
+                        not 0 < grace <= MAX_DEGRADED_READ_SECONDS:
+                    raise GraphError("degraded_read_seconds must be in (0, %s]: %s" % (MAX_DEGRADED_READ_SECONDS, op))
         self.data["routes"][route_id] = {"route_id": route_id, "source": source, "destination": destination,
                                          "operations": copy.deepcopy(operations), "state": "ACTIVE"}
 

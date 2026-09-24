@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at c943a1b",
+ "derived_from": "scripts/mesh_census.py over the repository at 278ae78",
  "last_evidence": {
   "controls": 60,
   "gate": "PASS",
@@ -99,7 +99,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 77,
+  "count": 86,
   "names": [
    "test_mesh.Containment.test_m02_write_requires_founder_and_evidence_order_is_true",
    "test_mesh.Containment.test_m03_forged_and_replayed_founder_confirmation_at_the_edge",
@@ -110,12 +110,19 @@
    "test_mesh.Containment.test_m09_revoking_one_route_leaves_other_arms_intact",
    "test_mesh.Containment.test_m10_isolation_is_contained_in_both_directions",
    "test_mesh.Containment.test_m11_stale_downgraded_and_expired_policy_fail_closed",
+   "test_mesh.Containment.test_m11b_expired_policy_is_not_installed",
    "test_mesh.Containment.test_m15_no_impersonation_of_real_products_or_mind",
    "test_mesh.Containment.test_m16_core_changes_need_a_fresh_founder_signature",
    "test_mesh.Containment.test_m17_evidence_survives_restart_holds_no_secrets_and_refuses_tampering",
    "test_mesh.Containment.test_m18_malformed_destination_response_is_refused",
    "test_mesh.Containment.test_m19_unavailable_destination_and_node_removal",
    "test_mesh.Containment.test_m22_revoking_the_mind_route_refuses_the_mind_arm",
+   "test_mesh.Degraded.test_d01_network_split",
+   "test_mesh.Degraded.test_d02_revocation_race_and_reconciliation",
+   "test_mesh.Degraded.test_d03_only_low_risk_reads_may_opt_in",
+   "test_mesh.Degraded.test_d04_observatory_reports_measured_mesh_states",
+   "test_mesh.Degraded.test_d05_evidence_survives_a_core_crash",
+   "test_mesh.Degraded.test_d06_write_blocked_the_moment_the_core_process_dies",
    "test_mesh.Octopus.test_m01_edge_to_edge_read_with_minimum_disclosure",
    "test_mesh.Octopus.test_m05_cross_node_capability_reuse_wrong_destination_route_hopping",
    "test_mesh.Octopus.test_m12_core_bypass_foreign_signatures_and_policy_schema",
@@ -123,7 +130,9 @@
    "test_mesh.Octopus.test_m14_tampered_signed_transaction_and_destination_mismatch",
    "test_mesh.Octopus.test_m20_twin_is_descriptive_and_presence_is_exact",
    "test_mesh.Octopus.test_m21_envelope_version_and_undeclared_fields_rejected",
-   "test_mesh.Resilience.test_e01_core_down_data_plane_continues_and_control_plane_stops",
+   "test_mesh.ProcessBoundary.test_p01_core_is_its_own_process_with_its_own_lifecycle",
+   "test_mesh.ProcessBoundary.test_p02_ipc_contract_version_malformed_oracle_and_timeout",
+   "test_mesh.ProcessBoundary.test_p03_edge_and_product_deaths_are_contained",
    "test_mesh.Resilience.test_e02_restarted_edge_is_refused_until_founder_rebind",
    "test_mesh.Resilience.test_e03_discovered_node_is_not_trusted",
    "test_mesh.Resilience.test_f01_observatory_reconstructs_and_explains_from_evidence",
@@ -186,6 +195,7 @@
   "umbrella-01-phase1b-candidate": "db38ce4",
   "umbrella-02-trust-mesh-candidate": "d58cafc",
   "umbrella-03-mesh-resilience-candidate": "d9efb17",
-  "umbrella-04-observatory-candidate": "394a2ba"
+  "umbrella-04-observatory-candidate": "394a2ba",
+  "umbrella-05-reachability-candidate": "278ae78"
  }
 }

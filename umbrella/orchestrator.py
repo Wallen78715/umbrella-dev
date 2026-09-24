@@ -182,7 +182,11 @@ class Umbrella:
         This only ever tightens the Phase 1A chain; it never grants anything."""
         if self.mesh is None:
             return None
-        why = self.mesh.route_permits("FOUNDER_CHANNEL", "MIND", capability)
+        from .mesh.core_client import CoreUnavailable
+        try:
+            why = self.mesh.route_permits("FOUNDER_CHANNEL", "MIND", capability)
+        except CoreUnavailable as e:        # the MIND arm never degrades: no Trust Graph, no MIND (Founder directive)
+            why = ["CORE_UNAVAILABLE: the Trust Graph cannot be consulted, so the MIND arm fails closed (%s)" % e]
         if why:
             self.ledger.append("PROTECTED_REFUSED", correlation_id=env["correlationId"], principal=env["principal"],
                                system="UMBRELLA_TRUST_CORE", detail={"why": why})

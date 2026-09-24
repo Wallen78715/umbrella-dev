@@ -14,6 +14,9 @@ from umbrella import manifests as M
 from umbrella.ledger import Ledger, LedgerCorrupt
 from umbrella.mesh import FORBIDDEN_NAMES, POWERED_BY
 from umbrella.mesh.core import TrustCore, CoreRefused
+from umbrella.mesh.core_client import CoreClient, CoreUnavailable, CoreIncompatible
+from umbrella.mesh.evidence import MeshEvidence
+from umbrella.mesh.observatory import Observatory
 from umbrella.mesh.evidence import MESH_EVENTS
 from umbrella.orchestrator import Umbrella
 from umbrella import session_capability as SC
@@ -31,13 +34,13 @@ class Mesh:
     """Trust Core + Fabric + the Phase 1A UMBRELLA (MIND and WHITEBOXX) attached to the Core, plus synthetic nodes."""
 
     def __init__(self, nodes=("TEST-NODE-A", "TEST-NODE-B", "TEST-NODE-C"), modes=None, with_mind=True,
-                 change_ttl=120.0, edge_challenge_ttl=120.0):
+                 change_ttl=120.0, edge_challenge_ttl=120.0, policy_ttl=600.0):
         from umbrella.mesh.fabric import Fabric
         self.dir = tempfile.mkdtemp(prefix="umbrella-mesh-")
         self.fk, self.gk = os.path.join(self.dir, "founder.key"), os.path.join(self.dir, "guest.key")
         self.fpub, self.gpub = F.generate_keypair(self.fk), F.generate_keypair(self.gk)
-        self.core = TrustCore(os.path.join(self.dir, "core"), self.fpub, change_ttl=change_ttl,
-                              pins={"MIND": M.MIND_MANIFEST["candidateIdentity"]})
+        self.core = CoreClient(os.path.join(self.dir, "core"), self.fpub, change_ttl=change_ttl, policy_ttl=policy_ttl,
+                               pins={"MIND": M.MIND_MANIFEST["candidateIdentity"]})    # its own OS process
         self.fabric = Fabric(self.core, os.path.join(self.dir, "fabric"), wbx_root=WBX_ROOT,
                              founder_public_key=self.fpub, edge_challenge_ttl=edge_challenge_ttl)
         self.u = None
@@ -93,6 +96,7 @@ class Mesh:
 
     def destroy(self):
         self.fabric.shutdown()
+        self.core.stop()
         if self.u:
             self.u.shutdown()
         shutil.rmtree(self.dir, ignore_errors=True)
@@ -119,7 +123,7 @@ class Octopus(unittest.TestCase):
         self.assertEqual(r["response"], {"movement_minutes": 20})
         self.assertEqual(r["withheldFields"], ["internal_notes", "raw_history"])
         self.assertEqual(r["states"], HAPPY)
-        self.assertEqual(r["states"], self.m.core.evidence.transaction(r["transactionId"]))
+        self.assertEqual(r["states"], self.m.fabric.evidence.transaction(r["transactionId"]))
         pv = r["provenance"]
         self.assertEqual((pv["sourceEdge"], pv["destinationEdge"]),
                          ("UMBRELLA-EDGE-TEST-NODE-A", "UMBRELLA-EDGE-TEST-NODE-B"))
@@ -146,9 +150,8 @@ class Octopus(unittest.TestCase):
         rogue["coreSignature"] = other.sign({k: v for k, v in rogue.items() if k != "coreSignature"})
         r, _ = edge.call("install_policy", {"bundle": rogue})
         self.assertIn("POLICY_SIGNATURE_INVALID: not signed by the pinned Trust Core", r.get("reasons", []))
-        b = self.m.core.policy_for("TEST-NODE-B")
-        b["schema"] = "2"
-        b["coreSignature"] = self.m.core.sign({k: v for k, v in b.items() if k != "coreSignature"})
+        b = other.policy_for("FOUNDER_CHANNEL")                               # a policy of an unsupported schema
+        b.update(schema="2", edgeId="UMBRELLA-EDGE-TEST-NODE-B", nodeId="TEST-NODE-B")
         r, _ = edge.call("install_policy", {"bundle": b})
         self.assertIn("POLICY_SCHEMA_UNSUPPORTED: '2'", r.get("reasons", []))
         r, _ = edge.call("install_policy", {"bundle": self.m.core.policy_for("TEST-NODE-A")})
@@ -216,7 +219,7 @@ class Octopus(unittest.TestCase):
                             if k.startswith("TEST-NODE-")))
         t["nodes"]["TEST-NODE-A"]["state"] = "ISOLATED"
         t["routes"]["R-A-B"]["state"] = "REVOKED"
-        self.assertEqual(self.m.core.graph.node("TEST-NODE-A")["state"], "CONNECTED")
+        self.assertEqual(self.m.core.twin()["nodes"]["TEST-NODE-A"]["state"], "CONNECTED")
         self.assertEqual(self.m.send("TEST-NODE-A", "TEST-NODE-B", self.cap_ab)["outcome"], "COMPLETE")
         blob = json.dumps([self.m.core.twin(), self.m.core.policy_for("TEST-NODE-A")])
         for name in FORBIDDEN_NAMES:
@@ -311,11 +314,11 @@ class Containment(unittest.TestCase):
         self.assertEqual(m.fabric.dispatch("TEST-NODE-A", txn)["outcome"], "COMPLETE")
         again = m.fabric.dispatch("TEST-NODE-A", txn)
         self.assertIn("REPLAY: transaction %s was already accepted here" % txn["transactionId"], again.get("reasons", []))
-        states = m.core.evidence.transaction(txn["transactionId"])        # each presentation is evidenced
+        states = m.fabric.evidence.transaction(txn["transactionId"])        # each presentation is evidenced
         self.assertEqual(states.count("RECEIVED"), 2)
         self.assertEqual(states[0], "RECEIVED")
         from umbrella.mesh.observatory import Observatory
-        seen = Observatory(m.core.evidence.path, m.core.twin()).transaction(txn["transactionId"])
+        seen = Observatory(m.fabric.evidence.path, m.core.twin()).transaction(txn["transactionId"])
         self.assertEqual((seen["principal"], seen["sourceNode"], seen["destinationNode"]),
                          ("op", "TEST-NODE-A", "TEST-NODE-B"))
         fresh = m.send("TEST-NODE-A", "TEST-NODE-B", cap)
@@ -374,8 +377,14 @@ class Containment(unittest.TestCase):
         m.fabric.push_policies()
         r, _ = m.fabric.edges["TEST-NODE-B"].call("install_policy", {"bundle": old_b})
         self.assertTrue(any(x.startswith("POLICY_DOWNGRADE") for x in r.get("reasons", [])))
-        m.core.policy_ttl = -1
-        r, _ = m.fabric.edges["TEST-NODE-B"].call("install_policy", {"bundle": m.core.policy_for("TEST-NODE-B")})
+
+
+    def test_m11b_expired_policy_is_not_installed(self):
+        m = self.mesh(nodes=("TEST-NODE-A", "TEST-NODE-B"), with_mind=False, policy_ttl=1.0)
+        m.route("R-A-B", "TEST-NODE-A", "TEST-NODE-B")
+        bundle = m.core.policy_for("TEST-NODE-B")                          # genuine, and valid for one second
+        time.sleep(1.3)
+        r, _ = m.fabric.edges["TEST-NODE-B"].call("install_policy", {"bundle": bundle})
         self.assertIn("POLICY_EXPIRED", r.get("reasons", []))
 
     def test_m15_no_impersonation_of_real_products_or_mind(self):
@@ -412,7 +421,7 @@ class Containment(unittest.TestCase):
         with self.assertRaises(CoreRefused) as e:
             m.core.commit(F.sign_challenge(m.fk, c2))
         self.assertIn("EXPIRED", str(e.exception))
-        self.assertNotIn("TEST-NODE-R", m.core.graph.data["nodes"])
+        self.assertNotIn("TEST-NODE-R", m.core.twin()["nodes"])
 
     def test_m17_evidence_survives_restart_holds_no_secrets_and_refuses_tampering(self):
         m = self.mesh(nodes=("TEST-NODE-A", "TEST-NODE-B"), with_mind=False)
@@ -420,9 +429,9 @@ class Containment(unittest.TestCase):
         cap = m.grant("R-A-B")
         r = m.send("TEST-NODE-A", "TEST-NODE-B", cap, op="write_note", payload={"note": "SECRET-NOTE-TEXT"})
         m.fabric.confirm(F.sign_challenge(m.fk, r["challenge"]))
-        path = m.core.evidence.path
-        reopened = TrustCore(os.path.join(m.dir, "core"), m.fpub)
-        self.assertEqual(reopened.evidence.transaction(r["transactionId"])[-1], "COMPLETE")
+        path = m.fabric.evidence.path
+        reopened = MeshEvidence(path)
+        self.assertEqual(reopened.transaction(r["transactionId"])[-1], "COMPLETE")
         with open(path) as f:
             blob = f.read()
         with open(os.path.join(m.dir, "core", "core.key")) as f:
@@ -457,10 +466,10 @@ class Containment(unittest.TestCase):
         self.assertTrue(any(x.startswith("DESTINATION_FAILED") for x in down.get("reasons", [])))
         self.assertNotIn("COMPLETE", down["states"])
         m.do({"kind": "REMOVE_NODE", "node_id": "TEST-NODE-B"})
-        self.assertEqual(m.core.graph.data["routes"]["R-A-B"]["state"], "REVOKED")
+        self.assertEqual(m.core.twin()["routes"]["R-A-B"]["state"], "REVOKED")
         self.assertEqual(m.send("TEST-NODE-A", "TEST-NODE-C", ac)["outcome"], "COMPLETE")
-        self.assertIsNone(m.core.evidence.verify())
-        self.assertEqual(m.core.evidence.transaction(first["transactionId"])[-1], "COMPLETE")
+        self.assertIsNone(m.fabric.evidence.verify())
+        self.assertEqual(m.fabric.evidence.transaction(first["transactionId"])[-1], "COMPLETE")
 
     def test_m22_revoking_the_mind_route_refuses_the_mind_arm(self):
         m = self.mesh(nodes=())
@@ -469,13 +478,6 @@ class Containment(unittest.TestCase):
         self.assertEqual(r["outcome"], "READ_REFUSED")
         self.assertIn("ROUTE_REVOKED: FOUNDER_CHANNEL -> MIND", r.get("reasons", []))
 
-
-
-class _CoreDown:
-    """Stands in for an unavailable Trust Core: touching it in any way is an error the test reports."""
-
-    def __getattr__(self, name):
-        raise RuntimeError("TRUST CORE UNAVAILABLE (touched: %s)" % name)
 
 
 class Resilience(unittest.TestCase):
@@ -490,26 +492,6 @@ class Resilience(unittest.TestCase):
         m = Mesh(**kw)
         self.meshes.append(m)
         return m
-
-    def test_e01_core_down_data_plane_continues_and_control_plane_stops(self):
-        m = self.mesh(nodes=("TEST-NODE-A", "TEST-NODE-B"), with_mind=False)
-        m.route("R-A-B", "TEST-NODE-A", "TEST-NODE-B")
-        cap = m.grant("R-A-B")
-        real_core, m.fabric.core = m.fabric.core, _CoreDown()
-        try:
-            try:
-                read = m.send("TEST-NODE-A", "TEST-NODE-B", cap)
-                w = m.send("TEST-NODE-A", "TEST-NODE-B", cap, op="write_note", payload={"note": "core down"})
-                done = m.fabric.confirm(F.sign_challenge(m.fk, w["challenge"]))
-            except RuntimeError as e:
-                self.fail("the data plane touched the Trust Core: %s" % e)
-            self.assertEqual(read.get("outcome"), "COMPLETE")
-            self.assertEqual(done.get("outcome"), "COMPLETE")
-            self.assertEqual(read["provenance"]["coreOnDataPath"], False)
-            with self.assertRaises(RuntimeError):                       # no policy push is possible
-                m.fabric.push_policies()
-        finally:
-            m.fabric.core = real_core
 
     def test_e02_restarted_edge_is_refused_until_founder_rebind(self):
         m = self.mesh(with_mind=False)
@@ -550,7 +532,7 @@ class Resilience(unittest.TestCase):
         ab = m.grant("R-A-B")
         ok = m.send("TEST-NODE-A", "TEST-NODE-B", ab)
         bad = m.send("TEST-NODE-A", "TEST-NODE-B", ab, principal="intruder")
-        obs = Observatory(m.core.evidence.path, m.core.twin())
+        obs = Observatory(m.fabric.evidence.path, m.core.twin())
         t = obs.transaction(ok["transactionId"])
         self.assertEqual([x["state"] for x in t["timeline"]], ok["states"])
         self.assertEqual(obs.explain(ok["transactionId"])["decision"], "ALLOWED")
@@ -575,13 +557,13 @@ class Resilience(unittest.TestCase):
         no = m.send("TEST-NODE-A", "TEST-NODE-B", ab, principal="intruder")
         w = m.send("TEST-NODE-A", "TEST-NODE-B", ab, op="write_note", payload={"note": "EXPORT-SECRET"})
         m.fabric.confirm(F.sign_challenge(m.fk, w["challenge"]))
-        snap = Observatory(m.core.evidence.path, m.core.twin()).export("t", {"umbrellaCommit": "test"})
+        snap = Observatory(m.fabric.evidence.path, m.core.twin()).export("t", {"umbrellaCommit": "test"})
         self.assertIs(snap["live"], False)
         for t in snap["transactions"]:
-            self.assertEqual([x["state"] for x in t["timeline"]], m.core.evidence.transaction(t["transactionId"]))
+            self.assertEqual([x["state"] for x in t["timeline"]], m.fabric.evidence.transaction(t["transactionId"]))
         self.assertEqual([b["transactionId"] for b in snap["blocked"]], [no["transactionId"]])
         self.assertEqual({k: v["state"] for k, v in snap["network"]["nodes"].items()},
-                         {k: v["state"] for k, v in m.core.graph.data["nodes"].items()})
+                         {k: v["state"] for k, v in m.core.twin()["nodes"].items()})
         for real in ("CYBERKIDZ", "HEALTHKIDZ", "LION_LAND", "CAPTAIN_COMMANDER", "HOLLYWOOD_ZERO", "HQ"):
             self.assertEqual(snap["reach"][real], [])
             self.assertEqual(snap["writers"][real], [])
@@ -595,23 +577,252 @@ class Resilience(unittest.TestCase):
         m = self.mesh(nodes=("TEST-NODE-A", "TEST-NODE-B"), with_mind=False)
         m.route("R-A-B", "TEST-NODE-A", "TEST-NODE-B")
         r = m.send("TEST-NODE-A", "TEST-NODE-B", m.grant("R-A-B"))
-        with open(m.core.evidence.path, "rb") as f:
+        with open(m.fabric.evidence.path, "rb") as f:
             before = hashlib.sha256(f.read()).hexdigest()
-        obs = OB.Observatory(m.core.evidence.path, m.core.twin())
+        obs = OB.Observatory(m.fabric.evidence.path, m.core.twin())
         for q in (lambda: obs.network(), lambda: obs.transaction(r["transactionId"]), lambda: obs.blocked(),
                   lambda: obs.explain(r["transactionId"]), lambda: obs.who_can_write("TEST-NODE-B"),
                   lambda: obs.reach("TEST-NODE-A")):
             q()
-        with open(m.core.evidence.path, "rb") as f:
+        with open(m.fabric.evidence.path, "rb") as f:
             self.assertEqual(hashlib.sha256(f.read()).hexdigest(), before)
         net = obs.network()
         net["nodes"]["TEST-NODE-B"]["state"] = "ISOLATED"
-        self.assertEqual(m.core.graph.node("TEST-NODE-B")["state"], "CONNECTED")
+        self.assertEqual(m.core.twin()["nodes"]["TEST-NODE-B"]["state"], "CONNECTED")
         with open(OB.__file__) as f:
             src = f.read()
         for forbidden in ("from .core", "from .fabric", "TrustCore", "Fabric(", "propose(", "commit(",
                           "install_policy"):
             self.assertNotIn(forbidden, src)
+
+
+A, B, C = "TEST-NODE-A", "TEST-NODE-B", "TEST-NODE-C"
+DEGRADABLE = dict(OPS, read_summary=dict(OPS["read_summary"], degraded_read_seconds=2))
+
+
+class _Fresh(unittest.TestCase):
+    def setUp(self):
+        self.meshes = []
+
+    def tearDown(self):
+        for m in self.meshes:
+            m.destroy()
+
+    def mesh(self, **kw):
+        m = Mesh(**kw)
+        self.meshes.append(m)
+        return m
+
+
+class ProcessBoundary(_Fresh):
+    def test_p01_core_is_its_own_process_with_its_own_lifecycle(self):
+        m = self.mesh(nodes=(A, B), with_mind=False)
+        m.route("R-A-B", A, B)
+        pids = {"umbrella": os.getpid(), "core": m.core.pid, "edgeA": m.fabric.edges[A].proc.pid,
+                "edgeB": m.fabric.edges[B].proc.pid, "nodeA": m.fabric.nodes[A].worker.proc.pid}
+        self.assertEqual(len(set(pids.values())), len(pids))
+        self.assertEqual(m.core.status()["pid"], pids["core"])
+        self.assertEqual(m.fabric.edges[A].call("status")[0]["pid"], pids["edgeA"])
+        version, routes = m.core.policy_version, m.core.twin()["routes"]
+        c = m.core.propose({"kind": "REGISTER_NODE", "node_id": "TEST-NODE-Z", "node_type": "SYNTHETIC_TEST_NODE"})
+        used = F.sign_challenge(m.fk, c)
+        m.core.commit(used)
+        m.core.kill()                                                        # Core crash
+        self.assertTrue(all(w.alive() for w in list(m.fabric.edges.values()) +
+                            [n.worker for n in m.fabric.nodes.values()]))
+        with self.assertRaises(CoreUnavailable):
+            m.core.status()
+        m.core.start()                                                       # same state, same key
+        self.assertEqual(m.core.policy_version, version + 1)
+        self.assertEqual(m.core.twin()["routes"], routes)
+        with self.assertRaises(CoreRefused):                                 # a used change is never reusable
+            m.core.commit(used)
+        self.assertEqual(m.core.shutdown(), 0)                               # clean shutdown, exit code 0
+        self.assertTrue(m.fabric.edges[A].alive())
+        m.core.start()
+        self.assertEqual(m.core.status()["state"], "CORE_ONLINE")
+
+    def test_p02_ipc_contract_version_malformed_oracle_and_timeout(self):
+        m = self.mesh(nodes=(), with_mind=False)
+        with self.assertRaises(CoreIncompatible):
+            CoreClient(os.path.join(m.dir, "core-v2"), m.fpub, env_extra={"CORE_PROTOCOL_OVERRIDE": "2.0.0"})
+        w = m.core.worker
+        w.proc.stdin.write("{not json\n")
+        w.proc.stdin.flush()
+        self.assertIn("MALFORMED_MESSAGE", json.loads(w.proc.stdout.readline())["error"])
+        time.sleep(0.3)
+        self.assertTrue(w.alive(), "a malformed message took the Core process down")
+        try:
+            self.assertEqual(m.core.status()["state"], "CORE_ONLINE")
+        except CoreUnavailable as ex:
+            self.fail("the Core stopped answering after a malformed message: %s" % ex)
+        from umbrella.rpc import WorkerProtocolError
+        with self.assertRaises(WorkerProtocolError) as e:                    # no signing oracle exists
+            w.call("sign", {"obj": {"forged": True}})
+        self.assertIn("undeclared operation", str(e.exception))
+        import signal
+        w.timeout = 1.0
+        os.kill(m.core.pid, signal.SIGSTOP)                                  # a partition: the Core stops answering
+        try:
+            with self.assertRaises(CoreUnavailable):
+                m.core.status()
+        finally:
+            os.kill(m.core.pid, signal.SIGCONT)
+        w.timeout = 10.0
+        try:
+            self.assertEqual(m.core.status()["state"], "CORE_ONLINE")        # the late reply is discarded, not used
+        except Exception as ex:
+            self.fail("after the partition healed the client could not talk to the Core: %r" % ex)
+
+    def test_p03_edge_and_product_deaths_are_contained(self):
+        m = self.mesh(with_mind=False)
+        m.route("R-A-B", A, B)
+        m.route("R-A-C", A, C)
+        ab, ac = m.grant("R-A-B"), m.grant("R-A-C")
+        m.fabric.edges[B].proc.kill()
+        m.fabric.edges[B].proc.wait()
+        r = m.send(A, B, ab)
+        self.assertEqual(r.get("outcome"), "UNAVAILABLE")
+        self.assertEqual(m.send(A, C, ac).get("outcome"), "COMPLETE")        # Edge B's death stays at Edge B
+        self.assertTrue(m.fabric.edges[C].alive() and m.fabric.edges[A].alive())
+        self.assertEqual(m.core.status()["state"], "CORE_ONLINE")
+        m.fabric.nodes[C].worker.proc.kill()
+        m.fabric.nodes[C].worker.proc.wait()
+        r = m.send(A, C, ac)
+        self.assertTrue(any(x.startswith("DESTINATION_FAILED") for x in r.get("reasons", [])))
+        self.assertTrue(m.fabric.edges[A].alive() and m.fabric.edges[C].alive())
+
+
+class Degraded(_Fresh):
+    def test_d01_network_split(self):
+        """THE CRITICAL DEMONSTRATION: Core gone, Edges alive. One opted-in low-risk read continues, explicitly
+        degraded; writes, protected actions, un-opted reads, new routes, new capabilities and MIND all fail closed."""
+        m = self.mesh()
+        m.route("R-A-B", A, B, DEGRADABLE)
+        m.route("R-A-C", A, C)                                               # A->C did NOT opt in
+        ab, ac = m.grant("R-A-B"), m.grant("R-A-C")
+        pending = m.send(A, B, ab, op="write_note", payload={"note": "asked before the split"})
+        old_bundle = m.core.policy_for(A)                                    # genuine, issued before the split
+        m.core.kill()
+        try:
+            split = m.fabric.push_policies()
+            read = m.send(A, B, ab)
+            write = m.send(A, B, ab, op="write_note", payload={"note": "during the split"})
+            late = m.fabric.confirm(F.sign_challenge(m.fk, pending["challenge"]))
+            unopted = m.send(A, C, ac)
+            m.fabric.edges[A].call("install_policy", {"bundle": old_bundle})  # an old genuine bundle re-presented
+            edge_a_after_old_bundle = m.fabric.edges[A].call("status")[0]["coreState"]
+            write_again = m.send(A, B, ab, op="write_note", payload={"note": "again"})
+            mind = m.ask_mind()
+        except Exception as e:
+            self.fail("the data plane depended on the dead Core: %r" % e)
+        self.assertEqual(split["core"], "CORE_UNAVAILABLE")
+        self.assertEqual(read.get("outcome"), "COMPLETE_DEGRADED")
+        self.assertEqual(read["response"], {"movement_minutes": 20})         # the answer itself is not strengthened
+        d = read["degraded"]
+        self.assertEqual((d["mode"], d["why"], d["basis"]), ("DEGRADED_READ", "CORE_UNAVAILABLE",
+                                                             "LAST_KNOWN_POLICY_PERMITTED"))
+        self.assertEqual(d["cachedPolicyVersion"], old_bundle["policyVersion"])
+        self.assertLessEqual(d["allowanceExpiresAt"] - d["degradedSince"], 2)
+        self.assertIn("SOURCE_EDGE_DEGRADED_READ", read["states"])
+        self.assertIn("DEGRADED_READ", read["states"])
+        self.assertNotIn("COMPLETE", read["states"])
+        for r in (write, late, write_again):
+            self.assertIn("WRITE_BLOCKED_NO_CORE: writes and protected actions fail closed without a current Trust Core",
+                          r.get("reasons", []))
+        self.assertTrue(any(x.startswith("DEGRADED_READ_NOT_PERMITTED") for x in unopted.get("reasons", [])))
+        # an old genuine bundle must not bring Edge A back online: only a policy issued AFTER the outage can
+        self.assertEqual(edge_a_after_old_bundle, "CORE_UNAVAILABLE")
+        self.assertEqual(write_again.get("refusedAt"), "UMBRELLA-EDGE-TEST-NODE-A")
+        self.assertEqual(mind.get("outcome"), "READ_REFUSED")
+        self.assertTrue(any(x.startswith("CORE_UNAVAILABLE") for x in mind.get("reasons", [])))
+        with self.assertRaises(CoreUnavailable):                            # no new route without the Core
+            m.do({"kind": "ADD_ROUTE", "route_id": "R-B-C", "source": B, "destination": C, "operations": OPS})
+        with self.assertRaises(CoreUnavailable):                            # no new capability either
+            m.grant("R-A-B")
+        time.sleep(max(0.0, d["allowanceExpiresAt"] - time.time()) + 0.3)
+        expired = m.send(A, B, ab)
+        self.assertTrue(any(x.startswith("DEGRADED_WINDOW_EXPIRED") for x in expired.get("reasons", [])))
+
+    def test_d06_write_blocked_the_moment_the_core_process_dies(self):
+        m = self.mesh(nodes=(A, B), with_mind=False)
+        m.route("R-A-B", A, B, DEGRADABLE)
+        ab = m.grant("R-A-B")
+        m.core.kill()                                                       # no push, no health check afterwards
+        w = m.send(A, B, ab, op="write_note", payload={"note": "right after the crash"})
+        self.assertIn("WRITE_BLOCKED_NO_CORE: writes and protected actions fail closed without a current Trust Core",
+                      w.get("reasons", []))
+        self.assertEqual(w.get("refusedAt"), "UMBRELLA-EDGE-TEST-NODE-A")
+
+    def test_d02_revocation_race_and_reconciliation(self):
+        m = self.mesh(nodes=(A, B), with_mind=False)
+        m.route("R-A-B", A, B, dict(OPS, read_summary=dict(OPS["read_summary"], degraded_read_seconds=30)))
+        ab = m.grant("R-A-B")
+        c = m.core.propose({"kind": "REVOKE_ROUTE", "route_id": "R-A-B"})
+        m.core.commit(F.sign_challenge(m.fk, c))                            # revoked at the Core, never pushed
+        m.core.kill()
+        m.fabric.push_policies()
+        race = m.send(A, B, ab)                                             # the Edges cannot see the revocation
+        self.assertEqual(race.get("outcome"), "COMPLETE_DEGRADED")
+        self.assertEqual(race["degraded"]["basis"], "LAST_KNOWN_POLICY_PERMITTED")
+        self.assertIn("cannot be seen", race["degraded"]["ceiling"])
+        m.core.start()
+        m.fabric.push_policies()                                            # reconciliation
+        after = m.send(A, B, ab)
+        self.assertIn("ROUTE_REVOKED", after.get("reasons", []))            # the stale allowance did not survive
+        self.assertEqual(m.fabric.edges[A].call("status")[0]["coreState"], "CORE_ONLINE")
+        states = [e["detail"]["state"] for e in m.fabric.evidence.events() if e["type"] == "CORE_STATUS"]
+        self.assertEqual(states, ["CORE_UNAVAILABLE", "CORE_ONLINE"])
+
+    def test_d03_only_low_risk_reads_may_opt_in(self):
+        m = self.mesh(nodes=(A, B), with_mind=False)
+        bad = [dict(OPS, write_note=dict(OPS["write_note"], degraded_read_seconds=5)),
+               dict(OPS, read_summary=dict(OPS["read_summary"], classification="SENSITIVE", degraded_read_seconds=5)),
+               dict(OPS, read_summary=dict(OPS["read_summary"], degraded_read_seconds=61))]
+        for i, ops in enumerate(bad):
+            with self.subTest(i), self.assertRaises(CoreRefused):
+                m.route("R-BAD-%d" % i, A, B, ops)
+        m.route("R-OK", A, B, dict(OPS, read_summary=dict(OPS["read_summary"], degraded_read_seconds=60)))
+
+    def test_d04_observatory_reports_measured_mesh_states(self):
+        m = self.mesh(with_mind=False)
+        m.route("R-A-B", A, B, DEGRADABLE)
+        ab = m.grant("R-A-B")
+        m.do({"kind": "ISOLATE_NODE", "node_id": C})
+        twin = m.core.twin()
+        m.fabric.health()
+        h = Observatory(m.fabric.evidence.path, twin).health()
+        self.assertEqual(h["core"], "CORE_ONLINE")
+        self.assertEqual((h["edges"][A]["state"], h["edges"][A]["policy"]), ("EDGE_ONLINE", "POLICY_CURRENT"))
+        self.assertEqual(h["edges"][C]["state"], "EDGE_ISOLATED")
+        m.core.kill()
+        m.fabric.health()                                                   # the measurement finds the Core gone
+        m.send(A, B, ab)
+        m.send(A, B, ab, op="write_note", payload={"note": "n"})
+        h = Observatory(m.fabric.evidence.path, twin).health()
+        self.assertEqual(h["core"], "CORE_UNAVAILABLE")
+        self.assertEqual(h["edges"][A]["policy"], "POLICY_STALE")
+        self.assertEqual(h["routes"]["%s->%s:read_summary" % (A, B)], "DEGRADED_READ_ACTIVE")
+        self.assertEqual(h["routes"]["%s->%s:write_note" % (A, B)], "WRITE_BLOCKED_NO_CORE")
+        time.sleep(2.3)
+        m.send(A, B, ab)
+        h = Observatory(m.fabric.evidence.path, twin).health()
+        self.assertEqual(h["routes"]["%s->%s:read_summary" % (A, B)], "DEGRADED_WINDOW_EXPIRED")
+
+    def test_d05_evidence_survives_a_core_crash(self):
+        m = self.mesh(nodes=(A, B), with_mind=False)
+        m.route("R-A-B", A, B)
+        ab = m.grant("R-A-B")
+        done = m.send(A, B, ab)
+        w = m.send(A, B, ab, op="write_note", payload={"note": "n"})
+        refused = m.fabric.confirm(F.sign_challenge(m.gk, w["challenge"]))  # a refused protected action
+        twin = m.core.twin()
+        m.core.kill()
+        obs = Observatory(m.fabric.evidence.path, twin)
+        self.assertEqual(obs.explain(done["transactionId"])["decision"], "ALLOWED")
+        self.assertEqual(obs.explain(w["transactionId"])["decision"], "DENIED")
+        self.assertIsNone(MeshEvidence(os.path.join(m.dir, "core", "mesh-evidence.jsonl")).verify())
+        self.assertEqual(refused.get("outcome"), "REFUSED")
 
 
 if __name__ == "__main__":

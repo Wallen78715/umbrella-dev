@@ -38,3 +38,9 @@ The Founder key is created with `umbrella.founder.generate_keypair` and signed c
    (F-U15) — a MIND-side decision.
 3. Re-pin MIND if the NEXT-02 lineage earns a new freeze (F-M4).
 4. Independent hostile review of UMBRELLA, MIND and WHITEBOXX by someone who did not build them.
+
+## Phase 6 note
+The Trust Core runs as its own process (`umbrella/workers/core_host.py`), started by `CoreClient`. The mesh
+battery's `ProcessBoundary` and `Degraded` classes are the Core/Edge process-boundary, degraded-read and
+restart/persistence batteries; they run inside `scripts/gate.py`. Degraded reads are OFF unless a route operation
+declares `degraded_read_seconds` (READ, PUBLIC or INTERNAL, at most 60).

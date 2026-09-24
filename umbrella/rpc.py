@@ -46,7 +46,7 @@ class Worker:
         for stream in (self.proc.stdin, self.proc.stdout):
             try:
                 stream.close()
-            except OSError:
+            except (OSError, ValueError):
                 pass
 
     def _readline(self, deadline):
@@ -86,6 +86,8 @@ class Worker:
                 self.proc.stdin.flush()
                 continue
             if msg.get("id") != rid:
+                if isinstance(msg.get("id"), int) and msg["id"] < rid:
+                    continue               # a late reply to a request that already timed out: discarded, never used
                 raise WorkerProtocolError("response for another request")
             if not msg.get("ok"):
                 raise WorkerProtocolError(msg.get("error", "worker error"))
