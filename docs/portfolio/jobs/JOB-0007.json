@@ -1,0 +1,31 @@
+{
+ "allowed": [
+  "docs/observatory/portfolio.html",
+  "scripts/render_cockpit.py",
+  "tests/test_cockpit.py",
+  "evidence/experiments/ui/cockpit-*"
+ ],
+ "assignee": "BUILDER_OPUS_55",
+ "authority": "FOUNDER_STANDING_BUILD_AUTHORITY (directive \u00a7107; USER_STATED)",
+ "base": "b399054",
+ "branch": "job/JOB-0007",
+ "evidence": [],
+ "forbidden": [
+  "umbrella/*",
+  "docs/portfolio/*"
+ ],
+ "gate": "publish",
+ "gated": true,
+ "jobId": "JOB-0007",
+ "objective": "Observatory 2.0: the Founder's portfolio cockpit, derived from the registry, counts not slogans, accessible in both themes",
+ "origin": "Order 02 \u00a7070-\u00a7072 (Observatory 2.0)",
+ "project": "UMBRELLA",
+ "requiredProof": [
+  "UI QA passes at 4 widths x 2 themes",
+  "the page's counts equal the registry's (pinned by tests/test_cockpit.py)",
+  "the claim law finds no unsupported absolute in the visible text"
+ ],
+ "reviewer": "INDEPENDENT_REVIEWER (not yet appointed)",
+ "status": "ASSIGNED",
+ "workClass": "build"
+}
