@@ -14,6 +14,18 @@
   },
   {
    "status": "PASSED",
+   "test": "test_degraded.Matrix.test_dm01_whiteboxx_down_mind_reasons_unverified"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_degraded.Matrix.test_dm03_degraded_mode_never_bypasses_an_available_or_killed_whiteboxx"
+  },
+  {
+   "status": "PASSED",
    "test": "test_federation.Federation_.test_f01_truth_law"
   },
   {
@@ -462,7 +474,7 @@
   }
  ],
  "counts": {
-  "KILLED": 183
+  "KILLED": 193
  },
  "mutants": [
   {
@@ -1744,6 +1756,76 @@
    "file": "founder-kit/founder_tool.py",
    "mutant": "FK04 the kit signs anything it is handed",
    "owner": "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/work.py",
+   "mutant": "PW09 a renamed forbidden file escapes the scope check",
+   "owner": "test_work.Work.test_w03_scope_is_the_real_diff",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=2)",
+   "file": "umbrella/degraded.py",
+   "mutant": "DG01 a degraded read accepted without the Founder's valid signature",
+   "owner": "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/degraded.py",
+   "mutant": "DG02 a stale degraded authorisation accepted",
+   "owner": "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/degraded.py",
+   "mutant": "DG03 someone other than the Founder reads while WHITEBOXX is down",
+   "owner": "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/degraded.py",
+   "mutant": "DG04 degraded mode bypasses an available WHITEBOXX",
+   "owner": "test_degraded.Matrix.test_dm03_degraded_mode_never_bypasses_an_available_or_killed_whiteboxx",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/degraded.py",
+   "mutant": "DG05 a kill switch loosened into degraded mode",
+   "owner": "test_degraded.Matrix.test_dm03_degraded_mode_never_bypasses_an_available_or_killed_whiteboxx",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/degraded.py",
+   "mutant": "DG06 degraded mode serves more than reads",
+   "owner": "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/orchestrator.py",
+   "mutant": "DG07 an unverified answer labelled ANSWERED",
+   "owner": "test_degraded.Matrix.test_dm01_whiteboxx_down_mind_reasons_unverified",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/federation/journey.py",
+   "mutant": "DG08 an unverified answer presented as a recommendation",
+   "owner": "test_degraded.Matrix.test_dm01_whiteboxx_down_mind_reasons_unverified",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/degraded.py",
+   "mutant": "DG09 degraded mode without a configured Founder key",
+   "owner": "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature",
    "verdict": "KILLED"
   }
  ]
