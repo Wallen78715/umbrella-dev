@@ -68,16 +68,29 @@ def check(A, B):
             v.append("B is missing the suspected weak point %r" % m)
     for pkg, t in (("A", ta), ("B", tb)):
         for name, body in t.items():
+            if name.startswith("builder-evidence/"):
+                continue        # verbatim history from the candidate tag: §067 forbids rewriting it (checked below)
             for s in STALE:
                 if s in body:
                     v.append("%s names a stale candidate (%s) in %s" % (pkg, s, name))
     return v
 
 
+def check_history_is_verbatim(B, repo, tag):
+    """B's builder evidence must be EXACTLY what the candidate tag holds -- neither edited nor stale-scrubbed."""
+    v = []
+    for f, src in (("UMBRELLA-FINDINGS.md", "UMBRELLA-FINDINGS.md"), ("gate-results.json", "evidence/gate-results.json"),
+                   ("mutation-results.json", "evidence/mutation-results.json")):
+        tagged = subprocess.run(["git", "show", "%s:%s" % (tag, src)], cwd=repo, capture_output=True, text=True).stdout
+        if open(os.path.join(B, "builder-evidence", f)).read() != tagged:
+            v.append("B's %s differs from the candidate's own record" % f)
+    return v
+
+
 if __name__ == "__main__":
     repo, tag, tested, mind, wbx, out = sys.argv[1:7]
     A, B, ident = build(repo, tag, tested, mind, wbx, out)
-    problems = check(A, B)
+    problems = check(A, B) + check_history_is_verbatim(B, repo, tag)
     for pkg in (A, B):
         with zipfile.ZipFile(pkg + ".zip", "w", zipfile.ZIP_DEFLATED) as z:
             for d, _, fs in os.walk(pkg):
