@@ -1,0 +1,92 @@
+[
+ {
+  "edge_gate": "NONE -- today protected by the UMBRELLA MIND adapter + WHITEBOXX backbone gate, not by an Edge node",
+  "identity": {
+   "bundleSha256": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
+   "commit": "47f41a40c42bcfad96d158ea300e31cd4d3d77d2",
+   "tag": "mind-realfilm-repair-01-candidate",
+   "tree": "3f6158e212a92d7d952a1628354ab629a7da6c9c"
+  },
+  "mesh_state": "CONNECTED_REFERENCE_NODE",
+  "node_type": "SOVEREIGN_PRODUCT",
+  "product_id": "MIND",
+  "protocol": {
+   "PLATFORM_API_VERSION": "1.3.0"
+  },
+  "role": "REASONING",
+  "why": "frozen candidate verified in Phase 0; Platform API 1.3.0 reached through the MIND adapter"
+ },
+ {
+  "core": "NOT_BUILT -- no policy distribution, product registry, cross-node revocation or isolation exists in any frozen WHITEBOXX tree",
+  "edge": "NOT_BUILT -- no Edge enforcement node exists in any frozen WHITEBOXX tree",
+  "federation_self_census": "WHITEBOXX FEDERATION-0 (tag federation-01-reconnaissance): FEDERATION TRANSPORT NOT_CONFIGURED; integration blocked pending six Founder-supplied artefacts",
+  "identity": {
+   "bundleSha256": "81fb7ffeadbc7f0f7a444e4e598ececb6303512b5b7a6dbd7e4018d3ad685286",
+   "commit": "469293d8642844288186b33772b48ec6c1871119",
+   "tag": "whiteboxx-pre-external-01 (present in the estate bundle only; see finding F-W2)",
+   "tree": "ac3f1c1a5b92e09a9c0314352c2a934961766d17"
+  },
+  "mesh_state": "CONNECTED_AS_AUTHORITY_ENGINE",
+  "node_type": "AUTHORITY_ENGINE",
+  "product_id": "WHITEBOXX",
+  "role": "AUTHORITY",
+  "why": "frozen backbone (session, BackboneRequest, AuthorityEnvelope, execute) runs in the UMBRELLA WHITEBOXX adapter process"
+ },
+ {
+  "identity": {
+   "tags": {
+    "umbrella-01-phase1-candidate": "98636ab",
+    "umbrella-01-phase1a-hardening-candidate": "eddb5da",
+    "umbrella-01-phase1b-candidate": "db38ce4"
+   }
+  },
+  "mesh_state": "PRESENT",
+  "node_type": "FABRIC",
+  "product_id": "UMBRELLA",
+  "why": "routing, Founder channel, session capabilities, write gateway, ledger"
+ },
+ {
+  "mesh_state": "PRESENT",
+  "node_type": "PRINCIPAL_CHANNEL",
+  "product_id": "FOUNDER_CHANNEL",
+  "why": "Ed25519 signatures over adapter-issued challenges; ceiling FOUNDER_CONFIRMATION_ENTERED"
+ },
+ {
+  "mesh_state": "REGISTERED_NAME_ONLY / NOT_CONNECTED",
+  "node_type": "SOVEREIGN_PRODUCT",
+  "product_id": "CYBERKIDZ",
+  "why": "no frozen artefact, interface contract or transport has been supplied to this programme"
+ },
+ {
+  "mesh_state": "REGISTERED_NAME_ONLY / NOT_CONNECTED",
+  "node_type": "SOVEREIGN_PRODUCT",
+  "product_id": "HEALTHKIDZ",
+  "why": "no frozen artefact, interface contract or transport has been supplied to this programme"
+ },
+ {
+  "mesh_state": "REGISTERED_NAME_ONLY / NOT_CONNECTED",
+  "node_type": "SOVEREIGN_PRODUCT",
+  "product_id": "LION_LAND",
+  "why": "no frozen artefact, interface contract or transport has been supplied to this programme"
+ },
+ {
+  "mesh_state": "REGISTERED_NAME_ONLY / NOT_CONNECTED",
+  "node_type": "SOVEREIGN_PRODUCT",
+  "note": "MIND shares git ancestry with Captain Commander (3018537); MIND's own MIND-REPOSITORY-INDEPENDENCE.md says that is provenance, not an interface",
+  "product_id": "CAPTAIN_COMMANDER",
+  "why": "no frozen artefact, interface contract or transport has been supplied to this programme"
+ },
+ {
+  "mesh_state": "REGISTERED_NAME_ONLY / NOT_CONNECTED",
+  "node_type": "SOVEREIGN_PRODUCT",
+  "note": "MIND's HZ read adapter answers NOT CONNECTED; no HZ service exists",
+  "product_id": "HOLLYWOOD_ZERO",
+  "why": "no frozen artefact, interface contract or transport has been supplied to this programme"
+ },
+ {
+  "mesh_state": "REGISTERED_NAME_ONLY / NOT_CONNECTED",
+  "node_type": "SOVEREIGN_PRODUCT",
+  "product_id": "HQ",
+  "why": "no frozen artefact, interface contract or transport has been supplied to this programme"
+ }
+]

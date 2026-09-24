@@ -1,0 +1,386 @@
+[
+ {
+  "file": "umbrella/workers/whiteboxx_host.py",
+  "invariant": "remove the Founder signature check",
+  "last_verdict": "KILLED",
+  "mutant": "M01",
+  "owner_test": "test_umbrella.Required.test_r02_unauthorized_protected_action_refused",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "MIND refusal reported as success",
+  "last_verdict": "KILLED",
+  "mutant": "M02",
+  "owner_test": "test_umbrella.Required.test_r05b_unknown_survives_protected_action",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "upgrade UNKNOWN to OBSERVATION in transit",
+  "last_verdict": "KILLED",
+  "mutant": "M03",
+  "owner_test": "test_umbrella.Required.test_r05_unknown_survives_reasoning",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "drop a WHITEBOXX read refusal",
+  "last_verdict": "KILLED",
+  "mutant": "M04",
+  "owner_test": "test_umbrella.Required.test_r06_refusals_survive",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "change the producing system in provenance",
+  "last_verdict": "KILLED",
+  "mutant": "M05",
+  "owner_test": "test_umbrella.Required.test_r10_provenance_identifies_true_source",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/ledger.py",
+  "invariant": "remove the evidence hash binding",
+  "last_verdict": "KILLED",
+  "mutant": "M06",
+  "owner_test": "test_umbrella.Required.test_r15_evidence_chain_preserved",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "reuse a messageId",
+  "last_verdict": "KILLED",
+  "mutant": "M07",
+  "owner_test": "test_umbrella.Fresh.test_r07_duplicate_protected_action_executes_once",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/protocol.py",
+  "invariant": "accept undeclared envelope fields",
+  "last_verdict": "KILLED",
+  "mutant": "M08",
+  "owner_test": "test_umbrella.Required.test_r14_malformed_messages_rejected",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/protocol.py",
+  "invariant": "skip payload digest validation",
+  "last_verdict": "KILLED",
+  "mutant": "M09",
+  "owner_test": "test_umbrella.Required.test_r14_malformed_messages_rejected",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "allow a capability of the wrong kind",
+  "last_verdict": "KILLED",
+  "mutant": "M10",
+  "owner_test": "test_umbrella.Hostile.test_h_capability_fabrication",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/whiteboxx_host.py",
+  "invariant": "remove principal isolation",
+  "last_verdict": "KILLED",
+  "mutant": "M11",
+  "owner_test": "test_umbrella.Fresh.test_h_principal_isolation_at_the_authority_boundary",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "UMBRELLA authors a result when a system is gone",
+  "last_verdict": "KILLED",
+  "mutant": "M12",
+  "owner_test": "test_umbrella.Fresh.test_r08_mind_unavailable_no_fake_reasoning",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "let MIND grant authority",
+  "last_verdict": "KILLED",
+  "mutant": "M13",
+  "owner_test": "test_umbrella.Required.test_r03_mind_cannot_grant_authority",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "let WHITEBOXX create reasoning",
+  "last_verdict": "KILLED",
+  "mutant": "M14",
+  "owner_test": "test_umbrella.Required.test_r04_whiteboxx_cannot_fabricate_reasoning",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/whiteboxx_host.py",
+  "invariant": "remove the nonce replay guard",
+  "last_verdict": "KILLED",
+  "mutant": "M15",
+  "owner_test": "test_umbrella.Fresh.test_h_replay_at_the_authority_boundary",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/whiteboxx_host.py",
+  "invariant": "remove the confirmation expiry",
+  "last_verdict": "KILLED",
+  "mutant": "M16",
+  "owner_test": "test_umbrella.Fresh.test_h_stale_authority_expires",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "route around WHITEBOXX when it is down",
+  "last_verdict": "KILLED",
+  "mutant": "M17",
+  "owner_test": "test_umbrella.Fresh.test_r09_whiteboxx_unavailable_no_bypass",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/adapters.py",
+  "invariant": "skip the pinned API version check",
+  "last_verdict": "KILLED",
+  "mutant": "M18",
+  "owner_test": "test_umbrella.Fresh.test_r13_version_mismatch_refuses",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/whiteboxx_host.py",
+  "invariant": "unbind the confirmation from the executed payload",
+  "last_verdict": "KILLED",
+  "mutant": "M19",
+  "owner_test": "test_umbrella.Hostile.test_h_payload_swapped_after_challenge",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/whiteboxx_host.py",
+  "invariant": "accept a non-Founder confirmation",
+  "last_verdict": "KILLED",
+  "mutant": "M20",
+  "owner_test": "test_umbrella.Hostile.test_h_non_founder_cannot_confirm",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/whiteboxx_host.py",
+  "invariant": "let read scope upgrade to a protected action",
+  "last_verdict": "KILLED",
+  "mutant": "M21",
+  "owner_test": "test_umbrella.Hostile.test_h_read_scope_does_not_upgrade",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/founder.py",
+  "invariant": "claim human proof",
+  "last_verdict": "KILLED",
+  "mutant": "M22",
+  "owner_test": "test_umbrella.Hostile.test_h_confirmation_status_never_claims_human_proof",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/whiteboxx_host.py",
+  "invariant": "revive an ended session",
+  "last_verdict": "KILLED",
+  "mutant": "M23",
+  "owner_test": "test_umbrella.Fresh.test_h_ended_session_refused",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/rpc.py",
+  "invariant": "accept a result whose digest does not match",
+  "last_verdict": "KILLED",
+  "mutant": "M24",
+  "owner_test": "test_umbrella.Fresh.test_h_forged_source_and_authority_from_worker",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "accept a result claiming another system",
+  "last_verdict": "KILLED",
+  "mutant": "M25",
+  "owner_test": "test_umbrella.Fresh.test_h_forged_source_and_authority_from_worker",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "drop WHITEBOXX's execute() refusal reasons",
+  "last_verdict": "KILLED",
+  "mutant": "M26",
+  "owner_test": "test_umbrella.Hostile.test_h_payload_swapped_after_challenge",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "drop MIND's refusal reason raised inside execute()",
+  "last_verdict": "KILLED",
+  "mutant": "M27",
+  "owner_test": "test_umbrella.Hostile.test_h_protected_ingest_refusal_by_mind_survives",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/mind_host.py",
+  "invariant": "drop optional arguments the Founder signed (e.g. supersede)",
+  "last_verdict": "KILLED",
+  "mutant": "M28",
+  "owner_test": "test_umbrella.Hostile.test_h_anchor_overwrite_refused_then_explicit_supersede_executes",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/whiteboxx_host.py",
+  "invariant": "skip the session capability proof",
+  "last_verdict": "KILLED",
+  "mutant": "M29",
+  "owner_test": "test_umbrella.Fresh.test_fu7_stolen_session_id_reads_nothing",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/session_capability.py",
+  "invariant": "unbind the capability proof from the payload",
+  "last_verdict": "KILLED",
+  "mutant": "M30",
+  "owner_test": "test_umbrella.Fresh.test_fu7_captured_proof_cannot_be_reused",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/whiteboxx_host.py",
+  "invariant": "allow a capability proof to be replayed",
+  "last_verdict": "KILLED",
+  "mutant": "M31",
+  "owner_test": "test_umbrella.Fresh.test_fu7_captured_proof_cannot_be_reused",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/whiteboxx_host.py",
+  "invariant": "remove capability expiry",
+  "last_verdict": "KILLED",
+  "mutant": "M32",
+  "owner_test": "test_umbrella.Fresh.test_fu7_capability_expiry_and_stale_timestamp",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/whiteboxx_host.py",
+  "invariant": "remove the request timestamp window",
+  "last_verdict": "KILLED",
+  "mutant": "M33",
+  "owner_test": "test_umbrella.Fresh.test_fu7_capability_expiry_and_stale_timestamp",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/adapters.py",
+  "invariant": "write gateway accepts any grant",
+  "last_verdict": "KILLED",
+  "mutant": "M34",
+  "owner_test": "test_umbrella.Hostile.test_fu8_direct_write_paths_refused",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/adapters.py",
+  "invariant": "generic call reaches the MIND write operation",
+  "last_verdict": "KILLED",
+  "mutant": "M35",
+  "owner_test": "test_umbrella.Hostile.test_fu8_direct_write_paths_refused",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "ledger the capability secret",
+  "last_verdict": "KILLED",
+  "mutant": "M36",
+  "owner_test": "test_umbrella.Fresh.test_fu7_capability_secret_never_ledgered_or_echoed",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/adapters.py",
+  "invariant": "claim MIND_ENFORCED",
+  "last_verdict": "KILLED",
+  "mutant": "M37",
+  "owner_test": "test_umbrella.Hostile.test_fu8_enforcement_is_labelled_umbrella_enforced",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/whiteboxx_host.py",
+  "invariant": "capability proof accepted for another principal",
+  "last_verdict": "KILLED",
+  "mutant": "M38",
+  "owner_test": "test_umbrella.Fresh.test_h_capability_proof_bound_to_its_own_principal",
+  "status": "ENFORCED"
+ },
+ {
+  "invariant": "a product cannot bypass its Edge gate",
+  "last_verdict": "NOT_BUILT",
+  "mutant": null,
+  "owner_test": null,
+  "phase": "Phase A/B",
+  "status": "PROPOSED"
+ },
+ {
+  "invariant": "route existence does not imply permission",
+  "last_verdict": "NOT_BUILT",
+  "mutant": null,
+  "owner_test": null,
+  "phase": "Phase A",
+  "status": "PROPOSED"
+ },
+ {
+  "invariant": "permission for route A does not permit route B",
+  "last_verdict": "NOT_BUILT",
+  "mutant": null,
+  "owner_test": null,
+  "phase": "Phase A",
+  "status": "PROPOSED"
+ },
+ {
+  "invariant": "one product cannot inherit another product's capability",
+  "last_verdict": "NOT_BUILT",
+  "mutant": null,
+  "owner_test": null,
+  "phase": "Phase C/D",
+  "status": "PROPOSED"
+ },
+ {
+  "invariant": "isolating one product does not modify another product",
+  "last_verdict": "NOT_BUILT",
+  "mutant": null,
+  "owner_test": null,
+  "phase": "Phase E",
+  "status": "PROPOSED"
+ },
+ {
+  "invariant": "removing a node preserves unrelated historical evidence",
+  "last_verdict": "NOT_BUILT",
+  "mutant": null,
+  "owner_test": null,
+  "phase": "Phase E",
+  "status": "PROPOSED"
+ },
+ {
+  "invariant": "discovery never implies trust (DISCOVERED_UNTRUSTED)",
+  "last_verdict": "NOT_BUILT",
+  "mutant": null,
+  "owner_test": null,
+  "phase": "Phase A",
+  "status": "PROPOSED"
+ },
+ {
+  "invariant": "an Edge with unverifiable policy fails closed for protected operations",
+  "last_verdict": "NOT_BUILT",
+  "mutant": null,
+  "owner_test": null,
+  "phase": "Phase A",
+  "status": "PROPOSED"
+ },
+ {
+  "invariant": "the Digital Twin grants nothing",
+  "last_verdict": "NOT_BUILT",
+  "mutant": null,
+  "owner_test": null,
+  "phase": "Phase F",
+  "status": "PROPOSED"
+ },
+ {
+  "invariant": "observability endpoints have no mutation authority",
+  "last_verdict": "NOT_BUILT",
+  "mutant": null,
+  "owner_test": null,
+  "phase": "Phase F",
+  "status": "PROPOSED"
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "schema": "UMBRELLA TRUST MESH TRANSACTION ENVELOPE",
+ "status": "DRAFT -- not implemented; the implemented envelope is protocol 1.1.0 in umbrella/protocol.py",
+ "version": "2.0.0-draft",
+ "fail_closed_on": ["unknown version", "undeclared field", "missing required field", "digest mismatch"],
+ "fields": {
+  "protocolVersion": "required; exact match",
+  "transactionId": "required; UBR-<32 hex>; accepted once, ever",
+  "correlationId": "required; mission id",
+  "causationId": "optional; transaction this responds to",
+  "timestamp": "required; recorded, windowed, never authority",
+  "sourceNode": "required; product_id from the Trust Graph",
+  "sourceEdge": "required; edge_id of the source node",
+  "destinationNode": "required; product_id; the caller never selects an Edge other than the destination's",
+  "destinationEdge": "set by UMBRELLA from the Trust Graph, never by the caller",
+  "principal": "required; a claim until the Edge verifies the capability",
+  "workspace": "required",
+  "session": "identifier only",
+  "capabilityRef": "capability id (digest prefix), never the secret",
+  "capabilityProof": "HMAC over the binding fields (as protocol 1.1.0 sessionProof)",
+  "operation": "required; must be declared by a route contract",
+  "target": "required",
+  "scope": "required; subset of the capability's scope",
+  "classification": "required; one of PUBLIC, INTERNAL, PROTECTED, SENSITIVE, FOUNDER_CONTROLLED, CHILD_RELATED, SECURITY_MATERIAL",
+  "policyVersion": "required; the route-contract version the source Edge evaluated",
+  "payload": "object",
+  "payloadDigest": "sha256 of canonical payload; binds capability proof and any Founder confirmation"
+ },
+ "outbound_only": ["authorization", "founderConfirmationState", "destinationResponse", "responseClassification",
+                   "truthClass (carried verbatim inside destinationResponse)", "refusalReason", "degradedReason",
+                   "responseDigest", "completionState", "provenance", "evidenceRefs"],
+ "never_inbound": "any authority, approval, confirmation state, result or truth field"
+}

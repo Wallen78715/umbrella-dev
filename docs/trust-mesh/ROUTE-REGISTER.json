@@ -1,0 +1,111 @@
+[
+ {
+  "authority": "WHITEBOXX backbone (adapter process)",
+  "destination": "MIND",
+  "enforcement": "UMBRELLA_ENFORCED",
+  "evidence": "tests/test_umbrella.py; evidence/gate-results.json",
+  "fabric": "UMBRELLA",
+  "kind": "PROTECTED_WRITE",
+  "operation": "mind.anchor",
+  "requires": [
+   "SESSION",
+   "SCOPE",
+   "WHITEBOXX_AUTHORIZATION",
+   "FOUNDER_CONFIRMATION"
+  ],
+  "route_id": "R-MIND-ANCHOR",
+  "source": "FOUNDER_CHANNEL / CLIENT",
+  "state": "PROVEN"
+ },
+ {
+  "authority": "WHITEBOXX backbone (adapter process)",
+  "destination": "MIND",
+  "enforcement": "WHITEBOXX read gate",
+  "evidence": "tests/test_umbrella.py; evidence/gate-results.json",
+  "fabric": "UMBRELLA",
+  "kind": "READ",
+  "operation": "mind.ask",
+  "requires": [
+   "SESSION",
+   "SCOPE"
+  ],
+  "route_id": "R-MIND-ASK",
+  "source": "FOUNDER_CHANNEL / CLIENT",
+  "state": "PROVEN"
+ },
+ {
+  "authority": "WHITEBOXX backbone (adapter process)",
+  "destination": "MIND",
+  "enforcement": "UMBRELLA_ENFORCED",
+  "evidence": "tests/test_umbrella.py; evidence/gate-results.json",
+  "fabric": "UMBRELLA",
+  "kind": "PROTECTED_WRITE",
+  "operation": "mind.ingest",
+  "requires": [
+   "SESSION",
+   "SCOPE",
+   "WHITEBOXX_AUTHORIZATION",
+   "FOUNDER_CONFIRMATION"
+  ],
+  "route_id": "R-MIND-INGEST",
+  "source": "FOUNDER_CHANNEL / CLIENT",
+  "state": "PROVEN"
+ },
+ {
+  "authority": "WHITEBOXX backbone (adapter process)",
+  "destination": "MIND",
+  "enforcement": "UMBRELLA_ENFORCED",
+  "evidence": "tests/test_umbrella.py; evidence/gate-results.json",
+  "fabric": "UMBRELLA",
+  "kind": "PROTECTED_WRITE",
+  "operation": "mind.register_source",
+  "requires": [
+   "SESSION",
+   "SCOPE",
+   "WHITEBOXX_AUTHORIZATION",
+   "FOUNDER_CONFIRMATION"
+  ],
+  "route_id": "R-MIND-REGISTER_SOURCE",
+  "source": "FOUNDER_CHANNEL / CLIENT",
+  "state": "PROVEN"
+ },
+ {
+  "authority": "WHITEBOXX backbone (adapter process)",
+  "destination": "MIND",
+  "enforcement": "WHITEBOXX read gate",
+  "evidence": "tests/test_umbrella.py; evidence/gate-results.json",
+  "fabric": "UMBRELLA",
+  "kind": "READ",
+  "operation": "mind.report",
+  "requires": [
+   "SESSION",
+   "SCOPE"
+  ],
+  "route_id": "R-MIND-REPORT",
+  "source": "FOUNDER_CHANNEL / CLIENT",
+  "state": "PROVEN"
+ },
+ {
+  "authority": "WHITEBOXX backbone (adapter process)",
+  "destination": "MIND",
+  "enforcement": "UMBRELLA_ENFORCED",
+  "evidence": "tests/test_umbrella.py; evidence/gate-results.json",
+  "fabric": "UMBRELLA",
+  "kind": "PROTECTED_WRITE",
+  "operation": "mind.reveal_secret",
+  "requires": [
+   "SESSION",
+   "SCOPE",
+   "WHITEBOXX_AUTHORIZATION",
+   "FOUNDER_CONFIRMATION"
+  ],
+  "route_id": "R-MIND-REVEAL_SECRET",
+  "source": "FOUNDER_CHANNEL / CLIENT",
+  "state": "PROVEN"
+ },
+ {
+  "route_id": "R-ANY-PRODUCT-TO-PRODUCT",
+  "state": "NONE",
+  "why": "no second sovereign product with an interface contract exists; no Edge-to-Edge route can be real"
+ }
+]

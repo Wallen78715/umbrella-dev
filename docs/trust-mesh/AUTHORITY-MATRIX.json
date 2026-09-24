@@ -1,0 +1,101 @@
+{
+ "capabilities": {
+  "mind.anchor": {
+   "enforcement": "UMBRELLA_ENFORCED",
+   "kind": "PROTECTED_WRITE",
+   "requires": [
+    "SESSION",
+    "SCOPE",
+    "WHITEBOXX_AUTHORIZATION",
+    "FOUNDER_CONFIRMATION"
+   ],
+   "system": "MIND"
+  },
+  "mind.ask": {
+   "enforcement": null,
+   "kind": "READ",
+   "requires": [
+    "SESSION",
+    "SCOPE"
+   ],
+   "system": "MIND"
+  },
+  "mind.ingest": {
+   "enforcement": "UMBRELLA_ENFORCED",
+   "kind": "PROTECTED_WRITE",
+   "requires": [
+    "SESSION",
+    "SCOPE",
+    "WHITEBOXX_AUTHORIZATION",
+    "FOUNDER_CONFIRMATION"
+   ],
+   "system": "MIND"
+  },
+  "mind.register_source": {
+   "enforcement": "UMBRELLA_ENFORCED",
+   "kind": "PROTECTED_WRITE",
+   "requires": [
+    "SESSION",
+    "SCOPE",
+    "WHITEBOXX_AUTHORIZATION",
+    "FOUNDER_CONFIRMATION"
+   ],
+   "system": "MIND"
+  },
+  "mind.report": {
+   "enforcement": null,
+   "kind": "READ",
+   "requires": [
+    "SESSION",
+    "SCOPE"
+   ],
+   "system": "MIND"
+  },
+  "mind.reveal_secret": {
+   "enforcement": "UMBRELLA_ENFORCED",
+   "kind": "PROTECTED_WRITE",
+   "requires": [
+    "SESSION",
+    "SCOPE",
+    "WHITEBOXX_AUTHORIZATION",
+    "FOUNDER_CONFIRMATION"
+   ],
+   "system": "MIND"
+  },
+  "whiteboxx.protected_gate": {
+   "enforcement": null,
+   "kind": "AUTHORITY",
+   "requires": [
+    "(authority capability)"
+   ],
+   "system": "WHITEBOXX"
+  },
+  "whiteboxx.read_gate": {
+   "enforcement": null,
+   "kind": "AUTHORITY",
+   "requires": [
+    "(authority capability)"
+   ],
+   "system": "WHITEBOXX"
+  },
+  "whiteboxx.session": {
+   "enforcement": null,
+   "kind": "AUTHORITY",
+   "requires": [
+    "(authority capability)"
+   ],
+   "system": "WHITEBOXX"
+  }
+ },
+ "never": [
+  "MIND output as authority (M13)",
+  "WHITEBOXX output as reasoning (M14)",
+  "session id as authority (F-U7)",
+  "confirm_by_human() as evidence of a human act (F-W3)",
+  "UMBRELLA-authored results (M12)"
+ ],
+ "principals": {
+  "founder": "role founder (Ed25519 key); may confirm protected actions",
+  "principal": "any other registered key; may open sessions and read within scope"
+ }
+}
