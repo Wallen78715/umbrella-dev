@@ -663,6 +663,7 @@ MUTANTS = [
 
 
 def run_test(copy, test_id):
+    os.environ["UMBRELLA_SOURCE_REPO"] = ROOT          # F-U90: tests that verify commits need the source's objects
     p = subprocess.run([sys.executable, "-m", "unittest", test_id], cwd=os.path.join(copy, "tests"),
                        capture_output=True, text=True, timeout=600)
     # the unittest SUMMARY line decides, not whatever happened to be printed last (F-U45: a warning emitted at

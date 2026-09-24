@@ -427,3 +427,11 @@ was done.
   directory failed. Freed 9.8 GB (only this session's own leftovers); the leaks are fixed at their source (try/finally
   cleanup), heavy tests clean up, test i05 MEASURES that intake and discovery leave nothing behind (RL01), and the gate
   now refuses up front when less than 2 GB is free instead of failing in a hundred places.
+- **F-U90** FALSE KILLS in the builder's quick checks, caught by the clean-room campaign at `c0bf769`: the harness runs
+  owner tests in a copy WITHOUT `.git`, so the packet test (which verifies commits) failed even unmutated; the
+  campaign's control check refused to run any mutant and left the old evidence file untouched -- which the builder
+  noticed because the file still said 212 mutants, not 220. The builder's own quick loop had reported PX01-PX03
+  "KILLED" without running the control, so those kills were meaningless. Fixed: packet tests take the source
+  repository's objects from UMBRELLA_SOURCE_REPO (set by the harness and the reachability audit) and fail loudly
+  without it; `scripts/check_mutants.py` always runs the control first and flags any kill whose control did not pass.
+  All 30 mutants added in this round re-checked with controls: 30 valid kills. No evidence was bound from `c0bf769`.

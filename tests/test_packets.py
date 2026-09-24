@@ -11,6 +11,17 @@ from umbrella.portfolio import packet as PK, work as W
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def git_repo():
+    """Packets name immutable commits; verifying them needs a repository's objects. A mutation copy has no .git, so the
+    harness names the source repository (F-U90). Absent both, fail loudly -- never skip a proof silently."""
+    if os.path.isdir(os.path.join(ROOT, ".git")):
+        return ROOT
+    src = os.environ.get("UMBRELLA_SOURCE_REPO")
+    if not src or not os.path.isdir(os.path.join(src, ".git")):
+        raise RuntimeError("no git repository to verify packets against (set UMBRELLA_SOURCE_REPO)")
+    return src
+
+
 def load(jid):
     with open(os.path.join(ROOT, "docs", "portfolio", "packets", jid + ".json")) as f:
         return json.load(f)
@@ -30,11 +41,11 @@ class Packets(unittest.TestCase):
     def test_pk01_real_packets_verify_without_prose(self):
         for jid in ("JOB-0002", "JOB-0006", "JOB-0007"):
             with self.subTest(jid):
-                self.assertEqual(PK.verify(ROOT, load(jid), self.q), [])
+                self.assertEqual(PK.verify(git_repo(), load(jid), self.q), [])
 
     def test_pk02_a_resealed_forgery_is_still_caught(self):
         p = load("JOB-0007")
-        self.assertTrue(PK.verify(ROOT, dict(p, changedFiles=["tests/test_cockpit.py"]), self.q)[0].startswith("PACKET_DIGEST"))
+        self.assertTrue(PK.verify(git_repo(), dict(p, changedFiles=["tests/test_cockpit.py"]), self.q)[0].startswith("PACKET_DIGEST"))
         cases = {"DIFFDIGEST": {"diffDigest": "0" * 64},
                  "CHANGEDFILES": {"changedFiles": sorted(p["changedFiles"])[:-1]},
                  "SCOPEVIOLATIONS": {"scopeViolations": ["umbrella/orchestrator.py"]},
@@ -42,9 +53,9 @@ class Packets(unittest.TestCase):
                  "TRAIL": {"trail": ["APPROVED"]}}
         for code, change in cases.items():
             with self.subTest(code):
-                v = PK.verify(ROOT, reseal(p, **change), self.q)                 # the forger re-sealed the packet ...
+                v = PK.verify(git_repo(), reseal(p, **change), self.q)                 # the forger re-sealed the packet ...
                 self.assertTrue(any(x.startswith(code) for x in v), v)          # ... and is caught anyway
-        self.assertEqual(PK.verify(ROOT, reseal(p, head="0" * 40), self.q), ["COMMITS_MISSING: base or head is not in this repository"])
+        self.assertEqual(PK.verify(git_repo(), reseal(p, head="0" * 40), self.q), ["COMMITS_MISSING: base or head is not in this repository"])
 
 
 if __name__ == "__main__":
