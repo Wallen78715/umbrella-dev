@@ -99,5 +99,21 @@ class Work(unittest.TestCase):
         self.assertEqual(self.q.events("JOB-T")[0]["detail"]["status"], "QUEUED")      # their job cannot rewrite it
 
 
+    def test_w06_the_self_check_sees_every_candidate_tag(self):
+        r = os.path.join(self.d, "kitrepo")
+        os.makedirs(os.path.join(r, "docs", "review"))
+        g = lambda *a: subprocess.run(["git", *a], cwd=r, check=True, capture_output=True)
+        g("init", "-q")
+        g("config", "user.email", "t@t")
+        g("config", "user.name", "t")
+        write(os.path.join(r, "docs", "review", "reproduce.sh"), 'TAG="umbrella-07-two-brain-synergy-candidate"\n')
+        g("add", "-A")
+        g("commit", "-q", "-m", "kit")
+        for t in ("umbrella-07-two-brain-synergy-candidate", "umbrella-08-federation-candidate-1"):
+            g("tag", t)
+        d = W.diagnose_review_kit(r)
+        self.assertEqual((d["newestCandidate"], d["stale"]), ("umbrella-08-federation-candidate-1", True))
+
+
 if __name__ == "__main__":
     unittest.main()

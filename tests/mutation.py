@@ -584,6 +584,11 @@ MUTANTS = [
     ("PL01 the contrast instrument uses the wrong luminance formula", "umbrella/lab/ui_qa.py",
      [("    return 0.2126 * _lin(r) + 0.7152 * _lin(g) + 0.0722 * _lin(b)", "    return (r + g + b) / (3 * 255.0)")],
      "test_l01_wcag_contrast_is_computed_correctly"),
+]] + [(n, f, e, "test_work.Work." + o) for n, f, e, o in [
+    ("PW08 the self-check is blind to candidate tags not ending in -candidate", "umbrella/portfolio/work.py",
+     [('    tags = sorted((t for t in listed if "candidate" in t and t.split("-")[1].isdigit()), key=lambda t: int(t.split("-")[1]))',
+       '    tags = sorted(t for t in listed if t.endswith("-candidate"))')],
+     "test_w06_the_self_check_sees_every_candidate_tag"),
 ]]
 
 

@@ -94,8 +94,9 @@ def queue_at(path):
 
 def diagnose_review_kit(repo):
     """SELF-DIAGNOSTIC (§063): does the review kit reproduce the newest Umbrella candidate?"""
-    tags = sorted(t for t in subprocess.run(["git", "tag", "-l", "umbrella-*-candidate"], cwd=repo, capture_output=True,
-                                            text=True).stdout.split())
+    listed = subprocess.run(["git", "tag", "-l", "umbrella-*"], cwd=repo, capture_output=True, text=True).stdout.split()
+    # every candidate tag, however it ends (F-U73: "-candidate" and "-candidate-1" alike), newest by its number
+    tags = sorted((t for t in listed if "candidate" in t and t.split("-")[1].isdigit()), key=lambda t: int(t.split("-")[1]))
     with open(os.path.join(repo, "docs", "review", "reproduce.sh")) as f:
         kit = [ln.split('"')[1] for ln in f if ln.startswith("TAG=")][0]
     newest = tags[-1] if tags else None

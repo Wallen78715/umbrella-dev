@@ -300,3 +300,7 @@ was done.
   modules are found anywhere in the tree, including namespace packages, and Umbrella's loads of other systems are
   their own category. Result: UMBRELLA uses cryptography and playwright (lab only); MIND uses flask
   (mind_workstation/app.py) and defusedxml (Final Draft import); WHITEBOXX uses cryptography; Captain Mind uses none.
+- **F-U73** The review-kit self-check was blind to Candidate 1: it listed tags matching `umbrella-*-candidate`, and
+  `umbrella-08-federation-candidate-1` ends in `-1`, so it reported the kit (still at umbrella-07) as current. Found
+  when JOB-0003 was about to be derived from it. Fixed to see every numbered candidate tag and order them by number;
+  test w06 covers both naming forms; mutant PW08 restores the old pattern and is killed.
