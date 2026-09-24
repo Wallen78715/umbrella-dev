@@ -594,6 +594,21 @@ MUTANTS = [
      [('             "because": "job AWAITING_APPROVAL"} for j in jobs if j.get("status") == "AWAITING_APPROVAL"]',
        '             "because": "job AWAITING_APPROVAL"} for j in jobs]')],
      "test_k05_approvals_are_derived_from_jobs_and_superseded_jobs_drop_out"),
+]] + [(n, f, e, "test_founder_kit.FounderKit." + o) for n, f, e, o in [
+    ("FK01 the kit's canonical form drifts from Umbrella's", "founder-kit/founder_tool.py",
+     [('    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")',
+       '    return json.dumps(obj, sort_keys=True, ensure_ascii=False, allow_nan=False).encode("utf-8")')],
+     "test_fk01_the_kit_is_byte_compatible_with_umbrella"),
+    ("FK02 an existing Founder key silently replaced", "founder-kit/founder_tool.py",
+     [("    if os.path.exists(path):", "    if False:"),
+      ("    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)", "    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)")],
+     "test_fk02_the_key_is_private_and_never_replaced"),
+    ("FK03 the private key file readable by others", "founder-kit/founder_tool.py",
+     [("    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)", "    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)")],
+     "test_fk02_the_key_is_private_and_never_replaced"),
+    ("FK04 the kit signs anything it is handed", "founder-kit/founder_tool.py",
+     [('    if not isinstance(d, dict) or "decisionId" not in d:', "    if False:")],
+     "test_fk02_the_key_is_private_and_never_replaced"),
 ]]
 
 

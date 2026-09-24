@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at d8c813d",
+ "derived_from": "scripts/mesh_census.py over the repository at 6fdb881",
  "last_evidence": {
   "controls": 111,
   "gate": "PASS",
@@ -105,7 +105,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 137,
+  "count": 139,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -120,6 +120,8 @@
    "test_federation.Federation_.test_f07_disagreement_is_preserved_not_resolved",
    "test_federation.Federation_.test_f08_only_a_signed_founder_decision_decides",
    "test_federation.Federation_.test_f09_stalls_time_out_to_partial_results_never_to_success",
+   "test_founder_kit.FounderKit.test_fk01_the_kit_is_byte_compatible_with_umbrella",
+   "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
    "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart",
    "test_journeys.Journeys.test_j02_a_communicator_cannot_hide_a_failed_record",
    "test_journeys.Journeys.test_j03_the_answer_changes_when_verification_fails",

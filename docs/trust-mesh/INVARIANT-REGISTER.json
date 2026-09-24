@@ -1432,6 +1432,38 @@
   "status": "ENFORCED"
  },
  {
+  "file": "founder-kit/founder_tool.py",
+  "invariant": "the kit's canonical form drifts from Umbrella's",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FK01",
+  "owner_test": "test_founder_kit.FounderKit.test_fk01_the_kit_is_byte_compatible_with_umbrella",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "founder-kit/founder_tool.py",
+  "invariant": "an existing Founder key silently replaced",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FK02",
+  "owner_test": "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "founder-kit/founder_tool.py",
+  "invariant": "the private key file readable by others",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FK03",
+  "owner_test": "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "founder-kit/founder_tool.py",
+  "invariant": "the kit signs anything it is handed",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FK04",
+  "owner_test": "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

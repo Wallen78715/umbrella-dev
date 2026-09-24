@@ -42,7 +42,7 @@ def git(*a):
 
 def tests():
     out = []
-    for mod in ("test_umbrella", "test_mesh", "test_synergy", "test_federation", "test_portfolio", "test_captain", "test_work", "test_safety", "test_journeys", "test_knowledge", "test_lab"):
+    for mod in ("test_umbrella", "test_mesh", "test_synergy", "test_federation", "test_portfolio", "test_captain", "test_work", "test_safety", "test_journeys", "test_knowledge", "test_lab", "test_founder_kit"):
         with open(os.path.join(ROOT, "tests", mod + ".py")) as f:
             tree = ast.parse(f.read())
         out += ["%s.%s.%s" % (mod, c.name, fn.name) for c in tree.body if isinstance(c, ast.ClassDef)

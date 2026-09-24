@@ -308,3 +308,11 @@ was done.
   it had gone stale (it still asked about the umbrella-07 kit and omitted JOB-0002 and JOB-0003). Approvals are now
   derived from the job records (every job AWAITING_APPROVAL, nothing superseded); the two decisions that are not jobs
   live in a data register with a source each; JOB-0001 was formally SUPERSEDED by JOB-0003 through the work engine.
+
+## Founder key kit
+- **F-U75** A standalone kit (`founder-kit/`) lets the Founder make and use a real signing key on HIS OWN device:
+  keygen (0600, never overwrites), show (public key + a fingerprint to read aloud), sign (challenges and decisions
+  only; refuses anything else). The private key never leaves the Founder's folder; Umbrella holds only the public key.
+  Registration is trust-on-first-use, confirmed by the Founder reading the fingerprint. Its byte-compatibility test
+  caught the builder's own error before any real use: the first draft gave key IDs a "FOUNDER-" prefix Umbrella does
+  not use -- written from an assumption instead of from `umbrella/founder.py`. FK01-FK04.
