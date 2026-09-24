@@ -1,0 +1,33 @@
+{
+ "allowed": [
+  "docs/review/*",
+  "docs/review/package-a/*",
+  "docs/review/package-b/*",
+  "scripts/build_review_packages.py"
+ ],
+ "assignee": "BUILDER_OPUS_55",
+ "authority": "FOUNDER_STANDING_BUILD_AUTHORITY (directive \u00a7107; USER_STATED)",
+ "base": "804ebc3",
+ "branch": "job/JOB-0005",
+ "evidence": [],
+ "forbidden": [
+  "umbrella/*",
+  "tests/*",
+  "evidence/*",
+  "docs/portfolio/*"
+ ],
+ "gate": "distribute",
+ "gated": true,
+ "jobId": "JOB-0005",
+ "objective": "split the Candidate 1 review kit into PACKAGE A (blind first pass) and PACKAGE B (post-review reconciliation)",
+ "origin": "redo of JOB-0004 (FAILED: the builder recorded the wrong base; F-U76); Founder ruling R-02-003",
+ "project": "UMBRELLA",
+ "requiredProof": [
+  "package check: A carries no builder pointers, findings or builder evidence; B carries them verbatim; no Candidate-07 identity",
+  "Package A reproduces Candidate 1 (kernel + gate x3)",
+  "a tampered input is refused"
+ ],
+ "reviewer": "INDEPENDENT_REVIEWER (not yet appointed)",
+ "status": "ASSIGNED",
+ "workClass": "document"
+}
