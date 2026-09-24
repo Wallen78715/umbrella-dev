@@ -1424,6 +1424,14 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/portfolio/knowledge.py",
+  "invariant": "superseded or finished jobs still ask the Founder for approval",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PK08",
+  "owner_test": "test_knowledge.Knowledge.test_k05_approvals_are_derived_from_jobs_and_superseded_jobs_drop_out",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

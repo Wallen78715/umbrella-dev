@@ -7,13 +7,8 @@ sys.path.insert(0, ROOT)
 from umbrella.portfolio.registry import Registry  # noqa: E402
 from umbrella.portfolio import knowledge as K  # noqa: E402
 
-OPEN_DECISIONS = [
-    {"project": "UMBRELLA", "item": "may MIND answer reads while WHITEBOXX is down? (Phase 0 rule vs Phase C §012)",
-     "because": "conflicting Founder rulings"},
-    {"project": "UMBRELLA", "item": "send the umbrella-07 review kit to an independent reviewer (JOB-0001)",
-     "because": "gated work class: distribute"},
-    {"project": "UMBRELLA", "item": "create a real Founder signing key", "because": "all signed decisions so far used test keys"},
-]
+DECISIONS_REGISTER = os.path.join(ROOT, "docs", "portfolio", "OPEN-DECISIONS.json")   # data with sources, not code
+JOBS_DIR = os.path.join(ROOT, "docs", "portfolio", "jobs")
 
 
 def main(out):
@@ -22,7 +17,10 @@ def main(out):
         matrix = json.load(f)
     rp = os.path.join(out, "reproductions.json")
     repro = json.load(open(rp)) if os.path.exists(rp) else {}
-    queue = K.work_queue(reg, OPEN_DECISIONS)
+    with open(DECISIONS_REGISTER) as f:
+        decisions = json.load(f)["open"]
+    jobs = [json.load(open(os.path.join(JOBS_DIR, f))) for f in sorted(os.listdir(JOBS_DIR)) if f.startswith("JOB-")]
+    queue = K.work_queue(reg, decisions, jobs)
     ready = {m["projectId"]: K.readiness(m, repro) for m in reg.all()}
     views = {"WORK-QUEUE.json": queue, "READINESS.json": ready, "RELATIONSHIPS.json": K.relationships(reg),
              "SERENDIPITY.json": K.serendipity(),

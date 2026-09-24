@@ -589,6 +589,11 @@ MUTANTS = [
      [('    tags = sorted((t for t in listed if "candidate" in t and t.split("-")[1].isdigit()), key=lambda t: int(t.split("-")[1]))',
        '    tags = sorted(t for t in listed if t.endswith("-candidate"))')],
      "test_w06_the_self_check_sees_every_candidate_tag"),
+]] + [(n, f, e, "test_knowledge.Knowledge." + o) for n, f, e, o in [
+    ("PK08 superseded or finished jobs still ask the Founder for approval", "umbrella/portfolio/knowledge.py",
+     [('             "because": "job AWAITING_APPROVAL"} for j in jobs if j.get("status") == "AWAITING_APPROVAL"]',
+       '             "because": "job AWAITING_APPROVAL"} for j in jobs]')],
+     "test_k05_approvals_are_derived_from_jobs_and_superseded_jobs_drop_out"),
 ]]
 
 

@@ -109,6 +109,18 @@
  ],
  "founder_decision": [
   {
+   "because": "job AWAITING_APPROVAL",
+   "item": "approve JOB-0002 (publish): make every text on the Observatory page meet WCAG contrast in both themes, without changing what it shows",
+   "project": "UMBRELLA",
+   "status": "QUEUED"
+  },
+  {
+   "because": "job AWAITING_APPROVAL",
+   "item": "approve JOB-0003 (distribute): make the independent-review kit reproduce UMBRELLA FEDERATION CANDIDATE 1 (umbrella-08)",
+   "project": "UMBRELLA",
+   "status": "QUEUED"
+  },
+  {
    "because": "maturity ROLE_CANON_REQUIRED",
    "item": "confirm or supply this agent's role canon",
    "project": "AI_LION_01",
@@ -164,20 +176,16 @@
   },
   {
    "because": "conflicting Founder rulings",
-   "item": "may MIND answer reads while WHITEBOXX is down? (Phase 0 rule vs Phase C \u00a7012)",
+   "item": "may MIND answer reads while WHITEBOXX is down? (Phase 0 ruling 2 vs Phase C \u00a7012)",
    "project": "UMBRELLA",
+   "source": "docs/federation/FEDERATION-EXTERNAL-BLOCKERS.md",
    "status": "QUEUED"
   },
   {
-   "because": "gated work class: distribute",
-   "item": "send the umbrella-07 review kit to an independent reviewer (JOB-0001)",
-   "project": "UMBRELLA",
-   "status": "QUEUED"
-  },
-  {
-   "because": "all signed decisions so far used test keys",
+   "because": "every signed decision so far used test keys",
    "item": "create a real Founder signing key",
    "project": "UMBRELLA",
+   "source": "checkpoint report, universal consolidation 2",
    "status": "QUEUED"
   }
  ],

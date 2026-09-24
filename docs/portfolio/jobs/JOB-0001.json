@@ -35,6 +35,7 @@
   "a tampered input is refused"
  ],
  "reviewer": "INDEPENDENT_REVIEWER (not yet appointed)",
- "status": "AWAITING_APPROVAL",
+ "status": "SUPERSEDED",
+ "supersededBy": "JOB-0003",
  "workClass": "document"
 }

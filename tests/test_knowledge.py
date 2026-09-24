@@ -70,5 +70,18 @@ class Knowledge(unittest.TestCase):
             self.assertTrue(o["evidence"] and o["risk"] and o["cheapestPrototype"])
 
 
+    def test_k05_approvals_are_derived_from_jobs_and_superseded_jobs_drop_out(self):
+        import tempfile
+        reg = R.Registry(tempfile.mkdtemp())
+        jobs = [{"jobId": "J1", "project": "U", "gate": "distribute", "workClass": "document", "objective": "old kit",
+                 "status": "SUPERSEDED"},
+                {"jobId": "J2", "project": "U", "gate": "publish", "workClass": "repair", "objective": "page",
+                 "status": "AWAITING_APPROVAL"},
+                {"jobId": "J3", "project": "U", "gate": None, "workClass": "repair", "objective": "done",
+                 "status": "CANDIDATE_READY"}]
+        items = [i["item"] for i in K.work_queue(reg, [], jobs)["founder_decision"]]
+        self.assertEqual(items, ["approve J2 (publish): page"])
+
+
 if __name__ == "__main__":
     unittest.main()

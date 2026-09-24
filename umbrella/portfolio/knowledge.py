@@ -55,9 +55,16 @@ def review_status(m, kit_projects=("UMBRELLA",)):
     return "NOT_STARTED"
 
 
-def work_queue(reg, open_decisions):
+def approvals(jobs):
+    """Founder approvals owed, DERIVED from the job records: every job awaiting approval, nothing superseded."""
+    return [{"project": j["project"], "item": "approve %s (%s): %s" % (j["jobId"], j["gate"] or j["workClass"], j["objective"]),
+             "because": "job AWAITING_APPROVAL"} for j in jobs if j.get("status") == "AWAITING_APPROVAL"]
+
+
+def work_queue(reg, open_decisions, jobs=()):
     """The portfolio's work, grouped. Items are QUEUED, never started: scheduling belongs to HQ and the Founder."""
     q = {g: [] for g in QUEUE_GROUPS}
+    q["founder_decision"].extend(approvals(jobs))
     for m in reg.all():
         pid = m["projectId"]
         if m["class"] == "AGENT" and m["maturity"]["value"] == "ROLE_CANON_REQUIRED":

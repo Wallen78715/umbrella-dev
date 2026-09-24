@@ -18,8 +18,8 @@ REVERSIBLE = ("repair", "refactor", "test", "document", "build", "analyze", "dia
 GATED = ("distribute", "publish", "deploy", "canon", "commerce", "external_communication", "freeze")
 STANDING = "FOUNDER_STANDING_BUILD_AUTHORITY (directive §107; USER_STATED)"
 STATUSES = ("QUEUED", "ASSIGNED", "IN_PROGRESS", "PROOF_RUNNING", "CANDIDATE_READY", "AWAITING_APPROVAL",
-            "APPROVED", "REJECTED", "FAILED")
-EVENTS = ("JOB_CREATED", "JOB_ASSIGNED", "JOB_STATUS", "JOB_PROOF", "JOB_SCOPE", "JOB_APPROVAL")
+            "APPROVED", "REJECTED", "FAILED", "SUPERSEDED")
+EVENTS = ("JOB_CREATED", "JOB_ASSIGNED", "JOB_STATUS", "JOB_PROOF", "JOB_SCOPE", "JOB_APPROVAL", "JOB_SUPERSEDED")
 
 
 class WorkRefused(PermissionError):
@@ -85,6 +85,15 @@ def approve(queue, job, decision, founder_public_key, used=None):
         raise WorkRefused("approval refused: %s" % why)
     job["status"] = "APPROVED"
     queue.append("JOB_APPROVAL", correlation_id=job["jobId"], detail={"decisionId": decision["decision"]["decisionId"]})
+    return job
+
+
+def supersede(queue, job, by_job_id):
+    """A newer job replaces an unapproved one -- recorded, never silently dropped. Approved work is never superseded."""
+    if job["status"] not in ("AWAITING_APPROVAL", "CANDIDATE_READY", "QUEUED", "ASSIGNED"):
+        raise WorkRefused("a %s job cannot be superseded" % job["status"])
+    job["status"], job["supersededBy"] = "SUPERSEDED", by_job_id
+    queue.append("JOB_SUPERSEDED", correlation_id=job["jobId"], detail={"by": by_job_id})
     return job
 
 

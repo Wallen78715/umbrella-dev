@@ -304,3 +304,7 @@ was done.
   `umbrella-08-federation-candidate-1` ends in `-1`, so it reported the kit (still at umbrella-07) as current. Found
   when JOB-0003 was about to be derived from it. Fixed to see every numbered candidate tag and order them by number;
   test w06 covers both naming forms; mutant PW08 restores the old pattern and is killed.
+- **F-U74** The Founder cockpit claimed "nothing typed in" while its list of open decisions was typed into the script, and
+  it had gone stale (it still asked about the umbrella-07 kit and omitted JOB-0002 and JOB-0003). Approvals are now
+  derived from the job records (every job AWAITING_APPROVAL, nothing superseded); the two decisions that are not jobs
+  live in a data register with a source each; JOB-0001 was formally SUPERSEDED by JOB-0003 through the work engine.
