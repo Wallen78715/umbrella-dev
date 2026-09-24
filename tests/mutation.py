@@ -219,7 +219,7 @@ MUTANTS = [
      "Containment.test_m17_evidence_survives_restart_holds_no_secrets_and_refuses_tampering"),
     ("MM26 Digital Twin aliases live Core state", "umbrella/mesh/core.py",
      [("        v = self.graph.view()", "        v = self.graph.data")],
-     "Octopus.test_m20_twin_is_descriptive_and_presence_is_exact"),
+     "ProcessBoundary.test_p05_building_a_twin_never_corrupts_the_core"),
     ("MM27 MIND arm ignores the Trust Graph", "umbrella/orchestrator.py",
      [('        why = self.mesh.route_permits("FOUNDER_CHANNEL", "MIND", capability)', "        why = []")],
      "Containment.test_m22_revoking_the_mind_route_refuses_the_mind_arm"),

@@ -193,4 +193,6 @@ was done.
   CRASH. With the Core behind a process boundary the twin always crosses as a copy, so a caller can no longer leak
   edits into the Core; but the mutant still corrupts the Core's live graph from INSIDE (it strips Edge keys), and the
   next policy request failed with an error rather than an assertion. The property still matters -- building a twin
-  must never corrupt the Core -- so the owning test now checks the Core's policy output as an assertion.
+  must never corrupt the Core. First fix attempt failed (still CRASH): the Fabric builds a twin on every policy push,
+  so the corruption struck the shared test fixture before any test began. MM26 is now owned by a dedicated test (p05)
+  that builds its own mesh and reports any consequence of a corrupted Core as this property's failure.

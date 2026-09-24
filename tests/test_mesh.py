@@ -695,6 +695,22 @@ class ProcessBoundary(_Fresh):
         finally:
             w.stop()
 
+    def test_p05_building_a_twin_never_corrupts_the_core(self):
+        """The Fabric builds a twin on every policy push, so a twin that damaged the Core's live graph would break the
+        mesh from its very first push. Any such consequence is reported as this property's failure."""
+        try:
+            m = self.mesh(nodes=(A, B), with_mind=False)
+            m.route("R-A-B", A, B)
+            cap = m.grant("R-A-B")
+            for _ in range(3):
+                m.core.twin()
+            policy = m.core.policy_for(A)
+            r = m.send(A, B, cap)
+        except Exception as e:
+            self.fail("building the Digital Twin corrupted the Trust Core: %r" % e)
+        self.assertTrue(all(v["edgeKey"] for k, v in policy["nodes"].items() if k.startswith("TEST-NODE-")))
+        self.assertEqual(r.get("outcome"), "COMPLETE")
+
     def test_p03_edge_and_product_deaths_are_contained(self):
         m = self.mesh(with_mind=False)
         m.route("R-A-B", A, B)
