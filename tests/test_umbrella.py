@@ -93,6 +93,15 @@ class Required(Shared):
                             session=self.session, capability="mind.report")
         self.assertEqual(bad["outcome"], "NOT_CAPABLE")         # not in the manifest: needs arguments not bridged
 
+    def test_r01c_every_manifest_report_kind_answers_verbatim(self):
+        for kind in M.MIND_MANIFEST["capabilities"]["mind.report"]["kinds"]:
+            with self.subTest(kind):
+                r = self.rig.send("REASONING_REQUEST", "founder", {"workspace": "w1", "kind": kind},
+                                  session=self.session, capability="mind.report")
+                self.assertEqual(r["outcome"], "ANSWERED")
+                self.assertTrue(verbatim(r["systemResults"][0]))
+                self.assertEqual(r["authority"]["decision"], "READ_PERMITTED")
+
     def test_r05_unknown_survives_reasoning(self):
         r = self.rig.ask(self.session, "what is the coverage status?")
         self.assertEqual(r["outcome"], "ANSWERED")
@@ -222,6 +231,39 @@ class Hostile(Shared):
         self.assertEqual(r2["outcome"], "FAILED")              # never EXECUTED
         self.assertEqual(r2["authority"]["whiteboxxResult"]["state"], "FAILED")
         self.assertIn("multi-document universes are NOT BUILT", " ".join(r2["reasons"]))
+        self.assertEqual(r2["systemResults"], [])
+
+    def test_h_anchor_overwrite_refused_then_explicit_supersede_executes(self):
+        """MIND never overwrites a story-time anchor; it supersedes only when asked. The signed payload -- including
+        the supersede flag -- must be exactly what executes."""
+        s, _ = self.rig.open_session(scope=("mind.register_source", "mind.anchor"))
+        r = self.rig.request_protected(s, "mind.register_source", dict(REGISTER, source_id="umb-anchor-notes"))
+        self.assertEqual(self.rig.confirm(r["challenge"])["outcome"], "EXECUTED")
+        base = {"scene_ref": "S2", "story_time": 2.5, "evidence_id": "umb-anchor-notes#p1", "reason": "umbrella"}
+        r = self.rig.request_protected(s, "mind.anchor", dict(base, supersede=False), target="S2")
+        refused = self.rig.confirm(r["challenge"])
+        self.assertEqual(refused["outcome"], "FAILED")
+        self.assertIn("STORY_TIME_ANCHOR_OVERWRITE_REFUSED", " ".join(refused["reasons"]))
+        r = self.rig.request_protected(s, "mind.anchor", dict(base, supersede=True), target="S2")
+        done = self.rig.confirm(r["challenge"])
+        self.assertEqual(done["outcome"], "EXECUTED")
+        self.assertTrue(verbatim(done["systemResults"][0]))
+        self.assertEqual(done["systemResults"][0]["output"]["scene_ref"], "S2")
+        self.assertEqual(done["systemResults"][0]["output"]["story_time"], 2.5)
+
+    def test_h_reveal_secret_reaches_mind_and_its_refusal_survives(self):
+        """No connected read surface exposes a secret id (finding F-U15), so the only honest test is that the gated
+        path reaches MIND and MIND's refusal comes back unaltered."""
+        s, _ = self.rig.open_session(scope=("mind.register_source", "mind.reveal_secret"))
+        r = self.rig.request_protected(s, "mind.register_source", dict(REGISTER, source_id="umb-reveal-notes"))
+        self.assertEqual(self.rig.confirm(r["challenge"])["outcome"], "EXECUTED")    # own source: no order dependence
+        r = self.rig.request_protected(s, "mind.reveal_secret",
+                                       {"secret_id": "sec_invented", "to_character": "ent_x", "at": 1.0,
+                                        "pathway": "CONVERSATION", "from_character": "ent_y",
+                                        "evidence_id": "umb-reveal-notes#p2"}, target="sec_invented")
+        r2 = self.rig.confirm(r["challenge"])
+        self.assertEqual(r2["outcome"], "FAILED")
+        self.assertIn("unknown secret sec_invented", " ".join(r2["reasons"]))
         self.assertEqual(r2["systemResults"], [])
 
     def test_h_mission_derived_from_evidence(self):

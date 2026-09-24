@@ -107,6 +107,10 @@ MUTANTS = [
     ("M27 drop MIND's refusal reason raised inside execute()", O,
      [('+ ([r["whiteboxxResult"]["detail"]["error"]]', '+ ([]')],
      HOS + "test_h_protected_ingest_refusal_by_mind_survives"),
+    ("M28 drop optional arguments the Founder signed (e.g. supersede)", "umbrella/workers/mind_host.py",
+     [("    out = getattr(platform(), name)(**payload)",
+       "    out = getattr(platform(), name)(**{k: v for k, v in payload.items() if k in required})")],
+     HOS + "test_h_anchor_overwrite_refused_then_explicit_supersede_executes"),
 ]
 
 

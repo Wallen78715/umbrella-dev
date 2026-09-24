@@ -46,8 +46,19 @@ was done.
 - **F-U9** The Founder confirmation proves key possession, not presence. The private key is protected by file mode
   0600 only.
 - **F-U10** Third-party dependency: `cryptography` (Ed25519), version 46.0.6 in this environment.
-- **F-U11** Coverage limits: `mind.reveal_secret` is bridged but unexercised; `mind.ingest` and `mind.anchor` are
-  proven only on refusal paths; `mind.report` only for `scenes`.
+- **F-U11** Coverage limits (revised in Phase 1b): `mind.report` is proven for all six manifest kinds and
+  `mind.anchor` for refusal and success. `mind.ingest` remains proven only on MIND's refusal path, because a
+  positive ingest needs an empty project and project creation is NOT_CONNECTED.
+- **F-U15** `mind.reveal_secret` is gated and reaches MIND, but no connected read surface (any `mind.ask` intent
+  or manifest report kind) exposes a secret id, and its character arguments are entity ids that MIND's contract
+  calls unstable. A Founder cannot use it through UMBRELLA today. It stays in the manifest so that any future
+  use is gated; making it usable needs a MIND read surface that names secrets — a MIND-side change.
+- **F-U16** TEST DEFECT, fixed: the first reveal test depended on a source another test had registered. In the
+  shared rig MIND refused earlier, at evidence resolution with UNKNOWN — correct behaviour, wrong test. The test now
+  registers its own source and passes alone and in the suite.
+- **F-U17** CLEAN ROOM: in Phase 1b the UMBRELLA bundle was cloned fresh, both frozen systems were materialized
+  from their own bundles against the pins, and the gate passed with both unchanged. This was still the same machine
+  and the same builder; it proves reconstruction from artefacts, not independence.
 - **F-U12** MIND's `validate_bridge_request/response` are not used. They define a Captain-bridge schema (domains
   WORLD/CHARACTER/SCENE/EVIDENCE); MIND's contract §11 permits calling the Platform API directly.
 - **F-U13** The Founder ruling addressed the builder as "Fabel"; this session ran as Claude Opus 5.5 and every

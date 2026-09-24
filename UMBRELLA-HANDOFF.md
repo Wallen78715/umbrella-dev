@@ -1,4 +1,4 @@
-# UMBRELLA — HANDOFF (UMBRELLA-01, Phase 1)
+# UMBRELLA — HANDOFF (UMBRELLA-01, Phase 1b)
 
 **State:** the MIND × WHITEBOXX conjunction is built and builder-tested. Not independently reviewed. Not deployed.
 Builder: Claude Opus 5.5.
@@ -33,6 +33,7 @@ The Founder key is created with `umbrella.founder.generate_keypair` and signed c
 ## Open, in order
 1. Founder decisions: accept F-U7 (bearer read sessions) and F-U8 (trusted orchestrator for MIND writes) for local
    use, or require per-request signatures / a MIND-side verifier before wider use.
-2. Exercise the BRIDGED paths (F-U11); positive `ingest` needs an empty-project surface that is NOT_CONNECTED.
+2. Positive `ingest` needs an empty-project surface (NOT_CONNECTED). `reveal_secret` needs a MIND read surface
+   that names secrets (F-U15). Both are MIND-side or scope decisions, not UMBRELLA defects.
 3. Re-pin MIND if the NEXT-02 lineage earns a new freeze (F-M4).
 4. Independent hostile review of UMBRELLA, MIND and WHITEBOXX by someone who did not build them.

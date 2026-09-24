@@ -6,11 +6,11 @@ the named path is not exercised. Nothing is listed as connected that is not buil
 | capability | system | kind | status |
 |---|---|---|---|
 | `mind.ask` | MIND | READ | PROVEN — answered, declined, UNKNOWN carried (R01, R05, R06) |
-| `mind.report` | MIND | READ | PROVEN for `scenes`; the other five manifest kinds BRIDGED; kinds needing arguments NOT_CONNECTED |
+| `mind.report` | MIND | READ | PROVEN for all six manifest kinds (R01c); kinds needing arguments (`audience-lead`, `knowledge-audit`) NOT_CONNECTED |
 | `mind.register_source` | MIND | PROTECTED_WRITE | PROVEN — executed once through the full gate (H-status, R07) |
-| `mind.anchor` | MIND | PROTECTED_WRITE | PROVEN on the refusal path (MIND returns UNKNOWN for dangling evidence, R05b); success path BRIDGED |
+| `mind.anchor` | MIND | PROTECTED_WRITE | PROVEN: dangling evidence → UNKNOWN (R05b); overwrite refused by MIND, explicit supersede EXECUTED (H-anchor) |
 | `mind.ingest` | MIND | PROTECTED_WRITE | PROVEN on the refusal path (MIND refuses a second screenplay); success path BRIDGED — needs an empty project, which UMBRELLA cannot create (project creation NOT_CONNECTED) |
-| `mind.reveal_secret` | MIND | PROTECTED_WRITE | BRIDGED, not exercised |
+| `mind.reveal_secret` | MIND | PROTECTED_WRITE | Gate → MIND path PROVEN on refusal (H-reveal). **Practically UNREACHABLE**: no connected read surface exposes a secret id (F-U15) |
 | `whiteboxx.session` | WHITEBOXX | AUTHORITY | PROVEN (open, principal isolation, ended session) |
 | `whiteboxx.read_gate` | WHITEBOXX | AUTHORITY | PROVEN |
 | `whiteboxx.protected_gate` | WHITEBOXX | AUTHORITY | PROVEN (execute, refuse, replay, expiry, payload binding) |
