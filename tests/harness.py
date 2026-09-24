@@ -42,7 +42,8 @@ class Rig:
         self.u = Umbrella(self.state_dir, mind_root=mind_root or MIND_ROOT, wbx_root=WBX_ROOT, principals=self.principals,
                           manifests=manifests, host_scripts=host_scripts, challenge_ttl=challenge_ttl,
                           capability_ttl=capability_ttl, mind_project=mind_project, timeout=worker_timeout,
-                          claim_valid_for=claim_valid_for)
+                          claim_valid_for=claim_valid_for,
+                          founder_public_key=self.principals["founder"]["publicKey"])   # TEST key only
         self.caps = {}          # session id -> capability secret, as the requester received it
         if connect:
             self.u.connect("WHITEBOXX")

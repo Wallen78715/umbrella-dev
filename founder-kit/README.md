@@ -15,3 +15,7 @@ records it only after you confirm the fingerprint — this first step is trust-o
 signature, never your private key.
 
 **If you think the key leaked:** say so immediately. The old key is revoked and you make a new one (step 1 again).
+
+**If WHITEBOXX is down (your ruling R-02-004).** MIND can still answer you, marked *unverified advice*. Umbrella gives
+you a small "degraded read" file for each question; sign it with step 3 and send back what it prints. It is valid for
+two minutes and only for that one question. Nothing that needs verification can be approved this way.

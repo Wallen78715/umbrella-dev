@@ -1472,6 +1472,78 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/degraded.py",
+  "invariant": "a degraded read accepted without the Founder's valid signature",
+  "last_verdict": "NOT_RUN",
+  "mutant": "DG01",
+  "owner_test": "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/degraded.py",
+  "invariant": "a stale degraded authorisation accepted",
+  "last_verdict": "NOT_RUN",
+  "mutant": "DG02",
+  "owner_test": "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/degraded.py",
+  "invariant": "someone other than the Founder reads while WHITEBOXX is down",
+  "last_verdict": "NOT_RUN",
+  "mutant": "DG03",
+  "owner_test": "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/degraded.py",
+  "invariant": "degraded mode bypasses an available WHITEBOXX",
+  "last_verdict": "NOT_RUN",
+  "mutant": "DG04",
+  "owner_test": "test_degraded.Matrix.test_dm03_degraded_mode_never_bypasses_an_available_or_killed_whiteboxx",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/degraded.py",
+  "invariant": "a kill switch loosened into degraded mode",
+  "last_verdict": "NOT_RUN",
+  "mutant": "DG05",
+  "owner_test": "test_degraded.Matrix.test_dm03_degraded_mode_never_bypasses_an_available_or_killed_whiteboxx",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/degraded.py",
+  "invariant": "degraded mode serves more than reads",
+  "last_verdict": "NOT_RUN",
+  "mutant": "DG06",
+  "owner_test": "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/orchestrator.py",
+  "invariant": "an unverified answer labelled ANSWERED",
+  "last_verdict": "NOT_RUN",
+  "mutant": "DG07",
+  "owner_test": "test_degraded.Matrix.test_dm01_whiteboxx_down_mind_reasons_unverified",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/journey.py",
+  "invariant": "an unverified answer presented as a recommendation",
+  "last_verdict": "NOT_RUN",
+  "mutant": "DG08",
+  "owner_test": "test_degraded.Matrix.test_dm01_whiteboxx_down_mind_reasons_unverified",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/degraded.py",
+  "invariant": "degraded mode without a configured Founder key",
+  "last_verdict": "NOT_RUN",
+  "mutant": "DG09",
+  "owner_test": "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

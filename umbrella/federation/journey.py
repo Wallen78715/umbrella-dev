@@ -33,17 +33,22 @@ def _unknown_index(obj, path=""):
 
 def build_packet(result, question, now=None):
     now = time.time() if now is None else now
-    answered = result.get("outcome") in ("ANSWERED", "DECLINED") and result.get("systemResults")
+    answered = result.get("outcome") in ("ANSWERED", "DECLINED", "ANSWERED_UNVERIFIED", "DECLINED_UNVERIFIED") \
+        and result.get("systemResults")
     if answered:
         sr = result["systemResults"][0]
-        mind = {"state": check_emit("MIND", "ADVISORY" if result["outcome"] == "ANSWERED" else "UNKNOWN"),
+        mind = {"state": check_emit("MIND", "ADVISORY" if result["outcome"] in ("ANSWERED", "ANSWERED_UNVERIFIED")
+                                    else "UNKNOWN"),
                 "resultDigest": sr["resultDigest"], "candidate": sr["candidate"], "carriedVerbatim": True}
         unknowns = _unknown_index(sr["output"].get("structured"))
     else:
         mind = {"state": check_emit("UMBRELLA", "UNAVAILABLE"), "why": result.get("reasons", [])}
         unknowns = []
     verification = None
-    if result.get("verification") is not None:
+    if result.get("trust") == "UNVERIFIED_ADVISORY":               # R-02-004: WHITEBOXX was unavailable
+        verification = {"state": "UNAVAILABLE", "claimId": None, "scope": "none -- WHITEBOXX unavailable",
+                        "freshness": "UNKNOWN_TIMESTAMP", "by": "(WHITEBOXX unavailable)"}
+    elif result.get("verification") is not None:
         c = result["claim"]
         verification = {"state": verification_from_kernel(result["verification"]), "claimId": c["claimId"],
                         "scope": "provenance, integrity and currentness -- never truth",
@@ -51,6 +56,8 @@ def build_packet(result, question, now=None):
                         "by": "WHITEBOXX %s" % result["verification"]["candidate"][:7]}
     status = "RECOMMENDATION" if (mind["state"] == "ADVISORY" and verification is not None
                                   and verification["state"] == "VERIFIED") else "NOT_VERIFIED"
+    if result.get("trust") == "UNVERIFIED_ADVISORY" and mind["state"] == "ADVISORY":
+        status = "UNVERIFIED_ADVISORY"
     return {"packetId": "PKT-" + os.urandom(8).hex(), "question": question, "mind": mind,
             "verification": verification, "unknowns": unknowns, "status": status, "decision": None,
             "explanation": None, "captain": "NOT_CONNECTED / CONTRACT_READY",

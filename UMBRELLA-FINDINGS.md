@@ -336,3 +336,19 @@ was done.
   path only, so a job could carry a forbidden file (say `umbrella/x.py`) into an allowed area undetected. The check now
   uses `--no-renames`, so both the deletion and the addition are judged; test w03 moves a forbidden file into the
   allowed area; mutant PW09 restores rename detection and is killed. Re-checked JOB-0006 with the fixed check below.
+- **F-U79** DEGRADED MIND MODE (Founder ruling R-02-004): with WHITEBOXX unavailable, MIND answers `mind.ask` for the
+  Founder only, on a request the Founder signed (fresh for 120 s, bound to the exact message, principal, capability and
+  payload), as `ANSWERED_UNVERIFIED` with trust `UNVERIFIED_ADVISORY` and verification `UNAVAILABLE`; the explainer must
+  say verification is unavailable and cannot call it verified. Design choices, reversible by ruling: (1) authentication
+  moves from WHITEBOXX's session check to the Founder's signature, because the session secret lives in WHITEBOXX;
+  (2) a KILLED WHITEBOXX bridge is not an outage -- degraded mode never loosens a kill switch; (3) degraded mode never
+  applies while WHITEBOXX is up; (4) protected actions still require WHITEBOXX. Consequence: until the Founder's key is
+  registered, degraded mode is built and tested but unusable (DEGRADED_MODE_UNAVAILABLE). Matrix dm01-dm05 with real
+  MIND, WHITEBOXX and Captain Mind (each also runs with no Umbrella on the path); DG01-DG09; the old M17 still killed.
+  DG09 first CRASHED (no key raised a type error): the test now requires a clean refusal, as FJ05 and PS02 before it.
+- **F-U80** FROZEN-TREE WRITE caught by the gate: the first version of test dm05 imported each frozen system directly
+  (to prove it runs without Umbrella) without suppressing bytecode, so Python wrote 53 `__pycache__` files into the
+  frozen checkouts (MIND 2, WHITEBOXX 1, Captain Mind 50). No tracked file changed -- they are git-ignored caches --
+  but the gate's frozen-identity check (`frozen_unchanged=False`) and test c02 both refused it. The checkouts were
+  clean including ignored files beforehand, so `git clean -X` restored them exactly (verified: 0 entries each). dm05
+  now runs with `-B` / `PYTHONDONTWRITEBYTECODE=1` and itself asserts that all three frozen trees are unchanged after.

@@ -3,7 +3,7 @@
 
   python3 founder_tool.py keygen   <folder>           make your key pair (refuses to overwrite an existing key)
   python3 founder_tool.py show     <folder>           print your public key and its fingerprint (safe to share)
-  python3 founder_tool.py sign     <folder> <file>    sign a challenge or decision file Umbrella gave you
+  python3 founder_tool.py sign     <folder> <file>    sign a challenge, decision or degraded-read file Umbrella gave you
 
 The PRIVATE key never leaves <folder>. Only the public key and the signatures this tool prints are ever shared.
 Needs Python 3 and the `cryptography` package.
@@ -67,6 +67,9 @@ def sign(folder, doc):
     pub = _public(sk)
     if isinstance(doc, dict) and "challengeId" in doc:
         return {"challengeId": doc["challengeId"], "signer": key_id(pub), "signature": sk.sign(canonical(doc)).hex()}
+    if isinstance(doc, dict) and doc.get("purpose") == "DEGRADED_READ" and "messageId" in doc:
+        # a read while WHITEBOXX is down (Founder ruling R-02-004): Umbrella hands you exactly this body
+        return {"issuedAt": doc["issuedAt"], "signature": sk.sign(canonical(doc)).hex()}
     d = doc.get("decision") if isinstance(doc, dict) and isinstance(doc.get("decision"), dict) else doc
     if not isinstance(d, dict) or "decisionId" not in d:
         raise SystemExit("REFUSED: this file is neither a challenge nor a decision; nothing was signed.")

@@ -8,7 +8,7 @@ never "VERIFIED" (directive §007). Every rule here is enforced by code and owne
 CLAIM_STATES = ("CANON", "FOUNDER_DECISION", "OBSERVED", "USER_STATED", "DERIVED", "INFERRED", "ADVISORY",
                 "COUNTERFACTUAL", "SIMULATED", "UNKNOWN", "UNAVAILABLE", "BLOCKED_EXTERNAL")
 VERIFICATION_STATES = ("VERIFIED", "FAILED", "UNKNOWN", "INSUFFICIENT_EVIDENCE", "STALE", "UNAUTHORIZED",
-                       "MALFORMED", "TIMEOUT")
+                       "MALFORMED", "TIMEOUT", "UNAVAILABLE")
 AUTHORITY_STATES = ("CANON", "FOUNDER_DECISION")     # produced only by a signed human decision, never derived
 ABSENT = ("UNKNOWN", "UNAVAILABLE", "BLOCKED_EXTERNAL")
 # epistemic strength of CONTENT. Higher is stronger. Authority states are a separate axis and are not on this ladder.

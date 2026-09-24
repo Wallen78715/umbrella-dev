@@ -50,7 +50,7 @@ def reasoning_source_ok(adapter) -> bool:
 class Umbrella:
     def __init__(self, state_dir, *, mind_root, wbx_root, principals, mind_project="demo",
                  manifests=None, host_scripts=None, challenge_ttl=120.0, capability_ttl=900.0, timeout=60.0,
-                 mesh=None, claim_valid_for=300.0):
+                 mesh=None, claim_valid_for=300.0, founder_public_key=None, founder_principal="founder"):
         os.makedirs(state_dir, exist_ok=True)
         self.state_dir = state_dir
         self.ledger = Ledger(os.path.join(state_dir, "ledger.jsonl"))
@@ -66,6 +66,8 @@ class Umbrella:
         os.makedirs(wbx_state, exist_ok=True)
         import json
         self._bridge_key = os.path.join(state_dir, "bridge.key")      # UMBRELLA signs claims it carries; 0600
+        self.founder_public_key = founder_public_key   # R-02-004: PUBLIC key only; None = NOT_CONFIGURED
+        self.founder_principal = founder_principal
         self.claim_valid_for = claim_valid_for
         self.systems = {
             "MIND": MindAdapter(man["MIND"], {"UMBRELLA_MIND_ROOT": mind_root, "MIND_WORKSTATION_HOME": mind_home,
@@ -102,6 +104,33 @@ class Umbrella:
         r = self.systems[system_id].disconnect()
         self.ledger.append("SYSTEM_DISCONNECTED", system=system_id, detail=r)
         return r
+
+    def _degraded_reasoning(self, env, a):
+        """R-02-004: MIND answers while WHITEBOXX is down -- only on the Founder's signature, only as unverified advice."""
+        from . import degraded as DG
+        why = DG.refusal(env, whiteboxx_state=self.systems["WHITEBOXX"].state,
+                         whiteboxx_killed="WHITEBOXX" in self._killed, founder_public_key=self.founder_public_key,
+                         founder_principal=self.founder_principal)
+        if why:
+            self.ledger.append("DEGRADED_REFUSED", correlation_id=env["correlationId"], principal=env["principal"],
+                               system="UMBRELLA", detail={"why": why})
+            return self._result(env, "READ_REFUSED", reasons=why)
+        thinker = self._require(a.system_id)             # MIND down: reasoning is unavailable, never synthesised
+        answer, dg = thinker.ask(env["payload"]["question"]) if isinstance(env["payload"].get("question"), str) \
+            else (None, None)
+        if answer is None:
+            return self._result(env, "REJECTED", reasons=["mind.ask needs a question string"])
+        sr = self._system_result(thinker, answer, dg)
+        understood = sr["output"].get("understood") is not False
+        verdict = "ANSWERED_UNVERIFIED" if understood else "DECLINED_UNVERIFIED"
+        self.ledger.append("DEGRADED_REASONING", correlation_id=env["correlationId"], principal=env["principal"],
+                           system=thinker.system_id, candidate=thinker.candidate(),
+                           detail={"outcome": verdict, "resultDigest": dg, "trust": "UNVERIFIED_ADVISORY",
+                                   "whiteboxx": self.systems["WHITEBOXX"].state})
+        return self._result(env, verdict, system_results=[sr], extra={
+            "trust": "UNVERIFIED_ADVISORY",
+            "verification": {"state": "UNAVAILABLE", "why": "WHITEBOXX is %s" % self.systems["WHITEBOXX"].state},
+            "degradedAuthority": "FOUNDER_SIGNED_READ (R-02-004); no WHITEBOXX session was checked"})
 
     # ------------------------------------------------------------------------------------------ §087 / §088
     def kill_bridge(self, system_id, reason, actor):
@@ -312,6 +341,8 @@ class Umbrella:
             return self._result(env, "READ_REFUSED", reasons=mesh_why)
         if "workspace" not in env["payload"]:
             return self._result(env, "REJECTED", reasons=["payload needs workspace"])
+        if "degradedAuthorization" in env["payload"]:
+            return self._degraded_reasoning(env, a)
         wbx = self._require("WHITEBOXX")
         mind = self._require(a.system_id)
         gate, _ = wbx.read_gate(env["session"], env["principal"], env["payload"]["workspace"], [env["capability"]],

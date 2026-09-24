@@ -52,5 +52,26 @@ class FounderKit(unittest.TestCase):
             KIT.sign(os.path.join(d, "k"), {"anything": "else"})        # nothing unrecognised is signed
 
 
+    def test_fk03_the_kit_signs_a_degraded_read_umbrella_accepts(self):
+        from harness import Rig
+        from umbrella import degraded as DG
+        from umbrella.canonical import digest
+        g = Rig()
+        try:
+            g.u.disconnect("WHITEBOXX")
+            env = g.envelope("REASONING_REQUEST", "founder", {"workspace": "w1", "question": "briefing"},
+                             capability="mind.ask")
+            body = DG.signed_body(env, time.time())
+            folder = os.path.join(g.dir, "founder-kit-key")
+            os.makedirs(folder)
+            with open(os.path.join(folder, "founder.key"), "w") as f, open(g.founder_key) as k:
+                f.write(k.read())                                             # the rig's TEST key, in the kit's layout
+            env["payload"]["degradedAuthorization"] = KIT.sign(folder, body)
+            env["payloadDigest"] = digest(env["payload"])
+            self.assertEqual(g.u.handle(env)["outcome"], "ANSWERED_UNVERIFIED")
+        finally:
+            g.destroy()
+
+
 if __name__ == "__main__":
     unittest.main()

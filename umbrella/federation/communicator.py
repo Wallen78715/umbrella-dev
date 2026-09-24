@@ -19,6 +19,7 @@ PHRASES = {
     ("verification", "UNKNOWN"): ("Verification is unavailable for this answer.",),
     ("verification", "TIMEOUT"): ("Verification did not finish in time; nothing was verified.",),
     ("verification", "MALFORMED"): ("The claim could not be checked; nothing was verified.",),
+    ("verification", "UNAVAILABLE"): ("Verification is unavailable: WHITEBOXX could not be reached.",),
     ("unknown", "UNKNOWN"): ("It is not known:",),
     ("record", "VERIFIED"): ("This record was verified and used.",),
     ("record", "FAILED"): ("This record failed verification and was not used.",),
@@ -26,6 +27,7 @@ PHRASES = {
     ("record", "INSUFFICIENT_EVIDENCE"): ("This record could not be verified and was not used.",),
     ("status", "RECOMMENDATION"): ("This is a recommendation, not a decision.",),
     ("status", "NOT_VERIFIED"): ("This is not verified; treat it as a recommendation only.",),
+    ("status", "UNVERIFIED_ADVISORY"): ("Verification is unavailable; this is unverified advice, not a decision.",),
     ("status", "DECIDED"): ("The Founder has decided.",),
 }
 
