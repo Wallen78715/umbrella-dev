@@ -1658,7 +1658,7 @@
  {
   "file": "umbrella/portfolio/knowledge.py",
   "invariant": "recovery claimed without being observed",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PK09",
   "owner_test": "test_knowledge.Knowledge.test_k06_recovery_is_observed_never_assumed",
   "status": "ENFORCED"
@@ -1666,7 +1666,7 @@
  {
   "file": "umbrella/portfolio/work.py",
   "invariant": "a job jumps states without a legal transition",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PW10",
   "owner_test": "test_work.Work.test_w07_no_one_line_success_and_no_illegal_transition",
   "status": "ENFORCED"
@@ -1674,7 +1674,7 @@
  {
   "file": "scripts/portfolio_experiments.py",
   "invariant": "an experiment claims hostile testing without evidence",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PK10",
   "owner_test": "test_knowledge.Knowledge.test_k07_experiment_maturity_needs_its_evidence",
   "status": "ENFORCED"
@@ -1682,7 +1682,7 @@
  {
   "file": "scripts/render_cockpit.py",
   "invariant": "the cockpit publishes an unsupported absolute",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CK01",
   "owner_test": "test_cockpit.Cockpit.test_ck02_the_claim_law_reads_what_people_read",
   "status": "ENFORCED"
@@ -1690,7 +1690,7 @@
  {
   "file": "scripts/render_cockpit.py",
   "invariant": "the cockpit counts everything as here",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CK02",
   "owner_test": "test_cockpit.Cockpit.test_ck01_the_page_says_what_the_registry_says",
   "status": "ENFORCED"
