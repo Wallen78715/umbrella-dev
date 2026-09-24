@@ -196,3 +196,24 @@ was done.
   must never corrupt the Core. First fix attempt failed (still CRASH): the Fabric builds a twin on every policy push,
   so the corruption struck the shared test fixture before any test began. MM26 is now owned by a dedicated test (p05)
   that builds its own mesh and reports any consequence of a corrupted Core as this property's failure.
+
+## Phase C0 (two-brain synergy: MIND x WHITEBOXX kernel)
+- **F-U51** KERNEL RE-QUALIFICATION. WHITEBOXX's own manifest classifies its kernel (WBC-MEGA-002 lineage) as
+  HISTORICAL: its 24 batteries are outside WHITEBOXX's current gate, and its only live callers are paths already
+  NOT_CONNECTED. By Founder approval it was re-qualified before use: all 24 batteries green against the frozen commit,
+  377/377 checks, every receipt identical to WHITEBOXX's recorded one except the machine path
+  (`scripts/requalify_kernel.py`, evidence/kernel-requalification.json). NOT re-run: WHITEBOXX's own kernel mutation
+  campaign (its 24 mutant receipts exist and are unchanged).
+- **F-U52** The kernel's batteries REWRITE their receipts inside the WHITEBOXX tree. Re-qualification therefore runs
+  in a disposable clone only; run against UMBRELLA's frozen checkout it would, correctly, fail the identity check.
+  Process slip while establishing this: my first receipt comparison crashed on the mutant receipts (no machine-path
+  field) and the copy was restored before it finished; the batteries were re-run and compared correctly.
+- **F-U53** WHAT "VERIFIED" MEANS HERE. WHITEBOXX adjudicates a claim's provenance and currentness as an opaque
+  reference (digest + bounded label, MEDIATION channel set by the adapter). It never sees MIND's content and never
+  adjudicates truth: the kernel's own `is_true` is always null and `verified` false, and UMBRELLA carries both
+  unchanged. A claim's self-asserted origin is recorded and not believed; a MIND claim can never mint authority.
+- **F-U54** CARRIER SIGNATURE CEILING. UMBRELLA signs each claim with its own bridge key (0600 file in its state
+  directory). The signature proves UMBRELLA carried that exact result digest; it does not prove MIND is right, and
+  a compromised UMBRELLA process could sign anything (the F-U8 in-process ceiling applies).
+- **F-U55** THIRD BRAIN NOT CONNECTED. Captain Commander has no frozen artefact or interface contract; every
+  synergy result says so. Lion Beat and every other product likewise. Three-brain campaigns wait for artefacts.

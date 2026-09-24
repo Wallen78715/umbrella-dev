@@ -75,6 +75,13 @@ WHITEBOXX_MANIFEST = {
         "whiteboxx.read_gate": {"kind": "AUTHORITY", "surface": "backbone.loop.BackboneRequest(path=READ).narrow"},
         "whiteboxx.protected_gate": {"kind": "AUTHORITY",
                                      "surface": "backbone.loop.AuthorityEnvelope + backbone.loop.execute"},
+        "whiteboxx.claim_verdict": {"kind": "AUTHORITY",
+                                    "surface": "kernel/ceiling.py make_reference, submit, accept_kernel_claim + "
+                                               "kernel/whitebox_kernel.py accept_claim",
+                                    "limits": "adjudicates provenance and currentness of an OPAQUE reference; never "
+                                              "content, never truth (is_true is always null)",
+                                    "qualification": "HISTORICAL in WHITEBOXX's own manifest; re-qualified by "
+                                                     "scripts/requalify_kernel.py before use"},
     },
     "notConnected": {
         "BRAIN / CORTEX / COMMAND / COCKPIT cognition": "NOT_CONNECTED -- never presented as reasoning (Founder ruling)",

@@ -62,6 +62,14 @@
    ],
    "system": "MIND"
   },
+  "whiteboxx.claim_verdict": {
+   "enforcement": null,
+   "kind": "AUTHORITY",
+   "requires": [
+    "(authority capability)"
+   ],
+   "system": "WHITEBOXX"
+  },
   "whiteboxx.protected_gate": {
    "enforcement": null,
    "kind": "AUTHORITY",

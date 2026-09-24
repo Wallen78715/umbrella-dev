@@ -1,0 +1,130 @@
+{
+ "batteries": [
+  {
+   "battery": "test_wbk01_kernel.py",
+   "last": "WBC-MEGA-002 KERNEL BATTERY: 23/23",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk02_ceiling.py",
+   "last": "WBC-MEGA-002 CEILING BATTERY: 18/18",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "last": "WBC-MEGA-002 CONTROL BATTERY: 19/19",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk04_mediation.py",
+   "last": "WBC-MEGA-002 MEDIATION BATTERY: 16/16",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "last": "WBC-MEGA-002 EVIDENCE BATTERY: 16/16",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk06_silence.py",
+   "last": "WBC-MEGA-002 SILENCE BATTERY: 14/14",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "last": "WBC-MEGA-002 DECISION-PATH BATTERY: 20/20",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk08_transformation.py",
+   "last": "WBC-MEGA-002 TRANSFORMATION BATTERY: 17/17",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk09_coverage.py",
+   "last": "WBC-MEGA-002 COVERAGE BATTERY: 18/18",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "last": "WBC-MEGA-002 STRIPPING BATTERY: 21/21",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk11_humanboundary.py",
+   "last": "WBC-MEGA-002 HUMAN-BOUNDARY BATTERY: 16/16",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk12_escalation.py",
+   "last": "WBC-MEGA-002 ESCALATION BATTERY: 15/15",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "last": "WBC-MEGA-002 DEFERRAL BATTERY: 22/22",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk14_floor.py",
+   "last": "WBC-MEGA-002 FLOOR BATTERY: 15/15",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk15_simplification.py",
+   "last": "WBC-MEGA-002 SIMPLIFICATION BATTERY: 13/13",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "last": "WBC-MEGA-002 ADAPTATION BATTERY: 15/15",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk17_delegation.py",
+   "last": "WBC-MEGA-002 DELEGATION BATTERY: 14/14",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "last": "WBC-MEGA-002 CHAIN BATTERY: 15/15",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk19_census.py",
+   "last": "WBC-MEGA-002 CENSUS ATTACK BATTERY: 9/9",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk20_profile.py",
+   "last": "WBC-MEGA-002 PROFILE BATTERY: 12/12",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk21_bounds.py",
+   "last": "WBC-MEGA-002 BOUNDS BATTERY: 12/12",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk22_protection.py",
+   "last": "WBC-MEGA-002 PROTECTION BATTERY: 14/14",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk23_labels.py",
+   "last": "WBC-MEGA-002 LABEL BATTERY: 12/12",
+   "returncode": 0
+  },
+  {
+   "battery": "test_wbk24_interaction.py",
+   "last": "WBC-MEGA-002 INTERACTION BATTERY: 11/11",
+   "returncode": 0
+  }
+ ],
+ "checks": 377,
+ "note": "WHITEBOXX's own kernel mutant receipts were not re-run; the disposable clone is discarded",
+ "receiptsDifferingBeyondMachinePath": [],
+ "tree": "ac3f1c1a5b92e09a9c0314352c2a934961766d17",
+ "verdict": "REQUALIFIED",
+ "whiteboxxCommit": "469293d8642844288186b33772b48ec6c1871119"
+}

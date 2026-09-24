@@ -27,6 +27,13 @@ sys.path.insert(0, ROOT)
 from backbone.loop import (BackboneRequest, AuthorityEnvelope, execute, result_to_observation,  # noqa: E402
                            BoundaryViolation, AuthorityRefused)
 from backbone.session import login, SessionRefused  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "kernel"))     # exactly how the kernel's own batteries load it
+import ceiling as WK_CEILING  # noqa: E402
+import whitebox_kernel as WK  # noqa: E402
+from umbrella.claims import CLAIM_FIELDS, CLAIM_VERSION  # noqa: E402
+BRIDGE_KEY = os.environ.get("UMBRELLA_BRIDGE_PUBLIC_KEY")
+KERNEL_ENGINE = ("WHITEBOXX kernel (WBC-MEGA-002 lineage; classified HISTORICAL by WHITEBOXX's own manifest; "
+                 "re-qualified by UMBRELLA: 24/24 batteries, 377/377 checks, receipts identical)")
 
 IDENTITY = H.git_identity(ROOT)
 STATE_DIR = os.environ["UMBRELLA_WBX_STATE"]
@@ -245,6 +252,39 @@ def protected_confirm(challengeId, signer, signature, payload, mind_available=Tr
             "challenge": c, "envelopeId": env.id, "authoritySystem": "WHITEBOXX", "candidate": IDENTITY["commit"]}
 
 
-H.serve({"hello": hello, "session_challenge": session_challenge, "session_confirm": session_confirm,
+def verify_claim(claim):
+    """WHITEBOXX's verdict on another system's claim. It checks the carrier's signature, then lets the frozen kernel
+    judge the claim as an OPAQUE REFERENCE arriving on the MEDIATION channel -- a channel this adapter sets and the
+    claim cannot. The kernel adjudicates provenance and currentness, never truth (its own is_true is always null)."""
+    def refused(*why, **kw):
+        return dict({"verdict": "REFUSED", "why": list(why), "authoritySystem": "WHITEBOXX", "engine": KERNEL_ENGINE,
+                     "candidate": IDENTITY["commit"], "isTrue": None, "verified": False}, **kw)
+    if not isinstance(claim, dict) or set(claim) != set(CLAIM_FIELDS) or claim.get("claimVersion") != CLAIM_VERSION:
+        return refused("CLAIM_MALFORMED: fields or version differ from claim %s" % CLAIM_VERSION)
+    body = {k: v for k, v in claim.items() if k != "carrierSignature"}
+    if not BRIDGE_KEY or not F.verify_signature(BRIDGE_KEY, body, claim["carrierSignature"] or ""):
+        return refused("CARRIER_SIGNATURE_INVALID: this claim is not the one UMBRELLA signed")
+    ref = WK_CEILING.make_reference(claim["producer"], "DERIVATIVE", claim["resultDigest"], label=claim["label"],
+                                    channel="MEDIATION")
+    if not ref.get("ok"):
+        return refused("KERNEL_REFUSED_REFERENCE: %s" % ref.get("why", ref.get("error")), smuggling=ref.get("smuggling"))
+    assertion = {"reference_id": ref["reference"]["reference_id"],
+                 "source": "%s@%s" % (claim["producer"], str(claim["producerCandidate"])[:12]),
+                 "asserted_at": claim["assertedAt"], "valid_for_seconds": claim["validForSeconds"],
+                 "domain_id": claim["producer"]}
+    sub = WK_CEILING.submit("MEDIATION", assertion, asserted_origin=claim["assertedOrigin"])
+    bounded = WK_CEILING.accept_kernel_claim("MEDIATION", assertion)
+    if not bounded.get("ok"):
+        return refused("KERNEL_REFUSED_CLAIM: %s" % bounded.get("why"))
+    cur = WK.accept_claim(assertion)
+    return {"verdict": "PROVENANCE_AND_CURRENTNESS_ADJUDICATED", "claimId": claim["claimId"],
+            "reference": ref["reference"], "plane": sub["plane"], "mayMintAuthority": sub["may_mint_authority"],
+            "assertedOrigin": sub["asserted_origin"], "selfClaimHonoured": sub["self_claim_honoured"],
+            "currentness": cur["currentness"], "isTrue": cur.get("is_true"), "verified": cur.get("verified", False),
+            "kernelTruth": cur.get("truth") or cur.get("why"), "authoritySystem": "WHITEBOXX", "engine": KERNEL_ENGINE,
+            "candidate": IDENTITY["commit"]}
+
+
+H.serve({"hello": hello, "verify_claim": verify_claim, "session_challenge": session_challenge, "session_confirm": session_confirm,
          "end_session": end_session, "read_gate": read_gate, "protected_challenge": protected_challenge,
          "protected_confirm": protected_confirm})

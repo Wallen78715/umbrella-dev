@@ -24,6 +24,7 @@ import time
 import uuid
 
 from . import manifests as M
+from . import claims as CL
 from . import session_capability as SC
 from .adapters import MindAdapter, WhiteboxAdapter, NotConnected, ENFORCEMENT
 from .canonical import digest
@@ -49,7 +50,7 @@ def reasoning_source_ok(adapter) -> bool:
 class Umbrella:
     def __init__(self, state_dir, *, mind_root, wbx_root, principals, mind_project="demo",
                  manifests=None, host_scripts=None, challenge_ttl=120.0, capability_ttl=900.0, timeout=60.0,
-                 mesh=None):
+                 mesh=None, claim_valid_for=300.0):
         os.makedirs(state_dir, exist_ok=True)
         self.state_dir = state_dir
         self.ledger = Ledger(os.path.join(state_dir, "ledger.jsonl"))
@@ -64,6 +65,8 @@ class Umbrella:
         os.makedirs(mind_home, exist_ok=True)
         os.makedirs(wbx_state, exist_ok=True)
         import json
+        self._bridge_key = os.path.join(state_dir, "bridge.key")      # UMBRELLA signs claims it carries; 0600
+        self.claim_valid_for = claim_valid_for
         self.systems = {
             "MIND": MindAdapter(man["MIND"], {"UMBRELLA_MIND_ROOT": mind_root, "MIND_WORKSTATION_HOME": mind_home,
                                               "UMBRELLA_MIND_PROJECT": mind_project},
@@ -71,7 +74,8 @@ class Umbrella:
             "WHITEBOXX": WhiteboxAdapter(man["WHITEBOXX"], {"UMBRELLA_WBX_ROOT": wbx_root, "UMBRELLA_WBX_STATE": wbx_state,
                                                             "UMBRELLA_PRINCIPALS": json.dumps(principals),
                                                             "UMBRELLA_CHALLENGE_TTL": str(challenge_ttl),
-                                                            "UMBRELLA_CAPABILITY_TTL": str(capability_ttl)},
+                                                            "UMBRELLA_CAPABILITY_TTL": str(capability_ttl),
+                                                            "UMBRELLA_BRIDGE_PUBLIC_KEY": CL.bridge_public_key(self._bridge_key)},
                                          host_script=hs.get("WHITEBOXX"), timeout=timeout),
         }
         self.mesh = mesh                 # optional UMBRELLA TRUST CORE: MIND routes are then also Trust Graph routes
@@ -275,7 +279,25 @@ class Umbrella:
                            system=mind.system_id, candidate=mind.candidate(),
                            detail={"outcome": outcome, "resultDigest": d, "operation": sr["operation"],
                                    "readGate": gate["decision"]})
-        return self._result(env, outcome, system_results=[sr], authority=auth)
+        extra = None
+        if env["payload"].get("withVerification") is True:
+            # SYNERGY: MIND reasons, WHITEBOXX adjudicates provenance and currentness of the claim, the Founder
+            # decides. The three are returned side by side and never merged; Captain is not connected.
+            claim = CL.make_claim(sr, correlation_id=env["correlationId"], principal=env["principal"],
+                                  valid_for=self.claim_valid_for, key_path=self._bridge_key, asserted_at=time.time())
+            self.ledger.append("CLAIM_ISSUED", correlation_id=env["correlationId"], principal=env["principal"],
+                               system="UMBRELLA", detail={"claimId": claim["claimId"], "resultDigest": d,
+                                                          "producer": sr["system"]})
+            verdict, _ = wbx.verify_claim(claim)
+            verdict = self._authority(wbx, verdict)
+            self.ledger.append("CLAIM_VERDICT", correlation_id=env["correlationId"], principal=env["principal"],
+                               system="WHITEBOXX", candidate=wbx.candidate(),
+                               detail={"claimId": claim["claimId"], "verdict": verdict["verdict"],
+                                       "currentness": verdict.get("currentness"),
+                                       "mayMintAuthority": verdict.get("mayMintAuthority")})
+            extra = {"claim": claim, "verification": verdict,
+                     "captain": "NOT_CONNECTED -- no frozen artefact or interface contract exists"}
+        return self._result(env, outcome, system_results=[sr], authority=auth, extra=extra)
 
     # ------------------------------------------------------------------------------------------ protected
     def _protected_request(self, env):

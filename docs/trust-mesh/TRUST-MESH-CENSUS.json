@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at ba3fc1c",
+ "derived_from": "scripts/mesh_census.py over the repository at 18d5fbb",
  "last_evidence": {
   "controls": 68,
   "gate": "PASS",
@@ -67,7 +67,9 @@
    "SYSTEM_DISCONNECTED",
    "SYSTEM_REFUSED_CONNECTION",
    "SYSTEM_UNAVAILABLE",
-   "HEALTH"
+   "HEALTH",
+   "CLAIM_ISSUED",
+   "CLAIM_VERDICT"
   ],
   "outcomes": [
    "ANSWERED",
@@ -99,7 +101,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 88,
+  "count": 96,
   "names": [
    "test_mesh.Containment.test_m02_write_requires_founder_and_evidence_order_is_true",
    "test_mesh.Containment.test_m03_forged_and_replayed_founder_confirmation_at_the_edge",
@@ -140,6 +142,14 @@
    "test_mesh.Resilience.test_f01_observatory_reconstructs_and_explains_from_evidence",
    "test_mesh.Resilience.test_f02_observatory_writes_nothing_and_holds_no_authority",
    "test_mesh.Resilience.test_g01_cockpit_export_is_exactly_the_evidence",
+   "test_synergy.Synergy.test_s01_mind_reasons_whiteboxx_adjudicates_founder_decides",
+   "test_synergy.Synergy.test_s02_tampered_or_foreign_claims_are_refused",
+   "test_synergy.Synergy.test_s03_stale_claims_are_expired_never_current",
+   "test_synergy.Synergy.test_s04_a_claim_cannot_choose_its_own_provenance",
+   "test_synergy.Synergy.test_s05_content_and_authority_never_cross_into_whiteboxx",
+   "test_synergy.Synergy.test_s06_mind_cannot_mint_authority_through_verification",
+   "test_synergy.Synergy.test_s07_a_claim_without_a_time_is_unknown_not_clean",
+   "test_synergy.Synergy.test_s08_whiteboxx_gone_means_no_answer_and_no_verdict",
    "test_umbrella.Fresh.test_fu7_capability_expiry_and_stale_timestamp",
    "test_umbrella.Fresh.test_fu7_capability_secret_never_ledgered_or_echoed",
    "test_umbrella.Fresh.test_fu7_captured_proof_cannot_be_reused",
@@ -198,6 +208,7 @@
   "umbrella-02-trust-mesh-candidate": "d58cafc",
   "umbrella-03-mesh-resilience-candidate": "d9efb17",
   "umbrella-04-observatory-candidate": "394a2ba",
-  "umbrella-05-reachability-candidate": "278ae78"
+  "umbrella-05-reachability-candidate": "278ae78",
+  "umbrella-06-pre-product-trust-mesh-candidate": "f630b1f"
  }
 }
