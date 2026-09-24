@@ -7,7 +7,23 @@
  "authority": "FOUNDER_STANDING_BUILD_AUTHORITY (directive \u00a7107; USER_STATED)",
  "base": "4d9acd8",
  "branch": "job/JOB-0006",
- "evidence": [],
+ "evidence": [
+  {
+   "evidence": "build_review_packages.py exit 0: no split problems; B's history verbatim from the tag",
+   "passed": true,
+   "proof": "package check: A carries no builder pointers, findings or builder evidence; B carries them verbatim; no Candidate-07 identity"
+  },
+  {
+   "evidence": "BY IDENTITY: every operative file of A and both frozen inputs byte-identical to the build that reproduced Candidate 1 from a fresh unzip (KERNEL 24/24; GATE PASS runs=3 tests=135); the candidate tag is unchanged",
+   "passed": true,
+   "proof": "Package A reproduces Candidate 1 (kernel + gate x3)"
+  },
+  {
+   "evidence": "tampered MIND bundle -> non-zero exit, sha256 FAILED (re-run on this build)",
+   "passed": true,
+   "proof": "a tampered input is refused"
+  }
+ ],
  "forbidden": [
   "umbrella/*",
   "tests/*",
@@ -26,6 +42,6 @@
   "a tampered input is refused"
  ],
  "reviewer": "INDEPENDENT_REVIEWER (not yet appointed)",
- "status": "ASSIGNED",
+ "status": "AWAITING_APPROVAL",
  "workClass": "document"
 }
