@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at 7af3823",
+ "derived_from": "scripts/mesh_census.py over the repository at b023838",
  "last_evidence": {
   "controls": 73,
   "gate": "PASS",
@@ -101,8 +101,16 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 96,
+  "count": 104,
   "names": [
+   "test_federation.Federation_.test_f01_truth_law",
+   "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
+   "test_federation.Federation_.test_f03_the_federation_envelope",
+   "test_federation.Federation_.test_f04_reason_verify_explain_decision_packet",
+   "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
+   "test_federation.Federation_.test_f06_degraded_without_communicator_or_mind",
+   "test_federation.Federation_.test_f07_disagreement_is_preserved_not_resolved",
+   "test_federation.Federation_.test_f08_only_a_signed_founder_decision_decides",
    "test_mesh.Containment.test_m02_write_requires_founder_and_evidence_order_is_true",
    "test_mesh.Containment.test_m03_forged_and_replayed_founder_confirmation_at_the_edge",
    "test_mesh.Containment.test_m04_payload_swapped_after_founder_confirmation",
@@ -209,6 +217,7 @@
   "umbrella-03-mesh-resilience-candidate": "d9efb17",
   "umbrella-04-observatory-candidate": "394a2ba",
   "umbrella-05-reachability-candidate": "278ae78",
-  "umbrella-06-pre-product-trust-mesh-candidate": "f630b1f"
+  "umbrella-06-pre-product-trust-mesh-candidate": "f630b1f",
+  "umbrella-07-two-brain-synergy-candidate": "95b2488"
  }
 }

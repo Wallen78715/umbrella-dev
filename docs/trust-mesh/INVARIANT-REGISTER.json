@@ -880,6 +880,174 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/federation/truth.py",
+  "invariant": "a transformation exceeds its ceiling",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD01",
+  "owner_test": "test_federation.Federation_.test_f01_truth_law",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/truth.py",
+  "invariant": "absence of evidence treated as evidence",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD02",
+  "owner_test": "test_federation.Federation_.test_f01_truth_law",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/truth.py",
+  "invariant": "a role originates states beyond its ceiling",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD03",
+  "owner_test": "test_federation.Federation_.test_f01_truth_law",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/truth.py",
+  "invariant": "a stale verification reported as verified",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD04",
+  "owner_test": "test_federation.Federation_.test_f07_disagreement_is_preserved_not_resolved",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/truth.py",
+  "invariant": "a future-dated message accepted",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD05",
+  "owner_test": "test_federation.Federation_.test_f03_the_federation_envelope",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/decision.py",
+  "invariant": "an AI-made approval accepted as a Founder decision",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD06",
+  "owner_test": "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/decision.py",
+  "invariant": "a decision used outside its scope",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD07",
+  "owner_test": "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/decision.py",
+  "invariant": "a decision reused",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD08",
+  "owner_test": "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/decision.py",
+  "invariant": "execution without authorisation",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD09",
+  "owner_test": "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/envelope.py",
+  "invariant": "an envelope accepted without its sender's signature",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD10",
+  "owner_test": "test_federation.Federation_.test_f03_the_federation_envelope",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/envelope.py",
+  "invariant": "a replayed envelope accepted",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD11",
+  "owner_test": "test_federation.Federation_.test_f03_the_federation_envelope",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/envelope.py",
+  "invariant": "replay protection lost on restart",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD12",
+  "owner_test": "test_federation.Federation_.test_f03_the_federation_envelope",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/envelope.py",
+  "invariant": "an envelope's truth state exceeds its sender's role",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD13",
+  "owner_test": "test_federation.Federation_.test_f03_the_federation_envelope",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/communicator.py",
+  "invariant": "a communicator strengthens wording",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD14",
+  "owner_test": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/communicator.py",
+  "invariant": "a communicator restates a state",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD15",
+  "owner_test": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/communicator.py",
+  "invariant": "a communicator drops an unknown or a warning",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD16",
+  "owner_test": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/communicator.py",
+  "invariant": "a communicator impersonates Captain Commander",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD17",
+  "owner_test": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/journey.py",
+  "invariant": "a decision attached without verification",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD18",
+  "owner_test": "test_federation.Federation_.test_f08_only_a_signed_founder_decision_decides",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/journey.py",
+  "invariant": "UMBRELLA calls an unverified answer a recommendation",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD19",
+  "owner_test": "test_federation.Federation_.test_f07_disagreement_is_preserved_not_resolved",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/journey.py",
+  "invariant": "UMBRELLA loses MIND's unknowns",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD20",
+  "owner_test": "test_federation.Federation_.test_f04_reason_verify_explain_decision_packet",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/federation/journey.py",
+  "invariant": "UMBRELLA authors an answer when MIND is gone (a fourth brain)",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FD21",
+  "owner_test": "test_federation.Federation_.test_f06_degraded_without_communicator_or_mind",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

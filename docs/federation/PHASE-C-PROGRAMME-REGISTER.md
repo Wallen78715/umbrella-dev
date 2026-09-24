@@ -22,3 +22,12 @@ real frozen MIND and WHITEBOXX (authority backbone and re-qualified kernel) end 
 The Founder's ruling stands: no Captain bridge is manufactured. Phase C builds the COMMUNICATOR contract (what any
 explaining/orchestrating system may and may not say) and proves it against a clearly SYNTHETIC communicator
 (`TEST-COMMUNICATOR-A`), which never claims to be Captain Commander. Captain: `NOT_CONNECTED / CONTRACT_READY`.
+
+## Checkpoint 1 (built on this line)
+Federation law (truth axes, role ceilings, transformation ceilings, freshness), Founder decision object and
+execution lifecycle, signed federation envelope with durable replay protection, communicator contract, synthetic
+communicator, synergy journey 1 (REASON → VERIFY → EXPLAIN → DECISION PACKET) with real MIND and real WHITEBOXX.
+Federation battery 8 tests; 21 federation mutants (FD01–FD21), each run against its owning test.
+Next autonomous queue: journeys 2–3 (verify-first; valid/corrupted/stale records), journey 4 (WHITEBOXX refuses
+to reason), timeouts/stalls and partial results for each component, circuit breaker, idempotent decision
+registration, cross-product leakage between two synthetic products, serialization attacks (§038), clean room.
