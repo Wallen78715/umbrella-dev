@@ -27,3 +27,14 @@ repository, running the frozen backbone as its authority engine. Options:
 **2. Synthetic nodes.** May Phase D and E use clearly labelled SYNTHETIC test products (never shown as real
 products, excluded from the Digital Twin's product list) to prove Edge-to-Edge mechanics before a second real
 product exists? If not, those phases wait for a real artefact.
+
+## Status after the Trust Mesh candidates
+| phase | status |
+|---|---|
+| A — foundation | BUILT (umbrella-02) |
+| B — MIND reference route | BUILT: MIND is the first real node; the Trust Graph tightens its arm |
+| C — second sovereign product | BLOCKED: waiting for a real frozen artefact and interface contract |
+| D — product-to-product route | PROVEN ON SYNTHETIC NODES ONLY (synthetic proof ceiling) |
+| E — resilience | BUILT: Core down (in-process), Edge restart + Founder re-bind, revocation, isolation, removal, expiry |
+| F — observatory data | BUILT: read-only model from evidence + twin snapshot; explains, lists blocked, answers who can write |
+| G — beauty | NOT STARTED, by design |

@@ -552,6 +552,78 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/mesh/fabric.py",
+  "invariant": "the Core back on the data path (policy version)",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MR01",
+  "owner_test": "test_mesh.Resilience.test_e01_core_down_data_plane_continues_and_control_plane_stops",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/fabric.py",
+  "invariant": "the Core back on the data path (evidence)",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MR02",
+  "owner_test": "test_mesh.Resilience.test_e01_core_down_data_plane_continues_and_control_plane_stops",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/graph.py",
+  "invariant": "re-bind accepts a different node",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MR03",
+  "owner_test": "test_mesh.Resilience.test_e02_restarted_edge_is_refused_until_founder_rebind",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/workers/edge_host.py",
+  "invariant": "replay records lost on Edge restart",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MR04",
+  "owner_test": "test_mesh.Resilience.test_e02_restarted_edge_is_refused_until_founder_rebind",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/graph.py",
+  "invariant": "a discovered node may take routes",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MR05",
+  "owner_test": "test_mesh.Resilience.test_e03_discovered_node_is_not_trusted",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/graph.py",
+  "invariant": "removing a node revokes unrelated routes",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MR06",
+  "owner_test": "test_mesh.Containment.test_m19_unavailable_destination_and_node_removal",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/observatory.py",
+  "invariant": "the Observatory writes to the evidence",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MR07",
+  "owner_test": "test_mesh.Resilience.test_f02_observatory_writes_nothing_and_holds_no_authority",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/observatory.py",
+  "invariant": "the Observatory more confident than the machine",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MR08",
+  "owner_test": "test_mesh.Resilience.test_f01_observatory_reconstructs_and_explains_from_evidence",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/mesh/observatory.py",
+  "invariant": "revoked routes shown as writers",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MR09",
+  "owner_test": "test_mesh.Resilience.test_f01_observatory_reconstructs_and_explains_from_evidence",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",
@@ -598,21 +670,21 @@
  },
  {
   "invariant": "removing a node preserves unrelated historical evidence",
-  "last_verdict": "NOT_BUILT",
-  "mutant": null,
+  "last_verdict": "NOT_RUN",
+  "mutant": "MR06",
   "origin": "discovery proposal",
-  "owner_test": null,
+  "owner_test": "test_mesh.Containment.test_m19_unavailable_destination_and_node_removal",
   "phase": "Phase E",
-  "status": "PROPOSED"
+  "status": "ENFORCED"
  },
  {
   "invariant": "discovery never implies trust (DISCOVERED_UNTRUSTED)",
-  "last_verdict": "NOT_BUILT",
-  "mutant": null,
+  "last_verdict": "NOT_RUN",
+  "mutant": "MR05",
   "origin": "discovery proposal",
-  "owner_test": null,
+  "owner_test": "test_mesh.Resilience.test_e03_discovered_node_is_not_trusted",
   "phase": "Phase A",
-  "status": "PROPOSED"
+  "status": "ENFORCED"
  },
  {
   "invariant": "an Edge with unverifiable policy fails closed for protected operations",
@@ -634,11 +706,11 @@
  },
  {
   "invariant": "observability endpoints have no mutation authority",
-  "last_verdict": "NOT_BUILT",
-  "mutant": null,
+  "last_verdict": "NOT_RUN",
+  "mutant": "MR07",
   "origin": "discovery proposal",
-  "owner_test": null,
+  "owner_test": "test_mesh.Resilience.test_f02_observatory_writes_nothing_and_holds_no_authority",
   "phase": "Phase F",
-  "status": "PROPOSED"
+  "status": "ENFORCED"
  }
 ]

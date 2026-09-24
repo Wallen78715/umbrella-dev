@@ -51,6 +51,15 @@ class TrustGraph:
             raise GraphError("%s is %s and cannot be connected" % (node_id, n["state"]))
         n.update(state="CONNECTED", edge_id=edge_id, edge_key=edge_key, identity=identity, verified=bool(verified))
 
+    def rebind(self, node_id, edge_key, identity):
+        """A restarted Edge's new key. Only for a node already bound, and only if the node is still the same node."""
+        n = self.node(node_id)
+        if n["state"] not in ("CONNECTED", "ISOLATED") or not n["edge_id"]:
+            raise GraphError("%s is %s; only a bound node's Edge can be re-bound" % (node_id, n["state"]))
+        if identity != n["identity"]:
+            raise GraphError("%s's handshake changed; a re-bind is not a new connection" % node_id)
+        n["edge_key"] = edge_key
+
     def set_state(self, node_id, state):
         n = self.node(node_id)
         allowed = {"ISOLATED": ("CONNECTED",), "CONNECTED": ("ISOLATED",), "REMOVED": NODE_STATES}

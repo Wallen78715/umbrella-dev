@@ -88,8 +88,9 @@ was done.
 - **F-U24** The Trust Mesh is UMBRELLA-owned: UMBRELLA TRUST CORE, UMBRELLA EDGE GATE, UMBRELLA TRUST FABRIC, and an
   UMBRELLA-owned federated evidence store. Edges import the frozen WHITEBOXX backbone unmodified and are labelled
   "Powered by WHITEBOXX backbone 469293d". No artefact may name them WHITEBOXX CORE or WHITEBOXX EDGE (test m20).
-- **F-U25** OPEN: Edge signing keys live only in the Edge process. A restarted Edge has a new key, so peers refuse its
-  transactions until a Founder-confirmed re-bind — which is not yet a change kind. Fails closed, not silent.
+- **F-U25** FIXED (Phase E): Edge signing keys live only in the Edge process, so a restarted Edge has a new key and
+  peers refuse it until the Founder confirms a `REBIND_EDGE` change, which must carry the node's unchanged handshake.
+  Replay and usage records persist across the restart. Test e02; mutants MR03, MR04.
 - **F-U26** MIND's arm is the Phase 1A chain, registered as UMBRELLA-EDGE-MIND with no Edge signing key. No
   product-to-MIND route exists or is proven; the Trust Graph can only tighten the MIND arm (revoke, isolate).
 - **F-U27** SYNTHETIC PROOF CEILING: TEST-NODE-* prove generic mechanics only. Nothing here shows that CyberKidz,
@@ -109,3 +110,22 @@ was done.
   owning test read `r["reasons"]` on a result that has none and raised `KeyError` before its assertion could fail.
   A crash is not a kill, so those guards were unproven. All 28 such reads now use `.get("reasons", [])`; the 11 were
   re-run individually and are KILLED on assertions, and the clean room was rebuilt from scratch.
+
+## Phase E / F (resilience, observatory)
+- **F-U33** FALSE CLAIM IN A DELIVERED CANDIDATE. `umbrella-02-trust-mesh-candidate` stamped every transaction with
+  `coreOnDataPath: false`, but its Fabric read `core.policy_version` and wrote evidence through the Core object on
+  every transaction. Proven mechanically: the new Core-down test (e01), run against that candidate's `fabric.py`,
+  fails with "TRUST CORE UNAVAILABLE (touched: evidence)". Fixed: the policy version now comes from the source Edge's
+  installed policy, and the Fabric writes evidence through its own handle to UMBRELLA's store. MR01 and MR02 restore
+  each half of the defect and are killed. The `umbrella-02` tag is not moved; this finding is the correction.
+- **F-U34** The refactor for F-U33 changed the line mutant MM28 targets. The campaign's pattern pre-check reported it
+  before any run; MM28 was re-targeted and re-verified KILLED rather than left to report INVALID.
+- **F-U35** What "Core down" proves: the Fabric and Edges complete reads and Founder-confirmed writes without touching
+  the Core, and no policy can be pushed. It does NOT prove a separately hosted Core: Core and Fabric still share one
+  UMBRELLA process and one evidence file, so if that process stops, both planes stop.
+- **F-U36** The Observatory is built from the evidence file (read and chain-verified, never written) and a twin
+  SNAPSHOT taken at construction; a long-lived Observatory can therefore show a stale graph. It reports only stages
+  the evidence holds (MR08) and never counts a revoked route as a writer (MR09).
+- **F-U30** revised: performance is now MEASURED on the builder machine (evidence/performance.json): Edge-to-Edge
+  read median 3.1 ms, Founder-confirmed write 4.4 ms of machine time, MIND ask through the WHITEBOXX gate 10.8 ms
+  (n = 20 each; local pipes, no network). Degraded reads under expired policy are still not designed, so none exist.

@@ -27,11 +27,11 @@ PROPOSED_INVARIANTS = [
     ("permission for route A does not permit route B", "Phase A", "MM04"),
     ("one product cannot inherit another product's capability", "Phase C/D (synthetic ceiling)", "MM04"),
     ("isolating one product does not modify another product", "Phase E", "MM13"),
-    ("removing a node preserves unrelated historical evidence", "Phase E", None),
-    ("discovery never implies trust (DISCOVERED_UNTRUSTED)", "Phase A", None),
+    ("removing a node preserves unrelated historical evidence", "Phase E", "MR06"),
+    ("discovery never implies trust (DISCOVERED_UNTRUSTED)", "Phase A", "MR05"),
     ("an Edge with unverifiable policy fails closed for protected operations", "Phase A", "MM11"),
     ("the Digital Twin grants nothing", "Phase F", "MM26"),
-    ("observability endpoints have no mutation authority", "Phase F", None),
+    ("observability endpoints have no mutation authority", "Phase F", "MR07"),
 ]
 NO_ARTEFACT = "no frozen artefact, interface contract or transport has been supplied to this programme"
 

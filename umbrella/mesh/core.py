@@ -29,7 +29,7 @@ from .evidence import MeshEvidence
 from .graph import TrustGraph, GraphError
 
 CHANGE_KINDS = ("REGISTER_NODE", "CONNECT_NODE", "ADD_ROUTE", "REVOKE_ROUTE", "ISOLATE_NODE", "RESTORE_NODE",
-                "REMOVE_NODE", "GRANT_CAPABILITY")
+                "REMOVE_NODE", "GRANT_CAPABILITY", "REBIND_EDGE")
 
 
 class CoreRefused(RuntimeError):
@@ -157,6 +157,8 @@ class TrustCore:
                 raise GraphError("the node's own handshake does not match %s as a SYNTHETIC_TEST_NODE"
                                  % ch["node_id"])
             g.connect(ch["node_id"], ch["edge_id"], ch.get("edge_key"), ch["identity"], verified)
+        elif k == "REBIND_EDGE":
+            g.rebind(ch["node_id"], ch["edge_key"], ch["identity"])
         elif k == "ADD_ROUTE":
             g.add_route(ch["route_id"], ch["source"], ch["destination"], ch["operations"])
         elif k == "REVOKE_ROUTE":

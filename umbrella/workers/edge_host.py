@@ -291,10 +291,15 @@ def confirm(challengeId, signer, signature, payload):
     return out
 
 
+def status():
+    return {"edgeId": EDGE_ID, "policyVersion": POLICY["policyVersion"] if POLICY else 0,
+            "policyExpiresAt": POLICY["expiresAt"] if POLICY else None}
+
+
 def hello():
     return {"edgeId": EDGE_ID, "nodeId": NODE_ID, "edgeKey": EDGE_KEY, "poweredBy": POWERED_BY,
             "backbone": H.git_identity(WBX)}
 
 
-H.serve({"hello": hello, "install_policy": install_policy, "outbound": outbound, "inbound": inbound,
+H.serve({"hello": hello, "status": status, "install_policy": install_policy, "outbound": outbound, "inbound": inbound,
          "confirm": confirm})

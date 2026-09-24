@@ -39,36 +39,53 @@ class _NodeWorker:
 class Fabric:
     def __init__(self, core, state_dir, *, wbx_root, founder_public_key, edge_challenge_ttl=120.0):
         self.core, self.dir, self.wbx_root = core, state_dir, wbx_root
+        self.evidence = core.evidence    # UMBRELLA's federated evidence store, shared with -- not owned by -- the Core
+        self.core_public_key = core.public_key   # pinned once: an Edge can be (re)started while the Core is down
         self.founder_pub, self.edge_challenge_ttl = founder_public_key, edge_challenge_ttl
         self.edges, self.nodes, self._pending = {}, {}, {}
         self._confirming = None
         os.makedirs(state_dir, exist_ok=True)
 
     # ------------------------------------------------------------------------------------------ attach / policy
+    def _start_edge(self, node_id):
+        edge_id = "UMBRELLA-EDGE-" + node_id
+        edge = Worker(EDGE_HOST, {"UMBRELLA_WBX_ROOT": self.wbx_root, "EDGE_ID": edge_id, "EDGE_NODE": node_id,
+                                  "EDGE_STATE": os.path.join(self.dir, "edges", edge_id),
+                                  "CORE_PUBLIC_KEY": self.core_public_key, "FOUNDER_PUBLIC_KEY": self.founder_pub,
+                                  "EDGE_CHALLENGE_TTL": str(self.edge_challenge_ttl)})
+        return edge_id, edge, edge.call("hello")[0]
+
     def attach_synthetic(self, node_id, mode="honest"):
         """Start the node and its Edge, verify both handshakes, and return the Founder change that would connect
         them. Nothing is connected until the Founder commits that change."""
         node = Worker(NODE_HOST, {"NODE_ID": node_id, "NODE_MODE": mode})
-        edge_id = "UMBRELLA-EDGE-" + node_id
-        edge = Worker(EDGE_HOST, {"UMBRELLA_WBX_ROOT": self.wbx_root, "EDGE_ID": edge_id, "EDGE_NODE": node_id,
-                                  "EDGE_STATE": os.path.join(self.dir, "edges", edge_id),
-                                  "CORE_PUBLIC_KEY": self.core.public_key, "FOUNDER_PUBLIC_KEY": self.founder_pub,
-                                  "EDGE_CHALLENGE_TTL": str(self.edge_challenge_ttl)})
         node_hello, _ = node.call("hello")
-        edge_hello, _ = edge.call("hello")
+        edge_id, edge, edge_hello = self._start_edge(node_id)
         pin = M.WHITEBOXX_MANIFEST["candidateIdentity"]
         b = edge_hello["backbone"]
         if (b["commit"], b["tree"], b["tracked_changes"]) != (pin["commit"], pin["tree"], 0):
             node.stop()
             edge.stop()
-            self.core.evidence.append("EDGE_REFUSED", correlation_id=edge_id,
+            self.evidence.append("EDGE_REFUSED", correlation_id=edge_id,
                                       detail={"why": "WHITEBOXX backbone identity does not match the pin"})
             raise RuntimeError("Edge %s is not powered by the pinned WHITEBOXX backbone" % edge_id)
         self.nodes[node_id], self.edges[node_id] = _NodeWorker(node), edge
-        self.core.evidence.append("EDGE_BOUND", correlation_id=edge_id,
+        self.evidence.append("EDGE_BOUND", correlation_id=edge_id,
                                   detail={"nodeId": node_id, "poweredBy": POWERED_BY, "backbone": b["commit"]})
         return {"kind": "CONNECT_NODE", "node_id": node_id, "edge_id": edge_id, "edge_key": edge_hello["edgeKey"],
                 "identity": node_hello}
+
+    def restart_edge(self, node_id):
+        """An Edge restarted with a NEW signing key (its private key never leaves its process). Its replay and
+        usage records persist on disk. Peers refuse it until the Founder confirms the returned REBIND_EDGE change."""
+        old = self.edges.pop(node_id)
+        old.stop()
+        edge_id, edge, edge_hello = self._start_edge(node_id)
+        self.edges[node_id] = edge
+        node_hello, _ = self.nodes[node_id].worker.call("hello")
+        self.evidence.append("EDGE_BOUND", correlation_id=edge_id,
+                             detail={"nodeId": node_id, "restart": True, "poweredBy": POWERED_BY})
+        return {"kind": "REBIND_EDGE", "node_id": node_id, "edge_key": edge_hello["edgeKey"], "identity": node_hello}
 
     def push_policies(self):
         out = {}
@@ -93,12 +110,12 @@ class Fabric:
 
     # ------------------------------------------------------------------------------------------ transactions
     def _state(self, txid, state, **detail):
-        self.core.evidence.txn(txid, state, **detail)
+        self.evidence.txn(txid, state, **detail)
 
     def _result(self, txid, outcome, **kw):
         return dict({"transactionId": txid, "outcome": outcome,
-                     "states": self.core.evidence.transaction(txid),
-                     "evidenceRefs": [e["hash"] for e in self.core.evidence.events(txid)]}, **kw)
+                     "states": self.evidence.transaction(txid),
+                     "evidenceRefs": [e["hash"] for e in self.evidence.events(txid)]}, **kw)
 
     def _on_edge_callback(self, dest_node):
         def handler(name, args):
@@ -130,11 +147,12 @@ class Fabric:
             self._state(txid, "UNAVAILABLE", at="FABRIC", why="SOURCE_UNAVAILABLE")
             return self._result(txid, "UNAVAILABLE", reasons=["SOURCE_UNAVAILABLE: %s" % source_node])
         try:
-            txn, _ = self.nodes[source_node].call("originate", {
+            status, _ = self.edges[source_node].call("status")     # the policy version the SOURCE EDGE holds;
+            txn, _ = self.nodes[source_node].call("originate", {  # the Core is not asked on the data path
                 "transactionId": txid, "correlationId": corr, "destination": destination, "operation": operation,
                 "target": target, "payload": payload, "capability": capability, "principal": principal,
                 "workspace": workspace, "classification": classification,
-                "policyVersion": self.core.policy_version})
+                "policyVersion": status["policyVersion"]})
         except (WorkerUnavailable, WorkerProtocolError) as e:
             self._state(txid, "UNAVAILABLE", at=source_node, why=str(e))
             return self._result(txid, "UNAVAILABLE", reasons=["SOURCE_UNAVAILABLE: %s" % e])

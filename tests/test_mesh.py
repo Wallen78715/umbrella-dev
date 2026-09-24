@@ -463,5 +463,125 @@ class Containment(unittest.TestCase):
         self.assertIn("ROUTE_REVOKED: FOUNDER_CHANNEL -> MIND", r.get("reasons", []))
 
 
+
+class _CoreDown:
+    """Stands in for an unavailable Trust Core: touching it in any way is an error the test reports."""
+
+    def __getattr__(self, name):
+        raise RuntimeError("TRUST CORE UNAVAILABLE (touched: %s)" % name)
+
+
+class Resilience(unittest.TestCase):
+    def setUp(self):
+        self.meshes = []
+
+    def tearDown(self):
+        for m in self.meshes:
+            m.destroy()
+
+    def mesh(self, **kw):
+        m = Mesh(**kw)
+        self.meshes.append(m)
+        return m
+
+    def test_e01_core_down_data_plane_continues_and_control_plane_stops(self):
+        m = self.mesh(nodes=("TEST-NODE-A", "TEST-NODE-B"), with_mind=False)
+        m.route("R-A-B", "TEST-NODE-A", "TEST-NODE-B")
+        cap = m.grant("R-A-B")
+        real_core, m.fabric.core = m.fabric.core, _CoreDown()
+        try:
+            try:
+                read = m.send("TEST-NODE-A", "TEST-NODE-B", cap)
+                w = m.send("TEST-NODE-A", "TEST-NODE-B", cap, op="write_note", payload={"note": "core down"})
+                done = m.fabric.confirm(F.sign_challenge(m.fk, w["challenge"]))
+            except RuntimeError as e:
+                self.fail("the data plane touched the Trust Core: %s" % e)
+            self.assertEqual(read.get("outcome"), "COMPLETE")
+            self.assertEqual(done.get("outcome"), "COMPLETE")
+            self.assertEqual(read["provenance"]["coreOnDataPath"], False)
+            with self.assertRaises(RuntimeError):                       # no policy push is possible
+                m.fabric.push_policies()
+        finally:
+            m.fabric.core = real_core
+
+    def test_e02_restarted_edge_is_refused_until_founder_rebind(self):
+        m = self.mesh(with_mind=False)
+        m.route("R-A-B", "TEST-NODE-A", "TEST-NODE-B")
+        m.route("R-B-C", "TEST-NODE-B", "TEST-NODE-C")
+        ab, bc = m.grant("R-A-B"), m.grant("R-B-C")
+        args = {"transactionId": "UBR-" + "4" * 32, "correlationId": "c", "destination": "TEST-NODE-B",
+                "operation": "read_summary", "target": "t", "payload": {}, "capability": ab, "principal": "op",
+                "workspace": "w1", "classification": "INTERNAL", "policyVersion": m.core.policy_version}
+        before, _ = m.fabric.nodes["TEST-NODE-A"].call("originate", args)
+        self.assertEqual(m.fabric.dispatch("TEST-NODE-A", before).get("outcome"), "COMPLETE")
+        rebind = m.fabric.restart_edge("TEST-NODE-B")
+        m.fabric.push_policies()
+        r = m.send("TEST-NODE-B", "TEST-NODE-C", bc)                      # new key, not yet bound
+        self.assertIn("SOURCE_EDGE_SIGNATURE_INVALID: not signed by the source node's bound Edge", r.get("reasons", []))
+        replay = m.fabric.dispatch("TEST-NODE-A", before)                  # replay records survive the restart
+        self.assertIn("REPLAY: transaction %s was already accepted here" % before["transactionId"],
+                      replay.get("reasons", []))
+        with self.assertRaises(CoreRefused):                              # a re-bind is not a new identity
+            m.do(dict(rebind, identity={"node_id": "TEST-NODE-B", "node_type": "SOMETHING_ELSE"}))
+        m.do(rebind)
+        self.assertEqual(m.send("TEST-NODE-B", "TEST-NODE-C", bc).get("outcome"), "COMPLETE")
+
+    def test_e03_discovered_node_is_not_trusted(self):
+        m = self.mesh(nodes=("TEST-NODE-A",), with_mind=False)
+        m.do({"kind": "REGISTER_NODE", "node_id": "TEST-NODE-D", "node_type": "SYNTHETIC_TEST_NODE"})
+        self.assertEqual(m.core.twin()["nodes"]["TEST-NODE-D"]["presence"], "DISCOVERED_UNTRUSTED")
+        with self.assertRaises(CoreRefused) as e:
+            m.route("R-A-D", "TEST-NODE-A", "TEST-NODE-D")
+        self.assertIn("routes exist only between CONNECTED nodes", str(e.exception))
+
+    def test_f01_observatory_reconstructs_and_explains_from_evidence(self):
+        from umbrella.mesh.observatory import Observatory
+        m = self.mesh()
+        m.route("R-A-B", "TEST-NODE-A", "TEST-NODE-B")
+        m.route("R-C-B", "TEST-NODE-C", "TEST-NODE-B")
+        m.do({"kind": "REVOKE_ROUTE", "route_id": "R-C-B"})                # a revoked writer is not a writer
+        ab = m.grant("R-A-B")
+        ok = m.send("TEST-NODE-A", "TEST-NODE-B", ab)
+        bad = m.send("TEST-NODE-A", "TEST-NODE-B", ab, principal="intruder")
+        obs = Observatory(m.core.evidence.path, m.core.twin())
+        t = obs.transaction(ok["transactionId"])
+        self.assertEqual([x["state"] for x in t["timeline"]], ok["states"])
+        self.assertEqual(obs.explain(ok["transactionId"])["decision"], "ALLOWED")
+        ex = obs.explain(bad["transactionId"])
+        self.assertEqual((ex["decision"], ex["gate"]), ("DENIED", "UMBRELLA-EDGE-TEST-NODE-A"))
+        self.assertIn("CAPABILITY_MISMATCH: principal", ex["reasons"])
+        self.assertIn(bad["transactionId"], [b["transactionId"] for b in obs.blocked()])
+        self.assertEqual([w["route"] for w in obs.who_can_write("TEST-NODE-B")], ["R-A-B"])
+        mind_writers = obs.who_can_write("MIND")
+        self.assertEqual([w["source"] for w in mind_writers], ["FOUNDER_CHANNEL"])
+        self.assertIn("UMBRELLA_ENFORCED", mind_writers[0]["requires"])
+        self.assertEqual(obs.explain("UBR-never")["decision"], "UNKNOWN")
+        self.assertEqual(obs.network()["nodes"]["CYBERKIDZ"]["presence"], "KNOWN_PRODUCT")
+
+    def test_f02_observatory_writes_nothing_and_holds_no_authority(self):
+        import hashlib
+        from umbrella.mesh import observatory as OB
+        m = self.mesh(nodes=("TEST-NODE-A", "TEST-NODE-B"), with_mind=False)
+        m.route("R-A-B", "TEST-NODE-A", "TEST-NODE-B")
+        r = m.send("TEST-NODE-A", "TEST-NODE-B", m.grant("R-A-B"))
+        with open(m.core.evidence.path, "rb") as f:
+            before = hashlib.sha256(f.read()).hexdigest()
+        obs = OB.Observatory(m.core.evidence.path, m.core.twin())
+        for q in (lambda: obs.network(), lambda: obs.transaction(r["transactionId"]), lambda: obs.blocked(),
+                  lambda: obs.explain(r["transactionId"]), lambda: obs.who_can_write("TEST-NODE-B"),
+                  lambda: obs.reach("TEST-NODE-A")):
+            q()
+        with open(m.core.evidence.path, "rb") as f:
+            self.assertEqual(hashlib.sha256(f.read()).hexdigest(), before)
+        net = obs.network()
+        net["nodes"]["TEST-NODE-B"]["state"] = "ISOLATED"
+        self.assertEqual(m.core.graph.node("TEST-NODE-B")["state"], "CONNECTED")
+        with open(OB.__file__) as f:
+            src = f.read()
+        for forbidden in ("from .core", "from .fabric", "TrustCore", "Fabric(", "propose(", "commit(",
+                          "install_policy"):
+            self.assertNotIn(forbidden, src)
+
+
 if __name__ == "__main__":
     unittest.main()
