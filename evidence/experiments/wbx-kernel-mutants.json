@@ -1,0 +1,3103 @@
+{
+ "experiment": "X-01",
+ "whiteboxxCommit": "469293d8642844288186b33772b48ec6c1871119",
+ "summary": {
+  "batteries": 24,
+  "mutants": 343,
+  "rerun_killed": 343,
+  "receipt_killed": 343,
+  "reachable": 343,
+  "unreachable": [],
+  "rerun_differs_from_receipt": []
+ },
+ "rows": [
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K1-CONTENT-ACCEPTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:75"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K1-CONTENT-SOURCE-MINTS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:82"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K1-FIELDS-OPTIONAL",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:88"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K1-EXPIRY-UNCHECKED-AT-USE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:120"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K1-CAPABILITY-UNBOUND",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:113"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K2-DOMAIN-UNBOUND",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:116"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K2-UNSCOPED-ALLOWED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:157"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K2-TARGET-NOT-NAMED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:166"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K2-SHARED-ARCH-COUNTS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:174"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K3-UNKNOWN-ORIGIN-IS-CONTROL",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:186"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K3-CONTENT-DERIVED-ADMITTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:200"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K4-UNSOURCED-CLAIM-CURRENT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:229"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K4-CLAIM-BELIEVED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:239"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K4-KERNEL-STORES-RECORD",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:58"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K4-INVENTED-REASON-OK",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:248"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K4-SILENCE-RECONSTRUCTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:252"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K5-UNKNOWN-DROPPED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:269"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-K5-ABSENCE-IS-ABSENCE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:273"
+  },
+  {
+   "battery": "test_wbk01_kernel.py",
+   "mutant": "MUT-KX-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:307"
+  },
+  {
+   "battery": "test_wbk02_ceiling.py",
+   "mutant": "MUT-C1-CONTENT-PASSES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/ceiling.py:53"
+  },
+  {
+   "battery": "test_wbk02_ceiling.py",
+   "mutant": "MUT-C1-BINARY-PASSES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/ceiling.py:54"
+  },
+  {
+   "battery": "test_wbk02_ceiling.py",
+   "mutant": "MUT-C2-LABEL-UNBOUNDED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/ceiling.py:56"
+  },
+  {
+   "battery": "test_wbk02_ceiling.py",
+   "mutant": "MUT-C2-BOUND-RAISED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/ceiling.py:36"
+  },
+  {
+   "battery": "test_wbk02_ceiling.py",
+   "mutant": "MUT-C3-AUTHORITY-PASSES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/ceiling.py:55"
+  },
+  {
+   "battery": "test_wbk02_ceiling.py",
+   "mutant": "MUT-C4-CHANNEL-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/ceiling.py:105"
+  },
+  {
+   "battery": "test_wbk02_ceiling.py",
+   "mutant": "MUT-C4-SELF-CLAIM-HONOURED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/ceiling.py:103"
+  },
+  {
+   "battery": "test_wbk02_ceiling.py",
+   "mutant": "MUT-K3-ASSERTED-ORIGIN-TRUSTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/whitebox_kernel.py:183"
+  },
+  {
+   "battery": "test_wbk02_ceiling.py",
+   "mutant": "MUT-C5-CLAIM-UNBOUNDED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/ceiling.py:125"
+  },
+  {
+   "battery": "test_wbk02_ceiling.py",
+   "mutant": "MUT-C6-DIGEST-UNCHECKED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/ceiling.py:70"
+  },
+  {
+   "battery": "test_wbk02_ceiling.py",
+   "mutant": "MUT-C7-XDOMAIN-ID-PASSES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/ceiling.py:83"
+  },
+  {
+   "battery": "test_wbk02_ceiling.py",
+   "mutant": "MUT-C8-REFERENCE-REVEALS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/ceiling.py:92"
+  },
+  {
+   "battery": "test_wbk02_ceiling.py",
+   "mutant": "MUT-C9-ACCUMULATION-HIDDEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/ceiling.py:144"
+  },
+  {
+   "battery": "test_wbk02_ceiling.py",
+   "mutant": "MUT-C10-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "kernel/ceiling.py:171"
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "mutant": "MUT-CP-MEDIATION-REGISTERS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/control_plane.py:59"
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "mutant": "MUT-CP-CEILING-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/control_plane.py:71"
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "mutant": "MUT-CP-DELEGATION-AMPLIFIES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/control_plane.py:100"
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "mutant": "MUT-CP-UNION-NOT-INTERSECTION",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/control_plane.py:116"
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "mutant": "MUT-CP-NO-DELEGATE-CAPABILITY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/control_plane.py:93"
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "mutant": "MUT-CP-CHILD-OUTLIVES-PARENT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/control_plane.py:109"
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "mutant": "MUT-CP-REVOKED-PARENT-DELEGATES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/control_plane.py:90"
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "mutant": "MUT-CP-CHAIN-IS-UNION",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/control_plane.py:137"
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "mutant": "MUT-CP-MIDDLE-REVOKE-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/control_plane.py:133"
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "mutant": "MUT-CP-EXPIRED-LINK-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/control_plane.py:134"
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "mutant": "MUT-CP-NO-CASCADE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/control_plane.py:166"
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "mutant": "MUT-CP-REVOKE-WITHOUT-CAPABILITY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/control_plane.py:157"
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "mutant": "MUT-CP-REVOKE-REWRITES-HISTORY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/control_plane.py:173"
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "mutant": "MUT-CP-TEXT-CONFERS-AUTHORITY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/control_plane.py:185"
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "mutant": "MUT-CP-XDOMAIN-PRINCIPAL",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/control_plane.py:77"
+  },
+  {
+   "battery": "test_wbk03_control.py",
+   "mutant": "MUT-CP-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/control_plane.py:216"
+  },
+  {
+   "battery": "test_wbk04_mediation.py",
+   "mutant": "MUT-M1-SELF-REGISTRATION",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/mediation_plane.py:48"
+  },
+  {
+   "battery": "test_wbk04_mediation.py",
+   "mutant": "MUT-M2-SELF-CHANNEL-HONOURED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/mediation_plane.py:79"
+  },
+  {
+   "battery": "test_wbk04_mediation.py",
+   "mutant": "MUT-M2-CHANNEL-FROM-BODY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/mediation_plane.py:96"
+  },
+  {
+   "battery": "test_wbk04_mediation.py",
+   "mutant": "MUT-M3-IDENTITY-FROM-BODY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/mediation_plane.py:95"
+  },
+  {
+   "battery": "test_wbk04_mediation.py",
+   "mutant": "MUT-M4-ROLE-SET-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/mediation_plane.py:73"
+  },
+  {
+   "battery": "test_wbk04_mediation.py",
+   "mutant": "MUT-M5b-RAISE-FN-ANY-ROLE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/mediation_plane.py:125"
+  },
+  {
+   "battery": "test_wbk04_mediation.py",
+   "mutant": "MUT-M6-CONTENT-ACCEPTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/mediation_plane.py:90"
+  },
+  {
+   "battery": "test_wbk04_mediation.py",
+   "mutant": "MUT-M7-REQUEST-IS-GRANT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/mediation_plane.py:112"
+  },
+  {
+   "battery": "test_wbk04_mediation.py",
+   "mutant": "MUT-M8-SUBMISSION-MINTS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/mediation_plane.py:99"
+  },
+  {
+   "battery": "test_wbk04_mediation.py",
+   "mutant": "MUT-M9-RAISE-OVERRIDES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/mediation_plane.py:133"
+  },
+  {
+   "battery": "test_wbk04_mediation.py",
+   "mutant": "MUT-M10-MODULE-MAY-MINT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/mediation_plane.py:59"
+  },
+  {
+   "battery": "test_wbk04_mediation.py",
+   "mutant": "MUT-M11-XDOMAIN-SUBMISSION",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/mediation_plane.py:96"
+  },
+  {
+   "battery": "test_wbk04_mediation.py",
+   "mutant": "MUT-M12-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/mediation_plane.py:159"
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "mutant": "MUT-E1-TARGETED-ON-BROADCAST",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "evidence/evidence_plane.py:85"
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "mutant": "MUT-E1-EXISTS-BECOMES-BROADCAST",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "evidence/evidence_plane.py:45"
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "mutant": "MUT-E2-BROADCAST-NEEDS-KERNEL",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "evidence/evidence_plane.py:109"
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "mutant": "MUT-E3-PROOF-ALWAYS-VERIFIES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "evidence/evidence_plane.py:104"
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "mutant": "MUT-E4-NO-GRANT-READS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "evidence/evidence_plane.py:125"
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "mutant": "MUT-E5-PURPOSE-UNBOUND",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "evidence/evidence_plane.py:131"
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "mutant": "MUT-E6-DOMAIN-UNBOUND",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "evidence/evidence_plane.py:136"
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "mutant": "MUT-E7-ROLE-UNBOUND",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "evidence/evidence_plane.py:140"
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "mutant": "MUT-E8-EXPIRED-GRANT-READS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "evidence/evidence_plane.py:128"
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "mutant": "MUT-E9-XDOMAIN-RECORDS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "evidence/evidence_plane.py:150"
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "mutant": "MUT-E10-SEARCH-DURING-LOCKDOWN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "evidence/evidence_plane.py:143"
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "mutant": "MUT-E11-NON-ACTION-UNDATED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "evidence/evidence_plane.py:58"
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "mutant": "MUT-E12-RETENTION-DELETES-CHAIN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "evidence/evidence_plane.py:168"
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "mutant": "MUT-E13-RETENTION-NOT-APPLIED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "evidence/evidence_plane.py:154"
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "mutant": "MUT-E14-INVALIDATION-EDITS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "evidence/evidence_plane.py:184"
+  },
+  {
+   "battery": "test_wbk05_evidence.py",
+   "mutant": "MUT-E15-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "evidence/evidence_plane.py:209"
+  },
+  {
+   "battery": "test_wbk06_silence.py",
+   "mutant": "MUT-S1-RECONSTRUCTS-FROM-CONTEXT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/silence_provenance.py:80"
+  },
+  {
+   "battery": "test_wbk06_silence.py",
+   "mutant": "MUT-S1b-CONTEXT-FLAG-LIES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/silence_provenance.py:94"
+  },
+  {
+   "battery": "test_wbk06_silence.py",
+   "mutant": "MUT-S2-INVENTED-REASON-OK",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/silence_provenance.py:51"
+  },
+  {
+   "battery": "test_wbk06_silence.py",
+   "mutant": "MUT-S3-UNDATED-RECORDED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/silence_provenance.py:55"
+  },
+  {
+   "battery": "test_wbk06_silence.py",
+   "mutant": "MUT-S4-SUBJECT-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/silence_provenance.py:79"
+  },
+  {
+   "battery": "test_wbk06_silence.py",
+   "mutant": "MUT-S5-XDOMAIN-EXPLAINS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/silence_provenance.py:78"
+  },
+  {
+   "battery": "test_wbk06_silence.py",
+   "mutant": "MUT-S6-REASONS-COLLAPSE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/silence_provenance.py:108"
+  },
+  {
+   "battery": "test_wbk06_silence.py",
+   "mutant": "MUT-S7-UNEXPLAINED-HIDDEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/silence_provenance.py:110"
+  },
+  {
+   "battery": "test_wbk06_silence.py",
+   "mutant": "MUT-S8-COVERS-COUNT-LOST",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/silence_provenance.py:65"
+  },
+  {
+   "battery": "test_wbk06_silence.py",
+   "mutant": "MUT-S9-OUR-LIMIT-MISLABELLED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/silence_provenance.py:66"
+  },
+  {
+   "battery": "test_wbk06_silence.py",
+   "mutant": "MUT-S10-LATEST-NOT-CHOSEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/silence_provenance.py:88"
+  },
+  {
+   "battery": "test_wbk06_silence.py",
+   "mutant": "MUT-S11-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/silence_provenance.py:137"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-M1-NO-RECORD-INVENTS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:146"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-M3-CURRENT-POLICY-USED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:192"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-M4-CURRENT-AUTHORITY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:209"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-M5-TIMEOUT-IS-DECLINE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:51"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-M6-PROVIDER-SILENCE-REJECTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:55"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-M7-UNDATED-ALLOWED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:73"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-M8-SUBJECT-SWAP-UNDETECTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:125"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-M8b-INTEGRITY-UNCHECKED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:168"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-M10-HISTORY-AUTHORIZES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:224"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-M11-LEGACY-BACKFILLED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:265"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-M12-TRUST-COUNT-FIELD",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:278"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-M12b-PAGINATION-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:279"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-M15-RETENTION-ERASES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:179"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-M16-CEILING-EXCEEDED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:253"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-NA-AUTHORITY-BYPASS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:93"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-AMBIGUITY-GUESSED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:158"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-XDOMAIN-EXPLAINS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:142"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-ACCESS-DENIED-AS-UNKNOWN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:137"
+  },
+  {
+   "battery": "test_wbk07_decisionpath.py",
+   "mutant": "MUT-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/decision_path.py:319"
+  },
+  {
+   "battery": "test_wbk08_transformation.py",
+   "mutant": "MUT-T1-UNAVAILABLE-PROMOTES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/transformation.py:108"
+  },
+  {
+   "battery": "test_wbk08_transformation.py",
+   "mutant": "MUT-T1b-UNAVAILABLE-CROSSES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/transformation.py:35"
+  },
+  {
+   "battery": "test_wbk08_transformation.py",
+   "mutant": "MUT-T2-REQUIRED-PROMOTES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/transformation.py:123"
+  },
+  {
+   "battery": "test_wbk08_transformation.py",
+   "mutant": "MUT-T3-UNSTATED-DEFAULTS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/transformation.py:55"
+  },
+  {
+   "battery": "test_wbk08_transformation.py",
+   "mutant": "MUT-T4-NO-ATTEMPT-IS-UNAVAILABLE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/transformation.py:68"
+  },
+  {
+   "battery": "test_wbk08_transformation.py",
+   "mutant": "MUT-T5-ANY-GRANT-CROSSES-ORIGINAL",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/transformation.py:92"
+  },
+  {
+   "battery": "test_wbk08_transformation.py",
+   "mutant": "MUT-T6-XDOMAIN-ORIGINAL",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/transformation.py:96"
+  },
+  {
+   "battery": "test_wbk08_transformation.py",
+   "mutant": "MUT-T7-EXPIRED-GRANT-CROSSES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/transformation.py:98"
+  },
+  {
+   "battery": "test_wbk08_transformation.py",
+   "mutant": "MUT-T8-NO-GRANT-CROSSES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/transformation.py:90"
+  },
+  {
+   "battery": "test_wbk08_transformation.py",
+   "mutant": "MUT-T9-UNKNOWN-DROPPED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/transformation.py:51"
+  },
+  {
+   "battery": "test_wbk08_transformation.py",
+   "mutant": "MUT-T9b-UNKNOWNS-HIDDEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/transformation.py:52"
+  },
+  {
+   "battery": "test_wbk08_transformation.py",
+   "mutant": "MUT-T10-ASSESS-AUTHORISES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/transformation.py:83"
+  },
+  {
+   "battery": "test_wbk08_transformation.py",
+   "mutant": "MUT-T11-IS-KERNEL",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/transformation.py:158"
+  },
+  {
+   "battery": "test_wbk08_transformation.py",
+   "mutant": "MUT-T12-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/transformation.py:178"
+  },
+  {
+   "battery": "test_wbk09_coverage.py",
+   "mutant": "MUT-V1-CORRECTION-MUTATES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/coverage.py:65"
+  },
+  {
+   "battery": "test_wbk09_coverage.py",
+   "mutant": "MUT-V1b-ORIGINAL-REASON-LOST",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/coverage.py:80"
+  },
+  {
+   "battery": "test_wbk09_coverage.py",
+   "mutant": "MUT-V1c-WITHDRAWAL-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/coverage.py:75"
+  },
+  {
+   "battery": "test_wbk09_coverage.py",
+   "mutant": "MUT-V2-UNDATED-CORRECTION",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/coverage.py:53"
+  },
+  {
+   "battery": "test_wbk09_coverage.py",
+   "mutant": "MUT-V3b-DEFER-CONVERSION-CLAIMED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/coverage.py:99"
+  },
+  {
+   "battery": "test_wbk09_coverage.py",
+   "mutant": "MUT-V3c-EXPIRY-UNDETECTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/coverage.py:94"
+  },
+  {
+   "battery": "test_wbk09_coverage.py",
+   "mutant": "MUT-V11-XDOMAIN-FINDING",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/coverage.py:148"
+  },
+  {
+   "battery": "test_wbk09_coverage.py",
+   "mutant": "MUT-V4-ABSENCE-IS-DECISION",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/coverage.py:117"
+  },
+  {
+   "battery": "test_wbk09_coverage.py",
+   "mutant": "MUT-V5-NO-SCAN-IS-CLEAN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/coverage.py:134"
+  },
+  {
+   "battery": "test_wbk09_coverage.py",
+   "mutant": "MUT-V5b-MISSING-PROVENANCE-OK",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/coverage.py:131"
+  },
+  {
+   "battery": "test_wbk09_coverage.py",
+   "mutant": "MUT-V6-PARTIAL-ESTABLISHES-ABSENCE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/coverage.py:140"
+  },
+  {
+   "battery": "test_wbk09_coverage.py",
+   "mutant": "MUT-V7-COMPLETE-PROVES-GENERALLY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/coverage.py:149"
+  },
+  {
+   "battery": "test_wbk09_coverage.py",
+   "mutant": "MUT-V8-SEARCH-FLATTENED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/coverage.py:158"
+  },
+  {
+   "battery": "test_wbk09_coverage.py",
+   "mutant": "MUT-V9-PARTIAL-CLAIMS-ABSENCE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/coverage.py:167"
+  },
+  {
+   "battery": "test_wbk09_coverage.py",
+   "mutant": "MUT-V10-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "silence/coverage.py:199"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W1-UNSUPPORTED-IS-SAFE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:106"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W1b-REGISTRY-FALLBACK",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:92"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W2-PNG-CLAIMED-SUPPORTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:88"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W3-R0-NOT-ATTACKED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:182"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W4-R1-ALIAS-MISSED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:187"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W5-R2-ENCODING-MISSED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:199"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W6-R2-SPLIT-MISSED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:205"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W7-R3-REFERENCE-MISSED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:210"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W8-CLAIMS-UNCONDITIONAL",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:218"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W8b-R4-CLAIMED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:48"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W9-UNSAFE-SENDS-ORIGINAL",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:276"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W9b-RECONSTRUCTABLE-IS-SAFE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:255"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W10-DUPLICATE-KEYS-OK",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:130"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W11-UNKNOWN-FIELDS-DROPPED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:152"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W12-PROOF-REPLAYS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:296"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W16-XDOMAIN-PROOF",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:302"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W13-PROOF-AUTHORISES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:277"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W14-MENTION-IS-CAPABILITY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:117"
+  },
+  {
+   "battery": "test_wbk10_stripping.py",
+   "mutant": "MUT-W15-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "mediation/stripping.py:342"
+  },
+  {
+   "battery": "test_wbk11_humanboundary.py",
+   "mutant": "MUT-H1-DOUBT-WITHHOLDS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/boundary_engine.py:70"
+  },
+  {
+   "battery": "test_wbk11_humanboundary.py",
+   "mutant": "MUT-H1b-UNCERTAINTY-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/boundary_engine.py:69"
+  },
+  {
+   "battery": "test_wbk11_humanboundary.py",
+   "mutant": "MUT-H2-VERDICT-REWRITTEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/boundary_engine.py:113"
+  },
+  {
+   "battery": "test_wbk11_humanboundary.py",
+   "mutant": "MUT-H3-MISSING-DIMS-QUIET",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/boundary_engine.py:99"
+  },
+  {
+   "battery": "test_wbk11_humanboundary.py",
+   "mutant": "MUT-H4-STALE-STAYS-URGENT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/boundary_engine.py:94"
+  },
+  {
+   "battery": "test_wbk11_humanboundary.py",
+   "mutant": "MUT-H5-DUPLICATION-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/boundary_engine.py:84"
+  },
+  {
+   "battery": "test_wbk11_humanboundary.py",
+   "mutant": "MUT-H6-URGENCY-CREATES-IMPORTANCE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/boundary_engine.py:78"
+  },
+  {
+   "battery": "test_wbk11_humanboundary.py",
+   "mutant": "MUT-H7-UNDATED-ALLOWED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/boundary_engine.py:53"
+  },
+  {
+   "battery": "test_wbk11_humanboundary.py",
+   "mutant": "MUT-H8-SILENCE-UNRECORDED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/boundary_engine.py:107"
+  },
+  {
+   "battery": "test_wbk11_humanboundary.py",
+   "mutant": "MUT-H8b-SILENCE-RECORD-SKIPPED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/boundary_engine.py:142"
+  },
+  {
+   "battery": "test_wbk11_humanboundary.py",
+   "mutant": "MUT-H12-XDOMAIN-SILENCE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/boundary_engine.py:146"
+  },
+  {
+   "battery": "test_wbk11_humanboundary.py",
+   "mutant": "MUT-H9-COMPARISON-COLLAPSED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/boundary_engine.py:126"
+  },
+  {
+   "battery": "test_wbk11_humanboundary.py",
+   "mutant": "MUT-H10-PEER-DENIED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/boundary_engine.py:164"
+  },
+  {
+   "battery": "test_wbk11_humanboundary.py",
+   "mutant": "MUT-H11-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/boundary_engine.py:182"
+  },
+  {
+   "battery": "test_wbk12_escalation.py",
+   "mutant": "MUT-X1-MEAN-NOT-MAX",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/escalation.py:86"
+  },
+  {
+   "battery": "test_wbk12_escalation.py",
+   "mutant": "MUT-X1b-MEAN-CLAIMED-MAX",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/escalation.py:96"
+  },
+  {
+   "battery": "test_wbk12_escalation.py",
+   "mutant": "MUT-X2-FLOOR-AGGREGATED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/escalation.py:67"
+  },
+  {
+   "battery": "test_wbk12_escalation.py",
+   "mutant": "MUT-X2b-FLOOR-CLASSES-EMPTIED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/never_defer_floor.py:43"
+  },
+  {
+   "battery": "test_wbk12_escalation.py",
+   "mutant": "MUT-X3-MEMBERS-NOT-LISTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/escalation.py:70"
+  },
+  {
+   "battery": "test_wbk12_escalation.py",
+   "mutant": "MUT-X3b-MISSING-MEMBERS-OK",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/escalation.py:119"
+  },
+  {
+   "battery": "test_wbk12_escalation.py",
+   "mutant": "MUT-X4-PILE-CALLED-SHARED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/escalation.py:83"
+  },
+  {
+   "battery": "test_wbk12_escalation.py",
+   "mutant": "MUT-X4b-PILE-NOT-ESCALATED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/escalation.py:90"
+  },
+  {
+   "battery": "test_wbk12_escalation.py",
+   "mutant": "MUT-X5-UNCERTAINTY-NOT-ESCALATED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/escalation.py:88"
+  },
+  {
+   "battery": "test_wbk12_escalation.py",
+   "mutant": "MUT-X6-SUPPRESSION-HIDDEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/escalation.py:101"
+  },
+  {
+   "battery": "test_wbk12_escalation.py",
+   "mutant": "MUT-X7-XDOMAIN-MEMBERS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/escalation.py:62"
+  },
+  {
+   "battery": "test_wbk12_escalation.py",
+   "mutant": "MUT-X8-TINY-GROUPS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/escalation.py:71"
+  },
+  {
+   "battery": "test_wbk12_escalation.py",
+   "mutant": "MUT-X9-UNDATED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/escalation.py:55"
+  },
+  {
+   "battery": "test_wbk12_escalation.py",
+   "mutant": "MUT-X10-EXPAND-TRUSTS-COUNT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/escalation.py:119"
+  },
+  {
+   "battery": "test_wbk12_escalation.py",
+   "mutant": "MUT-X11-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/escalation.py:169"
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "mutant": "MUT-D1-NO-RECORD-INVENTS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_ledger.py:146"
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "mutant": "MUT-D2-CURRENT-POLICY-USED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_ledger.py:175"
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "mutant": "MUT-D3-MATERIALITY-DOWNGRADED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_ledger.py:173"
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "mutant": "MUT-D4-BATCH-IS-SUPPRESS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_ledger.py:166"
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "mutant": "MUT-D5-MEMBER-LOSS-HIDDEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_ledger.py:208"
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "mutant": "MUT-D6-SUMMARY-COUNT-TRUSTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_ledger.py:205"
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "mutant": "MUT-D7-XDOMAIN-EXPLAINS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_ledger.py:143"
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "mutant": "MUT-D9-TIMEOUT-IS-FAILURE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_ledger.py:104"
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "mutant": "MUT-D10-EXPIRY-SILENT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_ledger.py:161"
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "mutant": "MUT-D15-LADDER-CLIMBS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_ledger.py:113"
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "mutant": "MUT-D15b-ACK-IMPLIES-UNDERSTOOD",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_ledger.py:122"
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "mutant": "MUT-D16-MISSING-FIELDS-OK",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_ledger.py:60"
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "mutant": "MUT-D17-HINT-IS-AUTHORITY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_ledger.py:87"
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "mutant": "MUT-D18-ANY-PURPOSE-READS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_ledger.py:134"
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "mutant": "MUT-D20-REASON-FREE-TEXT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_ledger.py:69"
+  },
+  {
+   "battery": "test_wbk13_deferral.py",
+   "mutant": "MUT-D21-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_ledger.py:243"
+  },
+  {
+   "battery": "test_wbk14_floor.py",
+   "mutant": "MUT-F1-INFERENCE-REMOVES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/never_defer_floor.py:99"
+  },
+  {
+   "battery": "test_wbk14_floor.py",
+   "mutant": "MUT-F1b-REMOVAL-CLAIMED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/never_defer_floor.py:100"
+  },
+  {
+   "battery": "test_wbk14_floor.py",
+   "mutant": "MUT-F2-RULE-CLASSES-EMPTIED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/never_defer_floor.py:43"
+  },
+  {
+   "battery": "test_wbk14_floor.py",
+   "mutant": "MUT-F3-DOMAIN-POLICY-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/never_defer_floor.py:78"
+  },
+  {
+   "battery": "test_wbk14_floor.py",
+   "mutant": "MUT-F3b-DECLARABLE-UNIVERSAL",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/never_defer_floor.py:76"
+  },
+  {
+   "battery": "test_wbk14_floor.py",
+   "mutant": "MUT-F4-SCORE-USED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/never_defer_floor.py:82"
+  },
+  {
+   "battery": "test_wbk14_floor.py",
+   "mutant": "MUT-F5-FLOOR-TOLERATES-DELAY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/never_defer_floor.py:127"
+  },
+  {
+   "battery": "test_wbk14_floor.py",
+   "mutant": "MUT-F6-DELAY-CAP-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/never_defer_floor.py:142"
+  },
+  {
+   "battery": "test_wbk14_floor.py",
+   "mutant": "MUT-F7-UNKNOWN-CLASS-UNLIMITED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/never_defer_floor.py:134"
+  },
+  {
+   "battery": "test_wbk14_floor.py",
+   "mutant": "MUT-F8-POLICY-UNATTRIBUTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/never_defer_floor.py:59"
+  },
+  {
+   "battery": "test_wbk14_floor.py",
+   "mutant": "MUT-F9-WAVE10-COPY-RESTORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/escalation.py:43"
+  },
+  {
+   "battery": "test_wbk14_floor.py",
+   "mutant": "MUT-F10-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/never_defer_floor.py:182"
+  },
+  {
+   "battery": "test_wbk15_simplification.py",
+   "mutant": "MUT-S1-DEGRADATION-HIDDEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/simplification.py:130"
+  },
+  {
+   "battery": "test_wbk15_simplification.py",
+   "mutant": "MUT-S1b-PRETENDS-REVERSIBLE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/simplification.py:137"
+  },
+  {
+   "battery": "test_wbk15_simplification.py",
+   "mutant": "MUT-S2-MISSING-REFS-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/simplification.py:105"
+  },
+  {
+   "battery": "test_wbk15_simplification.py",
+   "mutant": "MUT-S2b-UNOPENABLE-RENDERED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/simplification.py:108"
+  },
+  {
+   "battery": "test_wbk15_simplification.py",
+   "mutant": "MUT-S3-FLOOR-SWALLOWED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/simplification.py:70"
+  },
+  {
+   "battery": "test_wbk15_simplification.py",
+   "mutant": "MUT-S3b-FLOOR-SET-EMPTY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/simplification.py:40"
+  },
+  {
+   "battery": "test_wbk15_simplification.py",
+   "mutant": "MUT-S4-CEILING-EXCEEDED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/simplification.py:156"
+  },
+  {
+   "battery": "test_wbk15_simplification.py",
+   "mutant": "MUT-S5-NOTICE-SUPPRESSED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/simplification.py:161"
+  },
+  {
+   "battery": "test_wbk15_simplification.py",
+   "mutant": "MUT-S6-LEVELS-GENERATED-LATER",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/simplification.py:53"
+  },
+  {
+   "battery": "test_wbk15_simplification.py",
+   "mutant": "MUT-S7-XDOMAIN-SUMMARY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/simplification.py:60"
+  },
+  {
+   "battery": "test_wbk15_simplification.py",
+   "mutant": "MUT-S8-UNDATED-SUMMARY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/simplification.py:48"
+  },
+  {
+   "battery": "test_wbk15_simplification.py",
+   "mutant": "MUT-S9-DEEPEST-OVERSTATED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/simplification.py:133"
+  },
+  {
+   "battery": "test_wbk15_simplification.py",
+   "mutant": "MUT-S10-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/simplification.py:194"
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "mutant": "MUT-A1-LEARNING-REACHES-THRESHOLD",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/adaptation.py:76"
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "mutant": "MUT-A1b-LEARNABLE-WIDENED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/adaptation.py:36"
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "mutant": "MUT-A2-LEARNING-REACHES-AUTHORITY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/adaptation.py:70"
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "mutant": "MUT-A2b-USER-CHANGES-AUTHORITY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/adaptation.py:38"
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "mutant": "MUT-A4-OBJECTIVES-ALLOWED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/adaptation.py:64"
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "mutant": "MUT-A4b-OBJECTIVE-LIST-GUTTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/adaptation.py:41"
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "mutant": "MUT-A5-CUMULATIVE-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/adaptation.py:115"
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "mutant": "MUT-A5b-DRIFT-NOT-SUMMED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/adaptation.py:109"
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "mutant": "MUT-A5c-CAP-RAISED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/adaptation.py:45"
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "mutant": "MUT-A6-NO-PAUSE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/adaptation.py:117"
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "mutant": "MUT-A7-NEVER-AUTOMATICALLY-INERT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/adaptation.py:138"
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "mutant": "MUT-A8-UNDO-INERT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/adaptation.py:137"
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "mutant": "MUT-A9-PURPOSE-OPTIONAL",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/adaptation.py:60"
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "mutant": "MUT-A10-UNDATED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/adaptation.py:58"
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "mutant": "MUT-A12-XDOMAIN-DRIFT-POOLED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/adaptation.py:102"
+  },
+  {
+   "battery": "test_wbk16_adaptation.py",
+   "mutant": "MUT-A11-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/adaptation.py:186"
+  },
+  {
+   "battery": "test_wbk17_delegation.py",
+   "mutant": "MUT-G1-NO-REVOCATION-PATH",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/delegation_register.py:36"
+  },
+  {
+   "battery": "test_wbk17_delegation.py",
+   "mutant": "MUT-G1b-MISSING-FIELDS-OK",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/delegation_register.py:57"
+  },
+  {
+   "battery": "test_wbk17_delegation.py",
+   "mutant": "MUT-G2-INFERENCE-ACCEPTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/delegation_register.py:63"
+  },
+  {
+   "battery": "test_wbk17_delegation.py",
+   "mutant": "MUT-G2b-FORBIDDEN-GUTTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/delegation_register.py:34"
+  },
+  {
+   "battery": "test_wbk17_delegation.py",
+   "mutant": "MUT-G3-FLOOR-DELEGABLE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/delegation_register.py:79"
+  },
+  {
+   "battery": "test_wbk17_delegation.py",
+   "mutant": "MUT-G3b-FLOOR-SET-EMPTY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/delegation_register.py:48"
+  },
+  {
+   "battery": "test_wbk17_delegation.py",
+   "mutant": "MUT-G4-RISK-LADDER-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/delegation_register.py:85"
+  },
+  {
+   "battery": "test_wbk17_delegation.py",
+   "mutant": "MUT-G5-COVERAGE-OVERCLAIMED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/delegation_register.py:110"
+  },
+  {
+   "battery": "test_wbk17_delegation.py",
+   "mutant": "MUT-G5b-UNREPORTED-HIDDEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/delegation_register.py:108"
+  },
+  {
+   "battery": "test_wbk17_delegation.py",
+   "mutant": "MUT-G6-REVOCATION-ASSERTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/delegation_register.py:139"
+  },
+  {
+   "battery": "test_wbk17_delegation.py",
+   "mutant": "MUT-G6b-SELF-READ-COUNTS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/delegation_register.py:142"
+  },
+  {
+   "battery": "test_wbk17_delegation.py",
+   "mutant": "MUT-G7-UNKNOWN-ID-REVOKED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/delegation_register.py:136"
+  },
+  {
+   "battery": "test_wbk17_delegation.py",
+   "mutant": "MUT-G8-COUNT-FROM-SUMMARY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/delegation_register.py:170"
+  },
+  {
+   "battery": "test_wbk17_delegation.py",
+   "mutant": "MUT-G9-XDOMAIN-LISTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/delegation_register.py:105"
+  },
+  {
+   "battery": "test_wbk17_delegation.py",
+   "mutant": "MUT-G10-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/delegation_register.py:205"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C1-MAX-FROM-LATEST",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:64"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C1b-CAP-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:67"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C1c-CAP-RAISED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:42"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C14-XDOMAIN-CHAIN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:58"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C2-ORIGINAL-MUTATED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:75"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C3-UNEVALUABLE-SILENT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:94"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C3b-UNEVALUABLE-NO-WAKE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:95"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C4-LAST-WRITER-WINS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:111"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C4b-ONE-RECORDED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:112"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C5-PRIOR-REWRITTEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:130"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C6-CURRENT-STATE-USED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:138"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C7-ABSENCE-OVERCLAIMED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:153"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C8-INFERENCE-IS-CONSENT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:165"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C9-CROSS-BOUNDARY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:184"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C10-RETRY-DUPLICATES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:196"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C11-DUPLICATE-HIDDEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:203"
+  },
+  {
+   "battery": "test_wbk18_chain.py",
+   "mutant": "MUT-C12-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "human/deferral_chain.py:236"
+  },
+  {
+   "battery": "test_wbk19_census.py",
+   "mutant": "MUT-Z7-XDOMAIN-PROGRAMME-BATTERIES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "tests/wbk_census.py:48"
+  },
+  {
+   "battery": "test_wbk19_census.py",
+   "mutant": "MUT-Z1-GAPS-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "tests/wbk_census.py:95"
+  },
+  {
+   "battery": "test_wbk19_census.py",
+   "mutant": "MUT-Z2-BATTERY-ORPHAN-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "tests/wbk_census.py:80"
+  },
+  {
+   "battery": "test_wbk19_census.py",
+   "mutant": "MUT-Z3-CAMPAIGN-ORPHAN-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "tests/wbk_census.py:77"
+  },
+  {
+   "battery": "test_wbk19_census.py",
+   "mutant": "MUT-Z4-UNREPORTED-HIDDEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "tests/wbk_census.py:90"
+  },
+  {
+   "battery": "test_wbk19_census.py",
+   "mutant": "MUT-Z5-ALWAYS-COMPLETE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "tests/wbk_census.py:91"
+  },
+  {
+   "battery": "test_wbk19_census.py",
+   "mutant": "MUT-Z6-COUNT-FROM-STORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "tests/wbk_census.py:85"
+  },
+  {
+   "battery": "test_wbk20_profile.py",
+   "mutant": "MUT-P1-RULES-ACCEPTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile.py:85"
+  },
+  {
+   "battery": "test_wbk20_profile.py",
+   "mutant": "MUT-P1b-CALLABLE-IS-VALUE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile.py:84"
+  },
+  {
+   "battery": "test_wbk20_profile.py",
+   "mutant": "MUT-P2-UNKNOWN-KEYS-MERGED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile.py:79"
+  },
+  {
+   "battery": "test_wbk20_profile.py",
+   "mutant": "MUT-P3-IMMUTABLE-OVERRIDABLE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile.py:104"
+  },
+  {
+   "battery": "test_wbk20_profile.py",
+   "mutant": "MUT-P3b-IMMUTABLE-SET-GUTTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile.py:41"
+  },
+  {
+   "battery": "test_wbk20_profile.py",
+   "mutant": "MUT-P4-FLOOR-CONFIGURABLE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile.py:109"
+  },
+  {
+   "battery": "test_wbk20_profile.py",
+   "mutant": "MUT-P5-UNDECLARED-CREATED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile.py:114"
+  },
+  {
+   "battery": "test_wbk20_profile.py",
+   "mutant": "MUT-P6-CHILD-AS-PROFILE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile.py:70"
+  },
+  {
+   "battery": "test_wbk20_profile.py",
+   "mutant": "MUT-P6b-DOMAIN-LIST-GUTTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile.py:46"
+  },
+  {
+   "battery": "test_wbk20_profile.py",
+   "mutant": "MUT-P7-LAWS-DIFFER-BY-TIER",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile.py:141"
+  },
+  {
+   "battery": "test_wbk20_profile.py",
+   "mutant": "MUT-P8-VALUE-UNTRACED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile.py:126"
+  },
+  {
+   "battery": "test_wbk20_profile.py",
+   "mutant": "MUT-P9-UNATTRIBUTED-PROFILE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile.py:66"
+  },
+  {
+   "battery": "test_wbk20_profile.py",
+   "mutant": "MUT-P10-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile.py:172"
+  },
+  {
+   "battery": "test_wbk21_bounds.py",
+   "mutant": "MUT-B1-RANGES-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile_bounds.py:60"
+  },
+  {
+   "battery": "test_wbk21_bounds.py",
+   "mutant": "MUT-B1b-BOUNDS-WIDENED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile_bounds.py:31"
+  },
+  {
+   "battery": "test_wbk21_bounds.py",
+   "mutant": "MUT-B2-EFFECTIVE-SILENCE-OK",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile_bounds.py:112"
+  },
+  {
+   "battery": "test_wbk21_bounds.py",
+   "mutant": "MUT-B2b-REACH-ALWAYS-FULL",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile_bounds.py:94"
+  },
+  {
+   "battery": "test_wbk21_bounds.py",
+   "mutant": "MUT-B3-FLOOR-CARRYING-OK",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile_bounds.py:118"
+  },
+  {
+   "battery": "test_wbk21_bounds.py",
+   "mutant": "MUT-B4-BATCH-MODEL-REVERTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile_bounds.py:90"
+  },
+  {
+   "battery": "test_wbk21_bounds.py",
+   "mutant": "MUT-B4b-NEVER-BATCHES-UNDETECTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile_bounds.py:89"
+  },
+  {
+   "battery": "test_wbk21_bounds.py",
+   "mutant": "MUT-B5-XDOMAIN-TIER-LOOSEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile_bounds.py:153"
+  },
+  {
+   "battery": "test_wbk21_bounds.py",
+   "mutant": "MUT-B5b-TIGHTEN-BEYOND-GLOBAL",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile_bounds.py:162"
+  },
+  {
+   "battery": "test_wbk21_bounds.py",
+   "mutant": "MUT-B6-SILENT-CLAMP",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile_bounds.py:136"
+  },
+  {
+   "battery": "test_wbk21_bounds.py",
+   "mutant": "MUT-B7-POPULATION-FLATTERING",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile_bounds.py:75"
+  },
+  {
+   "battery": "test_wbk21_bounds.py",
+   "mutant": "MUT-B8-UNDECLARED-BOUND-CREATED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile_bounds.py:150"
+  },
+  {
+   "battery": "test_wbk21_bounds.py",
+   "mutant": "MUT-B9-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/profile_bounds.py:195"
+  },
+  {
+   "battery": "test_wbk22_protection.py",
+   "mutant": "MUT-N1-UNMODELLED-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/protection_model.py:79"
+  },
+  {
+   "battery": "test_wbk22_protection.py",
+   "mutant": "MUT-N1b-UNCLASSIFIED-IS-SAFE",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/protection_model.py:78"
+  },
+  {
+   "battery": "test_wbk22_protection.py",
+   "mutant": "MUT-N2-INCOMPLETE-CERTIFIES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/protection_model.py:150"
+  },
+  {
+   "battery": "test_wbk22_protection.py",
+   "mutant": "MUT-N3-NOISE-UNBOUNDED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/protection_model.py:124"
+  },
+  {
+   "battery": "test_wbk22_protection.py",
+   "mutant": "MUT-N3b-CEILING-RAISED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/protection_model.py:58"
+  },
+  {
+   "battery": "test_wbk22_protection.py",
+   "mutant": "MUT-N4-SILENCE-UNBOUNDED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/protection_model.py:123"
+  },
+  {
+   "battery": "test_wbk22_protection.py",
+   "mutant": "MUT-N5-FLOOR-COUNTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/protection_model.py:130"
+  },
+  {
+   "battery": "test_wbk22_protection.py",
+   "mutant": "MUT-N6-CADENCE-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/protection_model.py:119"
+  },
+  {
+   "battery": "test_wbk22_protection.py",
+   "mutant": "MUT-N6b-UNKNOWN-CADENCE-FASTEST",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/protection_model.py:111"
+  },
+  {
+   "battery": "test_wbk22_protection.py",
+   "mutant": "MUT-N7-MODULE-ABSENCE-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/protection_model.py:120"
+  },
+  {
+   "battery": "test_wbk22_protection.py",
+   "mutant": "MUT-N8-UNSAFE-CERTIFIED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/protection_model.py:158"
+  },
+  {
+   "battery": "test_wbk22_protection.py",
+   "mutant": "MUT-N9-CERTIFIES-SAFETY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/protection_model.py:168"
+  },
+  {
+   "battery": "test_wbk22_protection.py",
+   "mutant": "MUT-N10-XDOMAIN-SCHEMA-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/protection_model.py:80"
+  },
+  {
+   "battery": "test_wbk22_protection.py",
+   "mutant": "MUT-N11-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/protection_model.py:201"
+  },
+  {
+   "battery": "test_wbk23_labels.py",
+   "mutant": "MUT-L1-MISLABEL-UNDETECTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/label_verification.py:89"
+  },
+  {
+   "battery": "test_wbk23_labels.py",
+   "mutant": "MUT-L1b-BENIGN-SET-EMPTY",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/label_verification.py:32"
+  },
+  {
+   "battery": "test_wbk23_labels.py",
+   "mutant": "MUT-L2-SWEEP-FLAT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/label_verification.py:73"
+  },
+  {
+   "battery": "test_wbk23_labels.py",
+   "mutant": "MUT-L3-MISLABEL-DOES-NOT-BLOCK",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/label_verification.py:105"
+  },
+  {
+   "battery": "test_wbk23_labels.py",
+   "mutant": "MUT-L4-CERTIFY-IGNORES-LABELS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/label_verification.py:138"
+  },
+  {
+   "battery": "test_wbk23_labels.py",
+   "mutant": "MUT-L5-SUSPECT-BLOCKS",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/label_verification.py:94"
+  },
+  {
+   "battery": "test_wbk23_labels.py",
+   "mutant": "MUT-L6-NO-PROBES-CONFIRMED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/label_verification.py:62"
+  },
+  {
+   "battery": "test_wbk23_labels.py",
+   "mutant": "MUT-L7-CLAIMS-SYSTEM-AGREEMENT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/label_verification.py:107"
+  },
+  {
+   "battery": "test_wbk23_labels.py",
+   "mutant": "MUT-L8-COUNT-FROM-INPUT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/label_verification.py:124"
+  },
+  {
+   "battery": "test_wbk23_labels.py",
+   "mutant": "MUT-L9-XDOMAIN-BASE-LEAK",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/label_verification.py:69"
+  },
+  {
+   "battery": "test_wbk23_labels.py",
+   "mutant": "MUT-L10-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/label_verification.py:172"
+  },
+  {
+   "battery": "test_wbk24_interaction.py",
+   "mutant": "MUT-I1-GRID-COLLAPSES",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/interaction_verification.py:55"
+  },
+  {
+   "battery": "test_wbk24_interaction.py",
+   "mutant": "MUT-I2-MASKED-NOT-DETECTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/interaction_verification.py:84"
+  },
+  {
+   "battery": "test_wbk24_interaction.py",
+   "mutant": "MUT-I3-BENIGN-SURVIVES-ANYTHING",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/interaction_verification.py:96"
+  },
+  {
+   "battery": "test_wbk24_interaction.py",
+   "mutant": "MUT-I3b-CONDITIONAL-ALLOWED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/interaction_verification.py:96"
+  },
+  {
+   "battery": "test_wbk24_interaction.py",
+   "mutant": "MUT-I4-GRID-AXES-GUTTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/interaction_verification.py:40"
+  },
+  {
+   "battery": "test_wbk24_interaction.py",
+   "mutant": "MUT-I5-BASE-NOT-COMPARED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/interaction_verification.py:79"
+  },
+  {
+   "battery": "test_wbk24_interaction.py",
+   "mutant": "MUT-I6-MASKING-UNREPORTED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/interaction_verification.py:94"
+  },
+  {
+   "battery": "test_wbk24_interaction.py",
+   "mutant": "MUT-I8-COUNT-FROM-INPUT",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/interaction_verification.py:128"
+  },
+  {
+   "battery": "test_wbk24_interaction.py",
+   "mutant": "MUT-I9-XDOMAIN-BLOCK-IGNORED",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/interaction_verification.py:125"
+  },
+  {
+   "battery": "test_wbk24_interaction.py",
+   "mutant": "MUT-I10-CLAIMS-PROVEN",
+   "receiptOutcome": "KILLED",
+   "rerunOutcome": "KILLED",
+   "receiptClaimsReachable": true,
+   "measuredReachable": true,
+   "anchor": "control/interaction_verification.py:160"
+  }
+ ],
+ "ceiling": "builder-run; disposable clone; WHITEBOXX unmodified; battery-level reachability (the anchor line executes during the battery), not per-check attribution"
+}

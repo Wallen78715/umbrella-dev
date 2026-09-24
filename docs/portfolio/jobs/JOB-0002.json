@@ -1,0 +1,40 @@
+{
+ "allowed": [
+  "docs/observatory/*",
+  "evidence/experiments/ui/*"
+ ],
+ "assignee": "BUILDER_OPUS_55",
+ "authority": "FOUNDER_STANDING_BUILD_AUTHORITY (directive \u00a7107; USER_STATED)",
+ "base": "daa68f9",
+ "branch": "job/JOB-0002",
+ "evidence": [
+  {
+   "evidence": "evidence/experiments/ui/qa-after.json: PASS, 8 views, 0 problems (before: 24 contrast failures, worst 2.66:1)",
+   "passed": true,
+   "proof": "UI QA passes at 4 widths x 2 themes (overflow, contrast, lang, button names)"
+  },
+  {
+   "evidence": "rendered page diff = 5 lines, all CSS colour tokens/rules; const SNAP untouched",
+   "passed": true,
+   "proof": "the page shows exactly the same recorded run (embedded snapshot byte-identical)"
+  }
+ ],
+ "forbidden": [
+  "umbrella/*",
+  "tests/*",
+  "scripts/*"
+ ],
+ "gate": "publish",
+ "gated": true,
+ "jobId": "JOB-0002",
+ "objective": "make every text on the Observatory page meet WCAG contrast in both themes, without changing what it shows",
+ "origin": "VISUAL_QA: 24 contrast failures in the light theme (worst 2.66:1)",
+ "project": "UMBRELLA",
+ "requiredProof": [
+  "UI QA passes at 4 widths x 2 themes (overflow, contrast, lang, button names)",
+  "the page shows exactly the same recorded run (embedded snapshot byte-identical)"
+ ],
+ "reviewer": "INDEPENDENT_REVIEWER (not yet appointed)",
+ "status": "AWAITING_APPROVAL",
+ "workClass": "repair"
+}

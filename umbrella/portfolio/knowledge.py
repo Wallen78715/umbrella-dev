@@ -130,6 +130,8 @@ OPPORTUNITIES = [
                     "receipts exist but were never re-run by anyone else (F-U51)",
      "evidence": "evidence/kernel-requalification.json; tests/probe/sitecustomize.py",
      "risk": "none to WHITEBOXX: runs in a disposable clone", "cheapestPrototype": "one mutant, one owner, one probe",
+     "result": "EXECUTED as X-01: 343/343 kernel mutants re-killed by WHITEBOXX's own harness, identical to its receipts; "
+               "343/343 targets MEASURED reachable (the receipts assert it as a literal). Advice to WHITEBOXX: measure it.",
      "state": "ADVISORY"},
     {"source": "CAPTAIN_MIND (hash-chained audit ledger, verified by its own status())", "destination": "UMBRELLA",
      "opportunity": "a shared evidence-chain CONTRACT (not shared code) so UMBRELLA can cross-verify Captain's audit "

@@ -1,0 +1,158 @@
+{
+ "CAPTAIN_MIND": {},
+ "MIND": {
+  "defusedxml": [
+   "mind_universe/ingest_finaldraft.py"
+  ],
+  "flask": [
+   "mind_workstation/app.py"
+  ]
+ },
+ "UMBRELLA": {
+  "backbone": [
+   "umbrella/workers/edge_host.py",
+   "umbrella/workers/whiteboxx_host.py"
+  ],
+  "captain_mind": [
+   "umbrella/workers/captain_host.py"
+  ],
+  "ceiling": [
+   "umbrella/workers/whiteboxx_host.py"
+  ],
+  "cryptography": [
+   "umbrella/claims.py",
+   "umbrella/federation/envelope.py",
+   "umbrella/founder.py",
+   "umbrella/mesh/core.py",
+   "umbrella/workers/edge_host.py"
+  ],
+  "mind_language": [
+   "umbrella/workers/mind_host.py"
+  ],
+  "mind_universe": [
+   "tests/fixtures/mind_oracle.py",
+   "umbrella/workers/mind_host.py"
+  ],
+  "mind_workstation": [
+   "tests/fixtures/mind_oracle.py",
+   "umbrella/workers/mind_host.py"
+  ],
+  "playwright": [
+   "umbrella/lab/ui_qa.py"
+  ],
+  "portfolio_seed": [
+   "tests/test_portfolio.py"
+  ],
+  "test_mesh": [
+   "scripts/measure.py",
+   "scripts/observatory_scenario.py"
+  ],
+  "whitebox_kernel": [
+   "umbrella/workers/whiteboxx_host.py"
+  ]
+ },
+ "WHITEBOXX": {
+  "anchor": [
+   "citadel/retest.py"
+  ],
+  "blast": [
+   "citadel/envelope.py",
+   "citadel/nomansland.py",
+   "citadel/retest.py",
+   "citadel/twin.py"
+  ],
+  "ceiling": [
+   "mediation/mediation_plane.py"
+  ],
+  "cryptography": [
+   "mega/crypto_v2.py"
+  ],
+  "dispose": [
+   "tests/test_ops_instruments.py",
+   "tests/test_ops_manifest.py"
+  ],
+  "isolation": [
+   "citadel/nomansland.py"
+  ],
+  "label_verification": [
+   "control/interaction_verification.py"
+  ],
+  "mediation_plane": [
+   "mediation/transformation.py"
+  ],
+  "never_defer_floor": [
+   "control/profile.py",
+   "human/delegation_register.py",
+   "human/escalation.py",
+   "human/simplification.py"
+  ],
+  "policy": [
+   "citadel/reconstruct.py"
+  ],
+  "protection_model": [
+   "control/interaction_verification.py",
+   "control/label_verification.py"
+  ],
+  "providers": [
+   "citadel/envelope.py",
+   "citadel/isolation.py",
+   "citadel/witness.py"
+  ],
+  "reconstruct": [
+   "citadel/retest.py"
+  ],
+  "recorder": [
+   "citadel/anchor.py",
+   "citadel/blast.py",
+   "citadel/envelope.py",
+   "citadel/isolation.py",
+   "citadel/lockdown.py",
+   "... 5 more"
+  ],
+  "test_brain_graph": [
+   "tests/test_brain_analysis_router.py",
+   "tests/test_brain_brains.py",
+   "tests/test_brain_lab.py",
+   "tests/test_brain_memory_contradictions.py",
+   "tests/test_brain_operations.py",
+   "... 2 more"
+  ],
+  "test_headdragon_runtime": [
+   "headdragon/incidents/PF-P4/recovered/RECOVERED-test_whitebox_campaign.py",
+   "headdragon/incidents/PF-P4/recovered/RECOVERED-test_whitebox_shell_render.py",
+   "headdragon/incidents/PF-P4/recovered/tests_test_whitebox_answers_health.py",
+   "headdragon/incidents/PF-P4/recovered/tests_test_whitebox_campaign.py",
+   "headdragon/incidents/PF-P4/recovered/tests_test_whitebox_shell.py",
+   "... 34 more"
+  ],
+  "test_headdragon_team": [
+   "headdragon/incidents/PF-P4/recovered/RECOVERED-test_whitebox_campaign.py",
+   "headdragon/incidents/PF-P4/recovered/RECOVERED-test_whitebox_shell_render.py",
+   "headdragon/incidents/PF-P4/recovered/tests_test_whitebox_answers_health.py",
+   "headdragon/incidents/PF-P4/recovered/tests_test_whitebox_campaign.py",
+   "headdragon/incidents/PF-P4/recovered/tests_test_whitebox_shell.py",
+   "... 29 more"
+  ],
+  "test_ux_missions": [
+   "tests/test_brain_cockpit.py",
+   "tests/test_ux_chamber.py",
+   "tests/test_ux_hostile.py",
+   "tests/test_ux_recovery.py",
+   "tests/test_whitebox_identity.py"
+  ],
+  "test_ux_recovery": [
+   "headdragon/incidents/PF-P4/recovered/RECOVERED-test_whitebox_campaign.py",
+   "headdragon/incidents/PF-P4/recovered/tests_test_whitebox_answers_health.py",
+   "headdragon/incidents/PF-P4/recovered/tests_test_whitebox_campaign.py",
+   "headdragon/incidents/PF-P4/recovered/tests_test_whitebox_shell.py",
+   "tests/test_brain_recovery.py",
+   "... 7 more"
+  ],
+  "test_wb4_first_signal": [
+   "product/arena.py"
+  ],
+  "wbk_final_gate": [
+   "product/arena.py"
+  ]
+ }
+}

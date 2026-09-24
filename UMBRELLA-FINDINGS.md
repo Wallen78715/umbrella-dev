@@ -280,3 +280,17 @@ was done.
 - **F-U69** The knowledge battery first failed to import (it did not load `harness`, which puts the repository on the
   path), so every mutant "crashed" by inheriting that error; and PK05 was first written as a mutant that crashes instead
   of one that invents an answer. Both fixed; a mutant must model a plausible regression, not a broken program.
+
+## UMB-X lab experiments
+- **F-U70** X-01 (cross-project transfer, §102): WHITEBOXX's kernel mutant receipts write `"target_reachable": True`
+  as a literal -- asserted, never measured. In a disposable clone, WHITEBOXX's own harness re-ran its campaign:
+  343/343 killed, identical to its receipts; Umbrella's probe then MEASURED all 343 targets reachable, with a negative
+  control (a docstring line reported UNREACHED) proving the instrument can say no. WHITEBOXX was right, unmeasured.
+  Advice recorded for WHITEBOXX; WHITEBOXX not modified.
+- **F-U71** X-02 (UI autorepair, §101) on Umbrella's own Observatory page: visual QA found 24 contrast failures in the
+  light theme (gold "Allowed" 2.66:1, coral "Stopped at ..." 3.67:1 at 17 px; WCAG needs 4.5:1); no overflow at 320-
+  1280 px. JOB-0002 fixed only the text colours on its own branch (the rendered page differs in exactly five CSS lines;
+  the embedded recorded run is untouched); QA after: 8/8 views PASS. Status AWAITING_APPROVAL: publishing is gated.
+  Two builder errors corrected on the way: a hand estimate claimed the dark theme's product labels failed (they are
+  drawn in the text colour, not the grey; the instrument was right), and the first "content unchanged" check looked
+  for a script block that does not exist -- a proof that cannot find its object was replaced by the real diff.

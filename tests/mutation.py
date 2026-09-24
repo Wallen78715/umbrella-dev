@@ -580,6 +580,10 @@ MUTANTS = [
      "test_k03_questions_are_answered_only_from_evidence"),
     ("PK07 a relationship recorded without evidence", "umbrella/portfolio/knowledge.py",
      [('            if r.get("evidence"):', "            if True:")], "test_k04_relationships_and_opportunities_carry_their_evidence"),
+]] + [(n, f, e, "test_lab.Instruments." + o) for n, f, e, o in [
+    ("PL01 the contrast instrument uses the wrong luminance formula", "umbrella/lab/ui_qa.py",
+     [("    return 0.2126 * _lin(r) + 0.7152 * _lin(g) + 0.0722 * _lin(b)", "    return (r + g + b) / (3 * 255.0)")],
+     "test_l01_wcag_contrast_is_computed_correctly"),
 ]]
 
 
