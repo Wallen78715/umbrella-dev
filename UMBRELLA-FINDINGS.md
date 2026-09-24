@@ -143,3 +143,7 @@ was done.
 - **F-U39** The page is a static snapshot of one recorded run, not live. Replay steps play at an even pace (recorded
   times are in the evidence). Web fonts load from Google Fonts with system fallbacks. The MIND panel quotes values
   captured from the run's result; the Phase 1A ledger holds only their digest.
+- **F-U40** Found by the Phase G clean-room campaign (at `41045bb`): mutant MM25 ("evidence records the payload")
+  SURVIVED. My F-U37 fix moved the normal-path RECEIVED record into `dispatch()`, leaving MM25's target on the rare
+  source-unavailable branch, which no secrecy test exercises. The property held in the code but was no longer proven
+  where every transaction writes. MM25 now targets the `dispatch()` record; re-verified KILLED; clean room rebuilt.
