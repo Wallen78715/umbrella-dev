@@ -2304,6 +2304,46 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/core/resilience.py",
+  "invariant": "a breaker that never opens",
+  "last_verdict": "NOT_RUN",
+  "mutant": "RS01",
+  "owner_test": "test_resilience.Resilience.test_rs01_a_breaker_opens_and_says_why",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/resilience.py",
+  "invariant": "an open circuit hides its cause",
+  "last_verdict": "NOT_RUN",
+  "mutant": "RS02",
+  "owner_test": "test_resilience.Resilience.test_rs01_a_breaker_opens_and_says_why",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/resilience.py",
+  "invariant": "half-open lets every call through",
+  "last_verdict": "NOT_RUN",
+  "mutant": "RS03",
+  "owner_test": "test_resilience.Resilience.test_rs02_after_cooldown_exactly_one_probe",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/resilience.py",
+  "invariant": "in-flight work unbounded",
+  "last_verdict": "NOT_RUN",
+  "mutant": "RS04",
+  "owner_test": "test_resilience.Resilience.test_rs03_hung_calls_saturate_and_are_refused_not_multiplied",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/kernel.py",
+  "invariant": "one breaker shared by every peer",
+  "last_verdict": "NOT_RUN",
+  "mutant": "RS05",
+  "owner_test": "test_resilience.Resilience.test_rs04_one_peers_breaker_never_touches_another",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

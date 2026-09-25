@@ -9,6 +9,7 @@ import threading
 import time
 
 from . import envelope as E
+from .resilience import Breaker, InFlight
 
 KERNEL = "UMBRELLA_KERNEL"
 
@@ -18,9 +19,10 @@ class KernelError(ValueError):
 
 
 class Kernel:
-    def __init__(self, authority, max_depth=4):
+    def __init__(self, authority, max_depth=4, failure_threshold=3, cooldown=30.0, max_inflight=8):
         self.authority, self.max_depth = authority, max_depth
         self.peers, self.guard, self.trace, self._requests = {}, E.ReplayGuard(), [], {}
+        self.breakers, self._bargs, self.inflight = {}, (failure_threshold, cooldown), InFlight(max_inflight)
 
     def register(self, peer):
         idt = peer.identity
@@ -74,6 +76,15 @@ class Kernel:
             return self._refuse(env, "REFUSED", "DEPTH_EXCEEDED: %d" % len(chain))
         if env["targetSystem"] in {p["sourceSystem"] for p in chain} | {p["targetSystem"] for p in chain}:
             return self._refuse(env, "REFUSED", "CYCLE_REFUSED: %s is already in this call chain" % env["targetSystem"])
+        sid, t = env["targetSystem"], time.time() if now is None else now
+        breaker = self.breakers.setdefault(sid, Breaker(*self._bargs))       # §031: one breaker per peer
+        allowed, why = breaker.allow(t)
+        if not allowed:
+            return self._refuse(env, "UNAVAILABLE", why)
+        if not self.inflight.enter(sid):                                  # §032: bounded, never unlimited
+            if breaker.state == "HALF_OPEN":
+                breaker.probing = False
+            return self._refuse(env, "UNAVAILABLE", "BACKPRESSURE: %d calls to %s already in flight" % (self.inflight.limit, sid))
         self._requests[env["requestId"]] = env
         self._log(env, "ROUTED")
         box, done = {}, threading.Event()
@@ -84,12 +95,16 @@ class Kernel:
             except Exception as e:                                        # §030: one peer's crash stays with that peer
                 box["crash"] = "%s: %s" % (type(e).__name__, e)
             finally:
+                self.inflight.leave(sid)                                  # a hung call counts until it truly returns
                 done.set()
         threading.Thread(target=call, daemon=True).start()
         if not done.wait(env["timeoutMs"] / 1000.0):
+            breaker.failure("TIMEOUT_OUTCOME_UNKNOWN", t)
             return self._refuse(env, "TIMEOUT_OUTCOME_UNKNOWN", "no answer within %d ms; the peer may still act" % env["timeoutMs"])
         if "crash" in box:
+            breaker.failure("PEER_CRASHED: " + box["crash"], t)
             return self._refuse(env, "UNAVAILABLE", "PEER_CRASHED: " + box["crash"])
+        breaker.success()                                                 # it answered: the circuit is healthy
         rerrs = E.validate_response(box.get("r"), env)
         if rerrs:
             return self._refuse(env, "REFUSED", "RESPONSE_REJECTED: " + "; ".join(rerrs))

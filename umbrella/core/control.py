@@ -116,5 +116,6 @@ def health(kernel):
                                      "UNKNOWN" if not ok and not bad else
                                      "FAILING" if bad and (not ok or events.index(bad[-1]) > events.index(ok[-1])) else "RESPONDING"),
                     "successes": len(ok), "failures": len(bad), "lastState": events[-1]["state"] if events else None,
+                    "circuit": kernel.breakers[sid].state if sid in getattr(kernel, "breakers", {}) else "NO_TRAFFIC",
                     "lastFailure": bad[-1]["reason"] if bad else None}
     return out
