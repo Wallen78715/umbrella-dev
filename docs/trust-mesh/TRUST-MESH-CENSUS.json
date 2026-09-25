@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at cadab70",
+ "derived_from": "scripts/mesh_census.py over the repository at 6ceff39",
  "last_evidence": {
   "controls": 150,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 192,
+  "count": 201,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -122,6 +122,15 @@
    "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
    "test_content.Content.test_ct02_brands_do_not_borrow_content",
    "test_content.Content.test_ct03_the_register_holds_the_real_pages_truthfully",
+   "test_core.Authority.test_au01_only_explicit_grants_nothing_inferred",
+   "test_core.Authority.test_au02_authority_is_not_transitive",
+   "test_core.Authority.test_au03_advice_is_not_execution_and_verification_is_not_authorization",
+   "test_core.Authority.test_au04_purpose_substitution_and_capability_spoofing",
+   "test_core.Envelope.test_ev01_strict_shape_and_no_smuggling",
+   "test_core.Envelope.test_ev02_no_downgrade_and_numeric_versions",
+   "test_core.Envelope.test_ev03_time_attacks_are_named",
+   "test_core.Envelope.test_ev04_replays_are_refused_by_name",
+   "test_core.Envelope.test_ev05_responses_answer_this_request_and_keep_their_state",
    "test_degraded.Matrix.test_dm01_whiteboxx_down_mind_reasons_unverified",
    "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature",
    "test_degraded.Matrix.test_dm03_degraded_mode_never_bypasses_an_available_or_killed_whiteboxx",

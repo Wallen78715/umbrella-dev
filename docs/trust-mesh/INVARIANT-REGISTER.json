@@ -1976,6 +1976,94 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/core/authority.py",
+  "invariant": "authority inferred from context",
+  "last_verdict": "NOT_RUN",
+  "mutant": "AU01",
+  "owner_test": "test_core.Authority.test_au01_only_explicit_grants_nothing_inferred",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/authority.py",
+  "invariant": "authority made transitive",
+  "last_verdict": "NOT_RUN",
+  "mutant": "AU02",
+  "owner_test": "test_core.Authority.test_au02_authority_is_not_transitive",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/authority.py",
+  "invariant": "a machine granted authority to authorize",
+  "last_verdict": "NOT_RUN",
+  "mutant": "AU03",
+  "owner_test": "test_core.Authority.test_au03_advice_is_not_execution_and_verification_is_not_authorization",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/authority.py",
+  "invariant": "purpose ignored when matching grants",
+  "last_verdict": "NOT_RUN",
+  "mutant": "AU04",
+  "owner_test": "test_core.Authority.test_au04_purpose_substitution_and_capability_spoofing",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/envelope.py",
+  "invariant": "unknown fields accepted",
+  "last_verdict": "NOT_RUN",
+  "mutant": "EV01",
+  "owner_test": "test_core.Envelope.test_ev01_strict_shape_and_no_smuggling",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/envelope.py",
+  "invariant": "protocol downgraded below the floor",
+  "last_verdict": "NOT_RUN",
+  "mutant": "EV02",
+  "owner_test": "test_core.Envelope.test_ev02_no_downgrade_and_numeric_versions",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/envelope.py",
+  "invariant": "future timestamps accepted",
+  "last_verdict": "NOT_RUN",
+  "mutant": "EV03",
+  "owner_test": "test_core.Envelope.test_ev03_time_attacks_are_named",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/envelope.py",
+  "invariant": "nonce replay accepted",
+  "last_verdict": "NOT_RUN",
+  "mutant": "EV04",
+  "owner_test": "test_core.Envelope.test_ev04_replays_are_refused_by_name",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/envelope.py",
+  "invariant": "a response from someone else accepted",
+  "last_verdict": "NOT_RUN",
+  "mutant": "EV05",
+  "owner_test": "test_core.Envelope.test_ev05_responses_answer_this_request_and_keep_their_state",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/envelope.py",
+  "invariant": "an answer smuggled onto UNKNOWN",
+  "last_verdict": "NOT_RUN",
+  "mutant": "EV06",
+  "owner_test": "test_core.Envelope.test_ev05_responses_answer_this_request_and_keep_their_state",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/envelope.py",
+  "invariant": "versions compared as strings",
+  "last_verdict": "NOT_RUN",
+  "mutant": "EV07",
+  "owner_test": "test_core.Envelope.test_ev02_no_downgrade_and_numeric_versions",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

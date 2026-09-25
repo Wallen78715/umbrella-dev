@@ -30,6 +30,26 @@
    "repair": "status read raw, without trimming",
    "regression": "it01 (own-output write stays STABLE; every movement caught)",
    "generalizedIntoControl": true
+  },
+  {
+   "id": "D-T2-004",
+   "experiment": "Phase 3 envelope v2 (builder's own draft)",
+   "defect": "protocol versions compared as strings: '10.0' would rank below '2.0' and be refused as a downgrade",
+   "rootCause": "lexicographic comparison of dotted numbers",
+   "evidence": "noticed on review before any test; pinned by ev02",
+   "repair": "versions parsed to integer tuples; malformed versions refused",
+   "regression": "ev02; EV07",
+   "generalizedIntoControl": true
+  },
+  {
+   "id": "D-T2-005",
+   "experiment": "Phase 3 mutant check",
+   "defect": "the quick mutant checker applied patterns without checking they matched; a mistyped pattern left the code unmutated and was reported as SURVIVED (EV04) instead of INVALID",
+   "rootCause": "the quick tool skipped the pattern-count rule the full campaign enforces",
+   "evidence": "EV04 SURVIVED with 0 pattern hits",
+   "repair": "check_mutants.py rewritten: pattern must hit exactly once, control must pass, only then a kill counts; EV04 retargeted",
+   "regression": "the tool refuses INVALID patterns; all 11 phase-3 mutants re-checked",
+   "generalizedIntoControl": true
   }
  ]
 }
