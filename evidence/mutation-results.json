@@ -34,6 +34,14 @@
   },
   {
    "status": "PASSED",
+   "test": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_content.Content.test_ct02_brands_do_not_borrow_content"
+  },
+  {
+   "status": "PASSED",
    "test": "test_degraded.Matrix.test_dm01_whiteboxx_down_mind_reasons_unverified"
   },
   {
@@ -546,7 +554,7 @@
   }
  ],
  "counts": {
-  "KILLED": 220
+  "KILLED": 225
  },
  "mutants": [
   {
@@ -2087,6 +2095,41 @@
    "file": "umbrella/portfolio/registry.py",
    "mutant": "RL01 an intake clone left behind",
    "owner": "test_intake.Intake.test_i05_intake_and_discovery_leave_nothing_behind",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=2)",
+   "file": "umbrella/portfolio/content.py",
+   "mutant": "CN01 an AI's own yes accepted as approval",
+   "owner": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/content.py",
+   "mutant": "CN02 one brand publishes another's content without a licence",
+   "owner": "test_content.Content.test_ct02_brands_do_not_borrow_content",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/content.py",
+   "mutant": "CN03 content published without a connector receipt",
+   "owner": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/content.py",
+   "mutant": "CN04 AI content without its provenance",
+   "owner": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/content.py",
+   "mutant": "CN05 a rights state skipped",
+   "owner": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
    "verdict": "KILLED"
   }
  ]

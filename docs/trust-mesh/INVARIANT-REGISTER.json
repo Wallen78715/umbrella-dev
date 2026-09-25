@@ -1762,7 +1762,7 @@
  {
   "file": "umbrella/portfolio/content.py",
   "invariant": "an AI's own yes accepted as approval",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CN01",
   "owner_test": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
   "status": "ENFORCED"
@@ -1770,7 +1770,7 @@
  {
   "file": "umbrella/portfolio/content.py",
   "invariant": "one brand publishes another's content without a licence",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CN02",
   "owner_test": "test_content.Content.test_ct02_brands_do_not_borrow_content",
   "status": "ENFORCED"
@@ -1778,7 +1778,7 @@
  {
   "file": "umbrella/portfolio/content.py",
   "invariant": "content published without a connector receipt",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CN03",
   "owner_test": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
   "status": "ENFORCED"
@@ -1786,7 +1786,7 @@
  {
   "file": "umbrella/portfolio/content.py",
   "invariant": "AI content without its provenance",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CN04",
   "owner_test": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
   "status": "ENFORCED"
@@ -1794,7 +1794,7 @@
  {
   "file": "umbrella/portfolio/content.py",
   "invariant": "a rights state skipped",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CN05",
   "owner_test": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
   "status": "ENFORCED"

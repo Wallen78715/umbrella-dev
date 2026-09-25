@@ -1,6 +1,6 @@
 {
  "counts": {
-  "REACHED": 220
+  "REACHED": 225
  },
  "results": [
   {
@@ -2206,6 +2206,56 @@
    "guard_line": 90,
    "mutant": "RL01 an intake clone left behind",
    "owner": "test_intake.Intake.test_i05_intake_and_discovery_leave_nothing_behind",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/content.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 50,
+   "mutant": "CN01 an AI's own yes accepted as approval",
+   "owner": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/content.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 57,
+   "mutant": "CN02 one brand publishes another's content without a licence",
+   "owner": "test_content.Content.test_ct02_brands_do_not_borrow_content",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/content.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 62,
+   "mutant": "CN03 content published without a connector receipt",
+   "owner": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/content.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 25,
+   "mutant": "CN04 AI content without its provenance",
+   "owner": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/content.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 34,
+   "mutant": "CN05 a rights state skipped",
+   "owner": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
    "owner_passed_unmutated": true,
    "verdict": "REACHED"
   }
