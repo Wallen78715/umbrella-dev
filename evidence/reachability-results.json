@@ -1,6 +1,6 @@
 {
  "counts": {
-  "REACHED": 281
+  "REACHED": 303
  },
  "results": [
   {
@@ -2653,7 +2653,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 65,
+   "guard_line": 67,
    "mutant": "KN01 a request routed without authority",
    "owner": "test_kernel.Kernel.test_kn02_no_grant_no_route",
    "owner_passed_unmutated": true,
@@ -2663,7 +2663,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 84,
+   "guard_line": 95,
    "mutant": "KN02 a peer crash propagates into the kernel",
    "owner": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
    "owner_passed_unmutated": true,
@@ -2673,7 +2673,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 89,
+   "guard_line": 101,
    "mutant": "KN03 a timeout reported as something else",
    "owner": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
    "owner_passed_unmutated": true,
@@ -2683,7 +2683,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 75,
+   "guard_line": 77,
    "mutant": "KN04 cycles not detected",
    "owner": "test_kernel.Kernel.test_kn05_cycles_and_runaway_depth_are_refused",
    "owner_passed_unmutated": true,
@@ -2693,7 +2693,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 70,
+   "guard_line": 72,
    "mutant": "KN05 capabilities not bound to identity",
    "owner": "test_kernel.Kernel.test_kn03_identity_not_names",
    "owner_passed_unmutated": true,
@@ -2703,7 +2703,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 29,
+   "guard_line": 31,
    "mutant": "KN06 an identity collision overwrites a peer",
    "owner": "test_kernel.Kernel.test_kn03_identity_not_names",
    "owner_passed_unmutated": true,
@@ -2713,7 +2713,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 94,
+   "guard_line": 109,
    "mutant": "KN07 a malformed response passed on",
    "owner": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
    "owner_passed_unmutated": true,
@@ -2723,7 +2723,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 73,
+   "guard_line": 75,
    "mutant": "KN08 depth unbounded",
    "owner": "test_kernel.Kernel.test_kn05_cycles_and_runaway_depth_are_refused",
    "owner_passed_unmutated": true,
@@ -2743,7 +2743,7 @@
    "file": "umbrella/core/mission.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 122,
+   "guard_line": 124,
    "mutant": "MS02 partial completion reported as FAILED",
    "owner": "test_mission.Missions.test_ms03_two_irreversible_successes_and_one_failure_is_not_failed",
    "owner_passed_unmutated": true,
@@ -2752,12 +2752,12 @@
   {
    "file": "umbrella/core/mission.py",
    "glue_lines": [
-    109
+    111
    ],
    "glue_unreached": [
-    109
+    111
    ],
-   "guard_line": 106,
+   "guard_line": 108,
    "mutant": "MS03 an unknown outcome retried blindly",
    "owner": "test_mission.Missions.test_ms04_an_unknown_outcome_is_never_retried_blindly",
    "owner_passed_unmutated": true,
@@ -2797,7 +2797,7 @@
    "file": "umbrella/core/mission.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 135,
+   "guard_line": 137,
    "mutant": "MS07 compensation rewrites the action's history",
    "owner": "test_mission.Missions.test_ms03_two_irreversible_successes_and_one_failure_is_not_failed",
    "owner_passed_unmutated": true,
@@ -2822,22 +2822,242 @@
    "owner": "test_integrity.Stability.test_it04_no_machine_bound_path_in_the_code",
    "owner_passed_unmutated": true,
    "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/control.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 29,
+   "mutant": "CT01 a packet without its consequences",
+   "owner": "test_control.Control.test_co01_a_packet_states_its_consequences",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/control.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 48,
+   "mutant": "CT02 an AI suggestion accepted as a human response",
+   "owner": "test_control.Control.test_co02_only_a_verified_human_response_for_this_packet_counts_once",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/control.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 54,
+   "mutant": "CT03 a spent decision replayed",
+   "owner": "test_control.Control.test_co02_only_a_verified_human_response_for_this_packet_counts_once",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/control.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 56,
+   "mutant": "CT04 a response verified without its exact scope",
+   "owner": "test_control.Control.test_co02_only_a_verified_human_response_for_this_packet_counts_once",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/control.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 75,
+   "mutant": "CT05 a recommendation accepted as the decision",
+   "owner": "test_control.Control.test_co03_advice_never_becomes_the_decision",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/control.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 100,
+   "mutant": "CT06 one confirmation executes an irreversible command",
+   "owner": "test_control.Control.test_co04_an_irreversible_command_needs_two_distinct_confirmations",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/control.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 116,
+   "mutant": "CT07 a quiet peer reported healthy",
+   "owner": "test_control.Control.test_co05_health_is_observed_never_assumed",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/resilience.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 33,
+   "mutant": "RS01 a breaker that never opens",
+   "owner": "test_resilience.Resilience.test_rs01_a_breaker_opens_and_says_why",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/resilience.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 19,
+   "mutant": "RS02 an open circuit hides its cause",
+   "owner": "test_resilience.Resilience.test_rs01_a_breaker_opens_and_says_why",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/resilience.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 22,
+   "mutant": "RS03 half-open lets every call through",
+   "owner": "test_resilience.Resilience.test_rs02_after_cooldown_exactly_one_probe",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/resilience.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 43,
+   "mutant": "RS04 in-flight work unbounded",
+   "owner": "test_resilience.Resilience.test_rs03_hung_calls_saturate_and_are_refused_not_multiplied",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/kernel.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 80,
+   "mutant": "RS05 one breaker shared by every peer",
+   "owner": "test_resilience.Resilience.test_rs04_one_peers_breaker_never_touches_another",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/envelope.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 126,
+   "mutant": "P801 replay memory lost on restart",
+   "owner": "test_phase8.Phase8.test_p801_replay_protection_survives_a_restart_and_a_torn_write",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/order.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 16,
+   "mutant": "P802 messages applied in arrival order",
+   "owner": "test_phase8.Phase8.test_p802_causal_order_not_arrival_order",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/mission.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 160,
+   "mutant": "P803 a mission that executed reported cancelled",
+   "owner": "test_phase8.Phase8.test_p803_cancellation_is_a_request_and_its_answer_is_kept",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/mission.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 157,
+   "mutant": "P804 a peer's TOO_LATE smoothed into acknowledged",
+   "owner": "test_phase8.Phase8.test_p803_cancellation_is_a_request_and_its_answer_is_kept",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/envelope.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 136,
+   "mutant": "P805 a torn tail swallows the next record",
+   "owner": "test_phase8.Phase8.test_p801_replay_protection_survives_a_restart_and_a_torn_write",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/evidence.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 30,
+   "mutant": "VE01 evidence scope widened",
+   "owner": "test_evidence.Evidence.test_ev01_a_hash_proves_the_hash_not_the_behaviour",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/evidence.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 33,
+   "mutant": "VE02 expired evidence presented as current",
+   "owner": "test_evidence.Evidence.test_ev02_history_is_never_presented_as_current",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/evidence.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 47,
+   "mutant": "VE03 a chain accepted out of order",
+   "owner": "test_evidence.Evidence.test_ev03_a_consequential_chain_is_complete_ordered_and_linked",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/evidence.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 42,
+   "mutant": "VE04 a chain without its human decision",
+   "owner": "test_evidence.Evidence.test_ev03_a_consequential_chain_is_complete_ordered_and_linked",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/evidence.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 53,
+   "mutant": "VE05 broken references tolerated",
+   "owner": "test_evidence.Evidence.test_ev03_a_consequential_chain_is_complete_ordered_and_linked",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
   }
  ],
  "sourceStability": {
   "end": {
-   "commit": "6a9cd0d5c2da6c7d07a7553d55fea7f37f4d175f",
+   "commit": "d6e984724d730f4a9dbb467143c88bf6dbfdf5c4",
    "dirtyEntries": 2,
-   "tree": "d707715d422b3636acada7335cbf62023eadd348",
-   "worktree": "7845d20a86c57f29ef398b3773fbedfb979051de18d22c8b05f8719f461ea2ea"
+   "tree": "0b63a924693e5aa74b76d5da740f422399ef7d80",
+   "worktree": "1997dc23298fff0fd8b659cf6a21b2cc35d1341e92ac731309ddb02a40213ec5"
   },
   "moved": [],
   "stable": true,
   "start": {
-   "commit": "6a9cd0d5c2da6c7d07a7553d55fea7f37f4d175f",
+   "commit": "d6e984724d730f4a9dbb467143c88bf6dbfdf5c4",
    "dirtyEntries": 2,
-   "tree": "d707715d422b3636acada7335cbf62023eadd348",
-   "worktree": "7845d20a86c57f29ef398b3773fbedfb979051de18d22c8b05f8719f461ea2ea"
+   "tree": "0b63a924693e5aa74b76d5da740f422399ef7d80",
+   "worktree": "1997dc23298fff0fd8b659cf6a21b2cc35d1341e92ac731309ddb02a40213ec5"
   },
   "verdict": "STABLE"
  },

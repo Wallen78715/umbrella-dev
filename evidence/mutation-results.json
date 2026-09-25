@@ -42,6 +42,26 @@
   },
   {
    "status": "PASSED",
+   "test": "test_control.Control.test_co01_a_packet_states_its_consequences"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_control.Control.test_co02_only_a_verified_human_response_for_this_packet_counts_once"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_control.Control.test_co03_advice_never_becomes_the_decision"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_control.Control.test_co04_an_irreversible_command_needs_two_distinct_confirmations"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_control.Control.test_co05_health_is_observed_never_assumed"
+  },
+  {
+   "status": "PASSED",
    "test": "test_core.Authority.test_au01_only_explicit_grants_nothing_inferred"
   },
   {
@@ -95,6 +115,18 @@
   {
    "status": "PASSED",
    "test": "test_derived.Derived.test_dd03_a_broken_generator_is_a_failure_not_a_pass"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_evidence.Evidence.test_ev01_a_hash_proves_the_hash_not_the_behaviour"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_evidence.Evidence.test_ev02_history_is_never_presented_as_current"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_evidence.Evidence.test_ev03_a_consequential_chain_is_complete_ordered_and_linked"
   },
   {
    "status": "PASSED",
@@ -454,6 +486,18 @@
   },
   {
    "status": "PASSED",
+   "test": "test_phase8.Phase8.test_p801_replay_protection_survives_a_restart_and_a_torn_write"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_phase8.Phase8.test_p802_causal_order_not_arrival_order"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_phase8.Phase8.test_p803_cancellation_is_a_request_and_its_answer_is_kept"
+  },
+  {
+   "status": "PASSED",
    "test": "test_policy.Policy.test_po01_minimum_sharing_by_default"
   },
   {
@@ -499,6 +543,22 @@
   {
    "status": "PASSED",
    "test": "test_portfolio.Portfolio.test_p06_the_seeded_portfolio_is_honest"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_resilience.Resilience.test_rs01_a_breaker_opens_and_says_why"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_resilience.Resilience.test_rs02_after_cooldown_exactly_one_probe"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_resilience.Resilience.test_rs03_hung_calls_saturate_and_are_refused_not_multiplied"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_resilience.Resilience.test_rs04_one_peers_breaker_never_touches_another"
   },
   {
    "status": "PASSED",
@@ -718,7 +778,7 @@
   }
  ],
  "counts": {
-  "KILLED": 281
+  "KILLED": 303
  },
  "mutants": [
   {
@@ -2687,22 +2747,176 @@
    "mutant": "PT01 a machine-bound default path reintroduced",
    "owner": "test_integrity.Stability.test_it04_no_machine_bound_path_in_the_code",
    "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/control.py",
+   "mutant": "CT01 a packet without its consequences",
+   "owner": "test_control.Control.test_co01_a_packet_states_its_consequences",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/control.py",
+   "mutant": "CT02 an AI suggestion accepted as a human response",
+   "owner": "test_control.Control.test_co02_only_a_verified_human_response_for_this_packet_counts_once",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/control.py",
+   "mutant": "CT03 a spent decision replayed",
+   "owner": "test_control.Control.test_co02_only_a_verified_human_response_for_this_packet_counts_once",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=2)",
+   "file": "umbrella/core/control.py",
+   "mutant": "CT04 a response verified without its exact scope",
+   "owner": "test_control.Control.test_co02_only_a_verified_human_response_for_this_packet_counts_once",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/control.py",
+   "mutant": "CT05 a recommendation accepted as the decision",
+   "owner": "test_control.Control.test_co03_advice_never_becomes_the_decision",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/control.py",
+   "mutant": "CT06 one confirmation executes an irreversible command",
+   "owner": "test_control.Control.test_co04_an_irreversible_command_needs_two_distinct_confirmations",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/control.py",
+   "mutant": "CT07 a quiet peer reported healthy",
+   "owner": "test_control.Control.test_co05_health_is_observed_never_assumed",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/resilience.py",
+   "mutant": "RS01 a breaker that never opens",
+   "owner": "test_resilience.Resilience.test_rs01_a_breaker_opens_and_says_why",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/resilience.py",
+   "mutant": "RS02 an open circuit hides its cause",
+   "owner": "test_resilience.Resilience.test_rs01_a_breaker_opens_and_says_why",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/resilience.py",
+   "mutant": "RS03 half-open lets every call through",
+   "owner": "test_resilience.Resilience.test_rs02_after_cooldown_exactly_one_probe",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/resilience.py",
+   "mutant": "RS04 in-flight work unbounded",
+   "owner": "test_resilience.Resilience.test_rs03_hung_calls_saturate_and_are_refused_not_multiplied",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/kernel.py",
+   "mutant": "RS05 one breaker shared by every peer",
+   "owner": "test_resilience.Resilience.test_rs04_one_peers_breaker_never_touches_another",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/envelope.py",
+   "mutant": "P801 replay memory lost on restart",
+   "owner": "test_phase8.Phase8.test_p801_replay_protection_survives_a_restart_and_a_torn_write",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/order.py",
+   "mutant": "P802 messages applied in arrival order",
+   "owner": "test_phase8.Phase8.test_p802_causal_order_not_arrival_order",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/mission.py",
+   "mutant": "P803 a mission that executed reported cancelled",
+   "owner": "test_phase8.Phase8.test_p803_cancellation_is_a_request_and_its_answer_is_kept",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/mission.py",
+   "mutant": "P804 a peer's TOO_LATE smoothed into acknowledged",
+   "owner": "test_phase8.Phase8.test_p803_cancellation_is_a_request_and_its_answer_is_kept",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/envelope.py",
+   "mutant": "P805 a torn tail swallows the next record",
+   "owner": "test_phase8.Phase8.test_p801_replay_protection_survives_a_restart_and_a_torn_write",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/evidence.py",
+   "mutant": "VE01 evidence scope widened",
+   "owner": "test_evidence.Evidence.test_ev01_a_hash_proves_the_hash_not_the_behaviour",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/evidence.py",
+   "mutant": "VE02 expired evidence presented as current",
+   "owner": "test_evidence.Evidence.test_ev02_history_is_never_presented_as_current",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/evidence.py",
+   "mutant": "VE03 a chain accepted out of order",
+   "owner": "test_evidence.Evidence.test_ev03_a_consequential_chain_is_complete_ordered_and_linked",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/evidence.py",
+   "mutant": "VE04 a chain without its human decision",
+   "owner": "test_evidence.Evidence.test_ev03_a_consequential_chain_is_complete_ordered_and_linked",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/evidence.py",
+   "mutant": "VE05 broken references tolerated",
+   "owner": "test_evidence.Evidence.test_ev03_a_consequential_chain_is_complete_ordered_and_linked",
+   "verdict": "KILLED"
   }
  ],
  "sourceStability": {
   "end": {
-   "commit": "6a9cd0d5c2da6c7d07a7553d55fea7f37f4d175f",
+   "commit": "d6e984724d730f4a9dbb467143c88bf6dbfdf5c4",
    "dirtyEntries": 1,
-   "tree": "d707715d422b3636acada7335cbf62023eadd348",
-   "worktree": "9e4c5fb25d714f48d78d889b78d86e3550ab671cf4d396b4f70e5cee75744983"
+   "tree": "0b63a924693e5aa74b76d5da740f422399ef7d80",
+   "worktree": "0bae68719e0ebbdbecd83a4d55e16776ae0d6efcd29fad2be8927835f7900cfb"
   },
   "moved": [],
   "stable": true,
   "start": {
-   "commit": "6a9cd0d5c2da6c7d07a7553d55fea7f37f4d175f",
+   "commit": "d6e984724d730f4a9dbb467143c88bf6dbfdf5c4",
    "dirtyEntries": 1,
-   "tree": "d707715d422b3636acada7335cbf62023eadd348",
-   "worktree": "9e4c5fb25d714f48d78d889b78d86e3550ab671cf4d396b4f70e5cee75744983"
+   "tree": "0b63a924693e5aa74b76d5da740f422399ef7d80",
+   "worktree": "0bae68719e0ebbdbecd83a4d55e16776ae0d6efcd29fad2be8927835f7900cfb"
   },
   "verdict": "STABLE"
  },

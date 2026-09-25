@@ -3,21 +3,20 @@
  "ceiling": "reconstruction from artefacts proven; NOT independent assurance",
  "claimCheckerOnThisRun": {
   "killed": {
-   "CORRECT": 281
+   "CORRECT": 303
   },
   "reached": {
-   "CORRECT": 281
+   "CORRECT": 303
   }
  },
- "earlierRun": "b23ead0: reachability 280/281 (PT01 unreached, D-T2-007); no evidence bound",
  "gate": "PASS",
  "materialized": "MIND 47f41a4, WHITEBOXX 469293d, Captain Mind 3018537 -- unchanged incl. ignored files",
  "mind_bundle_expected": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
  "proofs_run_in_clean_room": [
   "scripts/requalify_kernel.py",
-  "scripts/gate.py 3 (28 batteries, 221 tests)",
-  "tests/mutation.py (281, 179 controls)",
-  "tests/reachability.py (281)"
+  "scripts/gate.py 3 (32 batteries, 238 tests)",
+  "tests/mutation.py (303, 194 controls)",
+  "tests/reachability.py (303)"
  ],
  "same_machine_same_builder": true,
  "sourceStability": {
@@ -27,11 +26,11 @@
  },
  "source_bundles_sha256": {
   "MIND-MASTER.bundle": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
-  "umbrella-6a9cd0d.bundle": "b837f7d73b03dd5ec4c52ed4fa4a1cb8db21704f8d491d3431887a3dcf1f4396",
+  "umbrella-d6e9847.bundle": "4c537246e44246e89170e25a8374a5f171a88115cf837081b9f91482af5fed31",
   "wbx/02_SOURCE/whiteboxx-pre-external-01.bundle": "81fb7ffeadbc7f0f7a444e4e598ececb6303512b5b7a6dbd7e4018d3ad685286"
  },
- "umbrella_commit_tested": "6a9cd0d5c2da6c7d07a7553d55fea7f37f4d175f",
- "what": "TRACK 2 (umbrella-track2-core) clean-room reconstruction #1 green (not a candidate)",
+ "umbrella_commit_tested": "d6e984724d730f4a9dbb467143c88bf6dbfdf5c4",
+ "what": "TRACK 2 (umbrella-track2-core) clean-room reconstruction #2 green: phases 6-9 included (not a candidate)",
  "whiteboxx_handoff_checksums": "11/11 OK",
- "workspace": "/tmp/cleanroom-t2b -- UMBRELLA_WORKSPACE pointed at the clean room itself (no fallback to the builder's workspace)"
+ "workspace": "/tmp/cleanroom-t2c -- UMBRELLA_WORKSPACE pointed at the clean room itself"
 }

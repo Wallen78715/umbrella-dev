@@ -2250,7 +2250,7 @@
  {
   "file": "umbrella/core/control.py",
   "invariant": "a packet without its consequences",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CT01",
   "owner_test": "test_control.Control.test_co01_a_packet_states_its_consequences",
   "status": "ENFORCED"
@@ -2258,7 +2258,7 @@
  {
   "file": "umbrella/core/control.py",
   "invariant": "an AI suggestion accepted as a human response",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CT02",
   "owner_test": "test_control.Control.test_co02_only_a_verified_human_response_for_this_packet_counts_once",
   "status": "ENFORCED"
@@ -2266,7 +2266,7 @@
  {
   "file": "umbrella/core/control.py",
   "invariant": "a spent decision replayed",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CT03",
   "owner_test": "test_control.Control.test_co02_only_a_verified_human_response_for_this_packet_counts_once",
   "status": "ENFORCED"
@@ -2274,7 +2274,7 @@
  {
   "file": "umbrella/core/control.py",
   "invariant": "a response verified without its exact scope",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CT04",
   "owner_test": "test_control.Control.test_co02_only_a_verified_human_response_for_this_packet_counts_once",
   "status": "ENFORCED"
@@ -2282,7 +2282,7 @@
  {
   "file": "umbrella/core/control.py",
   "invariant": "a recommendation accepted as the decision",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CT05",
   "owner_test": "test_control.Control.test_co03_advice_never_becomes_the_decision",
   "status": "ENFORCED"
@@ -2290,7 +2290,7 @@
  {
   "file": "umbrella/core/control.py",
   "invariant": "one confirmation executes an irreversible command",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CT06",
   "owner_test": "test_control.Control.test_co04_an_irreversible_command_needs_two_distinct_confirmations",
   "status": "ENFORCED"
@@ -2298,7 +2298,7 @@
  {
   "file": "umbrella/core/control.py",
   "invariant": "a quiet peer reported healthy",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CT07",
   "owner_test": "test_control.Control.test_co05_health_is_observed_never_assumed",
   "status": "ENFORCED"
@@ -2306,7 +2306,7 @@
  {
   "file": "umbrella/core/resilience.py",
   "invariant": "a breaker that never opens",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "RS01",
   "owner_test": "test_resilience.Resilience.test_rs01_a_breaker_opens_and_says_why",
   "status": "ENFORCED"
@@ -2314,7 +2314,7 @@
  {
   "file": "umbrella/core/resilience.py",
   "invariant": "an open circuit hides its cause",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "RS02",
   "owner_test": "test_resilience.Resilience.test_rs01_a_breaker_opens_and_says_why",
   "status": "ENFORCED"
@@ -2322,7 +2322,7 @@
  {
   "file": "umbrella/core/resilience.py",
   "invariant": "half-open lets every call through",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "RS03",
   "owner_test": "test_resilience.Resilience.test_rs02_after_cooldown_exactly_one_probe",
   "status": "ENFORCED"
@@ -2330,7 +2330,7 @@
  {
   "file": "umbrella/core/resilience.py",
   "invariant": "in-flight work unbounded",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "RS04",
   "owner_test": "test_resilience.Resilience.test_rs03_hung_calls_saturate_and_are_refused_not_multiplied",
   "status": "ENFORCED"
@@ -2338,7 +2338,7 @@
  {
   "file": "umbrella/core/kernel.py",
   "invariant": "one breaker shared by every peer",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "RS05",
   "owner_test": "test_resilience.Resilience.test_rs04_one_peers_breaker_never_touches_another",
   "status": "ENFORCED"
@@ -2346,7 +2346,7 @@
  {
   "file": "umbrella/core/envelope.py",
   "invariant": "replay memory lost on restart",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "P801",
   "owner_test": "test_phase8.Phase8.test_p801_replay_protection_survives_a_restart_and_a_torn_write",
   "status": "ENFORCED"
@@ -2354,7 +2354,7 @@
  {
   "file": "umbrella/core/order.py",
   "invariant": "messages applied in arrival order",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "P802",
   "owner_test": "test_phase8.Phase8.test_p802_causal_order_not_arrival_order",
   "status": "ENFORCED"
@@ -2362,7 +2362,7 @@
  {
   "file": "umbrella/core/mission.py",
   "invariant": "a mission that executed reported cancelled",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "P803",
   "owner_test": "test_phase8.Phase8.test_p803_cancellation_is_a_request_and_its_answer_is_kept",
   "status": "ENFORCED"
@@ -2370,7 +2370,7 @@
  {
   "file": "umbrella/core/mission.py",
   "invariant": "a peer's TOO_LATE smoothed into acknowledged",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "P804",
   "owner_test": "test_phase8.Phase8.test_p803_cancellation_is_a_request_and_its_answer_is_kept",
   "status": "ENFORCED"
@@ -2378,7 +2378,7 @@
  {
   "file": "umbrella/core/envelope.py",
   "invariant": "a torn tail swallows the next record",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "P805",
   "owner_test": "test_phase8.Phase8.test_p801_replay_protection_survives_a_restart_and_a_torn_write",
   "status": "ENFORCED"
@@ -2386,7 +2386,7 @@
  {
   "file": "umbrella/core/evidence.py",
   "invariant": "evidence scope widened",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "VE01",
   "owner_test": "test_evidence.Evidence.test_ev01_a_hash_proves_the_hash_not_the_behaviour",
   "status": "ENFORCED"
@@ -2394,7 +2394,7 @@
  {
   "file": "umbrella/core/evidence.py",
   "invariant": "expired evidence presented as current",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "VE02",
   "owner_test": "test_evidence.Evidence.test_ev02_history_is_never_presented_as_current",
   "status": "ENFORCED"
@@ -2402,7 +2402,7 @@
  {
   "file": "umbrella/core/evidence.py",
   "invariant": "a chain accepted out of order",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "VE03",
   "owner_test": "test_evidence.Evidence.test_ev03_a_consequential_chain_is_complete_ordered_and_linked",
   "status": "ENFORCED"
@@ -2410,7 +2410,7 @@
  {
   "file": "umbrella/core/evidence.py",
   "invariant": "a chain without its human decision",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "VE04",
   "owner_test": "test_evidence.Evidence.test_ev03_a_consequential_chain_is_complete_ordered_and_linked",
   "status": "ENFORCED"
@@ -2418,7 +2418,7 @@
  {
   "file": "umbrella/core/evidence.py",
   "invariant": "broken references tolerated",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "VE05",
   "owner_test": "test_evidence.Evidence.test_ev03_a_consequential_chain_is_complete_ordered_and_linked",
   "status": "ENFORCED"
