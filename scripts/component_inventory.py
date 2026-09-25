@@ -61,6 +61,7 @@ def main(roots):
 
 
 if __name__ == "__main__":
-    main({"UMBRELLA": ROOT, "MIND": os.environ.get("UMBRELLA_MIND_ROOT", "/home/claude/frozen-systems/mind"),
-          "WHITEBOXX": os.environ.get("UMBRELLA_WBX_ROOT", "/home/claude/frozen-systems/whiteboxx"),
-          "CAPTAIN_MIND": os.environ.get("UMBRELLA_CAPTAIN_ROOT", "/home/claude/frozen-systems/captain_mind")})
+    sys.path.insert(0, ROOT)
+    from umbrella import paths
+    main({"UMBRELLA": ROOT, "MIND": paths.frozen("mind"), "WHITEBOXX": paths.frozen("whiteboxx"),
+          "CAPTAIN_MIND": paths.frozen("captain_mind")})

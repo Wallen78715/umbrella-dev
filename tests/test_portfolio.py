@@ -8,8 +8,8 @@ import unittest
 from harness import F
 from umbrella.portfolio import registry as R
 
-WBX_BUNDLE = os.environ.get("UMBRELLA_WBX_BUNDLE", "/home/claude/wbx/pe/02_SOURCE/whiteboxx-pre-external-01.bundle")
-MIND_BUNDLE = os.environ.get("UMBRELLA_MIND_BUNDLE", "/mnt/user-data/uploads/MIND-MASTER.bundle")
+from umbrella import paths as _paths  # noqa: E402
+WBX_BUNDLE, MIND_BUNDLE = _paths.wbx_bundle(), _paths.mind_bundle()
 
 
 class Portfolio(unittest.TestCase):

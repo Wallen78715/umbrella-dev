@@ -7,9 +7,9 @@
    "defect": "13 machine-specific default paths (/home/claude, /mnt/user-data) in 9 tracked files; portfolio_seed.py and secret_scan.py hard-code them without an environment override",
    "rootCause": "never required",
    "evidence": "docs/track2/RECON-000.json",
-   "repair": "PENDING",
-   "regression": "PENDING",
-   "generalizedIntoControl": false
+   "repair": "umbrella/paths.py resolves every location from an environment variable or the workspace; no machine path left in code",
+   "regression": "test it04 scans the code; PT01",
+   "generalizedIntoControl": true
   },
   {
    "id": "D-T2-002",
@@ -50,6 +50,17 @@
    "repair": "check_mutants.py rewritten: pattern must hit exactly once, control must pass, only then a kill counts; EV04 retargeted",
    "regression": "the tool refuses INVALID patterns; all 11 phase-3 mutants re-checked",
    "generalizedIntoControl": true
+  },
+  {
+   "id": "D-T2-006",
+   "experiment": "Phase 10 portability repair",
+   "defect": "tests/test_safety.py cloned MIND from a hard-coded upload path with no override, so every clean room silently depended on the builder's machine for that test",
+   "rootCause": "a literal path inside a subprocess call, invisible to the environment-variable census",
+   "evidence": "git grep during the D-T2-001 repair",
+   "repair": "the test resolves the bundle through umbrella/paths.py like everything else",
+   "regression": "it04; PT01",
+   "generalizedIntoControl": true,
+   "consequence": "earlier clean-room claims of 'bundle only, no hidden path' were not fully true for test s03"
   }
  ]
 }

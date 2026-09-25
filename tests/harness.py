@@ -13,9 +13,8 @@ sys.path.insert(0, ROOT)
 from umbrella import founder as F, protocol as P, session_capability as SC  # noqa: E402
 from umbrella.orchestrator import Umbrella  # noqa: E402
 
-MIND_ROOT = os.environ.get("UMBRELLA_MIND_ROOT", "/home/claude/frozen-systems/mind")
-WBX_ROOT = os.environ.get("UMBRELLA_WBX_ROOT", "/home/claude/frozen-systems/whiteboxx")
-CAPTAIN_ROOT = os.environ.get("UMBRELLA_CAPTAIN_ROOT", "/home/claude/frozen-systems/captain_mind")
+from umbrella import paths as _paths  # noqa: E402   Track 2 §063: no machine-bound path
+MIND_ROOT, WBX_ROOT, CAPTAIN_ROOT = _paths.frozen("mind"), _paths.frozen("whiteboxx"), _paths.frozen("captain_mind")
 FAKE_MIND = os.path.join(ROOT, "tests", "fixtures", "fake_mind_host.py")
 
 

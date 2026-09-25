@@ -83,7 +83,7 @@ class Safety(unittest.TestCase):
         copy = tempfile.mkdtemp(prefix="mind-copy-")
         import shutil
         self.cleanup.append(lambda: shutil.rmtree(copy, ignore_errors=True))     # F-U89
-        subprocess.run(["git", "clone", "-q", "/mnt/user-data/uploads/MIND-MASTER.bundle"
+        subprocess.run(["git", "clone", "-q", __import__("umbrella.paths", fromlist=["x"]).mind_bundle()
                         if not os.environ.get("UMBRELLA_MIND_BUNDLE") else os.environ["UMBRELLA_MIND_BUNDLE"],
                         copy + "/m"], check=True, capture_output=True)
         subprocess.run(["git", "-c", "advice.detachedHead=false", "checkout", "-q",

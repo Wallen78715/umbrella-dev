@@ -65,5 +65,21 @@ class Stability(unittest.TestCase):
                 self.assertIn(".evidence_ok(", src)                            # the exit status depends on it
 
 
+    def test_it04_no_machine_bound_path_in_the_code(self):
+        """Track 2 §063: a path to one builder's machine is a portability defect (D-T2-001, D-T2-006)."""
+        import re
+        bad = re.compile("/" + "home/|/" + "mnt/|/" + "tmp/")                # assembled: this test never matches itself
+        found = []
+        for top in ("umbrella", "scripts", "tests", "founder-kit"):
+            for dp, _, fs in os.walk(os.path.join(ROOT, top)):
+                for f in fs:
+                    if f.endswith((".py", ".sh", ".md")):
+                        with open(os.path.join(dp, f), encoding="utf-8", errors="replace") as fh:
+                            for n, line in enumerate(fh, 1):
+                                if bad.search(line):
+                                    found.append("%s:%d" % (os.path.relpath(os.path.join(dp, f), ROOT), n))
+        self.assertEqual(found, [])
+
+
 if __name__ == "__main__":
     unittest.main()

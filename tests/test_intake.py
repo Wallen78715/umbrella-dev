@@ -11,7 +11,8 @@ import zipfile
 import harness  # noqa: F401
 from umbrella.portfolio import intake as I
 
-MIND_BUNDLE = os.environ.get("UMBRELLA_MIND_BUNDLE", "/mnt/user-data/uploads/MIND-MASTER.bundle")
+from umbrella import paths as _paths  # noqa: E402
+MIND_BUNDLE = _paths.mind_bundle()
 
 
 def tmp(case):

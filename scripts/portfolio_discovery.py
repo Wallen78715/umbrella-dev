@@ -4,7 +4,9 @@ evidence it rests on; MISSING means "not found in any artefact supplied to this 
 Writes docs/portfolio/discovery.json; the Markdown views are derived from it."""
 import ast, json, os, shutil, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MIND_BUNDLE = os.environ.get("UMBRELLA_MIND_BUNDLE", "/mnt/user-data/uploads/MIND-MASTER.bundle")
+sys.path.insert(0, ROOT)
+from umbrella import paths as _paths  # noqa: E402
+MIND_BUNDLE = _paths.mind_bundle()
 CAPTAIN = "3018537ed5e2cc9ae651870de77bd1a2ae88b798"
 SEARCHED = ("MIND bundle: all 123 refs / 284 commits (file names in all history, contents at every ref tip); "
             "WHITEBOXX-1/2/3-AV-3.zip: every text file, nested archives to depth 3")

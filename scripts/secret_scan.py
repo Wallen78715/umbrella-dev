@@ -9,8 +9,9 @@ from umbrella.lab import secrets as S  # noqa: E402
 tracked = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT,
                          capture_output=True, text=True, check=True).stdout.split()   # new files are scanned BEFORE commit
 report = S.scan(S.files_under(ROOT, tracked))
-outputs = "/mnt/user-data/outputs"
-if os.path.isdir(outputs):
+from umbrella import paths as _paths  # noqa: E402
+outputs = _paths.outputs_dir()
+if outputs and os.path.isdir(outputs):
     rels = [f for f in os.listdir(outputs) if os.path.isfile(os.path.join(outputs, f))]
     extra = S.scan(S.files_under(outputs, rels))
     report["findings"] += [dict(x, path="outputs/" + x["path"]) for x in extra["findings"]]

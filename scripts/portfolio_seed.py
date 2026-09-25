@@ -8,7 +8,8 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from umbrella.portfolio.registry import (Registry, new_manifest, observe, intake_git_bundle, matrix_cell, fact)  # noqa
 from umbrella import manifests as M  # noqa: E402
 
-MIND_BUNDLE = "/mnt/user-data/uploads/MIND-MASTER.bundle"
+from umbrella import paths as _paths  # noqa: E402
+MIND_BUNDLE = _paths.mind_bundle()
 CAPTAIN_MIND_COMMIT = "3018537ed5e2cc9ae651870de77bd1a2ae88b798"
 MISSING = "ARTIFACT_MISSING: no artefact for this project was supplied to this session"
 UMB_TESTS = "tests/test_umbrella.py R01-R15 + tests/test_synergy.py + tests/test_journeys.py (clean room evidence)"

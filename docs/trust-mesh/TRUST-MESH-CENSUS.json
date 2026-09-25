@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at 7715d6e",
+ "derived_from": "scripts/mesh_census.py over the repository at a1fd6f9",
  "last_evidence": {
   "controls": 150,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 220,
+  "count": 221,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -163,6 +163,7 @@
    "test_integrity.Stability.test_it01_every_movement_is_caught_and_only_own_outputs_are_ignored",
    "test_integrity.Stability.test_it02_a_moved_source_invalidates_even_a_passing_run",
    "test_integrity.Stability.test_it03_every_evidence_producer_records_stability",
+   "test_integrity.Stability.test_it04_no_machine_bound_path_in_the_code",
    "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart",
    "test_journeys.Journeys.test_j02_a_communicator_cannot_hide_a_failed_record",
    "test_journeys.Journeys.test_j03_the_answer_changes_when_verification_fails",

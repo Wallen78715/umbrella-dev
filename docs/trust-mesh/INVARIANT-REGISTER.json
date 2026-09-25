@@ -2240,6 +2240,14 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/paths.py",
+  "invariant": "a machine-bound default path reintroduced",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PT01",
+  "owner_test": "test_integrity.Stability.test_it04_no_machine_bound_path_in_the_code",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",
