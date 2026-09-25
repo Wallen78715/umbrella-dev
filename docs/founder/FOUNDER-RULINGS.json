@@ -79,6 +79,41 @@
    "sourceSha256": "cee54bada4231664f4826160eaefc59faee4f258f2a9c3e2bcb262350573f5cd",
    "section": "decision 6",
    "ruling": "FOUNDATION: finish No-Tech jobs, secret scan, one-writer enforcement, derived-document drift; then Lion Beat intake when its artefact is present; no whole-portfolio candidate before a real product is connected."
+  },
+  {
+   "id": "R-04-001",
+   "source": "Founder Track-2 order in this conversation, 2026-09-25 ('UMBRELLA -- TRACK 2 MEGA INTEGRATION & HARDENING PROGRAMME')",
+   "sourceSha256": "3f8ca871d9f9cb05565c83e4cd082aed94c78b777ab4548bfb0b17b5f69eed85",
+   "section": "summary line 1",
+   "ruling": "TRACK 2 -- MEGA INTEGRATION & HARDENING: the original builder owns the federation kernel (depth); the Collection account owns the Empire (breadth)."
+  },
+  {
+   "id": "R-04-002",
+   "source": "Founder Track-2 order in this conversation, 2026-09-25 ('UMBRELLA -- TRACK 2 MEGA INTEGRATION & HARDENING PROGRAMME')",
+   "sourceSha256": "3f8ca871d9f9cb05565c83e4cd082aed94c78b777ab4548bfb0b17b5f69eed85",
+   "section": "summary line 2",
+   "ruling": "Do not duplicate Track 1: no portfolio onboarding here (Lion Beat intake belongs to Track 1); generic reference peers instead."
+  },
+  {
+   "id": "R-04-003",
+   "source": "Founder Track-2 order in this conversation, 2026-09-25 ('UMBRELLA -- TRACK 2 MEGA INTEGRATION & HARDENING PROGRAMME')",
+   "sourceSha256": "3f8ca871d9f9cb05565c83e4cd082aed94c78b777ab4548bfb0b17b5f69eed85",
+   "section": "summary line 3",
+   "ruling": "One writer per line; exchange immutable packages only; evidence against moving source is invalid."
+  },
+  {
+   "id": "R-04-004",
+   "source": "Founder Track-2 order in this conversation, 2026-09-25 ('UMBRELLA -- TRACK 2 MEGA INTEGRATION & HARDENING PROGRAMME')",
+   "sourceSha256": "3f8ca871d9f9cb05565c83e4cd082aed94c78b777ab4548bfb0b17b5f69eed85",
+   "section": "summary line 4",
+   "ruling": "Phases 1-17 autonomous; stop only on an empty queue, a genuine Founder decision, uncertain integrity, or a missing external artefact."
+  },
+  {
+   "id": "R-04-005",
+   "source": "Founder Track-2 order in this conversation, 2026-09-25 ('UMBRELLA -- TRACK 2 MEGA INTEGRATION & HARDENING PROGRAMME')",
+   "sourceSha256": "3f8ca871d9f9cb05565c83e4cd082aed94c78b777ab4548bfb0b17b5f69eed85",
+   "section": "summary line 5",
+   "ruling": "Output: an exact Track-2 candidate and a TRACK-2 -> EMPIRE INTAKE PACKAGE; never a final Empire freeze."
   }
  ],
  "recordedTextSha256Note": "for chat-given rulings, sourceSha256 is the SHA-256 of the exact decision lines recorded here"

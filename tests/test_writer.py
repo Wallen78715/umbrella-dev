@@ -55,5 +55,23 @@ class Writer(unittest.TestCase):
         self.assertEqual(commit_as(d, "builder", "b.txt").returncode, 0)    # the holder commits
 
 
+    def test_wr03_a_stale_lock_is_never_reclaimed_silently(self):
+        import json, time
+        d = repo(self)
+        WR.acquire(d, "builder")
+        with self.assertRaises(WR.WriterConflict):
+            WR.take_over_stale(d, "successor", "R-X", "builder gone")               # fresh: not stale
+        later = time.time() + WR.STALE_AFTER + 3600
+        self.assertTrue(WR.is_stale(d, now=later))
+        with self.assertRaises(WR.WriterConflict):
+            WR.take_over_stale(d, "successor", "", "builder gone", now=later)        # no ruling, no take-over
+        WR.take_over_stale(d, "successor", "R-X", "builder gone", now=later)
+        self.assertEqual(WR.holder(d), "successor")
+        gd = subprocess.run(["git", "-C", d, "rev-parse", "--absolute-git-dir"], capture_output=True, text=True).stdout.strip()
+        with open(os.path.join(gd, "umbrella-writer-audit.jsonl")) as f:
+            audit = [json.loads(x) for x in f]
+        self.assertEqual((audit[0]["from"], audit[0]["to"], audit[0]["ruling"]), ("builder", "successor", "R-X"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,47 @@
+{
+ "phase": "TRACK 2 / PHASE 1 -- machine reconnaissance (\u00a7002)",
+ "machineStateOverrulesPromptMemory": true,
+ "observed": {
+  "branchAtStart": "umbrella-universal-01",
+  "headAtStart": "cadab704cfca20e859eae868d47119f38de72895",
+  "treeAtStart": "a9be317213eba82ad3ac264923bb3d0eae642fb8",
+  "worktreeChanges": 0,
+  "tags": 10,
+  "candidate1": {
+   "tagObject": "241d7bcb",
+   "commit": "f61c8430",
+   "tree": "1631ca36",
+   "ancestorOfHead": true,
+   "commitsSince": 51
+  },
+  "lastCleanRoomTested": "a6c865ab",
+  "codeFilesChangedSinceThatRun": 0,
+  "writerLock": "umbrella-builder (Claude Opus 5.5)",
+  "writerHook": "installed",
+  "deliveredBundleMatchesHead": true,
+  "batteries": 23,
+  "mutants": 242,
+  "frozenTreesClean": true
+ },
+ "promptAnchors": {
+  "umbrella-08-federation-candidate-1 / f61c8430 / 1631ca36": "MATCH",
+  "umbrella-universal-01 around cadab704": "MATCH"
+ },
+ "discrepancies": [],
+ "defectsFound": [
+  {
+   "id": "D-T2-001",
+   "section": "\u00a7063",
+   "what": "13 machine-specific default paths (/home/claude, /mnt/user-data) in 9 tracked files; portfolio_seed.py and secret_scan.py hard-code them without an environment override"
+  },
+  {
+   "id": "D-T2-002",
+   "section": "\u00a7003",
+   "what": "no evidence file records source stability: campaigns check HEAD before running but never prove the source was unchanged at the end"
+  }
+ ],
+ "track2Line": {
+  "branch": "umbrella-track2-core",
+  "from": "cadab704"
+ }
+}

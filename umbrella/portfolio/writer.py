@@ -72,3 +72,39 @@ def install_hook(repo, umbrella_root):
         f.write(HOOK % umbrella_root)
     os.chmod(path, 0o755)
     return path
+
+
+STALE_AFTER = 14 * 24 * 3600          # an identity lock whose holder has not committed here for two weeks
+
+
+def last_commit_by(repo, writer):
+    out = subprocess.run(["git", "log", "-1", "--format=%ct", "--author=" + writer], cwd=repo, capture_output=True,
+                         text=True).stdout.strip()
+    return float(out) if out else None
+
+
+def is_stale(repo, now=None):
+    """Stale only if BOTH the lock and the holder's last commit here are older than STALE_AFTER."""
+    now = time.time() if now is None else now
+    h = holder(repo)
+    if h is None:
+        return False
+    with open(_lock(repo)) as f:
+        since = json.load(f)["since"]
+    last = last_commit_by(repo, h)
+    return now - since > STALE_AFTER and (last is None or now - last > STALE_AFTER)
+
+
+def take_over_stale(repo, new_writer, ruling_ref, reason, now=None):
+    """Track 2 §003: never a silent reclaim. Only a stale lock, only with a Founder ruling reference and a reason,
+    and every take-over appended to an audit trail beside the lock."""
+    if not is_stale(repo, now):
+        raise WriterConflict("the lock held by %r is not stale; it cannot be taken over" % holder(repo))
+    if not ruling_ref or not reason:
+        raise WriterConflict("taking over a stale lock needs a Founder ruling reference and a reason")
+    old = holder(repo)
+    with open(_lock(repo).replace("umbrella-writer.lock", "umbrella-writer-audit.jsonl"), "a") as f:
+        f.write(json.dumps({"event": "STALE_LOCK_TAKEN_OVER", "from": old, "to": new_writer, "ruling": ruling_ref,
+                            "reason": reason, "at": time.time() if now is None else now}) + "\n")
+    os.remove(_lock(repo))
+    return acquire(repo, new_writer)

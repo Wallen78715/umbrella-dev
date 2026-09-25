@@ -10,7 +10,7 @@ from harness import frozen_identity, MIND_ROOT, WBX_ROOT, CAPTAIN_ROOT  # noqa: 
 from umbrella import manifests as M  # noqa: E402
 
 def run():
-    p = subprocess.run([sys.executable, "-W", "error::ResourceWarning", "-m", "unittest", "-v", "test_umbrella", "test_mesh", "test_synergy", "test_federation", "test_portfolio", "test_captain", "test_work", "test_safety", "test_journeys", "test_knowledge", "test_lab", "test_founder_kit", "test_degraded", "test_intake", "test_cockpit", "test_policy", "test_packets", "test_content", "test_notech", "test_secrets", "test_writer", "test_derived", "test_founder_keys"],
+    p = subprocess.run([sys.executable, "-W", "error::ResourceWarning", "-m", "unittest", "-v", "test_umbrella", "test_mesh", "test_synergy", "test_federation", "test_portfolio", "test_captain", "test_work", "test_safety", "test_journeys", "test_knowledge", "test_lab", "test_founder_kit", "test_degraded", "test_intake", "test_cockpit", "test_policy", "test_packets", "test_content", "test_notech", "test_secrets", "test_writer", "test_derived", "test_founder_keys", "test_integrity"],
                        cwd=os.path.join(ROOT, "tests"), capture_output=True, text=True, timeout=1800)
     lines = [l for l in p.stderr.splitlines() if re.search(r" \.\.\. (ok|FAIL|ERROR|skipped)", l)]
     ran = re.search(r"Ran (\d+) tests", p.stderr)
@@ -25,6 +25,9 @@ if _free < 2 * 1024 ** 3:                               # F-U89: refuse clearly 
     print("UMBRELLA GATE: REFUSED | only %.1f GB free in %s; free space before gating" % (_free / 1024 ** 3, tempfile.gettempdir()))
     sys.exit(2)
 FROZEN = {"MIND": MIND_ROOT, "WHITEBOXX": WBX_ROOT, "CAPTAIN_MIND": CAPTAIN_ROOT}   # F-U64: every frozen system
+from umbrella.integrity import stability as _S           # Track 2 §003: evidence against moving source is invalid
+_OWN = ["evidence/gate-results.json"]
+_START = _S.snapshot(ROOT, _OWN)
 before = {s: frozen_identity(r) for s, r in FROZEN.items()}
 results = [run() for _ in range(runs)]
 after = {s: frozen_identity(r) for s, r in FROZEN.items()}
@@ -33,7 +36,8 @@ pins_ok = all((after[s]["commit"], after[s]["tree"]) == (M.get(s)["candidateIden
 ok = (all(r["returncode"] == 0 and r["ok"] == r["ran"] == r["result_lines"] for r in results)
       and len({r["ran"] for r in results}) == 1 and before == after and pins_ok)
 head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-out = {"gate": "PASS" if ok else "FAIL", "umbrella_head_at_run": head, "runs": results,
+_STAB = _S.compare(_START, _S.snapshot(ROOT, _OWN))
+out = {"gate": _S.verdict(ok, _STAB), "sourceStability": _STAB, "umbrella_head_at_run": head, "runs": results,
        "frozen_before": before, "frozen_after": after, "frozen_unchanged": before == after and pins_ok,
        "at": time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())}
 os.makedirs(os.path.join(ROOT, "evidence"), exist_ok=True)
@@ -41,4 +45,4 @@ with open(os.path.join(ROOT, "evidence", "gate-results.json"), "w") as f:
     json.dump(out, f, indent=1, sort_keys=True)
 print("UMBRELLA GATE: %s | runs=%d tests=%s frozen_unchanged=%s" % (out["gate"], runs, results[0]["ran"],
                                                                      out["frozen_unchanged"]))
-sys.exit(0 if ok else 1)
+sys.exit(0 if _S.evidence_ok(ok, _STAB) else 1)

@@ -1,0 +1,35 @@
+{
+ "register": "UMBRELLA-CORE-FAILURE-REGISTER (\u00a7103)",
+ "entries": [
+  {
+   "id": "D-T2-001",
+   "experiment": "Phase 1 reconnaissance",
+   "defect": "13 machine-specific default paths (/home/claude, /mnt/user-data) in 9 tracked files; portfolio_seed.py and secret_scan.py hard-code them without an environment override",
+   "rootCause": "never required",
+   "evidence": "docs/track2/RECON-000.json",
+   "repair": "PENDING",
+   "regression": "PENDING",
+   "generalizedIntoControl": false
+  },
+  {
+   "id": "D-T2-002",
+   "experiment": "Phase 1 reconnaissance",
+   "defect": "no evidence file records source stability: campaigns check HEAD before running but never prove the source was unchanged at the end",
+   "rootCause": "never required",
+   "evidence": "docs/track2/RECON-000.json",
+   "repair": "gate, mutation and reachability record start/end snapshots; evidence counts only if the source stood still",
+   "regression": "it01-it03; SB01-SB03",
+   "generalizedIntoControl": true
+  },
+  {
+   "id": "D-T2-003",
+   "experiment": "Phase 2 source-stability battery (test it01)",
+   "defect": "the stability snapshot trimmed git's porcelain output, eating the leading space of the first status line; the first path lost a character, so a run's own output file was not excluded and a legitimate run looked INVALID",
+   "rootCause": "a shared helper stripped whitespace that is part of a fixed-width format",
+   "evidence": "tests/test_integrity.py it01 failed unmutated; scripts/check_mutants.py flagged SB01/SB02 kills as invalid",
+   "repair": "status read raw, without trimming",
+   "regression": "it01 (own-output write stays STABLE; every movement caught)",
+   "generalizedIntoControl": true
+  }
+ ]
+}

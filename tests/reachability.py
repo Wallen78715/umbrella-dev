@@ -38,6 +38,10 @@ def target_lines(path, edits):
 
 
 def main():
+    sys.path.insert(0, ROOT)
+    from umbrella.integrity import stability as S_          # Track 2 §003
+    own = ["evidence/reachability-results.json"]
+    start = S_.snapshot(ROOT, own)
     results = []
     for name, rel, edits, owner in MU.MUTANTS:
         copy = MU.fresh_copy()
@@ -69,10 +73,13 @@ def main():
     counts = {}
     for r in results:
         counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
+    stab = S_.compare(start, S_.snapshot(ROOT, own))
+    ok = counts.get("REACHED", 0) == len(results) and all(r.get("owner_passed_unmutated") for r in results)
     with open(os.path.join(ROOT, "evidence", "reachability-results.json"), "w") as f:
-        json.dump({"results": results, "counts": counts}, f, indent=1, sort_keys=True)
+        json.dump({"results": results, "counts": counts, "sourceStability": stab,
+                   "verdict": S_.verdict(ok, stab, "ALL_REACHED", "NOT_ALL_REACHED")}, f, indent=1, sort_keys=True)
     print(json.dumps(counts))
-    sys.exit(0 if counts.get("REACHED", 0) == len(results) and all(r.get("owner_passed_unmutated") for r in results) else 1)
+    sys.exit(0 if S_.evidence_ok(ok, stab) else 1)
 
 
 if __name__ == "__main__":

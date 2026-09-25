@@ -1,0 +1,69 @@
+"""TRACK 2 §003 SOURCE STABILITY: a snapshot catches every way source can move during a run -- a tracked edit, a new
+untracked file, a commit -- ignores only the run's own declared outputs, and a moved source invalidates evidence."""
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+import harness  # noqa: F401
+from umbrella.integrity import stability as S
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def scratch(case):
+    d = tempfile.mkdtemp(prefix="stability-")
+    case.addCleanup(shutil.rmtree, d, True)
+    run = lambda *a: subprocess.run(["git", "-C", d, *a], check=True, capture_output=True)
+    run("init", "-q"); run("config", "user.email", "t@example.invalid"); run("config", "user.name", "t")
+    for f in ("a.py", "evidence.json"):
+        with open(os.path.join(d, f), "w") as fh:
+            fh.write(f)
+    run("add", "."); run("commit", "-q", "-m", "base")
+    return d, run
+
+
+def write(d, f, text):
+    with open(os.path.join(d, f), "w") as fh:
+        fh.write(text)
+
+
+class Stability(unittest.TestCase):
+    def test_it01_every_movement_is_caught_and_only_own_outputs_are_ignored(self):
+        d, run = scratch(self)
+        own = ["evidence.json"]
+        s0 = S.snapshot(d, own)
+        write(d, "evidence.json", "the run's own output")                     # the run writing its evidence
+        self.assertEqual(S.compare(s0, S.snapshot(d, own))["verdict"], "STABLE")
+        write(d, "a.py", "edited during the run")                             # a tracked edit
+        self.assertEqual(S.compare(s0, S.snapshot(d, own))["moved"], ["worktree"])
+        write(d, "a.py", "a.py")
+        self.assertEqual(S.compare(s0, S.snapshot(d, own))["verdict"], "STABLE")   # restored exactly: stable again
+        write(d, "new.py", "x")                                               # a new untracked file
+        self.assertEqual(S.compare(s0, S.snapshot(d, own))["moved"], ["worktree"])
+        s1 = S.snapshot(d, own)
+        write(d, "new.py", "y")                                               # an untracked file's CONTENT changes
+        self.assertEqual(S.compare(s1, S.snapshot(d, own))["moved"], ["worktree"])
+        run("add", "new.py"); run("commit", "-q", "-m", "moved")               # a commit during the run
+        self.assertEqual(S.compare(s0, S.snapshot(d, own))["moved"][:2], ["commit", "tree"])
+
+    def test_it02_a_moved_source_invalidates_even_a_passing_run(self):
+        still = {"stable": True}
+        moved = {"stable": False}
+        self.assertTrue(S.evidence_ok(True, still))
+        self.assertFalse(S.evidence_ok(True, moved))
+        self.assertEqual(S.verdict(True, moved), "INVALID_SOURCE_MOVED")
+        self.assertEqual(S.verdict(False, still), "FAIL")
+
+    def test_it03_every_evidence_producer_records_stability(self):
+        for rel in ("scripts/gate.py", "tests/mutation.py", "tests/reachability.py"):
+            with open(os.path.join(ROOT, rel)) as f:
+                src = f.read()
+            with self.subTest(rel):
+                self.assertEqual(src.count(".snapshot(ROOT"), 2)                # start AND end
+                self.assertIn(".evidence_ok(", src)                            # the exit status depends on it
+
+
+if __name__ == "__main__":
+    unittest.main()

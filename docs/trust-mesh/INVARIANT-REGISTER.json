@@ -1936,6 +1936,46 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/integrity/stability.py",
+  "invariant": "the working tree ignored by the stability check",
+  "last_verdict": "NOT_RUN",
+  "mutant": "SB01",
+  "owner_test": "test_integrity.Stability.test_it01_every_movement_is_caught_and_only_own_outputs_are_ignored",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/integrity/stability.py",
+  "invariant": "untracked file contents not bound",
+  "last_verdict": "NOT_RUN",
+  "mutant": "SB02",
+  "owner_test": "test_integrity.Stability.test_it01_every_movement_is_caught_and_only_own_outputs_are_ignored",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/integrity/stability.py",
+  "invariant": "a moved source still counted as evidence",
+  "last_verdict": "NOT_RUN",
+  "mutant": "SB03",
+  "owner_test": "test_integrity.Stability.test_it02_a_moved_source_invalidates_even_a_passing_run",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/writer.py",
+  "invariant": "a fresh lock taken over as if stale",
+  "last_verdict": "NOT_RUN",
+  "mutant": "WR04",
+  "owner_test": "test_writer.Writer.test_wr03_a_stale_lock_is_never_reclaimed_silently",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/portfolio/writer.py",
+  "invariant": "a stale lock taken over without a Founder ruling",
+  "last_verdict": "NOT_RUN",
+  "mutant": "WR05",
+  "owner_test": "test_writer.Writer.test_wr03_a_stale_lock_is_never_reclaimed_silently",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",
