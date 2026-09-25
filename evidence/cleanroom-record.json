@@ -3,30 +3,30 @@
  "ceiling": "reconstruction from artefacts proven; NOT independent assurance",
  "claimCheckerOnThisRun": {
   "killed": {
-   "CORRECT": 238
+   "CORRECT": 242
   },
   "reached": {
-   "CORRECT": 238
+   "CORRECT": 242
   }
  },
- "freshness": "both campaign files confirmed WRITTEN by this run; the reachability audit ran in the next turn in the same intact clean room (0 unexpected changes)",
+ "freshness": "both campaign files confirmed WRITTEN by this run",
  "gate": "PASS",
  "materialized": "MIND 47f41a4, WHITEBOXX 469293d, Captain Mind 3018537 -- unchanged incl. ignored files",
  "mind_bundle_expected": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
  "proofs_run_in_clean_room": [
   "scripts/requalify_kernel.py",
-  "scripts/gate.py 3 (22 batteries, 184 tests)",
-  "tests/mutation.py (238, 147 controls)",
-  "tests/reachability.py (238)"
+  "scripts/gate.py 3 (23 batteries, 188 tests)",
+  "tests/mutation.py (242, 150 controls)",
+  "tests/reachability.py (242)"
  ],
  "same_machine_same_builder": true,
  "source_bundles_sha256": {
   "MIND-MASTER.bundle": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
-  "umbrella-9fee643.bundle": "903853e94e8acbaac85dd1fff3875f37bc178c1db6498aea9e79823cfb297131",
+  "umbrella-a6c865a.bundle": "27508043300db1f722bba8df53d3b73e068911fc43a0827b3714a3bc2f593efc",
   "wbx/02_SOURCE/whiteboxx-pre-external-01.bundle": "81fb7ffeadbc7f0f7a444e4e598ececb6303512b5b7a6dbd7e4018d3ad685286"
  },
- "umbrella_commit_tested": "9fee6434eac7cbc2e54296b5219198be42eef506",
- "what": "umbrella-universal-01 checkpoint 7 (foundation complete: No-Tech jobs, secret scan, one writer, derived drift; cockpit published) clean-room reconstruction (not a candidate)",
+ "umbrella_commit_tested": "a6c865ab4ea84828bca1be7ced3fef901c734485",
+ "what": "umbrella-universal-01 checkpoint 8 (foundation complete; Founder key integration point; Package A identity verified) clean-room reconstruction (not a candidate)",
  "whiteboxx_handoff_checksums": "11/11 OK",
- "workspace": "/tmp/cleanroom-u14 (empty; synchronous)"
+ "workspace": "/tmp/cleanroom-u15 (empty; synchronous)"
 }
