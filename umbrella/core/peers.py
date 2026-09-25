@@ -40,3 +40,36 @@ class Peer:
         if self.behaviour == "unknown":
             return reply(env, "UNKNOWN", truth="UNKNOWN")
         return reply(env, "RESULT", self.answer)
+
+
+class ExternalService(Peer):
+    """TEST PEER / SIMULATION of a consequential external action (a submission, a payment). It performs a side effect
+    once per idempotency key; a duplicate delivery with the same key returns the first result without acting again."""
+    def __init__(self, system_id, capability, fail_first=0, behaviour="ok", hang_s=1.0, lose_first_response=False):
+        super().__init__(system_id, "EXTERNAL_SERVICE", capability, behaviour=behaviour, hang_s=hang_s)
+        self.capabilities = {capability: self._act}
+        self.side_effects, self.done, self.fail_first = 0, {}, fail_first
+        self.lose_first_response = lose_first_response
+
+    def _act(self, env, kernel):
+        self.calls += 1
+        key = env.get("idempotencyKey")
+        if key and key in self.done:
+            return reply(env, "RESULT", self.done[key])                   # duplicate: no second side effect
+        if self.fail_first > 0:
+            self.fail_first -= 1
+            raise RuntimeError("transient failure before acting")
+        if self.behaviour == "hang":
+            self.side_effects += 1                                         # it DID act -- then went silent
+            time.sleep(self.hang_s)
+        elif self.behaviour == "refuse":
+            return reply(env, "REFUSED", reason="the service refused")
+        else:
+            self.side_effects += 1
+        result = "receipt-%d" % self.side_effects
+        if key:
+            self.done[key] = result
+        if self.lose_first_response:                                       # it ACTED; the answer never arrived
+            self.lose_first_response = False
+            raise RuntimeError("connection lost after acting")
+        return reply(env, "RESULT", result)

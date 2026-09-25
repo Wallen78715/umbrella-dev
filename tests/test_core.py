@@ -13,7 +13,7 @@ def request(**over):
          "purpose": "verify review package", "protocolVersion": "2.0", "schemaVersion": "2.0", "capabilityVersion": "1.0",
          "createdAt": now, "expiresAt": now + 60, "freshnessCeiling": 30.0, "nonce": "N-1", "replayToken": "RT-1",
          "authorityCeiling": "VERIFY", "truthSemantics": "PRESERVE", "provenance": ["founder request"], "sensitivity": "INTERNAL",
-         "expectedResponse": "verification", "timeoutMs": 5000, "cancellation": "CANCEL_REQUEST_ONLY"}
+         "expectedResponse": "verification", "timeoutMs": 5000, "cancellation": "CANCEL_REQUEST_ONLY", "idempotencyKey": None}
     r.update(over)
     return r
 

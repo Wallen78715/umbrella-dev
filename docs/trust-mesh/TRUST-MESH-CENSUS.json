@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at d66a931",
+ "derived_from": "scripts/mesh_census.py over the repository at 7715d6e",
  "last_evidence": {
   "controls": 150,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 213,
+  "count": 220,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -224,6 +224,13 @@
    "test_mesh.Resilience.test_f01_observatory_reconstructs_and_explains_from_evidence",
    "test_mesh.Resilience.test_f02_observatory_writes_nothing_and_holds_no_authority",
    "test_mesh.Resilience.test_g01_cockpit_export_is_exactly_the_evidence",
+   "test_mission.Missions.test_ms01_an_invalid_mission_never_runs",
+   "test_mission.Missions.test_ms02_started_is_not_succeeded",
+   "test_mission.Missions.test_ms03_two_irreversible_successes_and_one_failure_is_not_failed",
+   "test_mission.Missions.test_ms04_an_unknown_outcome_is_never_retried_blindly",
+   "test_mission.Missions.test_ms05_a_retry_with_the_same_key_never_doubles_the_effect",
+   "test_mission.Missions.test_ms06_only_a_verified_founder_decision_for_this_step_approves",
+   "test_mission.Missions.test_ms07_a_runaway_mission_expires_on_its_budget",
    "test_notech.NoTech.test_nt01_fix_healthkidz_mobile_is_a_bounded_blocked_job",
    "test_notech.NoTech.test_nt02_gated_or_high_assurance_requests_become_decisions",
    "test_notech.NoTech.test_nt03_nothing_undeclared_is_guessed",

@@ -14,7 +14,7 @@ REQUEST = {"requestId": str, "traceId": str, "correlationId": str, "parentReques
            "purpose": str, "protocolVersion": str, "schemaVersion": str, "capabilityVersion": str, "createdAt": float,
            "expiresAt": float, "freshnessCeiling": float, "nonce": str, "replayToken": str, "authorityCeiling": str,
            "truthSemantics": str, "provenance": list, "sensitivity": str, "expectedResponse": str, "timeoutMs": int,
-           "cancellation": str}
+           "cancellation": str, "idempotencyKey": (str, type(None))}
 STATES = ("RESULT", "UNKNOWN", "REFUSED", "UNAVAILABLE", "PARTIAL", "TIMEOUT_OUTCOME_UNKNOWN", "CONFLICT", "ABSTAINED")
 RESPONSE = {"requestId": str, "responder": str, "capability": str, "state": str, "result": object, "truthState": str,
             "provenance": list, "evidenceRefs": list, "freshness": str, "warnings": list, "refusalReason": (str, type(None)),
