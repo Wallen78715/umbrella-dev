@@ -2112,6 +2112,70 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/core/kernel.py",
+  "invariant": "a request routed without authority",
+  "last_verdict": "NOT_RUN",
+  "mutant": "KN01",
+  "owner_test": "test_kernel.Kernel.test_kn02_no_grant_no_route",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/kernel.py",
+  "invariant": "a peer crash propagates into the kernel",
+  "last_verdict": "NOT_RUN",
+  "mutant": "KN02",
+  "owner_test": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/kernel.py",
+  "invariant": "a timeout reported as something else",
+  "last_verdict": "NOT_RUN",
+  "mutant": "KN03",
+  "owner_test": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/kernel.py",
+  "invariant": "cycles not detected",
+  "last_verdict": "NOT_RUN",
+  "mutant": "KN04",
+  "owner_test": "test_kernel.Kernel.test_kn05_cycles_and_runaway_depth_are_refused",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/kernel.py",
+  "invariant": "capabilities not bound to identity",
+  "last_verdict": "NOT_RUN",
+  "mutant": "KN05",
+  "owner_test": "test_kernel.Kernel.test_kn03_identity_not_names",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/kernel.py",
+  "invariant": "an identity collision overwrites a peer",
+  "last_verdict": "NOT_RUN",
+  "mutant": "KN06",
+  "owner_test": "test_kernel.Kernel.test_kn03_identity_not_names",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/kernel.py",
+  "invariant": "a malformed response passed on",
+  "last_verdict": "NOT_RUN",
+  "mutant": "KN07",
+  "owner_test": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/kernel.py",
+  "invariant": "depth unbounded",
+  "last_verdict": "NOT_RUN",
+  "mutant": "KN08",
+  "owner_test": "test_kernel.Kernel.test_kn05_cycles_and_runaway_depth_are_refused",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at d33ebc6",
+ "derived_from": "scripts/mesh_census.py over the repository at d66a931",
  "last_evidence": {
   "controls": 150,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 206,
+  "count": 213,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -166,6 +166,13 @@
    "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart",
    "test_journeys.Journeys.test_j02_a_communicator_cannot_hide_a_failed_record",
    "test_journeys.Journeys.test_j03_the_answer_changes_when_verification_fails",
+   "test_kernel.Kernel.test_kn01_a_request_is_routed_answered_and_traced",
+   "test_kernel.Kernel.test_kn02_no_grant_no_route",
+   "test_kernel.Kernel.test_kn03_identity_not_names",
+   "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
+   "test_kernel.Kernel.test_kn05_cycles_and_runaway_depth_are_refused",
+   "test_kernel.Kernel.test_kn06_replays_through_the_kernel_are_named_and_reach_no_peer",
+   "test_kernel.Kernel.test_kn07_an_unplugged_peer_is_unavailable_not_silent",
    "test_knowledge.Knowledge.test_k01_readiness_only_from_evidence",
    "test_knowledge.Knowledge.test_k02_the_queue_never_starts_itself_and_routes_by_blocker_class",
    "test_knowledge.Knowledge.test_k03_questions_are_answered_only_from_evidence",

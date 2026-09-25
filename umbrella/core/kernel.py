@@ -1,0 +1,97 @@
+"""THE FEDERATION KERNEL ROUTER (Track 2 §005, §026, §030, §034, §037, §047-§048).
+
+route(): strict envelope -> explicit authority (the CALLER may ask this target/capability for this purpose) ->
+capability bound to the target's registered IDENTITY -> no cycle, bounded depth -> the peer called in isolation
+(a crash is UNAVAILABLE; no answer within the timeout is TIMEOUT_OUTCOME_UNKNOWN -- neither failure nor success) ->
+the response validated -> every step traced. The kernel refuses with reasons; it never answers for a peer.
+"""
+import threading
+import time
+
+from . import envelope as E
+
+KERNEL = "UMBRELLA_KERNEL"
+
+
+class KernelError(ValueError):
+    pass
+
+
+class Kernel:
+    def __init__(self, authority, max_depth=4):
+        self.authority, self.max_depth = authority, max_depth
+        self.peers, self.guard, self.trace, self._requests = {}, E.ReplayGuard(), [], {}
+
+    def register(self, peer):
+        idt = peer.identity
+        if not all(idt.get(k) for k in ("systemId", "artifact", "adapter", "role")):
+            raise KernelError("identity binds systemId, artifact, adapter and role")
+        if idt["systemId"] in self.peers:                                  # §048: a name is not an identity
+            raise KernelError("IDENTITY_COLLISION: %s is already registered" % idt["systemId"])
+        self.peers[idt["systemId"]] = peer
+
+    def unregister(self, system_id):
+        self.peers.pop(system_id, None)
+
+    def _refuse(self, env, state, reason):
+        r = {"requestId": env.get("requestId", "?"), "responder": KERNEL, "capability": env.get("targetCapability", "?"),
+             "state": state, "result": None, "truthState": "NONE", "provenance": [KERNEL], "evidenceRefs": [],
+             "freshness": "CURRENT", "warnings": [], "refusalReason": reason, "uncertainty": None, "timingMs": 0,
+             "degraded": state != "REFUSED"}
+        self._log(env, state, reason)
+        return r
+
+    def _log(self, env, state, reason=None):
+        self.trace.append({"requestId": env.get("requestId"), "traceId": env.get("traceId"), "parent": env.get("parentRequest"),
+                           "from": env.get("sourceSystem"), "to": env.get("targetSystem"),
+                           "capability": env.get("targetCapability"), "state": state, "reason": reason})
+
+    def _chain(self, env):
+        seen, cur = [], env.get("parentRequest")
+        while cur:
+            parent = self._requests.get(cur)
+            if parent is None:
+                break
+            seen.append(parent)
+            cur = parent.get("parentRequest")
+        return seen
+
+    def route(self, env, now=None):
+        errs = E.validate_request(env, self.guard, now)
+        if errs:
+            return self._refuse(env, "REFUSED", "ENVELOPE: " + "; ".join(errs))
+        verdict, why = self.authority.decide(env["sourceSystem"], "ask", env["targetSystem"], env["targetCapability"],
+                                             env["purpose"])
+        if verdict != "ALLOW":
+            return self._refuse(env, "REFUSED", "AUTHORITY: " + why)
+        peer = self.peers.get(env["targetSystem"])
+        if peer is None:
+            return self._refuse(env, "UNAVAILABLE", "PEER_NOT_CONNECTED: %s" % env["targetSystem"])
+        if env["targetCapability"] not in peer.capabilities:              # §047: only its own registered capabilities
+            return self._refuse(env, "REFUSED", "NO_CAPABILITY: %s does not offer %s" % (env["targetSystem"], env["targetCapability"]))
+        chain = self._chain(env)
+        if len(chain) >= self.max_depth:
+            return self._refuse(env, "REFUSED", "DEPTH_EXCEEDED: %d" % len(chain))
+        if env["targetSystem"] in {p["sourceSystem"] for p in chain} | {p["targetSystem"] for p in chain}:
+            return self._refuse(env, "REFUSED", "CYCLE_REFUSED: %s is already in this call chain" % env["targetSystem"])
+        self._requests[env["requestId"]] = env
+        self._log(env, "ROUTED")
+        box, done = {}, threading.Event()
+
+        def call():
+            try:
+                box["r"] = peer.capabilities[env["targetCapability"]](env, self)
+            except Exception as e:                                        # §030: one peer's crash stays with that peer
+                box["crash"] = "%s: %s" % (type(e).__name__, e)
+            finally:
+                done.set()
+        threading.Thread(target=call, daemon=True).start()
+        if not done.wait(env["timeoutMs"] / 1000.0):
+            return self._refuse(env, "TIMEOUT_OUTCOME_UNKNOWN", "no answer within %d ms; the peer may still act" % env["timeoutMs"])
+        if "crash" in box:
+            return self._refuse(env, "UNAVAILABLE", "PEER_CRASHED: " + box["crash"])
+        rerrs = E.validate_response(box.get("r"), env)
+        if rerrs:
+            return self._refuse(env, "REFUSED", "RESPONSE_REJECTED: " + "; ".join(rerrs))
+        self._log(env, box["r"]["state"])
+        return box["r"]
