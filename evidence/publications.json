@@ -12,6 +12,16 @@
     "sourceSha256": "8fce31b3fbd9f518cec5dfc41550fb1e2c6ba5979d7c0c02fdbb8c674426c1d2"
    },
    "at": "2026-09-24T19:59:10Z"
+  },
+  {
+   "job": "JOB-0007",
+   "url": "https://claude.ai/artifact/5zcpbt6EeRfPFb1BQja26P",
+   "sha256": "0f47ef6cabb57dbaba21c836484d42506b8af233d2fe5ee381169936fcbd8048",
+   "approval": {
+    "ruling": "R-03-001"
+   },
+   "scope": "internal",
+   "readBackIdentical": true
   }
  ]
 }

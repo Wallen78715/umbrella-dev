@@ -474,3 +474,10 @@ was done.
   no longer matches), and a broken generator -- each caught and named; a failing generator is GENERATOR_FAILED,
   never "no drift". DD01-DD02. The builder's first broken-generator attack was itself ineffective (the failure was
   appended after the generator's own sys.exit(0)); the control run exposed it, and the attack now fails first.
+- **F-U96** JOB-0007 PUBLISHED under ruling R-03-001 as the INTERNAL Founder/Umbrella cockpit (private to the Founder,
+  not a public or marketing publication): pre-publication checks on the exact page (UI QA 8/8, claim law clean, 0
+  secrets, no drift), published, read back, sha256 identical; recorded with a structured connector receipt (§084) and
+  CONTENT-0002 moved RIGHTS_CLEARED -> APPROVED (R-03-001) -> PUBLISHED. JOB-0006 approved to send under R-03-002:
+  sending Package A to a genuinely separate reviewer is the Founder's physical act -- the builder has no channel to a
+  reviewer, so no execution is recorded and Package B stays sealed. The UI QA instrument crashed on a relative path;
+  it now resolves paths itself.

@@ -50,17 +50,26 @@
    },
    "aiGenerated": true,
    "assets": [
-    "docs/observatory/portfolio.html"
+    "sha256:0f47ef6cabb57dbaba21c836484d42506b8af233d2fe5ee381169936fcbd8048"
    ],
-   "rightsState": "RIGHTS_CLEARED",
+   "rightsState": "PUBLISHED",
    "rightsEvidence": "own work for the Founder's own project; no third-party assets; web fonts under the SIL Open Font Licence",
-   "approval": null,
-   "destination": null,
-   "receipt": null,
+   "approval": {
+    "kind": "FOUNDER_RULING",
+    "ref": "R-03-001"
+   },
+   "destination": "UMBRELLA",
+   "receipt": {
+    "connector": "Artifact tool (publish, then read)",
+    "response": "Published ... at https://claude.ai/artifact/5zcpbt6EeRfPFb1BQja26P",
+    "verifiedBy": "read back into the container; sha256 identical (0f47ef6cabb57dba)"
+   },
    "canon": false,
    "history": [
     "DRAFT",
-    "RIGHTS_CLEARED"
+    "RIGHTS_CLEARED",
+    "APPROVED",
+    "PUBLISHED"
    ]
   }
  ]

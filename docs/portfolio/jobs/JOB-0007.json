@@ -5,6 +5,12 @@
   "tests/test_cockpit.py",
   "evidence/experiments/ui/cockpit-*"
  ],
+ "approval": {
+  "kind": "HUMAN_RECORD",
+  "ruling": "R-03-001",
+  "signed": false,
+  "sourceSha256": "cee54bada4231664f4826160eaefc59faee4f258f2a9c3e2bcb262350573f5cd"
+ },
  "assignee": "BUILDER_OPUS_55",
  "authority": "FOUNDER_STANDING_BUILD_AUTHORITY (directive \u00a7107; USER_STATED)",
  "base": "b399054",
@@ -26,6 +32,18 @@
    "proof": "the claim law finds no unsupported absolute in the visible text"
   }
  ],
+ "execution": {
+  "checksBeforePublication": "evidence/experiments/ui/cockpit-prepublication.json",
+  "externalAction": "artifact_published",
+  "receipt": {
+   "connector": "Artifact tool (publish, then read)",
+   "response": "Published ... at https://claude.ai/artifact/5zcpbt6EeRfPFb1BQja26P",
+   "verifiedBy": "read back into the container; sha256 identical (0f47ef6cabb57dba)"
+  },
+  "scope": "INTERNAL Founder/Umbrella cockpit (R-03-001); not a public or marketing publication",
+  "sha256": "0f47ef6cabb57dbaba21c836484d42506b8af233d2fe5ee381169936fcbd8048",
+  "url": "https://claude.ai/artifact/5zcpbt6EeRfPFb1BQja26P"
+ },
  "forbidden": [
   "umbrella/*",
   "docs/portfolio/*"
@@ -42,6 +60,6 @@
   "the claim law finds no unsupported absolute in the visible text"
  ],
  "reviewer": "INDEPENDENT_REVIEWER (not yet appointed)",
- "status": "AWAITING_APPROVAL",
+ "status": "APPROVED_BY_RULING",
  "workClass": "build"
 }

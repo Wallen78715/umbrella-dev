@@ -51,7 +51,10 @@ class Content(unittest.TestCase):
             items = {x["itemId"]: x for x in json.load(f)["items"]}
         self.assertEqual(items["CONTENT-0001"]["history"], ["DRAFT", "RIGHTS_CLEARED", "APPROVED", "PUBLISHED"])
         self.assertEqual(items["CONTENT-0001"]["approval"]["kind"], "FOUNDER_RULING")
-        self.assertEqual(items["CONTENT-0002"]["rightsState"], "RIGHTS_CLEARED")        # awaiting the Founder
+        c2 = items["CONTENT-0002"]                                                   # approved by R-03-001, then published
+        self.assertEqual(c2["history"], ["DRAFT", "RIGHTS_CLEARED", "APPROVED", "PUBLISHED"])
+        self.assertEqual((c2["approval"]["kind"], c2["approval"]["ref"]), ("FOUNDER_RULING", "R-03-001"))
+        self.assertIn("sha256 identical", c2["receipt"]["verifiedBy"])
         self.assertTrue(all(x["aiGenerated"] and x["generator"]["tool"] for x in items.values()))
 
 

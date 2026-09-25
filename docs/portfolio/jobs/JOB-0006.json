@@ -3,6 +3,12 @@
   "docs/review/*",
   "scripts/build_review_packages.py"
  ],
+ "approval": {
+  "kind": "HUMAN_RECORD",
+  "ruling": "R-03-002",
+  "signed": false,
+  "sourceSha256": "cee54bada4231664f4826160eaefc59faee4f258f2a9c3e2bcb262350573f5cd"
+ },
  "assignee": "BUILDER_OPUS_55",
  "authority": "FOUNDER_STANDING_BUILD_AUTHORITY (directive \u00a7107; USER_STATED)",
  "base": "4d9acd8",
@@ -42,6 +48,6 @@
   "a tampered input is refused"
  ],
  "reviewer": "INDEPENDENT_REVIEWER (not yet appointed)",
- "status": "AWAITING_APPROVAL",
+ "status": "APPROVED_BY_RULING",
  "workClass": "document"
 }

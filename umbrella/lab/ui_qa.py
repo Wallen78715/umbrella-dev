@@ -5,6 +5,7 @@ contrast computed from the RENDERED colours (4.5:1 for normal text, 3:1 for larg
 (html lang, every button has an accessible name). Needs a headless Chromium (playwright); without one it reports
 UNAVAILABLE rather than passing.
 """
+import os
 import re
 
 VIEWPORTS = ((320, 700), (390, 844), (768, 1024), (1280, 900))
@@ -71,7 +72,7 @@ def audit(html_path):
         for scheme in SCHEMES:
             for w, h in VIEWPORTS:
                 pg = b.new_page(viewport={"width": w, "height": h}, color_scheme=scheme)
-                pg.goto("file://" + html_path)
+                pg.goto("file://" + os.path.abspath(html_path))       # a relative path is not a URL
                 pg.wait_for_timeout(250)
                 r = pg.evaluate(PAGE_PROBE)
                 measured += 1
