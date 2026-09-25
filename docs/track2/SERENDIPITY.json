@@ -12,6 +12,12 @@
    "discovery": "a combiner whose own words come from a fixed vocabulary makes 'no invisible fourth brain' mechanically testable: every output string is either vocabulary or verbatim input",
    "enables": "the same string-provenance test can guard Captain's presentation layer and any future summariser",
    "evidence": "tests/test_orchestra.py or05"
+  },
+  {
+   "id": "S-T2-003",
+   "discovery": "the refused(fn, prefix) helper turns the mutation credit law (\u00a7075, no credit for crashes) into a reusable test idiom: every refusal test fails with a reason whether the code accepts, crashes or refuses for the wrong reason",
+   "enables": "hostile tests across the kernel can adopt it so mutants are killed by the invariant, not by incidental errors",
+   "evidence": "tests/test_control.py"
   }
  ]
 }

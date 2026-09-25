@@ -71,6 +71,26 @@
    "repair": "test it04 also resolves every location with the path variables cleared and asserts each lies inside the workspace",
    "regression": "PT01 must be both KILLED and REACHED in the next clean room",
    "generalizedIntoControl": true
+  },
+  {
+   "id": "D-T2-008",
+   "experiment": "Phase 6 control plane (builder's own draft, before any test)",
+   "defect": "decide() computed a 'chosen' option by guessing (a single option -> the first), i.e. the control plane inferred the human's choice",
+   "rootCause": "convenience logic in a place where only recorded human input may appear",
+   "evidence": "found on review",
+   "repair": "the decision records only the outcome and the modification text the human gave, verbatim",
+   "regression": "co03; CT05",
+   "generalizedIntoControl": true
+  },
+  {
+   "id": "D-T2-009",
+   "experiment": "Phase 6 mutant check",
+   "defect": "three control-plane tests crashed instead of failing when a mutant accepted what must be refused (reading an exception that never came; a KeyError instead of a refusal), so their kills earned no credit under \u00a7075",
+   "rootCause": "assertRaises used where an unexpected acceptance must be a reasoned failure",
+   "evidence": "check_mutants: CT02, CT04, CT05 CRASH",
+   "repair": "a refused(fn, prefix) helper turns acceptance or a wrong error into an explicit failure",
+   "regression": "CT01-CT07 all valid kills",
+   "generalizedIntoControl": true
   }
  ]
 }

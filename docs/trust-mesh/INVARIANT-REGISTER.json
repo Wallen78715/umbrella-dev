@@ -2248,6 +2248,62 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/core/control.py",
+  "invariant": "a packet without its consequences",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CT01",
+  "owner_test": "test_control.Control.test_co01_a_packet_states_its_consequences",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/control.py",
+  "invariant": "an AI suggestion accepted as a human response",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CT02",
+  "owner_test": "test_control.Control.test_co02_only_a_verified_human_response_for_this_packet_counts_once",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/control.py",
+  "invariant": "a spent decision replayed",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CT03",
+  "owner_test": "test_control.Control.test_co02_only_a_verified_human_response_for_this_packet_counts_once",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/control.py",
+  "invariant": "a response verified without its exact scope",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CT04",
+  "owner_test": "test_control.Control.test_co02_only_a_verified_human_response_for_this_packet_counts_once",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/control.py",
+  "invariant": "a recommendation accepted as the decision",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CT05",
+  "owner_test": "test_control.Control.test_co03_advice_never_becomes_the_decision",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/control.py",
+  "invariant": "one confirmation executes an irreversible command",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CT06",
+  "owner_test": "test_control.Control.test_co04_an_irreversible_command_needs_two_distinct_confirmations",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/control.py",
+  "invariant": "a quiet peer reported healthy",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CT07",
+  "owner_test": "test_control.Control.test_co05_health_is_observed_never_assumed",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",
