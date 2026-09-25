@@ -79,6 +79,16 @@ class Stability(unittest.TestCase):
                                 if bad.search(line):
                                     found.append("%s:%d" % (os.path.relpath(os.path.join(dp, f), ROOT), n))
         self.assertEqual(found, [])
+        # and BEHAVIOURALLY: with no variable set, every location resolves inside the workspace -- nothing is guessed
+        from unittest import mock
+        from umbrella import paths
+        names = ("UMBRELLA_MIND_ROOT", "UMBRELLA_WBX_ROOT", "UMBRELLA_CAPTAIN_ROOT", "UMBRELLA_MIND_BUNDLE",
+                 "UMBRELLA_WBX_BUNDLE", "UMBRELLA_OUTPUTS_DIR")
+        with mock.patch.dict(os.environ, {k: v for k, v in os.environ.items() if k not in names}, clear=True):
+            resolved = [paths.frozen("mind"), paths.frozen("whiteboxx"), paths.frozen("captain_mind"),
+                        paths.mind_bundle(), paths.wbx_bundle()]
+            self.assertTrue(all(r.startswith(paths.WORKSPACE + os.sep) for r in resolved), resolved)
+            self.assertIsNone(paths.outputs_dir())
 
 
 if __name__ == "__main__":

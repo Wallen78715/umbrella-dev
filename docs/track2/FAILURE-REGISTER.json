@@ -61,6 +61,16 @@
    "regression": "it04; PT01",
    "generalizedIntoControl": true,
    "consequence": "earlier clean-room claims of 'bundle only, no hidden path' were not fully true for test s03"
+  },
+  {
+   "id": "D-T2-007",
+   "experiment": "Track-2 clean room at b23ead0 (reachability audit)",
+   "defect": "mutant PT01 was killed only by a TEXT scan; its guarded line never executed during the owner test, so the reachability audit reported it UNREACHED and the claim checker marked 'every mutant reached' FALSE",
+   "rootCause": "a portability guard written as a static scan only",
+   "evidence": "clean room b23ead0: REACHED 280/281, PT01 UNREACHED; evidence not bound",
+   "repair": "test it04 also resolves every location with the path variables cleared and asserts each lies inside the workspace",
+   "regression": "PT01 must be both KILLED and REACHED in the next clean room",
+   "generalizedIntoControl": true
   }
  ]
 }
