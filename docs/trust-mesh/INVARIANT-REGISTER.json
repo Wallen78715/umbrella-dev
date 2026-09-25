@@ -2384,6 +2384,46 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/core/evidence.py",
+  "invariant": "evidence scope widened",
+  "last_verdict": "NOT_RUN",
+  "mutant": "VE01",
+  "owner_test": "test_evidence.Evidence.test_ev01_a_hash_proves_the_hash_not_the_behaviour",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/evidence.py",
+  "invariant": "expired evidence presented as current",
+  "last_verdict": "NOT_RUN",
+  "mutant": "VE02",
+  "owner_test": "test_evidence.Evidence.test_ev02_history_is_never_presented_as_current",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/evidence.py",
+  "invariant": "a chain accepted out of order",
+  "last_verdict": "NOT_RUN",
+  "mutant": "VE03",
+  "owner_test": "test_evidence.Evidence.test_ev03_a_consequential_chain_is_complete_ordered_and_linked",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/evidence.py",
+  "invariant": "a chain without its human decision",
+  "last_verdict": "NOT_RUN",
+  "mutant": "VE04",
+  "owner_test": "test_evidence.Evidence.test_ev03_a_consequential_chain_is_complete_ordered_and_linked",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/evidence.py",
+  "invariant": "broken references tolerated",
+  "last_verdict": "NOT_RUN",
+  "mutant": "VE05",
+  "owner_test": "test_evidence.Evidence.test_ev03_a_consequential_chain_is_complete_ordered_and_linked",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at 0ea6141",
+ "derived_from": "scripts/mesh_census.py over the repository at dc0b63e",
  "last_evidence": {
   "controls": 179,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 234,
+  "count": 238,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -144,6 +144,9 @@
    "test_derived.Derived.test_dd01_every_derived_document_matches_its_sources",
    "test_derived.Derived.test_dd02_a_hand_edit_and_a_stale_view_are_both_caught",
    "test_derived.Derived.test_dd03_a_broken_generator_is_a_failure_not_a_pass",
+   "test_evidence.Evidence.test_ev01_a_hash_proves_the_hash_not_the_behaviour",
+   "test_evidence.Evidence.test_ev02_history_is_never_presented_as_current",
+   "test_evidence.Evidence.test_ev03_a_consequential_chain_is_complete_ordered_and_linked",
    "test_federation.Federation_.test_f01_truth_law",
    "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
    "test_federation.Federation_.test_f03_the_federation_envelope",
@@ -191,6 +194,7 @@
    "test_lab.Instruments.test_l03_the_same_checker_validates_two_projects_and_can_say_false",
    "test_lab.Instruments.test_l04_no_battery_leaks_a_file_handle",
    "test_lab.Instruments.test_l05_every_mutant_id_is_unique",
+   "test_lab.Instruments.test_l06_refusal_assertions_fail_instead_of_crashing",
    "test_mesh.Containment.test_m02_write_requires_founder_and_evidence_order_is_true",
    "test_mesh.Containment.test_m03_forged_and_replayed_founder_confirmation_at_the_edge",
    "test_mesh.Containment.test_m04_payload_swapped_after_founder_confirmation",

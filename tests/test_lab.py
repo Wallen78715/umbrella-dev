@@ -75,5 +75,19 @@ class Instruments(unittest.TestCase):
         self.assertEqual(sorted(i for i in set(ids) if ids.count(i) > 1), [])
 
 
+    def test_l06_refusal_assertions_fail_instead_of_crashing(self):
+        """D-T2-009 recurred three times: `x[0].startswith(` on a possibly empty list and `["refusalReason"].startswith(`
+        on a possibly-None field turn a mutant's acceptance into a CRASH, which earns no credit (§075). Scan for them."""
+        import os, re
+        here = os.path.dirname(os.path.abspath(__file__))
+        risky = re.compile(r"\)\[0\]\.startswith\(|[^(]\[\"refusalReason\"\]\.startswith\(")
+        found = []
+        for f in sorted(os.listdir(here)):
+            if f.startswith("test_") and f.endswith(".py") and f != "test_lab.py":
+                with open(os.path.join(here, f)) as fh:
+                    found += ["%s:%d" % (f, n) for n, line in enumerate(fh, 1) if risky.search(line)]
+        self.assertEqual(found, [])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -45,7 +45,8 @@ class Packets(unittest.TestCase):
 
     def test_pk02_a_resealed_forgery_is_still_caught(self):
         p = load("JOB-0007")
-        self.assertTrue(PK.verify(git_repo(), dict(p, changedFiles=["tests/test_cockpit.py"]), self.q)[0].startswith("PACKET_DIGEST"))
+        v_ = PK.verify(git_repo(), dict(p, changedFiles=["tests/test_cockpit.py"]), self.q)
+        self.assertTrue(v_ and v_[0].startswith("PACKET_DIGEST"), v_)
         cases = {"DIFFDIGEST": {"diffDigest": "0" * 64},
                  "CHANGEDFILES": {"changedFiles": sorted(p["changedFiles"])[:-1]},
                  "SCOPEVIOLATIONS": {"scopeViolations": ["umbrella/orchestrator.py"]},

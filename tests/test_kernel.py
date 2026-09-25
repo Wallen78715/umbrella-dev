@@ -47,8 +47,9 @@ class Kernel(unittest.TestCase):
     def test_kn02_no_grant_no_route(self):
         r = self.route(env(source="CAPTAIN"))
         self.assertEqual(r["state"], "REFUSED")
-        self.assertTrue(r["refusalReason"].startswith("AUTHORITY: NO_EXPLICIT_GRANT"))
-        self.assertTrue(self.route(env(purpose="marketing"))["refusalReason"].startswith("AUTHORITY: PURPOSE_NOT_GRANTED"))
+        self.assertTrue(str(r["refusalReason"]).startswith("AUTHORITY: NO_EXPLICIT_GRANT"))
+        r_ = self.route(env(purpose="marketing"))
+        self.assertTrue(str(r_["refusalReason"]).startswith("AUTHORITY: PURPOSE_NOT_GRANTED"), r_)
         self.assertEqual(self.verifier.calls, 0)                             # refused before the peer was touched
 
     def test_kn03_identity_not_names(self):
@@ -59,16 +60,17 @@ class Kernel(unittest.TestCase):
         self.k.register(P.Peer("REASONER", "REASONER", "reason.ask"))
         r = self.route(env(target="REASONER", capability="verify.hash"))         # granted by mistake, never offered
         self.assertEqual(r["state"], "REFUSED")
-        self.assertTrue(r["refusalReason"].startswith("NO_CAPABILITY"), r["refusalReason"])
+        self.assertTrue(str(r["refusalReason"]).startswith("NO_CAPABILITY"), r["refusalReason"])
 
     def test_kn04_failures_stay_isolated_and_timeouts_stay_unknown(self):
         self.k.register(P.Peer("BROKEN", "VERIFIER", "verify.hash", behaviour="crash"))
         r = self.route(env(target="BROKEN"))
         self.assertEqual(r["state"], "UNAVAILABLE")
-        self.assertTrue(r["refusalReason"].startswith("PEER_CRASHED"))
+        self.assertTrue(str(r["refusalReason"]).startswith("PEER_CRASHED"))
         self.assertEqual(self.route(env())["state"], "RESULT")                 # the federation carries on
         self.k.peers["BROKEN"].behaviour = "malformed"
-        self.assertTrue(self.route(env(target="BROKEN"))["refusalReason"].startswith("RESPONSE_REJECTED"))
+        r_ = self.route(env(target="BROKEN"))
+        self.assertTrue(str(r_["refusalReason"]).startswith("RESPONSE_REJECTED"), r_)
         self.k.peers["BROKEN"].behaviour = "spoof"
         self.assertIn("RESPONSE_SPOOF", self.route(env(target="BROKEN"))["refusalReason"])
         self.k.register(P.Peer("SLOW", "VERIFIER", "verify.hash", behaviour="hang", hang_s=0.4))

@@ -89,7 +89,7 @@
    "rootCause": "assertRaises used where an unexpected acceptance must be a reasoned failure",
    "evidence": "check_mutants: CT02, CT04, CT05 CRASH",
    "repair": "a refused(fn, prefix) helper turns acceptance or a wrong error into an explicit failure",
-   "regression": "CT01-CT07 all valid kills; recurred in Phase 7 (RS03, RS05: .startswith on None, a missing breaker key) and fixed the same way",
+   "regression": "CT01-CT07 all valid kills; recurred in Phase 7 (RS03, RS05: .startswith on None, a missing breaker key) and fixed the same way; recurred a third time in Phase 9 (VE02: [0] on an empty list) -- generalized into test l06, which scans every battery for the two risky forms; all existing occurrences rewritten",
    "generalizedIntoControl": true
   },
   {
