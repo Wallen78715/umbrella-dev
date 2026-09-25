@@ -91,6 +91,16 @@
    "repair": "a refused(fn, prefix) helper turns acceptance or a wrong error into an explicit failure",
    "regression": "CT01-CT07 all valid kills; recurred in Phase 7 (RS03, RS05: .startswith on None, a missing breaker key) and fixed the same way",
    "generalizedIntoControl": true
+  },
+  {
+   "id": "D-T2-010",
+   "experiment": "Phase 8 durable replay guard (review of the builder's own test)",
+   "defect": "after a torn write the log had no final newline, so the NEXT accepted key was appended onto the torn fragment, could not be parsed on restart, and was silently lost -- a replay of it would then be accepted",
+   "rootCause": "tolerating a torn line on read without repairing the tail before appending",
+   "evidence": "the extended p801 failed before the fix",
+   "repair": "on load, a torn tail is terminated with its own newline (fsync'd) before anything is appended",
+   "regression": "p801 (restart after writing past the tear refuses the replay); P805",
+   "generalizedIntoControl": true
   }
  ]
 }

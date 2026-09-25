@@ -113,3 +113,39 @@ def validate_response(resp, request):
     if resp["state"] != "RESULT" and resp["result"] is not None:
         errs.append("RESULT_ON_NON_RESULT_STATE: a %s carries no answer" % resp["state"])
     return errs
+
+
+class DurableReplayGuard(ReplayGuard):
+    """§024/§080: the guard survives restarts. Every accepted key is appended and fsync'd BEFORE the request is let
+    through; a new process reloads every unexpired key. A torn last line (a crash mid-write) is skipped, never applied."""
+    def __init__(self, path):
+        super().__init__()
+        self.path = path
+        import json
+        import os
+        if os.path.exists(path):
+            with open(path) as f:
+                for line in f:
+                    try:
+                        rec = json.loads(line)
+                    except ValueError:
+                        continue                                            # torn write: ignored, not half-applied
+                    self._seen[tuple(rec["key"])] = rec["expiresAt"]
+            with open(path, "rb+") as f:                                     # a torn tail must not swallow the NEXT
+                f.seek(0, os.SEEK_END)                                       # record: terminate it on its own line
+                if f.tell() and (f.seek(-1, os.SEEK_END) or f.read(1)) != b"\n":
+                    f.write(b"\n")
+                    f.flush()
+                    os.fsync(f.fileno())
+
+    def check_and_record(self, env, now):
+        import json
+        import os
+        code = super().check_and_record(env, now)
+        if code is None:
+            with open(self.path, "a") as f:
+                for key in (("nonce", env["sourceSystem"], env["nonce"]), ("request", env["requestId"])):
+                    f.write(json.dumps({"key": list(key), "expiresAt": env["expiresAt"]}) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+        return code

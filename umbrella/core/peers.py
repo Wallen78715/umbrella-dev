@@ -50,6 +50,16 @@ class ExternalService(Peer):
         self.capabilities = {capability: self._act}
         self.side_effects, self.done, self.fail_first = 0, {}, fail_first
         self.lose_first_response = lose_first_response
+        self.cancelled, self.acted_on = set(), set()
+        self.capabilities["cancel"] = self._cancel
+
+    def _cancel(self, env, kernel):
+        """TEST PEER: a cancellation REQUEST. Not yet acted -> CANCELLED; already acted -> TOO_LATE."""
+        target = env["correlationId"]
+        if target in self.acted_on:
+            return reply(env, "RESULT", "TOO_LATE")
+        self.cancelled.add(target)
+        return reply(env, "RESULT", "CANCELLED")
 
     def _act(self, env, kernel):
         self.calls += 1
@@ -59,6 +69,11 @@ class ExternalService(Peer):
         if self.fail_first > 0:
             self.fail_first -= 1
             raise RuntimeError("transient failure before acting")
+        if self.behaviour == "slow_start":
+            time.sleep(self.hang_s)                                          # a cancellation may arrive meanwhile
+        if env["requestId"] in self.cancelled:
+            return reply(env, "REFUSED", reason="CANCELLED_BEFORE_START")
+        self.acted_on.add(env["requestId"])
         if self.behaviour == "hang":
             self.side_effects += 1                                         # it DID act -- then went silent
             time.sleep(self.hang_s)
@@ -69,6 +84,8 @@ class ExternalService(Peer):
         result = "receipt-%d" % self.side_effects
         if key:
             self.done[key] = result
+        if env["requestId"] in self.cancelled:                              # cancelled before it could act
+            return reply(env, "REFUSED", reason="CANCELLED_BEFORE_START")
         if self.lose_first_response:                                       # it ACTED; the answer never arrived
             self.lose_first_response = False
             raise RuntimeError("connection lost after acting")

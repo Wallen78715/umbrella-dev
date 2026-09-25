@@ -2344,6 +2344,46 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/core/envelope.py",
+  "invariant": "replay memory lost on restart",
+  "last_verdict": "NOT_RUN",
+  "mutant": "P801",
+  "owner_test": "test_phase8.Phase8.test_p801_replay_protection_survives_a_restart_and_a_torn_write",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/order.py",
+  "invariant": "messages applied in arrival order",
+  "last_verdict": "NOT_RUN",
+  "mutant": "P802",
+  "owner_test": "test_phase8.Phase8.test_p802_causal_order_not_arrival_order",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/mission.py",
+  "invariant": "a mission that executed reported cancelled",
+  "last_verdict": "NOT_RUN",
+  "mutant": "P803",
+  "owner_test": "test_phase8.Phase8.test_p803_cancellation_is_a_request_and_its_answer_is_kept",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/mission.py",
+  "invariant": "a peer's TOO_LATE smoothed into acknowledged",
+  "last_verdict": "NOT_RUN",
+  "mutant": "P804",
+  "owner_test": "test_phase8.Phase8.test_p803_cancellation_is_a_request_and_its_answer_is_kept",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/envelope.py",
+  "invariant": "a torn tail swallows the next record",
+  "last_verdict": "NOT_RUN",
+  "mutant": "P805",
+  "owner_test": "test_phase8.Phase8.test_p801_replay_protection_survives_a_restart_and_a_torn_write",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

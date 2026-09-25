@@ -93,7 +93,9 @@ class Mission:
                 self._ev(s, "AUTHORIZED")
                 s["state"] = "STARTED"
                 self._ev(s, "STARTED", attempt=s["attempts"])
-                r = kernel.route(envelope_for(self, s, key))
+                env = envelope_for(self, s, key)
+                s["lastRequestId"] = env["requestId"]
+                r = kernel.route(env)
                 self._ev(s, "RESPONSE", state=r["state"], reason=r["refusalReason"])
                 if r["state"] == "RESULT":
                     s["state"], s["result"] = "SUCCEEDED", r["result"]
@@ -134,3 +136,30 @@ class Mission:
         r = kernel.route(envelope_for(self, comp, None))
         self._ev(s, "COMPENSATION_EXECUTED" if r["state"] == "RESULT" else "COMPENSATION_" + r["state"])
         return r
+
+
+def cancel(mission, kernel, envelope_for, now=None):
+    """§027: cancellation is a REQUEST. Pending steps are CANCELLED; for a step whose outcome is unknown the peer is
+    asked, and its answer is recorded as CANCEL_ACKNOWLEDGED, TOO_LATE or OUTCOME_UNKNOWN. A mission that executed
+    anything irreversible is never reported CANCELLED."""
+    mission.history.append("CANCEL_REQUESTED")                       # appended; history is never rewritten
+    for sid in mission.order:
+        s = mission.steps[sid]
+        if s["state"] == "PENDING":
+            s["state"] = "CANCELLED"
+        elif s["state"] == "OUTCOME_UNKNOWN":
+            req = [e for e in s["events"] if e["event"] == "STARTED"]
+            ask = dict(s, capability="cancel")
+            env = envelope_for(mission, ask, None)
+            env["correlationId"] = s.get("lastRequestId", "")               # which request this cancellation is about
+            r = kernel.route(env, now=now) if now is not None else kernel.route(env)
+            verdict = r["result"] if r["state"] == "RESULT" else "OUTCOME_UNKNOWN"
+            s["cancel"] = {"CANCELLED": "CANCEL_ACKNOWLEDGED", "TOO_LATE": "TOO_LATE"}.get(verdict, "OUTCOME_UNKNOWN")
+            mission._ev(s, "CANCEL_" + s["cancel"], attempts=len(req))
+    executed = [x["id"] for x in mission.steps.values()
+                if (x["state"] == "SUCCEEDED" and x.get("consequential")) or x.get("cancel") in ("TOO_LATE", "OUTCOME_UNKNOWN")]
+    if executed:
+        mission._to("PARTIALLY_COMPLETED", "cancel requested; executed or possibly executed: %s" % executed)
+    else:
+        mission._to("CANCELLED")
+    return mission

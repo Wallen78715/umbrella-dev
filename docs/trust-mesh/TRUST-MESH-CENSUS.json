@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at 1878f3b",
+ "derived_from": "scripts/mesh_census.py over the repository at 0ea6141",
  "last_evidence": {
   "controls": 179,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 230,
+  "count": 234,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -248,6 +248,10 @@
    "test_orchestra.Orchestra.test_or05_no_invisible_fourth_brain",
    "test_packets.Packets.test_pk01_real_packets_verify_without_prose",
    "test_packets.Packets.test_pk02_a_resealed_forgery_is_still_caught",
+   "test_phase8.Phase8.test_p801_replay_protection_survives_a_restart_and_a_torn_write",
+   "test_phase8.Phase8.test_p802_causal_order_not_arrival_order",
+   "test_phase8.Phase8.test_p803_cancellation_is_a_request_and_its_answer_is_kept",
+   "test_phase8.Phase8.test_p804_a_cancellation_that_wins_the_race_prevents_the_action",
    "test_policy.Policy.test_po01_minimum_sharing_by_default",
    "test_policy.Policy.test_po02_child_and_health_data_need_a_contract_and_a_signed_founder_decision",
    "test_policy.Policy.test_po03_heartaid_work_always_needs_the_founder",
