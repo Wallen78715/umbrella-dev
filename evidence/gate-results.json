@@ -1,5 +1,5 @@
 {
- "at": "2026-09-24 23:54:16",
+ "at": "2026-09-25 01:21:07",
  "frozen_after": {
   "CAPTAIN_MIND": {
    "commit": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
@@ -38,26 +38,26 @@
  "gate": "PASS",
  "runs": [
   {
-   "ok": 172,
-   "ran": 172,
-   "result_lines": 172,
+   "ok": 184,
+   "ran": 184,
+   "result_lines": 184,
    "returncode": 0,
    "tail": "OK"
   },
   {
-   "ok": 172,
-   "ran": 172,
-   "result_lines": 172,
+   "ok": 184,
+   "ran": 184,
+   "result_lines": 184,
    "returncode": 0,
    "tail": "OK"
   },
   {
-   "ok": 172,
-   "ran": 172,
-   "result_lines": 172,
+   "ok": 184,
+   "ran": 184,
+   "result_lines": 184,
    "returncode": 0,
    "tail": "OK"
   }
  ],
- "umbrella_head_at_run": "03fa318d3af0368f05cd9ebbd7cf9b98c91e4d81"
+ "umbrella_head_at_run": "9fee6434eac7cbc2e54296b5219198be42eef506"
 }

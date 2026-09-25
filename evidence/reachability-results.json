@@ -1,6 +1,6 @@
 {
  "counts": {
-  "REACHED": 225
+  "REACHED": 238
  },
  "results": [
   {
@@ -1411,7 +1411,7 @@
    "file": "scripts/portfolio_seed.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 114,
+   "guard_line": 120,
    "mutant": "PF07 a missing product seeded as verified",
    "owner": "test_portfolio.Portfolio.test_p06_the_seeded_portfolio_is_honest",
    "owner_passed_unmutated": true,
@@ -1771,7 +1771,7 @@
    "file": "umbrella/lab/ui_qa.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 21,
+   "guard_line": 22,
    "mutant": "PL01 the contrast instrument uses the wrong luminance formula",
    "owner": "test_lab.Instruments.test_l01_wcag_contrast_is_computed_correctly",
    "owner_passed_unmutated": true,
@@ -2256,6 +2256,136 @@
    "guard_line": 34,
    "mutant": "CN05 a rights state skipped",
    "owner": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/notech.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 73,
+   "mutant": "NT01 an undeclared request turned into a job",
+   "owner": "test_notech.NoTech.test_nt03_nothing_undeclared_is_guessed",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/notech.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 70,
+   "mutant": "NT02 a job for a product whose files are absent runs unblocked",
+   "owner": "test_notech.NoTech.test_nt01_fix_healthkidz_mobile_is_a_bounded_blocked_job",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/notech.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 62,
+   "mutant": "NT03 a health product's job without its extra prohibitions",
+   "owner": "test_notech.NoTech.test_nt01_fix_healthkidz_mobile_is_a_bounded_blocked_job",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/notech.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 56,
+   "mutant": "NT04 a gated request run as a job",
+   "owner": "test_notech.NoTech.test_nt02_gated_or_high_assurance_requests_become_decisions",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/lab/secrets.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 30,
+   "mutant": "SS01 the report carries the secret it found",
+   "owner": "test_secrets.Secrets.test_ss01_every_planted_kind_is_found_and_none_is_leaked",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/lab/secrets.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 13,
+   "mutant": "SS02 private keys in PEM form not detected",
+   "owner": "test_secrets.Secrets.test_ss01_every_planted_kind_is_found_and_none_is_leaked",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/lab/secrets.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 32,
+   "mutant": "SS03 a raw key written into a key file not detected",
+   "owner": "test_secrets.Secrets.test_ss01_every_planted_kind_is_found_and_none_is_leaked",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/lab/secrets.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 39,
+   "mutant": "SS04 fingerprints linkable across runs",
+   "owner": "test_secrets.Secrets.test_ss02_fingerprints_cannot_be_linked_across_runs",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/writer.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 34,
+   "mutant": "WR01 a second writer admitted",
+   "owner": "test_writer.Writer.test_wr01_exactly_one_writer",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/writer.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 46,
+   "mutant": "WR02 a writer passes the check without holding the lock",
+   "owner": "test_writer.Writer.test_wr02_the_hook_refuses_a_commit_by_anyone_but_the_holder",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/portfolio/writer.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 44,
+   "mutant": "WR03 writing allowed when nobody holds the lock",
+   "owner": "test_writer.Writer.test_wr01_exactly_one_writer",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "scripts/verify_derived.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 34,
+   "mutant": "DD01 derived documents compared by nothing",
+   "owner": "test_derived.Derived.test_dd02_a_hand_edit_and_a_stale_view_are_both_caught",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "scripts/verify_derived.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 30,
+   "mutant": "DD02 a failing generator reported as no drift",
+   "owner": "test_derived.Derived.test_dd03_a_broken_generator_is_a_failure_not_a_pass",
    "owner_passed_unmutated": true,
    "verdict": "REACHED"
   }

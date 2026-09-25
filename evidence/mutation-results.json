@@ -54,6 +54,14 @@
   },
   {
    "status": "PASSED",
+   "test": "test_derived.Derived.test_dd02_a_hand_edit_and_a_stale_view_are_both_caught"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_derived.Derived.test_dd03_a_broken_generator_is_a_failure_not_a_pass"
+  },
+  {
+   "status": "PASSED",
    "test": "test_federation.Federation_.test_f01_truth_law"
   },
   {
@@ -306,6 +314,18 @@
   },
   {
    "status": "PASSED",
+   "test": "test_notech.NoTech.test_nt01_fix_healthkidz_mobile_is_a_bounded_blocked_job"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_notech.NoTech.test_nt02_gated_or_high_assurance_requests_become_decisions"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_notech.NoTech.test_nt03_nothing_undeclared_is_guessed"
+  },
+  {
+   "status": "PASSED",
    "test": "test_packets.Packets.test_pk02_a_resealed_forgery_is_still_caught"
   },
   {
@@ -375,6 +395,14 @@
   {
    "status": "PASSED",
    "test": "test_safety.Safety.test_s05_serialization_integrity"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_secrets.Secrets.test_ss01_every_planted_kind_is_found_and_none_is_leaked"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_secrets.Secrets.test_ss02_fingerprints_cannot_be_linked_across_runs"
   },
   {
    "status": "PASSED",
@@ -551,10 +579,18 @@
   {
    "status": "PASSED",
    "test": "test_work.Work.test_w07_no_one_line_success_and_no_illegal_transition"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_writer.Writer.test_wr01_exactly_one_writer"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_writer.Writer.test_wr02_the_hook_refuses_a_commit_by_anyone_but_the_holder"
   }
  ],
  "counts": {
-  "KILLED": 225
+  "KILLED": 238
  },
  "mutants": [
   {
@@ -2130,6 +2166,97 @@
    "file": "umbrella/portfolio/content.py",
    "mutant": "CN05 a rights state skipped",
    "owner": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=3)",
+   "file": "umbrella/portfolio/notech.py",
+   "mutant": "NT01 an undeclared request turned into a job",
+   "owner": "test_notech.NoTech.test_nt03_nothing_undeclared_is_guessed",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/notech.py",
+   "mutant": "NT02 a job for a product whose files are absent runs unblocked",
+   "owner": "test_notech.NoTech.test_nt01_fix_healthkidz_mobile_is_a_bounded_blocked_job",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/notech.py",
+   "mutant": "NT03 a health product's job without its extra prohibitions",
+   "owner": "test_notech.NoTech.test_nt01_fix_healthkidz_mobile_is_a_bounded_blocked_job",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=2)",
+   "file": "umbrella/portfolio/notech.py",
+   "mutant": "NT04 a gated request run as a job",
+   "owner": "test_notech.NoTech.test_nt02_gated_or_high_assurance_requests_become_decisions",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/lab/secrets.py",
+   "mutant": "SS01 the report carries the secret it found",
+   "owner": "test_secrets.Secrets.test_ss01_every_planted_kind_is_found_and_none_is_leaked",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/lab/secrets.py",
+   "mutant": "SS02 private keys in PEM form not detected",
+   "owner": "test_secrets.Secrets.test_ss01_every_planted_kind_is_found_and_none_is_leaked",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/lab/secrets.py",
+   "mutant": "SS03 a raw key written into a key file not detected",
+   "owner": "test_secrets.Secrets.test_ss01_every_planted_kind_is_found_and_none_is_leaked",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/lab/secrets.py",
+   "mutant": "SS04 fingerprints linkable across runs",
+   "owner": "test_secrets.Secrets.test_ss02_fingerprints_cannot_be_linked_across_runs",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/writer.py",
+   "mutant": "WR01 a second writer admitted",
+   "owner": "test_writer.Writer.test_wr01_exactly_one_writer",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/writer.py",
+   "mutant": "WR02 a writer passes the check without holding the lock",
+   "owner": "test_writer.Writer.test_wr02_the_hook_refuses_a_commit_by_anyone_but_the_holder",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/writer.py",
+   "mutant": "WR03 writing allowed when nobody holds the lock",
+   "owner": "test_writer.Writer.test_wr01_exactly_one_writer",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "scripts/verify_derived.py",
+   "mutant": "DD01 derived documents compared by nothing",
+   "owner": "test_derived.Derived.test_dd02_a_hand_edit_and_a_stale_view_are_both_caught",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "scripts/verify_derived.py",
+   "mutant": "DD02 a failing generator reported as no drift",
+   "owner": "test_derived.Derived.test_dd03_a_broken_generator_is_a_failure_not_a_pass",
    "verdict": "KILLED"
   }
  ]

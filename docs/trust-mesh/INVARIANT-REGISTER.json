@@ -1802,7 +1802,7 @@
  {
   "file": "umbrella/portfolio/notech.py",
   "invariant": "an undeclared request turned into a job",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "NT01",
   "owner_test": "test_notech.NoTech.test_nt03_nothing_undeclared_is_guessed",
   "status": "ENFORCED"
@@ -1810,7 +1810,7 @@
  {
   "file": "umbrella/portfolio/notech.py",
   "invariant": "a job for a product whose files are absent runs unblocked",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "NT02",
   "owner_test": "test_notech.NoTech.test_nt01_fix_healthkidz_mobile_is_a_bounded_blocked_job",
   "status": "ENFORCED"
@@ -1818,7 +1818,7 @@
  {
   "file": "umbrella/portfolio/notech.py",
   "invariant": "a health product's job without its extra prohibitions",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "NT03",
   "owner_test": "test_notech.NoTech.test_nt01_fix_healthkidz_mobile_is_a_bounded_blocked_job",
   "status": "ENFORCED"
@@ -1826,7 +1826,7 @@
  {
   "file": "umbrella/portfolio/notech.py",
   "invariant": "a gated request run as a job",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "NT04",
   "owner_test": "test_notech.NoTech.test_nt02_gated_or_high_assurance_requests_become_decisions",
   "status": "ENFORCED"
@@ -1834,7 +1834,7 @@
  {
   "file": "umbrella/lab/secrets.py",
   "invariant": "the report carries the secret it found",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "SS01",
   "owner_test": "test_secrets.Secrets.test_ss01_every_planted_kind_is_found_and_none_is_leaked",
   "status": "ENFORCED"
@@ -1842,7 +1842,7 @@
  {
   "file": "umbrella/lab/secrets.py",
   "invariant": "private keys in PEM form not detected",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "SS02",
   "owner_test": "test_secrets.Secrets.test_ss01_every_planted_kind_is_found_and_none_is_leaked",
   "status": "ENFORCED"
@@ -1850,7 +1850,7 @@
  {
   "file": "umbrella/lab/secrets.py",
   "invariant": "a raw key written into a key file not detected",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "SS03",
   "owner_test": "test_secrets.Secrets.test_ss01_every_planted_kind_is_found_and_none_is_leaked",
   "status": "ENFORCED"
@@ -1858,7 +1858,7 @@
  {
   "file": "umbrella/lab/secrets.py",
   "invariant": "fingerprints linkable across runs",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "SS04",
   "owner_test": "test_secrets.Secrets.test_ss02_fingerprints_cannot_be_linked_across_runs",
   "status": "ENFORCED"
@@ -1866,7 +1866,7 @@
  {
   "file": "umbrella/portfolio/writer.py",
   "invariant": "a second writer admitted",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "WR01",
   "owner_test": "test_writer.Writer.test_wr01_exactly_one_writer",
   "status": "ENFORCED"
@@ -1874,7 +1874,7 @@
  {
   "file": "umbrella/portfolio/writer.py",
   "invariant": "a writer passes the check without holding the lock",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "WR02",
   "owner_test": "test_writer.Writer.test_wr02_the_hook_refuses_a_commit_by_anyone_but_the_holder",
   "status": "ENFORCED"
@@ -1882,7 +1882,7 @@
  {
   "file": "umbrella/portfolio/writer.py",
   "invariant": "writing allowed when nobody holds the lock",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "WR03",
   "owner_test": "test_writer.Writer.test_wr01_exactly_one_writer",
   "status": "ENFORCED"
@@ -1890,7 +1890,7 @@
  {
   "file": "scripts/verify_derived.py",
   "invariant": "derived documents compared by nothing",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "DD01",
   "owner_test": "test_derived.Derived.test_dd02_a_hand_edit_and_a_stale_view_are_both_caught",
   "status": "ENFORCED"
@@ -1898,7 +1898,7 @@
  {
   "file": "scripts/verify_derived.py",
   "invariant": "a failing generator reported as no drift",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "DD02",
   "owner_test": "test_derived.Derived.test_dd03_a_broken_generator_is_a_failure_not_a_pass",
   "status": "ENFORCED"
