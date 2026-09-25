@@ -42,6 +42,42 @@
   },
   {
    "status": "PASSED",
+   "test": "test_core.Authority.test_au01_only_explicit_grants_nothing_inferred"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_core.Authority.test_au02_authority_is_not_transitive"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_core.Authority.test_au03_advice_is_not_execution_and_verification_is_not_authorization"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_core.Authority.test_au04_purpose_substitution_and_capability_spoofing"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_core.Envelope.test_ev01_strict_shape_and_no_smuggling"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_core.Envelope.test_ev02_no_downgrade_and_numeric_versions"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_core.Envelope.test_ev03_time_attacks_are_named"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_core.Envelope.test_ev04_replays_are_refused_by_name"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_core.Envelope.test_ev05_responses_answer_this_request_and_keep_their_state"
+  },
+  {
+   "status": "PASSED",
    "test": "test_degraded.Matrix.test_dm01_whiteboxx_down_mind_reasons_unverified"
   },
   {
@@ -134,6 +170,18 @@
   },
   {
    "status": "PASSED",
+   "test": "test_integrity.Stability.test_it01_every_movement_is_caught_and_only_own_outputs_are_ignored"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_integrity.Stability.test_it02_a_moved_source_invalidates_even_a_passing_run"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_integrity.Stability.test_it04_no_machine_bound_path_in_the_code"
+  },
+  {
+   "status": "PASSED",
    "test": "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart"
   },
   {
@@ -143,6 +191,22 @@
   {
    "status": "PASSED",
    "test": "test_journeys.Journeys.test_j03_the_answer_changes_when_verification_fails"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_kernel.Kernel.test_kn02_no_grant_no_route"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_kernel.Kernel.test_kn03_identity_not_names"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_kernel.Kernel.test_kn05_cycles_and_runaway_depth_are_refused"
   },
   {
    "status": "PASSED",
@@ -326,6 +390,34 @@
   },
   {
    "status": "PASSED",
+   "test": "test_mission.Missions.test_ms01_an_invalid_mission_never_runs"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mission.Missions.test_ms02_started_is_not_succeeded"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mission.Missions.test_ms03_two_irreversible_successes_and_one_failure_is_not_failed"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mission.Missions.test_ms04_an_unknown_outcome_is_never_retried_blindly"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mission.Missions.test_ms05_a_retry_with_the_same_key_never_doubles_the_effect"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mission.Missions.test_ms06_only_a_verified_founder_decision_for_this_step_approves"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_mission.Missions.test_ms07_a_runaway_mission_expires_on_its_budget"
+  },
+  {
+   "status": "PASSED",
    "test": "test_notech.NoTech.test_nt01_fix_healthkidz_mobile_is_a_bounded_blocked_job"
   },
   {
@@ -335,6 +427,26 @@
   {
    "status": "PASSED",
    "test": "test_notech.NoTech.test_nt03_nothing_undeclared_is_guessed"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_orchestra.Orchestra.test_or01_unknown_plus_insufficient_is_unable_to_establish_never_safe"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_orchestra.Orchestra.test_or02_quorum_is_not_truth"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_orchestra.Orchestra.test_or03_conflict_is_surfaced_not_resolved"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_orchestra.Orchestra.test_or04_degrade_do_not_lie"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_orchestra.Orchestra.test_or05_no_invisible_fourth_brain"
   },
   {
    "status": "PASSED",
@@ -599,10 +711,14 @@
   {
    "status": "PASSED",
    "test": "test_writer.Writer.test_wr02_the_hook_refuses_a_commit_by_anyone_but_the_holder"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_writer.Writer.test_wr03_a_stale_lock_is_never_reclaimed_silently"
   }
  ],
  "counts": {
-  "KILLED": 242
+  "KILLED": 281
  },
  "mutants": [
   {
@@ -2298,6 +2414,297 @@
    "mutant": "FR04 decisions verified with no Founder key configured",
    "owner": "test_founder_keys.FounderKeys.test_fr01_not_configured_verifies_nothing",
    "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/integrity/stability.py",
+   "mutant": "SB01 the working tree ignored by the stability check",
+   "owner": "test_integrity.Stability.test_it01_every_movement_is_caught_and_only_own_outputs_are_ignored",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/integrity/stability.py",
+   "mutant": "SB02 untracked file contents not bound",
+   "owner": "test_integrity.Stability.test_it01_every_movement_is_caught_and_only_own_outputs_are_ignored",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/integrity/stability.py",
+   "mutant": "SB03 a moved source still counted as evidence",
+   "owner": "test_integrity.Stability.test_it02_a_moved_source_invalidates_even_a_passing_run",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/writer.py",
+   "mutant": "WR04 a fresh lock taken over as if stale",
+   "owner": "test_writer.Writer.test_wr03_a_stale_lock_is_never_reclaimed_silently",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/portfolio/writer.py",
+   "mutant": "WR05 a stale lock taken over without a Founder ruling",
+   "owner": "test_writer.Writer.test_wr03_a_stale_lock_is_never_reclaimed_silently",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/authority.py",
+   "mutant": "AU01 authority inferred from context",
+   "owner": "test_core.Authority.test_au01_only_explicit_grants_nothing_inferred",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/authority.py",
+   "mutant": "AU02 authority made transitive",
+   "owner": "test_core.Authority.test_au02_authority_is_not_transitive",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/authority.py",
+   "mutant": "AU03 a machine granted authority to authorize",
+   "owner": "test_core.Authority.test_au03_advice_is_not_execution_and_verification_is_not_authorization",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/authority.py",
+   "mutant": "AU04 purpose ignored when matching grants",
+   "owner": "test_core.Authority.test_au04_purpose_substitution_and_capability_spoofing",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/envelope.py",
+   "mutant": "EV01 unknown fields accepted",
+   "owner": "test_core.Envelope.test_ev01_strict_shape_and_no_smuggling",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/envelope.py",
+   "mutant": "EV02 protocol downgraded below the floor",
+   "owner": "test_core.Envelope.test_ev02_no_downgrade_and_numeric_versions",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/envelope.py",
+   "mutant": "EV03 future timestamps accepted",
+   "owner": "test_core.Envelope.test_ev03_time_attacks_are_named",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/envelope.py",
+   "mutant": "EV04 nonce replay accepted",
+   "owner": "test_core.Envelope.test_ev04_replays_are_refused_by_name",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/envelope.py",
+   "mutant": "EV05 a response from someone else accepted",
+   "owner": "test_core.Envelope.test_ev05_responses_answer_this_request_and_keep_their_state",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/envelope.py",
+   "mutant": "EV06 an answer smuggled onto UNKNOWN",
+   "owner": "test_core.Envelope.test_ev05_responses_answer_this_request_and_keep_their_state",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/envelope.py",
+   "mutant": "EV07 versions compared as strings",
+   "owner": "test_core.Envelope.test_ev02_no_downgrade_and_numeric_versions",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/orchestra.py",
+   "mutant": "OR01 ORCHESTRA concludes SAFE from abstentions",
+   "owner": "test_orchestra.Orchestra.test_or01_unknown_plus_insufficient_is_unable_to_establish_never_safe",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/orchestra.py",
+   "mutant": "OR02 majority turned into truth",
+   "owner": "test_orchestra.Orchestra.test_or02_quorum_is_not_truth",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/orchestra.py",
+   "mutant": "OR03 abstentions dropped from the result",
+   "owner": "test_orchestra.Orchestra.test_or01_unknown_plus_insufficient_is_unable_to_establish_never_safe",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/orchestra.py",
+   "mutant": "OR04 a conflict silently resolved",
+   "owner": "test_orchestra.Orchestra.test_or03_conflict_is_surfaced_not_resolved",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/orchestra.py",
+   "mutant": "OR05 a missing verifier hidden",
+   "owner": "test_orchestra.Orchestra.test_or04_degrade_do_not_lie",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/orchestra.py",
+   "mutant": "OR06 ORCHESTRA adds its own words",
+   "owner": "test_orchestra.Orchestra.test_or05_no_invisible_fourth_brain",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/kernel.py",
+   "mutant": "KN01 a request routed without authority",
+   "owner": "test_kernel.Kernel.test_kn02_no_grant_no_route",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/kernel.py",
+   "mutant": "KN02 a peer crash propagates into the kernel",
+   "owner": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/kernel.py",
+   "mutant": "KN03 a timeout reported as something else",
+   "owner": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/kernel.py",
+   "mutant": "KN04 cycles not detected",
+   "owner": "test_kernel.Kernel.test_kn05_cycles_and_runaway_depth_are_refused",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/kernel.py",
+   "mutant": "KN05 capabilities not bound to identity",
+   "owner": "test_kernel.Kernel.test_kn03_identity_not_names",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/kernel.py",
+   "mutant": "KN06 an identity collision overwrites a peer",
+   "owner": "test_kernel.Kernel.test_kn03_identity_not_names",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/kernel.py",
+   "mutant": "KN07 a malformed response passed on",
+   "owner": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/kernel.py",
+   "mutant": "KN08 depth unbounded",
+   "owner": "test_kernel.Kernel.test_kn05_cycles_and_runaway_depth_are_refused",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/mission.py",
+   "mutant": "MS01 a cyclic mission allowed to run",
+   "owner": "test_mission.Missions.test_ms01_an_invalid_mission_never_runs",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/mission.py",
+   "mutant": "MS02 partial completion reported as FAILED",
+   "owner": "test_mission.Missions.test_ms03_two_irreversible_successes_and_one_failure_is_not_failed",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/mission.py",
+   "mutant": "MS03 an unknown outcome retried blindly",
+   "owner": "test_mission.Missions.test_ms04_an_unknown_outcome_is_never_retried_blindly",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/mission.py",
+   "mutant": "MS04 an approval accepted without verification",
+   "owner": "test_mission.Missions.test_ms06_only_a_verified_founder_decision_for_this_step_approves",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/mission.py",
+   "mutant": "MS05 the mission budget ignored",
+   "owner": "test_mission.Missions.test_ms07_a_runaway_mission_expires_on_its_budget",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/mission.py",
+   "mutant": "MS06 a retry sent with a new idempotency key",
+   "owner": "test_mission.Missions.test_ms05_a_retry_with_the_same_key_never_doubles_the_effect",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/mission.py",
+   "mutant": "MS07 compensation rewrites the action's history",
+   "owner": "test_mission.Missions.test_ms03_two_irreversible_successes_and_one_failure_is_not_failed",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/mission.py",
+   "mutant": "MS08 a step's start reported as its success",
+   "owner": "test_mission.Missions.test_ms02_started_is_not_succeeded",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/paths.py",
+   "mutant": "PT01 a machine-bound default path reintroduced",
+   "owner": "test_integrity.Stability.test_it04_no_machine_bound_path_in_the_code",
+   "verdict": "KILLED"
   }
- ]
+ ],
+ "sourceStability": {
+  "end": {
+   "commit": "6a9cd0d5c2da6c7d07a7553d55fea7f37f4d175f",
+   "dirtyEntries": 1,
+   "tree": "d707715d422b3636acada7335cbf62023eadd348",
+   "worktree": "9e4c5fb25d714f48d78d889b78d86e3550ab671cf4d396b4f70e5cee75744983"
+  },
+  "moved": [],
+  "stable": true,
+  "start": {
+   "commit": "6a9cd0d5c2da6c7d07a7553d55fea7f37f4d175f",
+   "dirtyEntries": 1,
+   "tree": "d707715d422b3636acada7335cbf62023eadd348",
+   "worktree": "9e4c5fb25d714f48d78d889b78d86e3550ab671cf4d396b4f70e5cee75744983"
+  },
+  "verdict": "STABLE"
+ },
+ "verdict": "ALL_KILLED"
 }
