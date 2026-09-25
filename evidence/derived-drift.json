@@ -1,0 +1,12 @@
+{
+ "compared": 74,
+ "generators": [
+  "scripts/portfolio_experiments.py",
+  "scripts/portfolio_knowledge.py"
+ ],
+ "problems": [],
+ "watched": [
+  "docs/portfolio",
+  "docs/observatory/portfolio.html"
+ ]
+}

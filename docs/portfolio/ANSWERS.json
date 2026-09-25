@@ -4,9 +4,11 @@
    "BRIGHTLIGHT_HQ",
    "CAPTAIN_COMMAND_BRIDGE",
    "CAPTAIN_HQ",
+   "CAPTAIN_HQ_OPS",
    "CC_TELEVISION",
    "CC_UNIVERSE",
    "CINEMATIC_MIND",
+   "COMMANDER_VAULT",
    "COMMERCE",
    "CYBERKIDZ",
    "CYBERSENIOR",
@@ -14,12 +16,13 @@
    "HEARTAID",
    "HOLLYWOOD_ZERO",
    "LION_BEAT",
+   "LION_EMPIRE_CORE",
    "LION_LAND",
    "MEDICAL_MERCY",
    "N8N",
    "WATERCUBZ"
   ],
-  "derivedFrom": "docs/portfolio/registry (38 manifests)",
+  "derivedFrom": "docs/portfolio/registry (41 manifests)",
   "question": "what_is_blocked_externally"
  },
  "what_is_connected": {
@@ -39,10 +42,12 @@
    "BRIGHTLIGHT_HQ",
    "CAPTAIN_COMMAND_BRIDGE",
    "CAPTAIN_HQ",
+   "CAPTAIN_HQ_OPS",
    "CAPTAIN_MIND",
    "CC_TELEVISION",
    "CC_UNIVERSE",
    "CINEMATIC_MIND",
+   "COMMANDER_VAULT",
    "COMMERCE",
    "CYBERKIDZ",
    "CYBERSENIOR",
@@ -50,6 +55,7 @@
    "HEARTAID",
    "HOLLYWOOD_ZERO",
    "LION_BEAT",
+   "LION_EMPIRE_CORE",
    "LION_LAND",
    "MEDICAL_MERCY",
    "MIND",
@@ -58,7 +64,7 @@
    "WATERCUBZ",
    "WHITEBOXX"
   ],
-  "derivedFrom": "docs/portfolio/registry (38 manifests)",
+  "derivedFrom": "docs/portfolio/registry (41 manifests)",
   "question": "what_is_missing_independent_review"
  },
  "what_is_verified_here": {
@@ -68,14 +74,14 @@
    "UMBRELLA",
    "WHITEBOXX"
   ],
-  "derivedFrom": "docs/portfolio/registry (38 manifests)",
+  "derivedFrom": "docs/portfolio/registry (41 manifests)",
   "question": "what_is_verified_here"
  },
  "which_agents_can_take_work": {
   "answer": [
    "BUILDER_OPUS_55"
   ],
-  "derivedFrom": "docs/portfolio/registry (38 manifests)",
+  "derivedFrom": "docs/portfolio/registry (41 manifests)",
   "question": "which_agents_can_take_work"
  }
 }

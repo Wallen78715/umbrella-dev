@@ -23,6 +23,14 @@
   "recovery": "NOT_RECOVERABLE_HERE",
   "tests": "UNKNOWN"
  },
+ "CAPTAIN_HQ_OPS": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "EXPECTED abbf457 (not verified)",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
  "CAPTAIN_MIND": {
   "artifactAvailable": "YES",
   "canonicalCandidate": "KNOWN 3018537",
@@ -50,6 +58,14 @@
  "CINEMATIC_MIND": {
   "artifactAvailable": "NO",
   "canonicalCandidate": "UNKNOWN",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "COMMANDER_VAULT": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "EXPECTED 577b9c2 (not verified)",
   "checksum": "UNKNOWN",
   "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
   "recovery": "NOT_RECOVERABLE_HERE",
@@ -106,6 +122,14 @@
  "LION_BEAT": {
   "artifactAvailable": "NO",
   "canonicalCandidate": "EXPECTED lion-beat-nextgen-candidate-4 (not verified)",
+  "checksum": "UNKNOWN",
+  "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
+  "recovery": "NOT_RECOVERABLE_HERE",
+  "tests": "UNKNOWN"
+ },
+ "LION_EMPIRE_CORE": {
+  "artifactAvailable": "NO",
+  "canonicalCandidate": "UNKNOWN",
   "checksum": "UNKNOWN",
   "currentAction": "external_blocker: supply the frozen artefact (bundle, checksum, interface contract)",
   "recovery": "NOT_RECOVERABLE_HERE",

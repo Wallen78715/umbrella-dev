@@ -3,7 +3,8 @@
   "read"
  ],
  "blockers": [
-  "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only"
+  "CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only",
+  "UNKNOWN: canonical role awaits the Lion Empire / Captain HQ artefacts (R-03-004)"
  ],
  "capabilities": [],
  "class": "AGENT",
@@ -15,7 +16,7 @@
  "name": "STORY_LION",
  "notes": [
   "authority RECOMMEND_ONLY: a specialist may recommend; Captain synthesizes; Ebrahim remains final authority",
-  "mapping to the Founder's eight AI lions is DERIVED (same count, HQ side) and awaits the Founder's confirmation"
+  "as the Founder's canonical AI-lion role: ROLE_CANON_REQUIRED (ruling R-03-004) until verified against the real Lion Empire / Captain HQ artefacts; Captain Mind's code is a candidate source, not the canon"
  ],
  "prohibitedOperations": [
   "write",

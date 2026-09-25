@@ -1,0 +1,44 @@
+{
+ "allowedOperations": [
+  "read"
+ ],
+ "blockers": [
+  "ARTIFACT_MISSING: no artefact for this project was supplied to this session"
+ ],
+ "capabilities": [],
+ "class": "OPERATIONS",
+ "maturity": {
+  "class": "USER_STATED",
+  "evidence": null,
+  "value": "FROZEN"
+ },
+ "name": "Captain HQ Ops",
+ "notes": [
+  "ARTIFACT_MISSING: no artefact for this project was supplied to this session",
+  "REPORTED: v1.0.1 @abbf457 inside Lion Empire Core"
+ ],
+ "prohibitedOperations": [
+  "write",
+  "deploy",
+  "publish"
+ ],
+ "projectId": "CAPTAIN_HQ_OPS",
+ "recovery": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "relationships": [],
+ "review": {
+  "class": "USER_STATED",
+  "evidence": null,
+  "value": "NOT_STARTED"
+ },
+ "schema": "1.0.0",
+ "source": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "stage": "REGISTERED"
+}

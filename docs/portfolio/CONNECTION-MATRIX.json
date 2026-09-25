@@ -65,6 +65,28 @@
    "state": "ARTIFACT_REQUIRED"
   }
  },
+ "CAPTAIN_HQ_OPS": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  }
+ },
  "CAPTAIN_MIND": {
   "CAPTAIN": {
    "evidence": null,
@@ -132,6 +154,28 @@
   }
  },
  "CINEMATIC_MIND": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  }
+ },
+ "COMMANDER_VAULT": {
   "CAPTAIN": {
    "evidence": null,
    "state": "ARTIFACT_REQUIRED"
@@ -286,6 +330,28 @@
   }
  },
  "LION_BEAT": {
+  "CAPTAIN": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "HQ": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "MIND": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "UMBRELLA": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  },
+  "WHITEBOXX": {
+   "evidence": null,
+   "state": "ARTIFACT_REQUIRED"
+  }
+ },
+ "LION_EMPIRE_CORE": {
   "CAPTAIN": {
    "evidence": null,
    "state": "ARTIFACT_REQUIRED"

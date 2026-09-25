@@ -1,0 +1,44 @@
+{
+ "allowedOperations": [
+  "read"
+ ],
+ "blockers": [
+  "ARTIFACT_MISSING: no artefact for this project was supplied to this session"
+ ],
+ "capabilities": [],
+ "class": "COMPONENT",
+ "maturity": {
+  "class": "USER_STATED",
+  "evidence": null,
+  "value": "FROZEN"
+ },
+ "name": "Commander Vault",
+ "notes": [
+  "ARTIFACT_MISSING: no artefact for this project was supplied to this session",
+  "REPORTED: V1.2 @577b9c2 inside Lion Empire Core"
+ ],
+ "prohibitedOperations": [
+  "write",
+  "deploy",
+  "publish"
+ ],
+ "projectId": "COMMANDER_VAULT",
+ "recovery": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "relationships": [],
+ "review": {
+  "class": "USER_STATED",
+  "evidence": null,
+  "value": "NOT_STARTED"
+ },
+ "schema": "1.0.0",
+ "source": {
+  "class": "UNKNOWN",
+  "evidence": null,
+  "value": null
+ },
+ "stage": "REGISTERED"
+}

@@ -10,7 +10,11 @@ MERGEABLE = ("CANDIDATE_READY", "AWAITING_APPROVAL", "APPROVED", "APPROVED_BY_RU
 
 
 def main(job_file):
-    job = json.load(open(job_file))
+    from umbrella.portfolio import writer as WR                 # R-03-006: only the lock holder merges
+    WR.check(ROOT, os.environ.get("UMBRELLA_WRITER") or subprocess.run(["git", "config", "user.name"], cwd=ROOT,
+             capture_output=True, text=True).stdout.strip())
+    with open(job_file) as f:
+        job = json.load(f)
     if job["status"] not in MERGEABLE:
         print("REFUSED: %s is %s; only %s may be merged" % (job["jobId"], job["status"], MERGEABLE))
         return 2

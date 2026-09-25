@@ -37,6 +37,49 @@
    "sourceSha256": "8fce31b3fbd9f518cec5dfc41550fb1e2c6ba5979d7c0c02fdbb8c674426c1d2",
    "section": "\u00a7015, \u00a7067",
    "ruling": "Candidate 1 stays the assurance specimen; universal work continues on a descendant (umbrella-universal-01)"
+  },
+  {
+   "id": "R-03-001",
+   "source": "Founder message in this conversation, 2026-09-25 ('FOUNDER DECISION -- COMPLETE THE FOUNDATION, THEN INTAKE LION BEAT')",
+   "sourceSha256": "cee54bada4231664f4826160eaefc59faee4f258f2a9c3e2bcb262350573f5cd",
+   "section": "decision 1",
+   "ruling": "JOB-0007 APPROVED: publish the cockpit as the internal Founder/Umbrella cockpit; not external/public marketing publication; preserve the publication receipt and identity."
+  },
+  {
+   "id": "R-03-002",
+   "source": "Founder message in this conversation, 2026-09-25 ('FOUNDER DECISION -- COMPLETE THE FOUNDATION, THEN INTAKE LION BEAT')",
+   "sourceSha256": "cee54bada4231664f4826160eaefc59faee4f258f2a9c3e2bcb262350573f5cd",
+   "section": "decision 2",
+   "ruling": "JOB-0006 APPROVED TO SEND: Package A may be sent to a genuinely separate reviewer; Package B remains sealed until the first independent review pass is complete."
+  },
+  {
+   "id": "R-03-003",
+   "source": "Founder message in this conversation, 2026-09-25 ('FOUNDER DECISION -- COMPLETE THE FOUNDATION, THEN INTAKE LION BEAT')",
+   "sourceSha256": "cee54bada4231664f4826160eaefc59faee4f258f2a9c3e2bcb262350573f5cd",
+   "section": "decision 3",
+   "ruling": "FOUNDER SIGNING KEY: NOT_CONFIGURED; prepare the ceremony, recovery/revocation model and integration point; never generate or claim Founder identity."
+  },
+  {
+   "id": "R-03-004",
+   "source": "Founder message in this conversation, 2026-09-25 ('FOUNDER DECISION -- COMPLETE THE FOUNDATION, THEN INTAKE LION BEAT')",
+   "sourceSha256": "cee54bada4231664f4826160eaefc59faee4f258f2a9c3e2bcb262350573f5cd",
+   "section": "decision 4",
+   "ruling": "EIGHT AI LIONS: do not invent; recover roles from the real Lion Empire / Captain HQ artifacts; if unprovable: ROLE_CANON_REQUIRED."
+  },
+  {
+   "id": "R-03-005",
+   "source": "Founder message in this conversation, 2026-09-25 ('FOUNDER DECISION -- COMPLETE THE FOUNDATION, THEN INTAKE LION BEAT')",
+   "sourceSha256": "cee54bada4231664f4826160eaefc59faee4f258f2a9c3e2bcb262350573f5cd",
+   "section": "decision 5",
+   "ruling": "CINEMATIC MIND: a separate specialized cinematic/creative intelligence for Hollywood Zero; distinct from MIND and WHITEBOXX; not an authority root; not canon authority; not merged into Hollywood Zero; READ_ONLY / ARTIFACT_VERIFICATION_REQUIRED."
+  },
+  {
+   "id": "R-03-006",
+   "source": "Founder message in this conversation, 2026-09-25 ('FOUNDER DECISION -- COMPLETE THE FOUNDATION, THEN INTAKE LION BEAT')",
+   "sourceSha256": "cee54bada4231664f4826160eaefc59faee4f258f2a9c3e2bcb262350573f5cd",
+   "section": "decision 6",
+   "ruling": "FOUNDATION: finish No-Tech jobs, secret scan, one-writer enforcement, derived-document drift; then Lion Beat intake when its artefact is present; no whole-portfolio candidate before a real product is connected."
   }
- ]
+ ],
+ "recordedTextSha256Note": "for chat-given rulings, sourceSha256 is the SHA-256 of the exact decision lines recorded here"
 }

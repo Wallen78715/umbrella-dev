@@ -35,6 +35,15 @@
   "technology": "UNKNOWN",
   "tests": "UNKNOWN"
  },
+ "CAPTAIN_HQ_OPS": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
  "CAPTAIN_MIND": {
   "external": "UNKNOWN",
   "independent_assurance": "NOT_READY",
@@ -63,6 +72,15 @@
   "tests": "UNKNOWN"
  },
  "CINEMATIC_MIND": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "COMMANDER_VAULT": {
   "external": "BLOCKED",
   "independent_assurance": "UNKNOWN",
   "integration": "UNKNOWN",
@@ -126,7 +144,7 @@
   "tests": "UNKNOWN"
  },
  "HQ_LION_EDUCATION": {
-  "external": "READY",
+  "external": "UNKNOWN",
   "independent_assurance": "NOT_READY",
   "integration": "UNKNOWN",
   "recoverability": "UNKNOWN",
@@ -135,7 +153,7 @@
   "tests": "UNKNOWN"
  },
  "HQ_LION_HEALTH": {
-  "external": "READY",
+  "external": "UNKNOWN",
   "independent_assurance": "NOT_READY",
   "integration": "UNKNOWN",
   "recoverability": "UNKNOWN",
@@ -144,7 +162,7 @@
   "tests": "UNKNOWN"
  },
  "HQ_LION_OPERATIONS": {
-  "external": "READY",
+  "external": "UNKNOWN",
   "independent_assurance": "NOT_READY",
   "integration": "UNKNOWN",
   "recoverability": "UNKNOWN",
@@ -153,7 +171,7 @@
   "tests": "UNKNOWN"
  },
  "HQ_LION_PRODUCT": {
-  "external": "READY",
+  "external": "UNKNOWN",
   "independent_assurance": "NOT_READY",
   "integration": "UNKNOWN",
   "recoverability": "UNKNOWN",
@@ -162,7 +180,7 @@
   "tests": "UNKNOWN"
  },
  "HQ_LION_RESEARCH": {
-  "external": "READY",
+  "external": "UNKNOWN",
   "independent_assurance": "NOT_READY",
   "integration": "UNKNOWN",
   "recoverability": "UNKNOWN",
@@ -171,7 +189,7 @@
   "tests": "UNKNOWN"
  },
  "HQ_LION_SAFETY": {
-  "external": "READY",
+  "external": "UNKNOWN",
   "independent_assurance": "NOT_READY",
   "integration": "UNKNOWN",
   "recoverability": "UNKNOWN",
@@ -180,7 +198,7 @@
   "tests": "UNKNOWN"
  },
  "HQ_LION_STORY": {
-  "external": "READY",
+  "external": "UNKNOWN",
   "independent_assurance": "NOT_READY",
   "integration": "UNKNOWN",
   "recoverability": "UNKNOWN",
@@ -189,7 +207,7 @@
   "tests": "UNKNOWN"
  },
  "HQ_LION_STRATEGY": {
-  "external": "READY",
+  "external": "UNKNOWN",
   "independent_assurance": "NOT_READY",
   "integration": "UNKNOWN",
   "recoverability": "UNKNOWN",
@@ -270,6 +288,15 @@
   "tests": "UNKNOWN"
  },
  "LION_BEAT": {
+  "external": "BLOCKED",
+  "independent_assurance": "UNKNOWN",
+  "integration": "UNKNOWN",
+  "recoverability": "BLOCKED",
+  "security": "UNKNOWN",
+  "technology": "UNKNOWN",
+  "tests": "UNKNOWN"
+ },
+ "LION_EMPIRE_CORE": {
   "external": "BLOCKED",
   "independent_assurance": "UNKNOWN",
   "integration": "UNKNOWN",

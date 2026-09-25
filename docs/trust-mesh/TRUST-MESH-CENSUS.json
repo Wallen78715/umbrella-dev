@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at 03fa318",
+ "derived_from": "scripts/mesh_census.py over the repository at 1886cd3",
  "last_evidence": {
   "controls": 138,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 172,
+  "count": 184,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -127,6 +127,9 @@
    "test_degraded.Matrix.test_dm03_degraded_mode_never_bypasses_an_available_or_killed_whiteboxx",
    "test_degraded.Matrix.test_dm04_mind_down_verification_still_serves_and_nothing_is_synthesised",
    "test_degraded.Matrix.test_dm05_hq_absent_brains_operable_and_each_system_runs_without_umbrella",
+   "test_derived.Derived.test_dd01_every_derived_document_matches_its_sources",
+   "test_derived.Derived.test_dd02_a_hand_edit_and_a_stale_view_are_both_caught",
+   "test_derived.Derived.test_dd03_a_broken_generator_is_a_failure_not_a_pass",
    "test_federation.Federation_.test_f01_truth_law",
    "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
    "test_federation.Federation_.test_f03_the_federation_envelope",
@@ -198,6 +201,10 @@
    "test_mesh.Resilience.test_f01_observatory_reconstructs_and_explains_from_evidence",
    "test_mesh.Resilience.test_f02_observatory_writes_nothing_and_holds_no_authority",
    "test_mesh.Resilience.test_g01_cockpit_export_is_exactly_the_evidence",
+   "test_notech.NoTech.test_nt01_fix_healthkidz_mobile_is_a_bounded_blocked_job",
+   "test_notech.NoTech.test_nt02_gated_or_high_assurance_requests_become_decisions",
+   "test_notech.NoTech.test_nt03_nothing_undeclared_is_guessed",
+   "test_notech.NoTech.test_nt04_questions_are_answered_from_the_registry",
    "test_packets.Packets.test_pk01_real_packets_verify_without_prose",
    "test_packets.Packets.test_pk02_a_resealed_forgery_is_still_caught",
    "test_policy.Policy.test_po01_minimum_sharing_by_default",
@@ -217,6 +224,9 @@
    "test_safety.Safety.test_s03_a_drifted_frozen_system_opens_an_incident",
    "test_safety.Safety.test_s04_circuit_breaker_stops_hammering_a_stalled_core",
    "test_safety.Safety.test_s05_serialization_integrity",
+   "test_secrets.Secrets.test_ss01_every_planted_kind_is_found_and_none_is_leaked",
+   "test_secrets.Secrets.test_ss02_fingerprints_cannot_be_linked_across_runs",
+   "test_secrets.Secrets.test_ss03_the_repository_holds_no_secret",
    "test_synergy.Synergy.test_s01_mind_reasons_whiteboxx_adjudicates_founder_decides",
    "test_synergy.Synergy.test_s02_tampered_or_foreign_claims_are_refused",
    "test_synergy.Synergy.test_s03_stale_claims_are_expired_never_current",
@@ -280,7 +290,9 @@
    "test_work.Work.test_w04_the_engine_never_opens_a_gate",
    "test_work.Work.test_w05_failed_proof_or_scope_fails_the_job",
    "test_work.Work.test_w06_the_self_check_sees_every_candidate_tag",
-   "test_work.Work.test_w07_no_one_line_success_and_no_illegal_transition"
+   "test_work.Work.test_w07_no_one_line_success_and_no_illegal_transition",
+   "test_writer.Writer.test_wr01_exactly_one_writer",
+   "test_writer.Writer.test_wr02_the_hook_refuses_a_commit_by_anyone_but_the_holder"
   ]
  },
  "umbrella_tags": {

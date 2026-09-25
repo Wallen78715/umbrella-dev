@@ -5,24 +5,20 @@
    "item": "create a real Founder signing key",
    "because": "every signed decision so far used test keys",
    "source": "checkpoint report, universal consolidation 2"
-  },
-  {
-   "project": "HQ",
-   "item": "confirm that the eight HQ lions recovered from Captain Mind (Strategy, Product, Education, Health, Safety, Story, Operations, Research) are your eight AI lions",
-   "because": "mapping is DERIVED, not stated",
-   "source": "docs/portfolio/discovery.json"
-  },
-  {
-   "project": "CINEMATIC_MIND",
-   "item": "is Cinematic Mind MIND itself, a MIND programme, or a separate system?",
-   "because": "AMBIGUOUS in the artefacts",
-   "source": "docs/portfolio/discovery.json"
   }
  ],
  "resolved": [
   {
    "item": "may MIND answer reads while WHITEBOXX is down?",
    "resolvedBy": "R-02-004"
+  },
+  {
+   "item": "eight AI lions",
+   "resolvedBy": "R-03-004 (recover from Lion Empire / Captain HQ artefacts; else ROLE_CANON_REQUIRED)"
+  },
+  {
+   "item": "what is Cinematic Mind",
+   "resolvedBy": "R-03-005"
   }
  ]
 }

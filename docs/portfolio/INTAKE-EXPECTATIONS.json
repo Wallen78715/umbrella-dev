@@ -18,6 +18,18 @@
    "tag": "hz-zero-x-sprint-01",
    "commit": "eba9b11",
    "source": "BY REFERENCE: MIND and Captain Mind ledgers (source 648e632, checkpoint eba9b11)"
+  },
+  "LION_EMPIRE_CORE": {
+   "sha256": "53e8fd26a7d6de75fc4409da26604c4bc107572c99b15525aeb3a0a39dd7692c",
+   "source": "REPORTED by the Founder from another chat (2026-09-25), NOT verified here: LION-EMPIRE-CORE-01-ALL-FILES.zip"
+  },
+  "COMMANDER_VAULT": {
+   "commit": "577b9c2",
+   "source": "REPORTED by the Founder from another chat (2026-09-25), NOT verified here: Commander Vault V1.2 inside Lion Empire Core"
+  },
+  "CAPTAIN_HQ_OPS": {
+   "commit": "abbf457",
+   "source": "REPORTED by the Founder from another chat (2026-09-25), NOT verified here: Captain HQ Ops v1.0.1 inside Lion Empire Core"
   }
  }
 }

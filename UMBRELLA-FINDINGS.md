@@ -444,3 +444,33 @@ was done.
   without an explicit licence; nothing becomes canon by any of these steps. The two real pages are registered:
   CONTENT-0001 (the published Observatory repair) DRAFT -> RIGHTS_CLEARED -> APPROVED (ruling R-02-002) -> PUBLISHED
   (read-back receipt); CONTENT-0002 (the cockpit) RIGHTS_CLEARED, awaiting the Founder. CN01-CN05.
+
+## Foundation items (Founder ruling R-03-006)
+- **F-U92** FOUNDER NO-TECH MODE: "Fix HealthKidz mobile" becomes a bounded job (project, UI scope, standing
+  authority, prohibitions incl. health claims and child data, required UI QA, completion condition) that is BLOCKED
+  because HealthKidz's files are not here; HeartAid work and publication become Founder decisions; undeclared
+  sentences ("delete everything") are UNKNOWN and nothing is guessed. Mutant NT04 first CRASHED because the work
+  engine's own high-assurance refusal (defence in depth) surfaced as an unhandled exception -- the Founder would have
+  seen a crash, not an answer. The translator now returns the engine's refusal as an answer. NT01-NT04.
+- **F-U93** SECRET SCAN: every tracked file (231), the evidence and the delivered outputs scanned by six pattern
+  detectors plus raw keys inside key files: 0 findings (evidence/secret-scan.json). Attacked with a planted secret of
+  every kind including a raw key in the Founder-key format: all found; the serialized report contains none of them;
+  fingerprints are salted per run and cannot be linked across reports; a hex line outside a key file is not
+  mistaken for a key. The test file builds its fake secrets at runtime so it never trips the scan itself. SS01-SS04. On its first
+  pre-commit run the scan flagged ITSELF: the detector module held the literal OpenSSH key header in its own regex
+  (now assembled at runtime); and its first clean result had been hollow, because only TRACKED files were scanned, so
+  a new file was invisible until after its commit. It now scans tracked and untracked-but-not-ignored files.
+- **F-U94** ONE WRITER, MECHANICALLY: an atomic lock inside the git directory names the writer; a second writer is
+  refused at acquire, check and release; nobody may write while no lock is held; a pre-commit hook refuses any commit
+  whose identity does not hold the lock (proven with real commits in a scratch repository: the intruder's commit is
+  refused and absent from the log, the holder's lands); scripts/merge_job.py checks the lock before merging. The
+  builder acquired the lock and installed the hook in this repository: every later commit here passes it, and a
+  commit by another identity in this repository was refused. WR01-WR03; WR03 first survived as an EQUIVALENT mutant
+  (removing the no-lock check changes nothing, the next line refuses anyway) and was retargeted to the realistic
+  regression, allowing writes when nobody holds the lock.
+- **F-U95** DERIVED-DOCUMENT DRIFT: every derived portfolio document and the cockpit are regenerated in a scratch copy
+  and compared byte-for-byte with the repository (74 files, no drift; evidence/derived-drift.json). Attacked three
+  ways: a hand edit of the recovery map, a registry source changed without regenerating the views (the work queue
+  no longer matches), and a broken generator -- each caught and named; a failing generator is GENERATOR_FAILED,
+  never "no drift". DD01-DD02. The builder's first broken-generator attack was itself ineffective (the failure was
+  appended after the generator's own sys.exit(0)); the control run exposed it, and the attack now fails first.

@@ -127,6 +127,12 @@
   {
    "because": "ARTIFACT_MISSING",
    "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "CAPTAIN_HQ_OPS",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
    "project": "CC_TELEVISION",
    "status": "QUEUED"
   },
@@ -140,6 +146,12 @@
    "because": "ARTIFACT_MISSING",
    "item": "supply the frozen artefact (bundle, checksum, interface contract)",
    "project": "CINEMATIC_MIND",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "COMMANDER_VAULT",
    "status": "QUEUED"
   },
   {
@@ -235,6 +247,12 @@
   {
    "because": "ARTIFACT_MISSING",
    "item": "supply the frozen artefact (bundle, checksum, interface contract)",
+   "project": "LION_EMPIRE_CORE",
+   "status": "QUEUED"
+  },
+  {
+   "because": "ARTIFACT_MISSING",
+   "item": "supply the frozen artefact (bundle, checksum, interface contract)",
    "project": "LION_LAND",
    "status": "QUEUED"
   },
@@ -277,24 +295,58 @@
    "status": "QUEUED"
   },
   {
+   "because": "blocker class UNKNOWN",
+   "item": "UNKNOWN: canonical role awaits the Lion Empire / Captain HQ artefacts (R-03-004)",
+   "project": "HQ_LION_EDUCATION",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class UNKNOWN",
+   "item": "UNKNOWN: canonical role awaits the Lion Empire / Captain HQ artefacts (R-03-004)",
+   "project": "HQ_LION_HEALTH",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class UNKNOWN",
+   "item": "UNKNOWN: canonical role awaits the Lion Empire / Captain HQ artefacts (R-03-004)",
+   "project": "HQ_LION_OPERATIONS",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class UNKNOWN",
+   "item": "UNKNOWN: canonical role awaits the Lion Empire / Captain HQ artefacts (R-03-004)",
+   "project": "HQ_LION_PRODUCT",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class UNKNOWN",
+   "item": "UNKNOWN: canonical role awaits the Lion Empire / Captain HQ artefacts (R-03-004)",
+   "project": "HQ_LION_RESEARCH",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class UNKNOWN",
+   "item": "UNKNOWN: canonical role awaits the Lion Empire / Captain HQ artefacts (R-03-004)",
+   "project": "HQ_LION_SAFETY",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class UNKNOWN",
+   "item": "UNKNOWN: canonical role awaits the Lion Empire / Captain HQ artefacts (R-03-004)",
+   "project": "HQ_LION_STORY",
+   "status": "QUEUED"
+  },
+  {
+   "because": "blocker class UNKNOWN",
+   "item": "UNKNOWN: canonical role awaits the Lion Empire / Captain HQ artefacts (R-03-004)",
+   "project": "HQ_LION_STRATEGY",
+   "status": "QUEUED"
+  },
+  {
    "because": "every signed decision so far used test keys",
    "item": "create a real Founder signing key",
    "project": "UMBRELLA",
    "source": "checkpoint report, universal consolidation 2",
-   "status": "QUEUED"
-  },
-  {
-   "because": "mapping is DERIVED, not stated",
-   "item": "confirm that the eight HQ lions recovered from Captain Mind (Strategy, Product, Education, Health, Safety, Story, Operations, Research) are your eight AI lions",
-   "project": "HQ",
-   "source": "docs/portfolio/discovery.json",
-   "status": "QUEUED"
-  },
-  {
-   "because": "AMBIGUOUS in the artefacts",
-   "item": "is Cinematic Mind MIND itself, a MIND programme, or a separate system?",
-   "project": "CINEMATIC_MIND",
-   "source": "docs/portfolio/discovery.json",
    "status": "QUEUED"
   }
  ],

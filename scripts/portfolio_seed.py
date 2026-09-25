@@ -109,14 +109,23 @@ def seed(out_dir, wbx_bundle, mind_bundle=MIND_BUNDLE, reproduce_captain=True, r
               ("WATERCUBZ", "Watercubz", "PRODUCT", "PARTIAL", []),
               ("BRIGHTLIGHT_HQ", "Brightlight HQ", "OPERATIONS", "PARTIAL", []),
               ("COMMERCE", "Commerce / Etsy workflows", "EXTERNAL_ADAPTER", "PARTIAL", []),
-              ("N8N", "n8n workflow automation", "EXTERNAL_ADAPTER", "PARTIAL", [])]
+              ("N8N", "n8n workflow automation", "EXTERNAL_ADAPTER", "PARTIAL", []),
+              ("LION_EMPIRE_CORE", "Lion Empire Core", "OPERATIONS", "FROZEN",
+               ["REPORTED from another chat (2026-09-25): CLOSED / RECOVERABLE / HANDOFF READY; contains Commander Vault V1.2 "
+                "@577b9c2 and Captain HQ Ops v1.0.1 @abbf457; Captain Mind excluded; Etsy/Printify/n8n NOT_CONNECTED; "
+                "independent review not performed -- none of this verified here"]),
+              ("COMMANDER_VAULT", "Commander Vault", "COMPONENT", "FROZEN", ["REPORTED: V1.2 @577b9c2 inside Lion Empire Core"]),
+              ("CAPTAIN_HQ_OPS", "Captain HQ Ops", "OPERATIONS", "FROZEN", ["REPORTED: v1.0.1 @abbf457 inside Lion Empire Core"])]
     for pid, name, cls, maturity, notes in stated:
         m = new_manifest(pid, name, cls, maturity=maturity, notes=[MISSING] + notes)
         m["blockers"] = [MISSING]
         if pid == "CINEMATIC_MIND":
             m["relationships"] = [{"type": "REFERENCED_BY", "target": "MIND", "evidence": "MIND specs/FORGE-MIND-X-DIRECTIVE.md "
                                    "(verbatim extract of HZ_CINEMATIC_MIND_SUPER_MEGA_FORGE_PROMPT.docx)"}]
-            m["notes"].append("AMBIGUOUS: Cinematic Mind may be MIND itself, a MIND programme, or a separate system")
+            m["class"] = "BRAIN"
+            m["notes"].append("Founder classification R-03-005 (USER_STATED): a separate specialized cinematic/creative intelligence "
+                              "for Hollywood Zero; distinct from MIND and WHITEBOXX; not an authority root; not canon authority; "
+                              "not merged into Hollywood Zero; READ_ONLY / ARTIFACT_VERIFICATION_REQUIRED")
         if pid == "CAPTAIN_HQ":
             m["notes"].append("discovery (docs/portfolio/discovery.json): 6 modules PARTIAL (in Captain Mind or by "
                               "reference), 15 MISSING from every artefact supplied; state RECOVERY_REQUIRED")
@@ -133,10 +142,13 @@ def seed(out_dir, wbx_bundle, mind_bundle=MIND_BUNDLE, reproduce_captain=True, r
             lion = new_manifest(pid, name, "AGENT", maturity="MODELED")
             observe(lion, "maturity", "MODELED", "%s line %d (%s)" % (where, found[key]["line"], key))
             lion["blockers"] = ["CAPABILITY_GAP: no runtime agent -- modelled in Captain Mind only"] + \
+                (["UNKNOWN: canonical role awaits the Lion Empire / Captain HQ artefacts (R-03-004)"] if side == "HQ" else []) + \
                 (["EXTERNAL: Hollywood Zero NOT CONNECTED -- modeled role only, no production execution"] if side == "HZ" else [])
             lion["notes"] = ["authority RECOMMEND_ONLY: a specialist may recommend; Captain synthesizes; Ebrahim remains "
-                             "final authority"] + (["mapping to the Founder's eight AI lions is DERIVED (same count, HQ "
-                                                    "side) and awaits the Founder's confirmation"] if side == "HQ" else [])
+                             "final authority"] + (["as the Founder's canonical AI-lion role: ROLE_CANON_REQUIRED (ruling "
+                                                    "R-03-004) until verified against the real Lion Empire / Captain HQ "
+                                                    "artefacts; Captain Mind's code is a candidate source, not the canon"]
+                                                   if side == "HQ" else [])
             reg.save(lion)
     ccb = new_manifest("CAPTAIN_COMMAND_BRIDGE", "Captain Command Bridge (client half, Captain <-> Hollywood Zero)",
                        "COMPONENT", maturity="ARTIFACT_MISSING")

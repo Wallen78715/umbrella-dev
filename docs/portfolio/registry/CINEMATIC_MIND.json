@@ -6,7 +6,7 @@
   "ARTIFACT_MISSING: no artefact for this project was supplied to this session"
  ],
  "capabilities": [],
- "class": "PRODUCT",
+ "class": "BRAIN",
  "maturity": {
   "class": "USER_STATED",
   "evidence": null,
@@ -15,7 +15,7 @@
  "name": "Cinematic Mind",
  "notes": [
   "ARTIFACT_MISSING: no artefact for this project was supplied to this session",
-  "AMBIGUOUS: Cinematic Mind may be MIND itself, a MIND programme, or a separate system"
+  "Founder classification R-03-005 (USER_STATED): a separate specialized cinematic/creative intelligence for Hollywood Zero; distinct from MIND and WHITEBOXX; not an authority root; not canon authority; not merged into Hollywood Zero; READ_ONLY / ARTIFACT_VERIFICATION_REQUIRED"
  ],
  "prohibitedOperations": [
   "write",
