@@ -2064,6 +2064,54 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/core/orchestra.py",
+  "invariant": "ORCHESTRA concludes SAFE from abstentions",
+  "last_verdict": "NOT_RUN",
+  "mutant": "OR01",
+  "owner_test": "test_orchestra.Orchestra.test_or01_unknown_plus_insufficient_is_unable_to_establish_never_safe",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/orchestra.py",
+  "invariant": "majority turned into truth",
+  "last_verdict": "NOT_RUN",
+  "mutant": "OR02",
+  "owner_test": "test_orchestra.Orchestra.test_or02_quorum_is_not_truth",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/orchestra.py",
+  "invariant": "abstentions dropped from the result",
+  "last_verdict": "NOT_RUN",
+  "mutant": "OR03",
+  "owner_test": "test_orchestra.Orchestra.test_or01_unknown_plus_insufficient_is_unable_to_establish_never_safe",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/orchestra.py",
+  "invariant": "a conflict silently resolved",
+  "last_verdict": "NOT_RUN",
+  "mutant": "OR04",
+  "owner_test": "test_orchestra.Orchestra.test_or03_conflict_is_surfaced_not_resolved",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/orchestra.py",
+  "invariant": "a missing verifier hidden",
+  "last_verdict": "NOT_RUN",
+  "mutant": "OR05",
+  "owner_test": "test_orchestra.Orchestra.test_or04_degrade_do_not_lie",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/orchestra.py",
+  "invariant": "ORCHESTRA adds its own words",
+  "last_verdict": "NOT_RUN",
+  "mutant": "OR06",
+  "owner_test": "test_orchestra.Orchestra.test_or05_no_invisible_fourth_brain",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

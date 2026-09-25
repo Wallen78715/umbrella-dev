@@ -1,0 +1,17 @@
+{
+ "register": "UMBRELLA-CORE-SERENDIPITY (\u00a7102)",
+ "entries": [
+  {
+   "id": "S-T2-001",
+   "discovery": "a start/end snapshot of commit, tree and exact worktree turns 'evidence against moving source is invalid' into a pure function every evidence producer calls",
+   "enables": "any future campaign (chaos, load, hostile) inherits source-stability validity by calling one function",
+   "evidence": "tests/test_integrity.py; the gate's first stable run"
+  },
+  {
+   "id": "S-T2-002",
+   "discovery": "a combiner whose own words come from a fixed vocabulary makes 'no invisible fourth brain' mechanically testable: every output string is either vocabulary or verbatim input",
+   "enables": "the same string-provenance test can guard Captain's presentation layer and any future summariser",
+   "evidence": "tests/test_orchestra.py or05"
+  }
+ ]
+}

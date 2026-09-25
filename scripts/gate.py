@@ -10,7 +10,7 @@ from harness import frozen_identity, MIND_ROOT, WBX_ROOT, CAPTAIN_ROOT  # noqa: 
 from umbrella import manifests as M  # noqa: E402
 
 def run():
-    p = subprocess.run([sys.executable, "-W", "error::ResourceWarning", "-m", "unittest", "-v", "test_umbrella", "test_mesh", "test_synergy", "test_federation", "test_portfolio", "test_captain", "test_work", "test_safety", "test_journeys", "test_knowledge", "test_lab", "test_founder_kit", "test_degraded", "test_intake", "test_cockpit", "test_policy", "test_packets", "test_content", "test_notech", "test_secrets", "test_writer", "test_derived", "test_founder_keys", "test_integrity", "test_core"],
+    p = subprocess.run([sys.executable, "-W", "error::ResourceWarning", "-m", "unittest", "-v", "test_umbrella", "test_mesh", "test_synergy", "test_federation", "test_portfolio", "test_captain", "test_work", "test_safety", "test_journeys", "test_knowledge", "test_lab", "test_founder_kit", "test_degraded", "test_intake", "test_cockpit", "test_policy", "test_packets", "test_content", "test_notech", "test_secrets", "test_writer", "test_derived", "test_founder_keys", "test_integrity", "test_core", "test_orchestra"],
                        cwd=os.path.join(ROOT, "tests"), capture_output=True, text=True, timeout=1800)
     lines = [l for l in p.stderr.splitlines() if re.search(r" \.\.\. (ok|FAIL|ERROR|skipped)", l)]
     ran = re.search(r"Ran (\d+) tests", p.stderr)
