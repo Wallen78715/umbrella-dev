@@ -20,5 +20,13 @@
   "sha256": "bddd79a3e9a7b303793a0a09f8c4a03a3f63c86b098e42294a5906a95474ceb5",
   "state": "SEALED until the first independent review pass is complete (R-03-002)"
  },
- "correction": "an earlier session summary gave Package A as a34e13f4...; the transcript shows that was JOB-0004's FAILED, reverted build. The distributable file is the one above."
+ "correction": "an earlier session summary gave Package A as a34e13f4...; the transcript shows that was JOB-0004's FAILED, reverted build. The distributable file is the one above.",
+ "founderCopyCheck": {
+  "when": "2026-09-25",
+  "what": "the Founder uploaded their downloaded copies back into this conversation",
+  "packageA": "byte-identical to the verified Package A (sha256 97f19f67...), and its loose BLINDNESS.md, reproduce.sh and CONTRACT.md identical to the files inside it",
+  "keyKit": "byte-identical to the rebuilt kit that includes CEREMONY.md",
+  "bundle": "byte-identical to the latest delivery (umbrella-universal-01 at e8f0d21; Candidate 1 tag object 241d7bcb)",
+  "sent": "not recorded: sending Package A to a separate reviewer is the Founder's act"
+ }
 }
