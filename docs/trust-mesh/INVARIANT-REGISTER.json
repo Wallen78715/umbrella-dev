@@ -1904,6 +1904,38 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/founder_keys.py",
+  "invariant": "a compromised key accepted for a backdated decision",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FR01",
+  "owner_test": "test_founder_keys.FounderKeys.test_fr04_a_compromised_key_is_refused_even_when_it_backdates",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/founder_keys.py",
+  "invariant": "a lost key accepted after its retirement",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FR02",
+  "owner_test": "test_founder_keys.FounderKeys.test_fr03_a_lost_key_keeps_its_past_but_has_no_future",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/founder_keys.py",
+  "invariant": "a revoked key made active again",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FR03",
+  "owner_test": "test_founder_keys.FounderKeys.test_fr04_a_compromised_key_is_refused_even_when_it_backdates",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/founder_keys.py",
+  "invariant": "decisions verified with no Founder key configured",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FR04",
+  "owner_test": "test_founder_keys.FounderKeys.test_fr01_not_configured_verifies_nothing",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

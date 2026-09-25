@@ -25,6 +25,9 @@ Sign a revocation with the old key if you still can, otherwise give a written ru
 the stated moment, Umbrella opens incident mode and lists every decision the old key signed for your review; you
 create a new key. A revoked key never becomes valid again.
 
-## Still to build (next)
-The loader for `FOUNDER-PUBLIC-KEY.json` with its retirement and revocation list, and tests proving that a decision
-signed after revocation is refused.
+## How Umbrella applies this
+`umbrella/founder_keys.py` reads `docs/founder/FOUNDER-PUBLIC-KEY.json`. With no file, Umbrella is NOT_CONFIGURED and
+verifies nothing. An ACTIVE key verifies decisions. A RETIRED (lost) key keeps the decisions it signed before its
+retirement moment and none after. A REVOKED (possibly stolen) key is refused for everything presented after
+revocation, even if the decision claims an earlier date, because a thief can write any date; and a revoked key can
+never be made active again. Tested in `tests/test_founder_keys.py`.

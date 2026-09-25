@@ -1,0 +1,24 @@
+{
+ "record": "REVIEW PACKAGE DISTRIBUTION (JOB-0006) -- the bytes to send, identified mechanically",
+ "packageA": {
+  "file": "UMBRELLA-REVIEW-PACKAGE-A.zip",
+  "sha256": "97f19f67eb95b16d4075efeee1538e229fff8e1af0bad1a759d9e5ca8ad30354",
+  "approvedToSend": "R-03-002",
+  "verifiedByContent": {
+   "internalChecksums": "3/3 OK",
+   "operativeDocuments": "CONTRACT, BLINDNESS, RESULT-TEMPLATE, reproduce.sh byte-identical to job/JOB-0006",
+   "umbrellaBundle": "tag object 241d7bcb -> commit f61c843 (Candidate 1)",
+   "mindBundle": "f54f6cbc... = published checksum",
+   "whiteboxxBundle": "81fb7ffe... = handoff checksum",
+   "builderMaterial": "none found"
+  },
+  "sent": false,
+  "sender": "the Founder (the builder has no channel to a reviewer)"
+ },
+ "packageB": {
+  "file": "UMBRELLA-REVIEW-PACKAGE-B.zip",
+  "sha256": "bddd79a3e9a7b303793a0a09f8c4a03a3f63c86b098e42294a5906a95474ceb5",
+  "state": "SEALED until the first independent review pass is complete (R-03-002)"
+ },
+ "correction": "an earlier session summary gave Package A as a34e13f4...; the transcript shows that was JOB-0004's FAILED, reverted build. The distributable file is the one above."
+}

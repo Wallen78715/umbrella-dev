@@ -481,3 +481,14 @@ was done.
   sending Package A to a genuinely separate reviewer is the Founder's physical act -- the builder has no channel to a
   reviewer, so no execution is recorded and Package B stays sealed. The UI QA instrument crashed on a relative path;
   it now resolves paths itself.
+- **F-U97** CORRECTION OF THE BUILDER'S OWN RECORD: the earlier session summary gave Package A's sha256 as
+  a34e13f4...; the transcript shows that was the build of JOB-0004 (FAILED, reverted). The Package A actually in the
+  outputs (sha256 97f19f67...) had never had its hash recorded. It was verified by CONTENT before any sending: its
+  three input checksums, its four operative documents byte-identical to job/JOB-0006, its Umbrella bundle carrying
+  exactly Candidate 1's tag object, both frozen inputs equal to their published checksums, and no builder material.
+  Its identity is now recorded in docs/review/DISTRIBUTION.json. Lesson: a hash quoted from a summary is a claim.
+- **F-U98** FOUNDER KEY INTEGRATION POINT (R-03-003): docs/founder/FOUNDER-PUBLIC-KEY.json via umbrella/founder_keys.py;
+  NOT_CONFIGURED verifies nothing; a RETIRED (lost) key keeps its earlier decisions and none after; a REVOKED
+  (possibly stolen) key is refused even for a decision that claims an earlier date, since a thief can backdate; a
+  revoked key can never be re-activated. The key kit in the outputs was stale (no ceremony guide); rebuilt with it.
+  No key was created. FR01-FR04.

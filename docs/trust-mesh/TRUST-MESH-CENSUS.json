@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at 9fee643",
+ "derived_from": "scripts/mesh_census.py over the repository at f304b91",
  "last_evidence": {
   "controls": 147,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 184,
+  "count": 188,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -139,6 +139,10 @@
    "test_federation.Federation_.test_f07_disagreement_is_preserved_not_resolved",
    "test_federation.Federation_.test_f08_only_a_signed_founder_decision_decides",
    "test_federation.Federation_.test_f09_stalls_time_out_to_partial_results_never_to_success",
+   "test_founder_keys.FounderKeys.test_fr01_not_configured_verifies_nothing",
+   "test_founder_keys.FounderKeys.test_fr02_only_the_active_key_speaks",
+   "test_founder_keys.FounderKeys.test_fr03_a_lost_key_keeps_its_past_but_has_no_future",
+   "test_founder_keys.FounderKeys.test_fr04_a_compromised_key_is_refused_even_when_it_backdates",
    "test_founder_kit.FounderKit.test_fk01_the_kit_is_byte_compatible_with_umbrella",
    "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
    "test_founder_kit.FounderKit.test_fk03_the_kit_signs_a_degraded_read_umbrella_accepts",
