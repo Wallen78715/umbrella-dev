@@ -34,6 +34,14 @@
   },
   {
    "status": "PASSED",
+   "test": "test_console.Console.test_cs01_refusals_are_counted_by_their_code_and_degradation_is_shown"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_console.Console.test_cs02_explain_route_uses_only_the_trace"
+  },
+  {
+   "status": "PASSED",
    "test": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips"
   },
   {
@@ -462,6 +470,22 @@
   },
   {
    "status": "PASSED",
+   "test": "test_onboarding.Onboarding.test_on01_a_declaration_never_asks_for_execution"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_onboarding.Onboarding.test_on02_the_declaration_is_proven_against_the_real_system"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_onboarding.Onboarding.test_on03_registration_grants_no_authority"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_onboarding.Onboarding.test_on04_an_upgrade_is_explicit_and_brings_no_new_permission"
+  },
+  {
+   "status": "PASSED",
    "test": "test_orchestra.Orchestra.test_or01_unknown_plus_insufficient_is_unable_to_establish_never_safe"
   },
   {
@@ -543,6 +567,22 @@
   {
    "status": "PASSED",
    "test": "test_portfolio.Portfolio.test_p06_the_seeded_portfolio_is_honest"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_recovery.Recovery.test_rc01_an_interrupted_write_leaves_the_previous_snapshot"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_recovery.Recovery.test_rc02_a_tampered_or_torn_snapshot_is_refused_whole"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_recovery.Recovery.test_rc03_restore_is_neither_authorization_nor_forgetting"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_recovery.Recovery.test_rc05_a_catastrophic_reset_needs_the_founder_and_keeps_the_evidence"
   },
   {
    "status": "PASSED",
@@ -778,7 +818,7 @@
   }
  ],
  "counts": {
-  "KILLED": 303
+  "KILLED": 320
  },
  "mutants": [
   {
@@ -2901,22 +2941,141 @@
    "mutant": "VE05 broken references tolerated",
    "owner": "test_evidence.Evidence.test_ev03_a_consequential_chain_is_complete_ordered_and_linked",
    "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/recovery.py",
+   "mutant": "RC01 a snapshot loaded without checking its seal",
+   "owner": "test_recovery.Recovery.test_rc02_a_tampered_or_torn_snapshot_is_refused_whole",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/recovery.py",
+   "mutant": "RC02 a snapshot written in place",
+   "owner": "test_recovery.Recovery.test_rc01_an_interrupted_write_leaves_the_previous_snapshot",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/recovery.py",
+   "mutant": "RC03 restored approvals still authorize",
+   "owner": "test_recovery.Recovery.test_rc03_restore_is_neither_authorization_nor_forgetting",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/recovery.py",
+   "mutant": "RC04 restore forgets spent decisions",
+   "owner": "test_recovery.Recovery.test_rc03_restore_is_neither_authorization_nor_forgetting",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/recovery.py",
+   "mutant": "RC05 restored peers reported connected",
+   "owner": "test_recovery.Recovery.test_rc03_restore_is_neither_authorization_nor_forgetting",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/mission.py",
+   "mutant": "RC06 a recovered mission resumes by itself",
+   "owner": "test_recovery.Recovery.test_rc03_restore_is_neither_authorization_nor_forgetting",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/recovery.py",
+   "mutant": "RC07 a catastrophic reset without the Founder",
+   "owner": "test_recovery.Recovery.test_rc05_a_catastrophic_reset_needs_the_founder_and_keeps_the_evidence",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/onboarding.py",
+   "mutant": "ON01 a declaration asking for execution accepted",
+   "owner": "test_onboarding.Onboarding.test_on01_a_declaration_never_asks_for_execution",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/onboarding.py",
+   "mutant": "ON02 undeclared capabilities tolerated",
+   "owner": "test_onboarding.Onboarding.test_on02_the_declaration_is_proven_against_the_real_system",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/onboarding.py",
+   "mutant": "ON03 identity not checked against the declaration",
+   "owner": "test_onboarding.Onboarding.test_on02_the_declaration_is_proven_against_the_real_system",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/onboarding.py",
+   "mutant": "ON04 a non-conformant system registered",
+   "owner": "test_onboarding.Onboarding.test_on03_registration_grants_no_authority",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/onboarding.py",
+   "mutant": "ON05 undeclared truth states tolerated",
+   "owner": "test_onboarding.Onboarding.test_on02_the_declaration_is_proven_against_the_real_system",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/onboarding.py",
+   "mutant": "ON06 an upgrade replaces silently",
+   "owner": "test_onboarding.Onboarding.test_on04_an_upgrade_is_explicit_and_brings_no_new_permission",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/console.py",
+   "mutant": "CS01 refusal codes flattened away",
+   "owner": "test_console.Console.test_cs01_refusals_are_counted_by_their_code_and_degradation_is_shown",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/console.py",
+   "mutant": "CS02 an open circuit hidden from the console",
+   "owner": "test_console.Console.test_cs01_refusals_are_counted_by_their_code_and_degradation_is_shown",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/console.py",
+   "mutant": "CS03 the route explanation adds its own words",
+   "owner": "test_console.Console.test_cs02_explain_route_uses_only_the_trace",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/console.py",
+   "mutant": "CS04 the explanation loses the caller chain",
+   "owner": "test_console.Console.test_cs02_explain_route_uses_only_the_trace",
+   "verdict": "KILLED"
   }
  ],
  "sourceStability": {
   "end": {
-   "commit": "d6e984724d730f4a9dbb467143c88bf6dbfdf5c4",
+   "commit": "f442af586d33eaa7b8e67ec812afa32831840f3b",
    "dirtyEntries": 1,
-   "tree": "0b63a924693e5aa74b76d5da740f422399ef7d80",
-   "worktree": "0bae68719e0ebbdbecd83a4d55e16776ae0d6efcd29fad2be8927835f7900cfb"
+   "tree": "e75ec94ef3ab3f84719dcd373dac72306c282a6a",
+   "worktree": "9c34c2d8cfec03132b4fd0f0e8042c28099ee375e0be233b833c1ae224213fa7"
   },
   "moved": [],
   "stable": true,
   "start": {
-   "commit": "d6e984724d730f4a9dbb467143c88bf6dbfdf5c4",
+   "commit": "f442af586d33eaa7b8e67ec812afa32831840f3b",
    "dirtyEntries": 1,
-   "tree": "0b63a924693e5aa74b76d5da740f422399ef7d80",
-   "worktree": "0bae68719e0ebbdbecd83a4d55e16776ae0d6efcd29fad2be8927835f7900cfb"
+   "tree": "e75ec94ef3ab3f84719dcd373dac72306c282a6a",
+   "worktree": "9c34c2d8cfec03132b4fd0f0e8042c28099ee375e0be233b833c1ae224213fa7"
   },
   "verdict": "STABLE"
  },

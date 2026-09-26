@@ -2426,7 +2426,7 @@
  {
   "file": "umbrella/core/recovery.py",
   "invariant": "a snapshot loaded without checking its seal",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "RC01",
   "owner_test": "test_recovery.Recovery.test_rc02_a_tampered_or_torn_snapshot_is_refused_whole",
   "status": "ENFORCED"
@@ -2434,7 +2434,7 @@
  {
   "file": "umbrella/core/recovery.py",
   "invariant": "a snapshot written in place",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "RC02",
   "owner_test": "test_recovery.Recovery.test_rc01_an_interrupted_write_leaves_the_previous_snapshot",
   "status": "ENFORCED"
@@ -2442,7 +2442,7 @@
  {
   "file": "umbrella/core/recovery.py",
   "invariant": "restored approvals still authorize",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "RC03",
   "owner_test": "test_recovery.Recovery.test_rc03_restore_is_neither_authorization_nor_forgetting",
   "status": "ENFORCED"
@@ -2450,7 +2450,7 @@
  {
   "file": "umbrella/core/recovery.py",
   "invariant": "restore forgets spent decisions",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "RC04",
   "owner_test": "test_recovery.Recovery.test_rc03_restore_is_neither_authorization_nor_forgetting",
   "status": "ENFORCED"
@@ -2458,7 +2458,7 @@
  {
   "file": "umbrella/core/recovery.py",
   "invariant": "restored peers reported connected",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "RC05",
   "owner_test": "test_recovery.Recovery.test_rc03_restore_is_neither_authorization_nor_forgetting",
   "status": "ENFORCED"
@@ -2466,7 +2466,7 @@
  {
   "file": "umbrella/core/mission.py",
   "invariant": "a recovered mission resumes by itself",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "RC06",
   "owner_test": "test_recovery.Recovery.test_rc03_restore_is_neither_authorization_nor_forgetting",
   "status": "ENFORCED"
@@ -2474,7 +2474,7 @@
  {
   "file": "umbrella/core/recovery.py",
   "invariant": "a catastrophic reset without the Founder",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "RC07",
   "owner_test": "test_recovery.Recovery.test_rc05_a_catastrophic_reset_needs_the_founder_and_keeps_the_evidence",
   "status": "ENFORCED"
@@ -2482,7 +2482,7 @@
  {
   "file": "umbrella/core/onboarding.py",
   "invariant": "a declaration asking for execution accepted",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "ON01",
   "owner_test": "test_onboarding.Onboarding.test_on01_a_declaration_never_asks_for_execution",
   "status": "ENFORCED"
@@ -2490,7 +2490,7 @@
  {
   "file": "umbrella/core/onboarding.py",
   "invariant": "undeclared capabilities tolerated",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "ON02",
   "owner_test": "test_onboarding.Onboarding.test_on02_the_declaration_is_proven_against_the_real_system",
   "status": "ENFORCED"
@@ -2498,7 +2498,7 @@
  {
   "file": "umbrella/core/onboarding.py",
   "invariant": "identity not checked against the declaration",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "ON03",
   "owner_test": "test_onboarding.Onboarding.test_on02_the_declaration_is_proven_against_the_real_system",
   "status": "ENFORCED"
@@ -2506,7 +2506,7 @@
  {
   "file": "umbrella/core/onboarding.py",
   "invariant": "a non-conformant system registered",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "ON04",
   "owner_test": "test_onboarding.Onboarding.test_on03_registration_grants_no_authority",
   "status": "ENFORCED"
@@ -2514,7 +2514,7 @@
  {
   "file": "umbrella/core/onboarding.py",
   "invariant": "undeclared truth states tolerated",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "ON05",
   "owner_test": "test_onboarding.Onboarding.test_on02_the_declaration_is_proven_against_the_real_system",
   "status": "ENFORCED"
@@ -2522,7 +2522,7 @@
  {
   "file": "umbrella/core/onboarding.py",
   "invariant": "an upgrade replaces silently",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "ON06",
   "owner_test": "test_onboarding.Onboarding.test_on04_an_upgrade_is_explicit_and_brings_no_new_permission",
   "status": "ENFORCED"
@@ -2530,7 +2530,7 @@
  {
   "file": "umbrella/core/console.py",
   "invariant": "refusal codes flattened away",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CS01",
   "owner_test": "test_console.Console.test_cs01_refusals_are_counted_by_their_code_and_degradation_is_shown",
   "status": "ENFORCED"
@@ -2538,7 +2538,7 @@
  {
   "file": "umbrella/core/console.py",
   "invariant": "an open circuit hidden from the console",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CS02",
   "owner_test": "test_console.Console.test_cs01_refusals_are_counted_by_their_code_and_degradation_is_shown",
   "status": "ENFORCED"
@@ -2546,7 +2546,7 @@
  {
   "file": "umbrella/core/console.py",
   "invariant": "the route explanation adds its own words",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CS03",
   "owner_test": "test_console.Console.test_cs02_explain_route_uses_only_the_trace",
   "status": "ENFORCED"
@@ -2554,7 +2554,7 @@
  {
   "file": "umbrella/core/console.py",
   "invariant": "the explanation loses the caller chain",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CS04",
   "owner_test": "test_console.Console.test_cs02_explain_route_uses_only_the_trace",
   "status": "ENFORCED"

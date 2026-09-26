@@ -3,10 +3,10 @@
  "ceiling": "reconstruction from artefacts proven; NOT independent assurance",
  "claimCheckerOnThisRun": {
   "killed": {
-   "CORRECT": 303
+   "CORRECT": 320
   },
   "reached": {
-   "CORRECT": 303
+   "CORRECT": 320
   }
  },
  "gate": "PASS",
@@ -14,9 +14,9 @@
  "mind_bundle_expected": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
  "proofs_run_in_clean_room": [
   "scripts/requalify_kernel.py",
-  "scripts/gate.py 3 (32 batteries, 238 tests)",
-  "tests/mutation.py (303, 194 controls)",
-  "tests/reachability.py (303)"
+  "scripts/gate.py 3 (35 batteries, 250 tests)",
+  "tests/mutation.py (320, 204 controls)",
+  "tests/reachability.py (320)"
  ],
  "same_machine_same_builder": true,
  "sourceStability": {
@@ -26,11 +26,11 @@
  },
  "source_bundles_sha256": {
   "MIND-MASTER.bundle": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
-  "umbrella-d6e9847.bundle": "4c537246e44246e89170e25a8374a5f171a88115cf837081b9f91482af5fed31",
+  "umbrella-f442af5.bundle": "f28c9e13e96218d5833bbc0efa531ffd894250e39a93ab73148a5977b2bae00a",
   "wbx/02_SOURCE/whiteboxx-pre-external-01.bundle": "81fb7ffeadbc7f0f7a444e4e598ececb6303512b5b7a6dbd7e4018d3ad685286"
  },
- "umbrella_commit_tested": "d6e984724d730f4a9dbb467143c88bf6dbfdf5c4",
- "what": "TRACK 2 (umbrella-track2-core) clean-room reconstruction #2 green: phases 6-9 included (not a candidate)",
+ "umbrella_commit_tested": "f442af586d33eaa7b8e67ec812afa32831840f3b",
+ "what": "TRACK 2 (umbrella-track2-core) clean-room reconstruction #3 green: phases 10-12 included (not a candidate)",
  "whiteboxx_handoff_checksums": "11/11 OK",
- "workspace": "/tmp/cleanroom-t2c -- UMBRELLA_WORKSPACE pointed at the clean room itself"
+ "workspace": "/tmp/cleanroom-t2d -- UMBRELLA_WORKSPACE pointed at the clean room itself"
 }

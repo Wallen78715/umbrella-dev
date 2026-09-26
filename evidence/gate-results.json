@@ -1,5 +1,5 @@
 {
- "at": "2026-09-25 16:49:04",
+ "at": "2026-09-26 02:38:16",
  "frozen_after": {
   "CAPTAIN_MIND": {
    "commit": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
@@ -38,43 +38,43 @@
  "gate": "PASS",
  "runs": [
   {
-   "ok": 238,
-   "ran": 238,
-   "result_lines": 238,
+   "ok": 250,
+   "ran": 250,
+   "result_lines": 250,
    "returncode": 0,
    "tail": "OK"
   },
   {
-   "ok": 238,
-   "ran": 238,
-   "result_lines": 238,
+   "ok": 250,
+   "ran": 250,
+   "result_lines": 250,
    "returncode": 0,
    "tail": "OK"
   },
   {
-   "ok": 238,
-   "ran": 238,
-   "result_lines": 238,
+   "ok": 250,
+   "ran": 250,
+   "result_lines": 250,
    "returncode": 0,
    "tail": "OK"
   }
  ],
  "sourceStability": {
   "end": {
-   "commit": "d6e984724d730f4a9dbb467143c88bf6dbfdf5c4",
+   "commit": "f442af586d33eaa7b8e67ec812afa32831840f3b",
    "dirtyEntries": 0,
-   "tree": "0b63a924693e5aa74b76d5da740f422399ef7d80",
+   "tree": "e75ec94ef3ab3f84719dcd373dac72306c282a6a",
    "worktree": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "moved": [],
   "stable": true,
   "start": {
-   "commit": "d6e984724d730f4a9dbb467143c88bf6dbfdf5c4",
+   "commit": "f442af586d33eaa7b8e67ec812afa32831840f3b",
    "dirtyEntries": 0,
-   "tree": "0b63a924693e5aa74b76d5da740f422399ef7d80",
+   "tree": "e75ec94ef3ab3f84719dcd373dac72306c282a6a",
    "worktree": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "verdict": "STABLE"
  },
- "umbrella_head_at_run": "d6e984724d730f4a9dbb467143c88bf6dbfdf5c4"
+ "umbrella_head_at_run": "f442af586d33eaa7b8e67ec812afa32831840f3b"
 }
