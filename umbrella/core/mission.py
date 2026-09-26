@@ -65,6 +65,8 @@ class Mission:
         return all(self.steps[d]["state"] == "SUCCEEDED" for d in s.get("dependsOn", []))
 
     def run(self, kernel, envelope_for):
+        if self.state == "RECOVERED_NEEDS_REVIEW":                  # §060: a restored mission never resumes by itself
+            return self
         if self.state == "CREATED" and not self.validate(kernel):
             return self
         if self.state in FINAL:

@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at d6e9847",
+ "derived_from": "scripts/mesh_census.py over the repository at aff004e",
  "last_evidence": {
   "controls": 194,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 238,
+  "count": 243,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -268,6 +268,11 @@
    "test_portfolio.Portfolio.test_p04_configured_is_not_connected",
    "test_portfolio.Portfolio.test_p05_ai_lions_without_canon_cannot_receive_work",
    "test_portfolio.Portfolio.test_p06_the_seeded_portfolio_is_honest",
+   "test_recovery.Recovery.test_rc01_an_interrupted_write_leaves_the_previous_snapshot",
+   "test_recovery.Recovery.test_rc02_a_tampered_or_torn_snapshot_is_refused_whole",
+   "test_recovery.Recovery.test_rc03_restore_is_neither_authorization_nor_forgetting",
+   "test_recovery.Recovery.test_rc04_a_recovered_unknown_outcome_is_not_rerun_after_review",
+   "test_recovery.Recovery.test_rc05_a_catastrophic_reset_needs_the_founder_and_keeps_the_evidence",
    "test_resilience.Resilience.test_rs01_a_breaker_opens_and_says_why",
    "test_resilience.Resilience.test_rs02_after_cooldown_exactly_one_probe",
    "test_resilience.Resilience.test_rs03_hung_calls_saturate_and_are_refused_not_multiplied",
