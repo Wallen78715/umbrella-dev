@@ -21,7 +21,7 @@ def req(nonce, rid):
             "protocolVersion": "2.0", "schemaVersion": "2.0", "capabilityVersion": "1", "createdAt": now, "expiresAt": now + 60,
             "freshnessCeiling": 30.0, "nonce": nonce, "replayToken": "r", "authorityCeiling": "ADVISORY", "truthSemantics": "PRESERVE",
             "provenance": [], "sensitivity": "INTERNAL", "expectedResponse": "x", "timeoutMs": 2000, "cancellation": "NOT_CANCELLABLE",
-            "idempotencyKey": None}
+            "idempotencyKey": None, "payload": {}}
 
 
 class Phase8(unittest.TestCase):

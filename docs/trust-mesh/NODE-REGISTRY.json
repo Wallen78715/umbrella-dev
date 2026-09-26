@@ -35,6 +35,7 @@
  {
   "identity": {
    "tags": {
+    "integrity-event-1-a0acabd": "a0acabd",
     "umbrella-01-phase1-candidate": "98636ab",
     "umbrella-01-phase1a-hardening-candidate": "eddb5da",
     "umbrella-01-phase1b-candidate": "db38ce4",

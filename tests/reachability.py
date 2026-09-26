@@ -53,7 +53,8 @@ def main():
             shutil.rmtree(os.path.dirname(copy))
             continue
         out = tempfile.mktemp(prefix="probe-hits-")
-        env = dict(os.environ, UMBRELLA_SOURCE_REPO=ROOT, PYTHONPATH=PROBE + os.pathsep + os.environ.get("PYTHONPATH", ""),
+        env = dict(os.environ, UMBRELLA_SOURCE_REPO=ROOT, UMBRELLA_WORKSPACE=os.environ.get("UMBRELLA_WORKSPACE", os.path.dirname(ROOT)),
+                   PYTHONPATH=PROBE + os.pathsep + os.environ.get("PYTHONPATH", ""),
                    UMBRELLA_PROBE_TARGETS=";".join("%s:%d" % (path, n) for n in lines), UMBRELLA_PROBE_OUT=out)
         p = subprocess.run([sys.executable, "-m", "unittest", owner], cwd=os.path.join(copy, "tests"), env=env,
                            capture_output=True, text=True, timeout=900)

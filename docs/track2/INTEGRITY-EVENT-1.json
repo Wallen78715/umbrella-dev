@@ -42,5 +42,13 @@
   "executed": "NONE of the unobserved code was executed"
  },
  "status": "UNOBSERVED_WORK_QUARANTINED -- may be adopted only after re-verification (review of every line, then the full gate, campaigns and a clean room)",
- "lesson": "commit only NAMED files and compare the staged set with the intended set before every commit"
+ "lesson": "commit only NAMED files and compare the staged set with the intended set before every commit",
+ "resolution": {
+  "state": "RESOLVED",
+  "finding": "the 'unobserved' writes (08:44-08:48 UTC) are this builder's own \u00a7016-\u00a7019 work from a turn whose conversation record the intake run could not see; the intake run's containment (preserve in a tag, remove from the branch, record) was correct",
+  "attributionByContent": "nine distinctive strings authored in that turn -- the WHITEBOXX scope text, the verbatim-verdict line (D-T2-016), the result-digest evidence reference, the payload field, the presentation phrase, the forgery guard, the verified-False assertion, the D-T2-016 register entry and mutant TR04 -- are all present in integrity-event-1-a0acabd",
+  "restoration": "explicit per-file checkout of the code, tests and scripts from the tag onto umbrella-track2-core; the register merged; the red run's evidence and derived files NOT restored (regenerated instead); the tag is kept",
+  "whyThatRunWasRed": "a crash-prone refusal assertion in test_triad (caught by l06) and D-T2-017",
+  "newControl": "D-T2-018: commits only through scripts/commit_checked.py with a declared path set"
+ }
 }

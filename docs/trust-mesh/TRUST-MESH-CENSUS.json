@@ -1,16 +1,16 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at 380588a",
+ "derived_from": "scripts/mesh_census.py over the repository at b1c7fcc",
  "last_evidence": {
   "controls": 213,
-  "gate": "PASS",
+  "gate": "FAIL",
   "mutants": {
    "KILLED": 334
   },
-  "tested_commit": "380588a",
+  "tested_commit": "b1c7fcc",
   "tests_per_run": [
-   260,
-   260,
-   260
+   265,
+   265,
+   265
   ]
  },
  "nodes": {
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 260,
+  "count": 265,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -310,6 +310,10 @@
    "test_synergy.Synergy.test_s06_mind_cannot_mint_authority_through_verification",
    "test_synergy.Synergy.test_s07_a_claim_without_a_time_is_unknown_not_clean",
    "test_synergy.Synergy.test_s08_whiteboxx_gone_means_no_answer_and_no_verdict",
+   "test_triad.Triad.test_tr01_mind_travels_verbatim_and_is_never_promoted",
+   "test_triad.Triad.test_tr02_whiteboxx_keeps_its_scope",
+   "test_triad.Triad.test_tr03_without_whiteboxx_nothing_is_presented_as_verified",
+   "test_triad.Triad.test_tr04_captain_is_connected_read_only_and_says_so",
    "test_umbrella.Fresh.test_fu7_capability_expiry_and_stale_timestamp",
    "test_umbrella.Fresh.test_fu7_capability_secret_never_ledgered_or_echoed",
    "test_umbrella.Fresh.test_fu7_captured_proof_cannot_be_reused",
@@ -368,10 +372,12 @@
    "test_work.Work.test_w07_no_one_line_success_and_no_illegal_transition",
    "test_writer.Writer.test_wr01_exactly_one_writer",
    "test_writer.Writer.test_wr02_the_hook_refuses_a_commit_by_anyone_but_the_holder",
-   "test_writer.Writer.test_wr03_a_stale_lock_is_never_reclaimed_silently"
+   "test_writer.Writer.test_wr03_a_stale_lock_is_never_reclaimed_silently",
+   "test_writer.Writer.test_wr06_only_declared_changes_can_be_committed"
   ]
  },
  "umbrella_tags": {
+  "integrity-event-1-a0acabd": "a0acabd",
   "umbrella-01-phase1-candidate": "98636ab",
   "umbrella-01-phase1a-hardening-candidate": "eddb5da",
   "umbrella-01-phase1b-candidate": "db38ce4",

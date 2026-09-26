@@ -73,5 +73,22 @@ class Writer(unittest.TestCase):
         self.assertEqual((audit[0]["from"], audit[0]["to"], audit[0]["ruling"]), ("builder", "successor", "R-X"))
 
 
+    def test_wr06_only_declared_changes_can_be_committed(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import commit_checked as CC
+        d = repo(self)
+        for f in ("mine.py", "theirs.py"):
+            with open(os.path.join(d, f), "w") as fh:
+                fh.write(f)
+        code, why = CC.commit(d, "mine only", ["mine.py"])
+        self.assertEqual(code, 2)                                                 # another run's file is present
+        self.assertIn("theirs.py", why)
+        log = subprocess.run(["git", "-C", d, "log", "--oneline"], capture_output=True, text=True).stdout
+        self.assertEqual(log.strip(), "")
+        os.remove(os.path.join(d, "theirs.py"))
+        self.assertEqual(CC.commit(d, "mine only", ["mine.py"])[0], 0)
+
+
 if __name__ == "__main__":
     unittest.main()
