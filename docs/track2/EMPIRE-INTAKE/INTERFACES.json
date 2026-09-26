@@ -1,0 +1,185 @@
+{
+ "generatedFrom": "the code itself (ast); regenerate, never edit",
+ "modules": {
+  "umbrella/core/authority.py": [
+   "ACTIONS",
+   "HUMAN_PRINCIPALS",
+   "FIELDS",
+   "class AuthorityError()",
+   "class Authority(decide)"
+  ],
+  "umbrella/core/compiler.py": [
+   "DEGRADED_PATHS",
+   "LABEL",
+   "def compile_mission(defn, kernel, source)",
+   "def dry_run(defn, kernel, source)",
+   "def run_compiled(defn, kernel, envelope_for, mission_cls)"
+  ],
+  "umbrella/core/console.py": [
+   "def console(kernel, missions)",
+   "def explain_route(kernel, request_id)"
+  ],
+  "umbrella/core/control.py": [
+   "PACKET",
+   "RESPONSES",
+   "ORIGINS",
+   "class ControlRefused()",
+   "def validate_packet(p, now)",
+   "class Approvals(respond)",
+   "def recommendation(rec_id, system, recommends, basis, uncertainty, alternatives, evidence_refs)",
+   "def decide(question, options, recommendations, resolved)",
+   "class Command(confirm, executable)",
+   "def health(kernel)"
+  ],
+  "umbrella/core/envelope.py": [
+   "PROTOCOLS",
+   "PROTOCOL_FLOOR",
+   "SENSITIVITY",
+   "CEILINGS",
+   "CANCELLATION",
+   "MAX_SKEW",
+   "REQUEST",
+   "STATES",
+   "RESPONSE",
+   "def negotiate(offered)",
+   "class ReplayGuard(check_and_record)",
+   "def validate_request(env, guard, now)",
+   "def validate_response(resp, request)",
+   "class DurableReplayGuard(check_and_record)",
+   "def compact(guard, now, _crash_before_rename)"
+  ],
+  "umbrella/core/evidence.py": [
+   "FIELDS",
+   "CHAIN",
+   "OPTIONAL",
+   "def freshness(ev, now)",
+   "def use_as(ev, prop, now, need_current)",
+   "def validate_chain(links)"
+  ],
+  "umbrella/core/kernel.py": [
+   "KERNEL",
+   "class KernelError()",
+   "class Kernel(register, unregister, route)"
+  ],
+  "umbrella/core/mission.py": [
+   "FINAL",
+   "class Mission(validate, approve, run, compensate)",
+   "def cancel(mission, kernel, envelope_for, now)"
+  ],
+  "umbrella/core/monitor.py": [
+   "PRESERVED",
+   "class Monitor(observe)"
+  ],
+  "umbrella/core/offline.py": [
+   "LABEL",
+   "class OfflineRefused()",
+   "class OfflineView(peers, evidence, dry_run, execute)"
+  ],
+  "umbrella/core/onboarding.py": [
+   "DECLARATION",
+   "NON_EXECUTING",
+   "PROBE",
+   "class OnboardingRefused()",
+   "def validate_declaration(d)",
+   "def conformance(peer, d, now)",
+   "def onboard(kernel, peer, d, report)",
+   "def replace(kernel, old_id, new_peer, d, report)",
+   "def disconnect(kernel, system_id)"
+  ],
+  "umbrella/core/orchestra.py": [
+   "ABSTAIN",
+   "MISSING",
+   "VOCABULARY",
+   "def combine(contributions)"
+  ],
+  "umbrella/core/order.py": [
+   "class CausalInbox(receive, unresolved)"
+  ],
+  "umbrella/core/peers.py": [
+   "LABEL",
+   "def identity(system_id, role, display_name, max_sensitivity)",
+   "def reply(env, state, result, truth, reason, degraded)",
+   "class Peer()",
+   "class ExternalService()"
+  ],
+  "umbrella/core/policy_compiler.py": [
+   "CEILINGS",
+   "class PolicyRejected()",
+   "def compile_policy(policy)",
+   "def mission_problems(defn, compiled)"
+  ],
+  "umbrella/core/presentation.py": [
+   "PHRASES",
+   "FORBIDDEN",
+   "def present(packet)",
+   "def check(packet, text)"
+  ],
+  "umbrella/core/recovery.py": [
+   "IN_FLIGHT",
+   "class SnapshotCorrupt()",
+   "class RecoveryRefused()",
+   "def snapshot(kernel, missions, approvals, evidence_refs, now)",
+   "def write_atomic(path, snap, _crash_before_rename)",
+   "def load(path)",
+   "def restore(snap)",
+   "def resume(mission, reviewed_by_decision, registry, now)",
+   "def catastrophic_reset(state, decision, registry, now)"
+  ],
+  "umbrella/core/replay.py": [
+   "class Recorder(observe)",
+   "def signature(mission)",
+   "class ReplayKernel(route)",
+   "def compare(original, replayed)"
+  ],
+  "umbrella/core/resilience.py": [
+   "class Breaker(allow, success, failure)",
+   "class InFlight(enter, leave)"
+  ],
+  "umbrella/core/signing.py": [
+   "def sign(env, signer, private_key)",
+   "def verify(wrapper, trust)",
+   "def route_signed(kernel, wrapper, trust, now)"
+  ],
+  "umbrella/core/triad.py": [
+   "REAL",
+   "WBX_SCOPE",
+   "class MindPeer()",
+   "class WhiteboxPeer()",
+   "class CaptainPeer()"
+  ],
+  "umbrella/integrity/stability.py": [
+   "class SourceMoved()",
+   "def snapshot(repo, own_outputs)",
+   "def compare(start, end)",
+   "def evidence_ok(run_ok, stability)",
+   "def verdict(run_ok, stability, ok_word, fail_word)"
+  ],
+  "umbrella/founder_keys.py": [
+   "STATES",
+   "MODES",
+   "class KeyRegistryError()",
+   "def load(path, mode)",
+   "def verify(reg, decision, scope, now)"
+  ],
+  "umbrella/portfolio/writer.py": [
+   "class WriterConflict()",
+   "def holder(repo)",
+   "def acquire(repo, writer)",
+   "def check(repo, writer)",
+   "def release(repo, writer)",
+   "HOOK",
+   "def install_hook(repo, umbrella_root)",
+   "STALE_AFTER",
+   "def last_commit_by(repo, writer)",
+   "def is_stale(repo, now)",
+   "def take_over_stale(repo, new_writer, ruling_ref, reason, now)"
+  ],
+  "umbrella/lab/chaos.py": [
+   "PEERS",
+   "BEHAVIOURS",
+   "FINAL_OR_WAIT",
+   "class RetryWithNewKey(run)",
+   "def campaign(seed, missions, defect)"
+  ]
+ }
+}

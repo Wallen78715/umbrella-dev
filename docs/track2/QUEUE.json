@@ -1,46 +1,22 @@
 {
  "register": "TRACK 2 EXECUTABLE QUEUE (\u00a7111: no Track-2 candidate while this is not empty)",
- "asOf": "145f0ba",
- "remaining": [
-  {
-   "item": "sensitivity-aware routing: refuse a request whose sensitivity exceeds the target's declared privacy",
-   "section": "\u00a7042"
-  },
-  {
-   "item": "signed envelope v2 for cross-process federation (today the kernel's envelopes are unsigned)",
-   "section": "\u00a7006, \u00a7044"
-  },
-  {
-   "item": "hot peer replacement WITH active missions in flight (replacement exists; the in-flight case is untested)",
-   "section": "\u00a7066"
-  },
-  {
-   "item": "wire the Track-2 kernel under the original orchestrator's live routes, or declare the kernel a standalone core in the compatibility contract",
-   "section": "\u00a7105-\u00a7107"
-  },
-  {
-   "item": "deterministic replay of a mission from its trace",
-   "section": "\u00a7064, \u00a7091"
-  },
-  {
-   "item": "offline mode: snapshot inspection and dry runs clearly labelled, no availability claims",
-   "section": "\u00a7098"
-  },
-  {
-   "item": "replay-log and incident-log compaction without losing live windows",
-   "section": "\u00a7024, \u00a7095"
-  },
-  {
-   "item": "TRACK-2 -> EMPIRE INTAKE PACKAGE (architecture and compatibility contract, component classification, migration notes) -- after the above",
-   "section": "\u00a7105-\u00a7108"
-  }
- ],
+ "asOf": "after items 1-8",
+ "remaining": [],
  "done": [
   "phases 1-14",
   "triad as real peers (adopted after re-verification)",
   "DEV/INTEGRATION key (public only)",
   "load and performance evidence",
   "policy compiler",
-  "5 clean rooms"
- ]
+  "5 clean rooms",
+  "sensitivity-aware routing (\u00a7042)",
+  "signed envelope wrappers (\u00a7006, \u00a7044)",
+  "serving version captured at dispatch across a hot swap (\u00a7066)",
+  "standalone-core decision recorded in the compatibility contract (\u00a7105-\u00a7107)",
+  "deterministic replay (\u00a7064, \u00a7091)",
+  "offline mode (\u00a7098)",
+  "atomic replay-log compaction (\u00a7024)",
+  "the TRACK-2 -> EMPIRE INTAKE contract, components, interfaces and migration notes (\u00a7105-\u00a7108)"
+ ],
+ "note": "the executable Track-2 queue is empty; a candidate may follow a full clean-room endgame (\u00a7111)"
 }

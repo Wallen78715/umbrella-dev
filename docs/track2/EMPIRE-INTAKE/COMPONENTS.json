@@ -1,0 +1,40 @@
+{
+ "classification": {
+  "REQUIRED_FOUNDATION": [
+   "envelope",
+   "authority",
+   "kernel",
+   "orchestra",
+   "mission",
+   "control",
+   "evidence",
+   "recovery",
+   "resilience",
+   "integrity/stability",
+   "founder_keys"
+  ],
+  "RECOMMENDED": [
+   "monitor",
+   "onboarding",
+   "compiler",
+   "policy_compiler",
+   "signing",
+   "console",
+   "offline",
+   "replay",
+   "portfolio/writer (session-bound lock + checked commits)"
+  ],
+  "OPTIONAL": [
+   "peers (reference peers, TEST PEER / SIMULATION)",
+   "triad (the real MIND/WHITEBOXX/Captain as read-only peers)",
+   "presentation",
+   "lab/chaos",
+   "scripts/load_track2"
+  ],
+  "EXPERIMENTAL": [
+   "lab/claim_check (synergy pattern 001)"
+  ],
+  "REJECTED_OR_RETIRED": []
+ },
+ "evidenceDecides": "each REQUIRED/RECOMMENDED component has its own battery and owning mutants in tests/"
+}
