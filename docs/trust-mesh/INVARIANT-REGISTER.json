@@ -2480,6 +2480,54 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/core/onboarding.py",
+  "invariant": "a declaration asking for execution accepted",
+  "last_verdict": "NOT_RUN",
+  "mutant": "ON01",
+  "owner_test": "test_onboarding.Onboarding.test_on01_a_declaration_never_asks_for_execution",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/onboarding.py",
+  "invariant": "undeclared capabilities tolerated",
+  "last_verdict": "NOT_RUN",
+  "mutant": "ON02",
+  "owner_test": "test_onboarding.Onboarding.test_on02_the_declaration_is_proven_against_the_real_system",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/onboarding.py",
+  "invariant": "identity not checked against the declaration",
+  "last_verdict": "NOT_RUN",
+  "mutant": "ON03",
+  "owner_test": "test_onboarding.Onboarding.test_on02_the_declaration_is_proven_against_the_real_system",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/onboarding.py",
+  "invariant": "a non-conformant system registered",
+  "last_verdict": "NOT_RUN",
+  "mutant": "ON04",
+  "owner_test": "test_onboarding.Onboarding.test_on03_registration_grants_no_authority",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/onboarding.py",
+  "invariant": "undeclared truth states tolerated",
+  "last_verdict": "NOT_RUN",
+  "mutant": "ON05",
+  "owner_test": "test_onboarding.Onboarding.test_on02_the_declaration_is_proven_against_the_real_system",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/onboarding.py",
+  "invariant": "an upgrade replaces silently",
+  "last_verdict": "NOT_RUN",
+  "mutant": "ON06",
+  "owner_test": "test_onboarding.Onboarding.test_on04_an_upgrade_is_explicit_and_brings_no_new_permission",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

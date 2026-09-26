@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at aff004e",
+ "derived_from": "scripts/mesh_census.py over the repository at f1d5fdf",
  "last_evidence": {
   "controls": 194,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 243,
+  "count": 248,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -245,6 +245,11 @@
    "test_notech.NoTech.test_nt02_gated_or_high_assurance_requests_become_decisions",
    "test_notech.NoTech.test_nt03_nothing_undeclared_is_guessed",
    "test_notech.NoTech.test_nt04_questions_are_answered_from_the_registry",
+   "test_onboarding.Onboarding.test_on01_a_declaration_never_asks_for_execution",
+   "test_onboarding.Onboarding.test_on02_the_declaration_is_proven_against_the_real_system",
+   "test_onboarding.Onboarding.test_on03_registration_grants_no_authority",
+   "test_onboarding.Onboarding.test_on04_an_upgrade_is_explicit_and_brings_no_new_permission",
+   "test_onboarding.Onboarding.test_on05_unplugged_means_unreachable_until_proven_again",
    "test_orchestra.Orchestra.test_or01_unknown_plus_insufficient_is_unable_to_establish_never_safe",
    "test_orchestra.Orchestra.test_or02_quorum_is_not_truth",
    "test_orchestra.Orchestra.test_or03_conflict_is_surfaced_not_resolved",
