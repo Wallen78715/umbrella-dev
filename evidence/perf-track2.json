@@ -1,0 +1,47 @@
+{
+ "backpressureUnderConcurrency": {
+  "boundHeld": true,
+  "limit": 4,
+  "maxObservedInFlight": 4,
+  "refusedOrUnknown": {
+   "TIMEOUT_OUTCOME_UNKNOWN": 4,
+   "UNAVAILABLE": 28
+  },
+  "threads": 32
+ },
+ "concurrentRoutes": {
+  "answered": 774,
+  "note": "16 threads against the default in-flight bound of 8: refusals are the bound working",
+  "otherStates": 0,
+  "perSecond": 14889.4,
+  "refusedWithBackpressure": 26,
+  "routes": 800,
+  "threads": 16
+ },
+ "durableReplayCheckMs": {
+  "mean": 0.146,
+  "n": 1000,
+  "note": "fsync per accepted request",
+  "p95": 0.18
+ },
+ "environment": {
+  "cpus": 1,
+  "platform": "Linux-6.18.44-fc-v42-x86_64-with-glibc2.39",
+  "python": "3.12.3"
+ },
+ "label": "developer machine, reference peers (TEST PEER / SIMULATION) -- not production scale",
+ "memoryPeakMiB_300_missions": 1.69,
+ "missionLatencyMs": {
+  "mean": 0.529,
+  "n": 300,
+  "p95": 0.698,
+  "steps": 3
+ },
+ "routeLatencyMs": {
+  "mean": 0.084,
+  "n": 2000,
+  "p50": 0.08,
+  "p95": 0.14,
+  "p99": 0.178
+ }
+}

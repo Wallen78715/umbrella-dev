@@ -52,11 +52,17 @@ def _shape(obj, schema, kind):
 
 
 class ReplayGuard:
-    """Remembers (source, nonce) and request ids until the envelope that carried them has expired."""
+    """Remembers (source, nonce) and request ids until the envelope that carried them has expired. Check-and-record is
+    ATOMIC: two threads delivering the same envelope at once can never both pass (hardening; not relying on the GIL)."""
     def __init__(self):
-        self._seen = {}
+        import threading
+        self._seen, self._lock = {}, threading.RLock()
 
     def check_and_record(self, env, now):
+        with self._lock:
+            return self._check_and_record(env, now)
+
+    def _check_and_record(self, env, now):
         for k in [v for v, exp in self._seen.items() if exp < now]:
             del self._seen[k]
         for key, code in ((("nonce", env["sourceSystem"], env["nonce"]), "REPLAY_NONCE"),
@@ -139,6 +145,10 @@ class DurableReplayGuard(ReplayGuard):
                     os.fsync(f.fileno())
 
     def check_and_record(self, env, now):
+        with self._lock:                                                   # the file append joins the atomic section
+            return self._durable(env, now)
+
+    def _durable(self, env, now):
         import json
         import os
         code = super().check_and_record(env, now)

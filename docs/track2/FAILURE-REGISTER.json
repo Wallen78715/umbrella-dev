@@ -212,6 +212,17 @@
    "repair": "session-bound lock; unmarked commits refused (proven); named-file commits (scripts/commit_checked.py)",
    "regression": "the refused probe commit; commit_checked refuses undeclared changes",
    "generalizedIntoControl": true
+  },
+  {
+   "id": "H-T2-001",
+   "experiment": "Track-2 load test (\u00a7078-\u00a7079)",
+   "kind": "HARDENING (no failure observed)",
+   "defect": "the replay guard's check-then-record was not atomic in principle; 20 trials of 16 simultaneous copies of one envelope accepted it exactly once every time, but that relied on interpreter scheduling, not on design",
+   "rootCause": "no lock around check-and-record; the durable variant appended its log line outside any lock",
+   "evidence": "load investigation: 16 threads x 50 routes gave 723 answers + 77 coded BACKPRESSURE refusals (the bound working, not a defect); the replay trials above",
+   "repair": "check-and-record and the durable append run under one re-entrant lock",
+   "regression": "full gate; chaos; load evidence",
+   "generalizedIntoControl": true
   }
  ]
 }
