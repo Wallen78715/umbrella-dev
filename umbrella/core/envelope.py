@@ -159,3 +159,23 @@ class DurableReplayGuard(ReplayGuard):
                 f.flush()
                 os.fsync(f.fileno())
         return code
+
+
+def compact(guard, now, _crash_before_rename=False):
+    """§024: rewrite the durable replay log with only the keys still inside their window -- atomically (temp, fsync,
+    rename). A crash before the rename leaves the old log whole. Live keys are never dropped."""
+    import json
+    import os
+    with guard._lock:
+        live = {k: exp for k, exp in guard._seen.items() if exp >= now}
+        tmp = "%s.compact-%d" % (guard.path, os.getpid())
+        with open(tmp, "w") as f:
+            for k, exp in sorted(live.items(), key=lambda kv: (kv[1], kv[0])):
+                f.write(json.dumps({"key": list(k), "expiresAt": exp}) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        if _crash_before_rename:
+            raise OSError("simulated crash before rename")
+        os.replace(tmp, guard.path)
+        guard._seen = dict(live)
+        return {"kept": len(live)}

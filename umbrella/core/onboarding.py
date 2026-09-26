@@ -48,6 +48,8 @@ def conformance(peer, d, now=None):
     for k in ("systemId", "artifact", "adapter", "role"):
         if idt.get(k) != d[k]:
             findings.append("IDENTITY_MISMATCH: %s declared %r, observed %r" % (k, d[k], idt.get(k)))
+    if idt.get("maxSensitivity", "INTERNAL") != d["privacy"]:                  # §042: declared privacy is the routing ceiling
+        findings.append("IDENTITY_MISMATCH: privacy declared %r, the system handles %r" % (d["privacy"], idt.get("maxSensitivity", "INTERNAL")))
     declared = {c["name"]: c for c in d["capabilities"]}
     offered = set(peer.capabilities)                                     # every offered capability must be declared
     findings += ["EXTRA_CAPABILITY: %s offered but not declared" % c for c in sorted(offered - set(declared))]

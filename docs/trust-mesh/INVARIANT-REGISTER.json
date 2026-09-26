@@ -2768,6 +2768,46 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/core/kernel.py",
+  "invariant": "a request routed above the peer's sensitivity",
+  "last_verdict": "NOT_RUN",
+  "mutant": "QS01",
+  "owner_test": "test_queue1.Queue1.test_q101_nothing_goes_above_a_peers_declared_sensitivity",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/onboarding.py",
+  "invariant": "declared privacy not checked against the system",
+  "last_verdict": "NOT_RUN",
+  "mutant": "QS02",
+  "owner_test": "test_queue1.Queue1.test_q101_nothing_goes_above_a_peers_declared_sensitivity",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/kernel.py",
+  "invariant": "the serving version read after the call instead of at dispatch",
+  "last_verdict": "NOT_RUN",
+  "mutant": "QS03",
+  "owner_test": "test_queue1.Queue1.test_q102_the_version_that_served_is_captured_at_dispatch",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/envelope.py",
+  "invariant": "compaction drops live keys",
+  "last_verdict": "NOT_RUN",
+  "mutant": "QS04",
+  "owner_test": "test_queue1.Queue1.test_q103_compaction_keeps_every_live_key_and_survives_a_crash",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/envelope.py",
+  "invariant": "compaction rewrites the log in place",
+  "last_verdict": "NOT_RUN",
+  "mutant": "QS05",
+  "owner_test": "test_queue1.Queue1.test_q103_compaction_keeps_every_live_key_and_survives_a_crash",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

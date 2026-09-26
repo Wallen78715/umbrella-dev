@@ -46,11 +46,11 @@ class Kernel:
         self._log(env, state, reason)
         return r
 
-    def _log(self, env, state, reason=None):
+    def _log(self, env, state, reason=None, served=None):
         self.trace.append({"requestId": env.get("requestId"), "traceId": env.get("traceId"), "parent": env.get("parentRequest"),
                            "from": env.get("sourceSystem"), "to": env.get("targetSystem"),
                            "capability": env.get("targetCapability"), "state": state, "reason": reason,
-                           "purpose": env.get("purpose"), "principal": env.get("principal")})
+                           "purpose": env.get("purpose"), "principal": env.get("principal"), "servedBy": served})
 
     def _chain(self, env):
         seen, cur = [], env.get("parentRequest")
@@ -89,6 +89,11 @@ class Kernel:
             return self._refuse(env, "UNAVAILABLE", "PEER_NOT_CONNECTED: %s" % env["targetSystem"])
         if env["targetCapability"] not in peer.capabilities:              # §047: only its own registered capabilities
             return self._refuse(env, "REFUSED", "NO_CAPABILITY: %s does not offer %s" % (env["targetSystem"], env["targetCapability"]))
+        rank = {s: i for i, s in enumerate(E.SENSITIVITY)}                # §042: never above what the peer handles
+        ceiling = peer.identity.get("maxSensitivity", "INTERNAL")
+        if rank.get(env["sensitivity"], 99) > rank.get(ceiling, -1):
+            return self._refuse(env, "REFUSED", "SENSITIVITY_EXCEEDS_PEER: a %s request to a peer declared for %s" % (env["sensitivity"], ceiling))
+        served = "%s@%s" % (peer.identity["systemId"], peer.identity.get("artifact"))   # §066: captured at DISPATCH
         chain = self._chain(env)
         if len(chain) >= self.max_depth:
             return self._refuse(env, "REFUSED", "DEPTH_EXCEEDED: %d" % len(chain))
@@ -115,7 +120,7 @@ class Kernel:
                 breaker.probing = False
             return self._refuse(env, "UNAVAILABLE", "BACKPRESSURE: %d calls to %s already in flight" % (self.inflight.limit, sid))
         self._requests[env["requestId"]] = env
-        self._log(env, "ROUTED")
+        self._log(env, "ROUTED", served=served)
         box, done = {}, threading.Event()
 
         def call():
@@ -142,5 +147,5 @@ class Kernel:
             return self._refuse(env, "REFUSED", "RESPONSE_REJECTED: " + "; ".join(rerrs))
         ctx["raw"] = box["r"]
         out = self._post(dict(box["r"]))
-        self._log(env, out["state"], out.get("refusalReason"))             # D-T2-012: the peer's own reason is kept
+        self._log(env, out["state"], out.get("refusalReason"), served)      # D-T2-012 reason; §066 the version that served
         return out

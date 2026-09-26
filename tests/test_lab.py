@@ -63,7 +63,7 @@ class Instruments(unittest.TestCase):
             if f.startswith("test_") and f.endswith(".py"):
                 with open(os.path.join(here, f)) as fh:
                     for n, line in enumerate(fh, 1):
-                        if re.search(r"(json\.load|\.read|\.write)\(\s*open\(|open\([^)]*\)\.(read|write)\(", line):
+                        if re.search(r"(json\.load|\.read|\.write)\(\s*open\(|open\([^)]*\)\.(read|write)\(|\bin open\(", line):
                             leaks.append("%s:%d" % (f, n))
         self.assertEqual(leaks, [])
 

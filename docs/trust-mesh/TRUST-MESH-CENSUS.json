@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at 145f0ba",
+ "derived_from": "scripts/mesh_census.py over the repository at cbf5058",
  "last_evidence": {
   "controls": 220,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 270,
+  "count": 273,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -290,6 +290,9 @@
    "test_portfolio.Portfolio.test_p04_configured_is_not_connected",
    "test_portfolio.Portfolio.test_p05_ai_lions_without_canon_cannot_receive_work",
    "test_portfolio.Portfolio.test_p06_the_seeded_portfolio_is_honest",
+   "test_queue1.Queue1.test_q101_nothing_goes_above_a_peers_declared_sensitivity",
+   "test_queue1.Queue1.test_q102_the_version_that_served_is_captured_at_dispatch",
+   "test_queue1.Queue1.test_q103_compaction_keeps_every_live_key_and_survives_a_crash",
    "test_recovery.Recovery.test_rc01_an_interrupted_write_leaves_the_previous_snapshot",
    "test_recovery.Recovery.test_rc02_a_tampered_or_torn_snapshot_is_refused_whole",
    "test_recovery.Recovery.test_rc03_restore_is_neither_authorization_nor_forgetting",

@@ -5,8 +5,8 @@ import time
 LABEL = "TEST PEER / SIMULATION"
 
 
-def identity(system_id, role, display_name=None):
-    return {"systemId": system_id, "role": role, "displayName": display_name or system_id,
+def identity(system_id, role, display_name=None, max_sensitivity="INTERNAL"):
+    return {"systemId": system_id, "role": role, "displayName": display_name or system_id, "maxSensitivity": max_sensitivity,
             "artifact": "reference-peer-1.0", "adapter": "umbrella.core.peers", "label": LABEL}
 
 
