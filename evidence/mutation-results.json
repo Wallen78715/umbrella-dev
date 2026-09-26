@@ -210,6 +210,10 @@
   },
   {
    "status": "PASSED",
+   "test": "test_founder_keys.FounderKeys.test_fr05_a_development_key_never_speaks_in_production"
+  },
+  {
+   "status": "PASSED",
    "test": "test_founder_kit.FounderKit.test_fk01_the_kit_is_byte_compatible_with_umbrella"
   },
   {
@@ -574,6 +578,14 @@
   },
   {
    "status": "PASSED",
+   "test": "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_policy_compiler.PolicyCompiler.test_pc03_irreversible_steps_need_a_human"
+  },
+  {
+   "status": "PASSED",
    "test": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract"
   },
   {
@@ -683,6 +695,18 @@
   {
    "status": "PASSED",
    "test": "test_synergy.Synergy.test_s05_content_and_authority_never_cross_into_whiteboxx"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_triad.Triad.test_tr01_mind_travels_verbatim_and_is_never_promoted"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_triad.Triad.test_tr02_whiteboxx_keeps_its_scope"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_triad.Triad.test_tr03_without_whiteboxx_nothing_is_presented_as_verified"
   },
   {
    "status": "PASSED",
@@ -851,10 +875,14 @@
   {
    "status": "PASSED",
    "test": "test_writer.Writer.test_wr03_a_stale_lock_is_never_reclaimed_silently"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_writer.Writer.test_wr06_only_declared_changes_can_be_committed"
   }
  ],
  "counts": {
-  "KILLED": 334
+  "KILLED": 346
  },
  "mutants": [
   {
@@ -3194,22 +3222,106 @@
    "mutant": "CH02 the campaign not driven by its seed",
    "owner": "test_chaos.Chaos.test_ch02_the_same_seed_gives_the_same_campaign",
    "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/triad.py",
+   "mutant": "TR01 MIND's answer replaced by a summary",
+   "owner": "test_triad.Triad.test_tr01_mind_travels_verbatim_and_is_never_promoted",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/triad.py",
+   "mutant": "TR02 a question MIND did not understand reported as an answer",
+   "owner": "test_triad.Triad.test_tr01_mind_travels_verbatim_and_is_never_promoted",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/triad.py",
+   "mutant": "TR03 WHITEBOXX's scope dropped",
+   "owner": "test_triad.Triad.test_tr02_whiteboxx_keeps_its_scope",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/triad.py",
+   "mutant": "TR04 WHITEBOXX's verdict re-labelled as success",
+   "owner": "test_triad.Triad.test_tr02_whiteboxx_keeps_its_scope",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/presentation.py",
+   "mutant": "PR01 a degradation left unsaid",
+   "owner": "test_triad.Triad.test_tr03_without_whiteboxx_nothing_is_presented_as_verified",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/presentation.py",
+   "mutant": "PR02 unsupported absolutes allowed",
+   "owner": "test_triad.Triad.test_tr03_without_whiteboxx_nothing_is_presented_as_verified",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "scripts/commit_checked.py",
+   "mutant": "WR06 undeclared changes committed along",
+   "owner": "test_writer.Writer.test_wr06_only_declared_changes_can_be_committed",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/founder_keys.py",
+   "mutant": "FR07 a development key speaks in production",
+   "owner": "test_founder_keys.FounderKeys.test_fr05_a_development_key_never_speaks_in_production",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=2)",
+   "file": "umbrella/core/policy_compiler.py",
+   "mutant": "PY01 a role's ceiling not enforced at compile time",
+   "owner": "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/policy_compiler.py",
+   "mutant": "PY02 a product allowed to mutate another",
+   "owner": "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/policy_compiler.py",
+   "mutant": "PY03 irreversible steps compiled without a human",
+   "owner": "test_policy_compiler.PolicyCompiler.test_pc03_irreversible_steps_need_a_human",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=5)",
+   "file": "umbrella/core/policy_compiler.py",
+   "mutant": "PY04 a rejected policy half-applied",
+   "owner": "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole",
+   "verdict": "KILLED"
   }
  ],
  "sourceStability": {
   "end": {
-   "commit": "380588a2e44ced9753432014f81cac7f78a312f3",
-   "dirtyEntries": 2,
-   "tree": "8aa10c1c7b3ca1b93a02b1f4ac3fdc44f459d879",
-   "worktree": "c37d97e6aeb8569357efdf260c058107477f9ce9c6a45de2b9ab679c10078781"
+   "commit": "145f0ba35d2cf066649f6295f01c3677497b01f2",
+   "dirtyEntries": 3,
+   "tree": "b3366de140c66e3f25b34f99865180398e0bcf56",
+   "worktree": "6a75ea43da7879901e27b14ac816fbca0734c0236746fcff3e3afa4031f87362"
   },
   "moved": [],
   "stable": true,
   "start": {
-   "commit": "380588a2e44ced9753432014f81cac7f78a312f3",
-   "dirtyEntries": 2,
-   "tree": "8aa10c1c7b3ca1b93a02b1f4ac3fdc44f459d879",
-   "worktree": "c37d97e6aeb8569357efdf260c058107477f9ce9c6a45de2b9ab679c10078781"
+   "commit": "145f0ba35d2cf066649f6295f01c3677497b01f2",
+   "dirtyEntries": 3,
+   "tree": "b3366de140c66e3f25b34f99865180398e0bcf56",
+   "worktree": "6a75ea43da7879901e27b14ac816fbca0734c0236746fcff3e3afa4031f87362"
   },
   "verdict": "STABLE"
  },

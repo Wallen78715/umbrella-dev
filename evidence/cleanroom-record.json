@@ -7,10 +7,10 @@
  },
  "claimCheckerOnThisRun": {
   "killed": {
-   "CORRECT": 334
+   "CORRECT": 346
   },
   "reached": {
-   "CORRECT": 334
+   "CORRECT": 346
   }
  },
  "gate": "PASS",
@@ -18,10 +18,11 @@
  "mind_bundle_expected": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
  "proofs_run_in_clean_room": [
   "scripts/requalify_kernel.py",
-  "scripts/gate.py 3 (38 batteries, 260 tests)",
-  "scripts/run_chaos.py (seeds 7/11/23 + planted defect)",
-  "tests/mutation.py (334, 213 controls)",
-  "tests/reachability.py (334)"
+  "scripts/gate.py 3 (40 batteries, 270 tests)",
+  "scripts/run_chaos.py",
+  "scripts/load_track2.py",
+  "tests/mutation.py (346, 220 controls)",
+  "tests/reachability.py (346)"
  ],
  "same_machine_same_builder": true,
  "sourceStability": {
@@ -31,11 +32,12 @@
  },
  "source_bundles_sha256": {
   "MIND-MASTER.bundle": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
-  "umbrella-380588a.bundle": "5e2e7d33d08b027d9ee488295b14fb5c3f351781a921a699632940e897f3107a",
+  "umbrella-145f0ba.bundle": "15d6a70ca5b79b7865608a3bfa630570f19cdbef95c6ad10f181b471f2ff3e12",
   "wbx/02_SOURCE/whiteboxx-pre-external-01.bundle": "81fb7ffeadbc7f0f7a444e4e598ececb6303512b5b7a6dbd7e4018d3ad685286"
  },
- "umbrella_commit_tested": "380588a2e44ced9753432014f81cac7f78a312f3",
- "what": "TRACK 2 (umbrella-track2-core) clean-room reconstruction #4 green: phases 13-14 included (not a candidate)",
+ "umbrella_commit_tested": "145f0ba35d2cf066649f6295f01c3677497b01f2",
+ "what": "TRACK 2 (umbrella-track2-core) clean-room reconstruction #5 green: all work to date incl. the adopted triad, the DEV key, load hardening and the policy compiler (not a candidate)",
  "whiteboxx_handoff_checksums": "11/11 OK",
- "workspace": "/tmp/cleanroom-t2e -- UMBRELLA_WORKSPACE pointed at the clean room itself"
+ "workspace": "/tmp/cleanroom-t2f -- UMBRELLA_WORKSPACE pointed at the clean room itself",
+ "writerSession": "session-8fe5278e (R-05-001)"
 }

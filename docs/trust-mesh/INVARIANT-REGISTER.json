@@ -2674,7 +2674,7 @@
  {
   "file": "umbrella/core/triad.py",
   "invariant": "MIND's answer replaced by a summary",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "TR01",
   "owner_test": "test_triad.Triad.test_tr01_mind_travels_verbatim_and_is_never_promoted",
   "status": "ENFORCED"
@@ -2682,7 +2682,7 @@
  {
   "file": "umbrella/core/triad.py",
   "invariant": "a question MIND did not understand reported as an answer",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "TR02",
   "owner_test": "test_triad.Triad.test_tr01_mind_travels_verbatim_and_is_never_promoted",
   "status": "ENFORCED"
@@ -2690,7 +2690,7 @@
  {
   "file": "umbrella/core/triad.py",
   "invariant": "WHITEBOXX's scope dropped",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "TR03",
   "owner_test": "test_triad.Triad.test_tr02_whiteboxx_keeps_its_scope",
   "status": "ENFORCED"
@@ -2698,7 +2698,7 @@
  {
   "file": "umbrella/core/triad.py",
   "invariant": "WHITEBOXX's verdict re-labelled as success",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "TR04",
   "owner_test": "test_triad.Triad.test_tr02_whiteboxx_keeps_its_scope",
   "status": "ENFORCED"
@@ -2706,7 +2706,7 @@
  {
   "file": "umbrella/core/presentation.py",
   "invariant": "a degradation left unsaid",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PR01",
   "owner_test": "test_triad.Triad.test_tr03_without_whiteboxx_nothing_is_presented_as_verified",
   "status": "ENFORCED"
@@ -2714,7 +2714,7 @@
  {
   "file": "umbrella/core/presentation.py",
   "invariant": "unsupported absolutes allowed",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PR02",
   "owner_test": "test_triad.Triad.test_tr03_without_whiteboxx_nothing_is_presented_as_verified",
   "status": "ENFORCED"
@@ -2722,7 +2722,7 @@
  {
   "file": "scripts/commit_checked.py",
   "invariant": "undeclared changes committed along",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "WR06",
   "owner_test": "test_writer.Writer.test_wr06_only_declared_changes_can_be_committed",
   "status": "ENFORCED"
@@ -2730,7 +2730,7 @@
  {
   "file": "umbrella/founder_keys.py",
   "invariant": "a development key speaks in production",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "FR07",
   "owner_test": "test_founder_keys.FounderKeys.test_fr05_a_development_key_never_speaks_in_production",
   "status": "ENFORCED"
@@ -2738,7 +2738,7 @@
  {
   "file": "umbrella/core/policy_compiler.py",
   "invariant": "a role's ceiling not enforced at compile time",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PY01",
   "owner_test": "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole",
   "status": "ENFORCED"
@@ -2746,7 +2746,7 @@
  {
   "file": "umbrella/core/policy_compiler.py",
   "invariant": "a product allowed to mutate another",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PY02",
   "owner_test": "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole",
   "status": "ENFORCED"
@@ -2754,7 +2754,7 @@
  {
   "file": "umbrella/core/policy_compiler.py",
   "invariant": "irreversible steps compiled without a human",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PY03",
   "owner_test": "test_policy_compiler.PolicyCompiler.test_pc03_irreversible_steps_need_a_human",
   "status": "ENFORCED"
@@ -2762,7 +2762,7 @@
  {
   "file": "umbrella/core/policy_compiler.py",
   "invariant": "a rejected policy half-applied",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "PY04",
   "owner_test": "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole",
   "status": "ENFORCED"

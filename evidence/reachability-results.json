@@ -1,6 +1,6 @@
 {
  "counts": {
-  "REACHED": 334
+  "REACHED": 346
  },
  "results": [
   {
@@ -2393,7 +2393,7 @@
    "file": "umbrella/founder_keys.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 53,
+   "guard_line": 63,
    "mutant": "FR01 a compromised key accepted for a backdated decision",
    "owner": "test_founder_keys.FounderKeys.test_fr04_a_compromised_key_is_refused_even_when_it_backdates",
    "owner_passed_unmutated": true,
@@ -2403,7 +2403,7 @@
    "file": "umbrella/founder_keys.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 53,
+   "guard_line": 63,
    "mutant": "FR02 a lost key accepted after its retirement",
    "owner": "test_founder_keys.FounderKeys.test_fr03_a_lost_key_keeps_its_past_but_has_no_future",
    "owner_passed_unmutated": true,
@@ -2413,7 +2413,7 @@
    "file": "umbrella/founder_keys.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 35,
+   "guard_line": 38,
    "mutant": "FR03 a revoked key made active again",
    "owner": "test_founder_keys.FounderKeys.test_fr04_a_compromised_key_is_refused_even_when_it_backdates",
    "owner_passed_unmutated": true,
@@ -2423,7 +2423,7 @@
    "file": "umbrella/founder_keys.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 45,
+   "guard_line": 50,
    "mutant": "FR04 decisions verified with no Founder key configured",
    "owner": "test_founder_keys.FounderKeys.test_fr01_not_configured_verifies_nothing",
    "owner_passed_unmutated": true,
@@ -2543,7 +2543,7 @@
    "file": "umbrella/core/envelope.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 85,
+   "guard_line": 91,
    "mutant": "EV03 future timestamps accepted",
    "owner": "test_core.Envelope.test_ev03_time_attacks_are_named",
    "owner_passed_unmutated": true,
@@ -2553,7 +2553,7 @@
    "file": "umbrella/core/envelope.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 62,
+   "guard_line": 68,
    "mutant": "EV04 nonce replay accepted",
    "owner": "test_core.Envelope.test_ev04_replays_are_refused_by_name",
    "owner_passed_unmutated": true,
@@ -2563,7 +2563,7 @@
    "file": "umbrella/core/envelope.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 107,
+   "guard_line": 113,
    "mutant": "EV05 a response from someone else accepted",
    "owner": "test_core.Envelope.test_ev05_responses_answer_this_request_and_keep_their_state",
    "owner_passed_unmutated": true,
@@ -2573,7 +2573,7 @@
    "file": "umbrella/core/envelope.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 113,
+   "guard_line": 119,
    "mutant": "EV06 an answer smuggled onto UNKNOWN",
    "owner": "test_core.Envelope.test_ev05_responses_answer_this_request_and_keep_their_state",
    "owner_passed_unmutated": true,
@@ -2947,7 +2947,7 @@
    "file": "umbrella/core/envelope.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 126,
+   "guard_line": 132,
    "mutant": "P801 replay memory lost on restart",
    "owner": "test_phase8.Phase8.test_p801_replay_protection_survives_a_restart_and_a_torn_write",
    "owner_passed_unmutated": true,
@@ -2987,7 +2987,7 @@
    "file": "umbrella/core/envelope.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 136,
+   "guard_line": 142,
    "mutant": "P805 a torn tail swallows the next record",
    "owner": "test_phase8.Phase8.test_p801_replay_protection_survives_a_restart_and_a_torn_write",
    "owner_passed_unmutated": true,
@@ -3352,22 +3352,142 @@
    "owner": "test_chaos.Chaos.test_ch02_the_same_seed_gives_the_same_campaign",
    "owner_passed_unmutated": true,
    "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/triad.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 34,
+   "mutant": "TR01 MIND's answer replaced by a summary",
+   "owner": "test_triad.Triad.test_tr01_mind_travels_verbatim_and_is_never_promoted",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/triad.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 30,
+   "mutant": "TR02 a question MIND did not understand reported as an answer",
+   "owner": "test_triad.Triad.test_tr01_mind_travels_verbatim_and_is_never_promoted",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/triad.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 50,
+   "mutant": "TR03 WHITEBOXX's scope dropped",
+   "owner": "test_triad.Triad.test_tr02_whiteboxx_keeps_its_scope",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/triad.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 49,
+   "mutant": "TR04 WHITEBOXX's verdict re-labelled as success",
+   "owner": "test_triad.Triad.test_tr02_whiteboxx_keeps_its_scope",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/presentation.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 28,
+   "mutant": "PR01 a degradation left unsaid",
+   "owner": "test_triad.Triad.test_tr03_without_whiteboxx_nothing_is_presented_as_verified",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/presentation.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 34,
+   "mutant": "PR02 unsupported absolutes allowed",
+   "owner": "test_triad.Triad.test_tr03_without_whiteboxx_nothing_is_presented_as_verified",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "scripts/commit_checked.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 19,
+   "mutant": "WR06 undeclared changes committed along",
+   "owner": "test_writer.Writer.test_wr06_only_declared_changes_can_be_committed",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/founder_keys.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 59,
+   "mutant": "FR07 a development key speaks in production",
+   "owner": "test_founder_keys.FounderKeys.test_fr05_a_development_key_never_speaks_in_production",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/policy_compiler.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 26,
+   "mutant": "PY01 a role's ceiling not enforced at compile time",
+   "owner": "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/policy_compiler.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 30,
+   "mutant": "PY02 a product allowed to mutate another",
+   "owner": "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/policy_compiler.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 54,
+   "mutant": "PY03 irreversible steps compiled without a human",
+   "owner": "test_policy_compiler.PolicyCompiler.test_pc03_irreversible_steps_need_a_human",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/policy_compiler.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 41,
+   "mutant": "PY04 a rejected policy half-applied",
+   "owner": "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
   }
  ],
  "sourceStability": {
   "end": {
-   "commit": "380588a2e44ced9753432014f81cac7f78a312f3",
-   "dirtyEntries": 3,
-   "tree": "8aa10c1c7b3ca1b93a02b1f4ac3fdc44f459d879",
-   "worktree": "fc19f00b6fe0a852703a672851be33ea8a559d13e255a9edf2de6f8ac9a15eef"
+   "commit": "145f0ba35d2cf066649f6295f01c3677497b01f2",
+   "dirtyEntries": 4,
+   "tree": "b3366de140c66e3f25b34f99865180398e0bcf56",
+   "worktree": "84000890a611be56c7e1b423a170786b125b9596e6c56bf24394b6aa741a0e73"
   },
   "moved": [],
   "stable": true,
   "start": {
-   "commit": "380588a2e44ced9753432014f81cac7f78a312f3",
-   "dirtyEntries": 3,
-   "tree": "8aa10c1c7b3ca1b93a02b1f4ac3fdc44f459d879",
-   "worktree": "fc19f00b6fe0a852703a672851be33ea8a559d13e255a9edf2de6f8ac9a15eef"
+   "commit": "145f0ba35d2cf066649f6295f01c3677497b01f2",
+   "dirtyEntries": 4,
+   "tree": "b3366de140c66e3f25b34f99865180398e0bcf56",
+   "worktree": "84000890a611be56c7e1b423a170786b125b9596e6c56bf24394b6aa741a0e73"
   },
   "verdict": "STABLE"
  },
