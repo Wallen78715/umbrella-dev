@@ -2736,6 +2736,38 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/core/policy_compiler.py",
+  "invariant": "a role's ceiling not enforced at compile time",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PY01",
+  "owner_test": "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/policy_compiler.py",
+  "invariant": "a product allowed to mutate another",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PY02",
+  "owner_test": "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/policy_compiler.py",
+  "invariant": "irreversible steps compiled without a human",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PY03",
+  "owner_test": "test_policy_compiler.PolicyCompiler.test_pc03_irreversible_steps_need_a_human",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/policy_compiler.py",
+  "invariant": "a rejected policy half-applied",
+  "last_verdict": "NOT_RUN",
+  "mutant": "PY04",
+  "owner_test": "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

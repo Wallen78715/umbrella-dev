@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at c11bc51",
+ "derived_from": "scripts/mesh_census.py over the repository at e1b2f65",
  "last_evidence": {
   "controls": 213,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 267,
+  "count": 270,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -279,6 +279,9 @@
    "test_policy.Policy.test_po02_child_and_health_data_need_a_contract_and_a_signed_founder_decision",
    "test_policy.Policy.test_po03_heartaid_work_always_needs_the_founder",
    "test_policy.Policy.test_po04_no_external_action_without_a_connector_receipt",
+   "test_policy_compiler.PolicyCompiler.test_pc01_the_constitution_compiles_exactly_and_deterministically",
+   "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole",
+   "test_policy_compiler.PolicyCompiler.test_pc03_irreversible_steps_need_a_human",
    "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract",
    "test_portfolio.AdapterContract.test_p08_unknown_recovery_keeps_a_product_registered",
    "test_portfolio.Portfolio.test_p01_a_stated_status_never_passes_as_a_verified_one",

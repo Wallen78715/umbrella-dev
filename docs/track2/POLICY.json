@@ -1,0 +1,13 @@
+{"version": 1,
+ "note": "The federation constitution as policy: MIND reasons, WHITEBOXX verifies, Captain communicates, Umbrella routes, products own their state, the human decides.",
+ "roles": {"UMBRELLA": "ORCHESTRATOR", "MIND": "REASONER", "WHITEBOXX": "VERIFIER", "CAPTAIN": "COMMUNICATOR", "PRODUCT_X": "PRODUCT"},
+ "rules": [
+  {"system": "MIND", "action": "advise", "target": "FOUNDER", "capability": "mind.ask", "purpose": "review"},
+  {"system": "WHITEBOXX", "action": "verify", "target": "CLAIM", "capability": "verify.claim", "purpose": "review"},
+  {"system": "CAPTAIN", "action": "answer", "target": "FOUNDER", "capability": "captain.status", "purpose": "review"},
+  {"system": "PRODUCT_X", "action": "mutate", "target": "PRODUCT_X", "capability": "product.update", "purpose": "operations"}],
+ "callers": [{"principal": "UMBRELLA", "mayAsk": [
+  {"target": "MIND", "capability": "mind.ask", "purpose": "review"},
+  {"target": "WHITEBOXX", "capability": "verify.claim", "purpose": "review"},
+  {"target": "CAPTAIN", "capability": "captain.status", "purpose": "review"}]}],
+ "irreversibleNeedsHuman": true}
