@@ -24,6 +24,7 @@ class Kernel:
         self.peers, self.guard, self.trace, self._requests = {}, E.ReplayGuard(), [], {}
         self.breakers, self._bargs, self.inflight = {}, (failure_threshold, cooldown), InFlight(max_inflight)
         self.observers, self.quarantine = [], {}                        # §094/§095: runtime monitor hooks
+        self.keys_in_flight, self._klock = set(), threading.Lock()       # §023: never two live calls with one key
         self._post = lambda r: r                                          # identity; a test hook to simulate a defect
 
     def register(self, peer):
@@ -98,7 +99,18 @@ class Kernel:
         allowed, why = breaker.allow(t)
         if not allowed:
             return self._refuse(env, "UNAVAILABLE", why)
+        ikey = (sid, env.get("idempotencyKey")) if env.get("idempotencyKey") else None
+        if ikey:
+            with self._klock:                                             # D-T2-011: a concurrent duplicate would race
+                if ikey in self.keys_in_flight:                           # the peer's own check-then-act
+                    if breaker.state == "HALF_OPEN":
+                        breaker.probing = False
+                    return self._refuse(env, "UNAVAILABLE", "IDEMPOTENCY_KEY_IN_FLIGHT: an earlier attempt with this key has not returned")
+                self.keys_in_flight.add(ikey)
         if not self.inflight.enter(sid):                                  # §032: bounded, never unlimited
+            if ikey:
+                with self._klock:
+                    self.keys_in_flight.discard(ikey)
             if breaker.state == "HALF_OPEN":
                 breaker.probing = False
             return self._refuse(env, "UNAVAILABLE", "BACKPRESSURE: %d calls to %s already in flight" % (self.inflight.limit, sid))
@@ -113,6 +125,9 @@ class Kernel:
                 box["crash"] = "%s: %s" % (type(e).__name__, e)
             finally:
                 self.inflight.leave(sid)                                  # a hung call counts until it truly returns
+                if ikey:
+                    with self._klock:
+                        self.keys_in_flight.discard(ikey)                 # the key is free only when the call returns
                 done.set()
         threading.Thread(target=call, daemon=True).start()
         if not done.wait(env["timeoutMs"] / 1000.0):
@@ -127,5 +142,5 @@ class Kernel:
             return self._refuse(env, "REFUSED", "RESPONSE_REJECTED: " + "; ".join(rerrs))
         ctx["raw"] = box["r"]
         out = self._post(dict(box["r"]))
-        self._log(env, out["state"])
+        self._log(env, out["state"], out.get("refusalReason"))             # D-T2-012: the peer's own reason is kept
         return out

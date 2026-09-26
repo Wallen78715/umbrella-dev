@@ -1,0 +1,133 @@
+{
+ "at": 1790410955.1454246,
+ "campaigns": [
+  {
+   "circuits": {
+    "P0": "CLOSED",
+    "P1": "CLOSED",
+    "P2": "CLOSED",
+    "P3": "CLOSED",
+    "P4": "CLOSED"
+   },
+   "defect": null,
+   "digest": "a6c10bee3b500e1ebb81b02bac0a49a46d19f3f5db4dc87d0f789eceeded3fad",
+   "duplicateDeliveries": 7,
+   "kernelRaised": 0,
+   "label": "TEST PEERS / SIMULATION",
+   "missionStates": {
+    "COMPLETED": 10,
+    "FAILED": 8,
+    "PARTIALLY_COMPLETED": 1,
+    "WAITING": 6
+   },
+   "missions": 25,
+   "refusalCodes": {
+    "ENVELOPE": 7,
+    "IDEMPOTENCY_KEY_IN_FLIGHT": 4,
+    "PEER_CRASHED": 7,
+    "no answer within 40 ms; the peer may still act": 4,
+    "the service refused": 9
+   },
+   "seed": 7,
+   "violations": []
+  },
+  {
+   "circuits": {
+    "P0": "CLOSED",
+    "P1": "CLOSED",
+    "P2": "CLOSED",
+    "P3": "CLOSED",
+    "P4": "CLOSED"
+   },
+   "defect": null,
+   "digest": "cacf78f765d087c82a50390c39285a22c1689b14ee7ccb83b3eef509bc765b80",
+   "duplicateDeliveries": 8,
+   "kernelRaised": 0,
+   "label": "TEST PEERS / SIMULATION",
+   "missionStates": {
+    "COMPLETED": 9,
+    "FAILED": 8,
+    "PARTIALLY_COMPLETED": 1,
+    "WAITING": 7
+   },
+   "missions": 25,
+   "refusalCodes": {
+    "ENVELOPE": 8,
+    "IDEMPOTENCY_KEY_IN_FLIGHT": 8,
+    "PEER_CRASHED": 7,
+    "no answer within 40 ms; the peer may still act": 11,
+    "the service refused": 8
+   },
+   "seed": 11,
+   "violations": []
+  },
+  {
+   "circuits": {
+    "P0": "OPEN",
+    "P1": "CLOSED",
+    "P2": "CLOSED",
+    "P3": "CLOSED",
+    "P4": "CLOSED"
+   },
+   "defect": null,
+   "digest": "7b790bbc0a90b75c3ccedf05ef810b9c748ad9141119ec41fcb926770813a30d",
+   "duplicateDeliveries": 7,
+   "kernelRaised": 0,
+   "label": "TEST PEERS / SIMULATION",
+   "missionStates": {
+    "COMPLETED": 8,
+    "FAILED": 12,
+    "WAITING": 5
+   },
+   "missions": 25,
+   "refusalCodes": {
+    "CIRCUIT_OPEN since 0s": 13,
+    "ENVELOPE": 7,
+    "IDEMPOTENCY_KEY_IN_FLIGHT": 8,
+    "PEER_CRASHED": 1,
+    "no answer within 40 ms; the peer may still act": 12,
+    "the service refused": 5
+   },
+   "seed": 23,
+   "violations": []
+  },
+  {
+   "circuits": {
+    "P0": "CLOSED",
+    "P1": "OPEN",
+    "P2": "CLOSED",
+    "P3": "CLOSED",
+    "P4": "CLOSED"
+   },
+   "defect": "retry_new_key",
+   "digest": "9bddbf880d9b119e5f5e57c0926470147e02a377c8ec980de7b781ee699b7c23",
+   "duplicateDeliveries": 7,
+   "kernelRaised": 0,
+   "label": "TEST PEERS / SIMULATION",
+   "missionStates": {
+    "COMPLETED": 9,
+    "FAILED": 3,
+    "PARTIALLY_COMPLETED": 1,
+    "WAITING": 12
+   },
+   "missions": 25,
+   "refusalCodes": {
+    "CIRCUIT_OPEN since 0s": 20,
+    "ENVELOPE": 7,
+    "PEER_CRASHED": 7,
+    "no answer within 40 ms; the peer may still act": 5,
+    "the service refused": 2
+   },
+   "seed": 7,
+   "violations": [
+    "DOUBLE_EXECUTION: P1 M7-3/s0 x2",
+    "DOUBLE_EXECUTION: P1 M7-8/s0 x3",
+    "DOUBLE_EXECUTION: P3 M7-6/s0 x2",
+    "DOUBLE_EXECUTION: P3 M7-7/s0 x2"
+   ]
+  }
+ ],
+ "honestCodeViolations": 0,
+ "label": "TEST PEERS / SIMULATION -- fault injection, not production",
+ "plantedDefectDetected": true
+}

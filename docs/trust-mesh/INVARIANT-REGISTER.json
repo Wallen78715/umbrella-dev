@@ -2640,6 +2640,38 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/core/kernel.py",
+  "invariant": "two live calls allowed to share one idempotency key",
+  "last_verdict": "NOT_RUN",
+  "mutant": "ID01",
+  "owner_test": "test_chaos.Chaos.test_ch04_two_live_calls_never_share_one_key",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/kernel.py",
+  "invariant": "a peer's refusal reason dropped from the trace",
+  "last_verdict": "NOT_RUN",
+  "mutant": "ID02",
+  "owner_test": "test_chaos.Chaos.test_ch01_honest_code_survives_chaos_without_violation",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/lab/chaos.py",
+  "invariant": "double execution counted per key instead of per step",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CH01",
+  "owner_test": "test_chaos.Chaos.test_ch03_the_campaign_can_say_no",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/lab/chaos.py",
+  "invariant": "the campaign not driven by its seed",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CH02",
+  "owner_test": "test_chaos.Chaos.test_ch02_the_same_seed_gives_the_same_campaign",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

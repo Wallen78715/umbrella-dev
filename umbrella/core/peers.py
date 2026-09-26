@@ -51,6 +51,8 @@ class ExternalService(Peer):
         self.side_effects, self.done, self.fail_first = 0, {}, fail_first
         self.lose_first_response = lose_first_response
         self.cancelled, self.acted_on = set(), set()
+        self.effects_by_key = {}                                            # chaos: no key may act twice
+        self.effects_by_origin = {}                                         # chaos: no mission step may act twice
         self.capabilities["cancel"] = self._cancel
 
     def _cancel(self, env, kernel):
@@ -74,16 +76,25 @@ class ExternalService(Peer):
         if env["requestId"] in self.cancelled:
             return reply(env, "REFUSED", reason="CANCELLED_BEFORE_START")
         self.acted_on.add(env["requestId"])
+        recorded = False
+        origin = tuple(env.get("provenance") or ())
         if self.behaviour == "hang":
             self.side_effects += 1                                         # it DID act -- then went silent
+            self.effects_by_origin[origin] = self.effects_by_origin.get(origin, 0) + 1
+            if key:
+                self.done[key] = "receipt-%d" % self.side_effects
+                self.effects_by_key[key] = self.effects_by_key.get(key, 0) + 1
+                recorded = True                                            # one action, counted once (D-T2-014)
             time.sleep(self.hang_s)
         elif self.behaviour == "refuse":
             return reply(env, "REFUSED", reason="the service refused")
         else:
             self.side_effects += 1
+            self.effects_by_origin[origin] = self.effects_by_origin.get(origin, 0) + 1
         result = "receipt-%d" % self.side_effects
-        if key:
+        if key and not recorded:
             self.done[key] = result
+            self.effects_by_key[key] = self.effects_by_key.get(key, 0) + 1
         if env["requestId"] in self.cancelled:                              # cancelled before it could act
             return reply(env, "REFUSED", reason="CANCELLED_BEFORE_START")
         if self.lose_first_response:                                       # it ACTED; the answer never arrived

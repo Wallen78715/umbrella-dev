@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at bb250a7",
+ "derived_from": "scripts/mesh_census.py over the repository at 87cab97",
  "last_evidence": {
   "controls": 204,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 256,
+  "count": 260,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -116,6 +116,10 @@
    "test_captain.Captain.test_c05_x03_captain_explains_and_keeps_advice_below_verified",
    "test_captain.Captain.test_c06_x03_without_whiteboxx_captain_is_sure_of_nothing",
    "test_captain.Captain.test_c07_the_mapping_never_upgrades",
+   "test_chaos.Chaos.test_ch01_honest_code_survives_chaos_without_violation",
+   "test_chaos.Chaos.test_ch02_the_same_seed_gives_the_same_campaign",
+   "test_chaos.Chaos.test_ch03_the_campaign_can_say_no",
+   "test_chaos.Chaos.test_ch04_two_live_calls_never_share_one_key",
    "test_cockpit.Cockpit.test_ck01_the_page_says_what_the_registry_says",
    "test_cockpit.Cockpit.test_ck02_the_claim_law_reads_what_people_read",
    "test_cockpit.Cockpit.test_ck03_the_committed_page_is_the_generated_page",

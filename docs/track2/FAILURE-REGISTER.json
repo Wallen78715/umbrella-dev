@@ -101,6 +101,56 @@
    "repair": "on load, a torn tail is terminated with its own newline (fsync'd) before anything is appended",
    "regression": "p801 (restart after writing past the tear refuses the replay); P805",
    "generalizedIntoControl": true
+  },
+  {
+   "id": "D-T2-011",
+   "experiment": "Phase 14 chaos campaign (seed 7, no planted defect)",
+   "defect": "DOUBLE EXECUTION: after a timeout on a slow-starting peer, the engine's idempotent retry (same key) ran CONCURRENTLY with the first attempt; both passed the peer's check-then-act before either acted, and the consequential action ran twice",
+   "rootCause": "same-key retries are safe only if the key is not still in flight; the kernel did not know or care",
+   "evidence": "established by a targeted trial: a slow-starting peer, one idempotency key, the kernel WITHOUT its in-flight protection executed the consequential action 3 times, WITH it once; the first chaos report of this defect was confounded by a counting defect (D-T2-014) and is NOT relied on",
+   "repair": "the kernel tracks idempotency keys in flight and refuses a second live call with the same key (IDEMPOTENCY_KEY_IN_FLIGHT); the key is freed only when the call truly returns; the reference peer keeps its weak check so the protection is proven to be the kernel's",
+   "regression": "chaos campaigns; kernel test kn08; mutant ID01",
+   "generalizedIntoControl": true
+  },
+  {
+   "id": "D-T2-012",
+   "experiment": "Phase 14 chaos campaign",
+   "defect": "when a PEER refused, the trace recorded REFUSED without the peer's reason, so the console and explain_route could not explain the refusal (\u00a7086)",
+   "rootCause": "the kernel logged only the state of a peer's answer",
+   "evidence": "chaos seed 7: REFUSAL_WITHOUT_CODE x9",
+   "repair": "the trace records the peer's refusalReason",
+   "regression": "chaos campaigns; mutant ID02",
+   "generalizedIntoControl": true
+  },
+  {
+   "id": "D-T2-013",
+   "experiment": "Phase 14 chaos campaign (lab defect)",
+   "defect": "the same seed produced different summaries: request ids came from a counter shared across campaigns",
+   "rootCause": "module-level state in a reproducibility-critical tool",
+   "evidence": "two runs of seed 7 had different digests",
+   "repair": "the counter is reset per campaign",
+   "regression": "test ch02 (same seed, same digest); mutant CH02",
+   "generalizedIntoControl": true
+  },
+  {
+   "id": "D-T2-014",
+   "experiment": "Phase 14 chaos campaign (lab instrumentation)",
+   "defect": "the reference peer counted one action twice on its hang path, producing false DOUBLE_EXECUTION reports -- including the apparent detection of the planted defect",
+   "rootCause": "effect recorded before the sleep and again in the common tail",
+   "evidence": "same mission/step reported before and after the kernel fix; a single side effect behind each 'x2'",
+   "repair": "each action is counted once",
+   "regression": "chaos campaigns report 0 violations on three seeds",
+   "generalizedIntoControl": false
+  },
+  {
+   "id": "D-T2-015",
+   "experiment": "Phase 14 chaos campaign (lab invariant)",
+   "defect": "the double-execution invariant was keyed by idempotency key, so the planted defect -- a NEW key on each retry -- was invisible once counting was honest",
+   "rootCause": "an invariant keyed by the very value the defect changes",
+   "evidence": "planted defect not found after D-T2-014 was fixed",
+   "repair": "effects are counted per mission step (origin carried in provenance)",
+   "regression": "test ch03 (the planted defect must be found); mutant CH01; while fixing it, the campaign's own duplicate-delivery probe was found carrying the mission step's origin and was counted as that step's second execution -- it now carries its own origin",
+   "generalizedIntoControl": true
   }
  ]
 }
