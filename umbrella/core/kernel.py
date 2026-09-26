@@ -46,7 +46,8 @@ class Kernel:
     def _log(self, env, state, reason=None):
         self.trace.append({"requestId": env.get("requestId"), "traceId": env.get("traceId"), "parent": env.get("parentRequest"),
                            "from": env.get("sourceSystem"), "to": env.get("targetSystem"),
-                           "capability": env.get("targetCapability"), "state": state, "reason": reason})
+                           "capability": env.get("targetCapability"), "state": state, "reason": reason,
+                           "purpose": env.get("purpose"), "principal": env.get("principal")})
 
     def _chain(self, env):
         seen, cur = [], env.get("parentRequest")

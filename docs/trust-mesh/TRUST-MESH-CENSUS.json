@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at f1d5fdf",
+ "derived_from": "scripts/mesh_census.py over the repository at fdbf0de",
  "last_evidence": {
   "controls": 194,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 248,
+  "count": 250,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -119,6 +119,8 @@
    "test_cockpit.Cockpit.test_ck01_the_page_says_what_the_registry_says",
    "test_cockpit.Cockpit.test_ck02_the_claim_law_reads_what_people_read",
    "test_cockpit.Cockpit.test_ck03_the_committed_page_is_the_generated_page",
+   "test_console.Console.test_cs01_refusals_are_counted_by_their_code_and_degradation_is_shown",
+   "test_console.Console.test_cs02_explain_route_uses_only_the_trace",
    "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
    "test_content.Content.test_ct02_brands_do_not_borrow_content",
    "test_content.Content.test_ct03_the_register_holds_the_real_pages_truthfully",

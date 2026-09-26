@@ -2528,6 +2528,38 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/core/console.py",
+  "invariant": "refusal codes flattened away",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CS01",
+  "owner_test": "test_console.Console.test_cs01_refusals_are_counted_by_their_code_and_degradation_is_shown",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/console.py",
+  "invariant": "an open circuit hidden from the console",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CS02",
+  "owner_test": "test_console.Console.test_cs01_refusals_are_counted_by_their_code_and_degradation_is_shown",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/console.py",
+  "invariant": "the route explanation adds its own words",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CS03",
+  "owner_test": "test_console.Console.test_cs02_explain_route_uses_only_the_trace",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/console.py",
+  "invariant": "the explanation loses the caller chain",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CS04",
+  "owner_test": "test_console.Console.test_cs02_explain_route_uses_only_the_trace",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",
