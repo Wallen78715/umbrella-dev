@@ -13,16 +13,19 @@ import time
 
 from .federation.decision import verify_decision
 
-STATES = ("ACTIVE", "RETIRED", "REVOKED")
+STATES = ("ACTIVE", "RETIRED", "REVOKED", "DEV_INTEGRATION")
+MODES = ("production", "integration")      # a DEV_INTEGRATION key speaks ONLY in integration mode
 
 
 class KeyRegistryError(ValueError):
     pass
 
 
-def load(path):
+def load(path, mode="production"):
+    if mode not in MODES:
+        raise KeyRegistryError("undeclared mode %r" % mode)
     if not os.path.exists(path):
-        return {"status": "NOT_CONFIGURED", "keys": []}
+        return {"status": "NOT_CONFIGURED", "keys": [], "mode": mode}
     with open(path) as f:
         reg = json.load(f)
     revoked = set()
@@ -32,9 +35,11 @@ def load(path):
         if k["state"] == "REVOKED":
             revoked.add(k["publicKey"])
     for k in reg["keys"]:
-        if k["state"] == "ACTIVE" and k["publicKey"] in revoked:
+        if k["state"] in ("ACTIVE", "DEV_INTEGRATION") and k["publicKey"] in revoked:
             raise KeyRegistryError("a revoked key can never become active again")
-    reg["status"] = "CONFIGURED" if any(k["state"] == "ACTIVE" for k in reg["keys"]) else "NOT_CONFIGURED"
+    speaking = ("ACTIVE",) if mode == "production" else ("ACTIVE", "DEV_INTEGRATION")
+    reg["mode"] = mode
+    reg["status"] = "CONFIGURED" if any(k["state"] in speaking for k in reg["keys"]) else "NOT_CONFIGURED"
     return reg
 
 
@@ -50,6 +55,11 @@ def verify(reg, decision, scope, now=None):
             continue                                                   # not signed by this key (or out of scope)
         if k["state"] == "ACTIVE":
             return []
+        if k["state"] == "DEV_INTEGRATION":
+            if reg.get("mode") == "integration":
+                return []
+            reasons.append("KEY_DEV_ONLY: a development key never speaks for the Founder in production")
+            continue
         if k["state"] == "RETIRED" and decision["decision"]["issuedAt"] < k["until"]:
             return []                                                   # a lost key's earlier decisions stand
         reasons.append("KEY_%s" % k["state"])                            # retired after `until`, or revoked: never

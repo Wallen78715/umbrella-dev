@@ -2728,6 +2728,14 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/founder_keys.py",
+  "invariant": "a development key speaks in production",
+  "last_verdict": "NOT_RUN",
+  "mutant": "FR07",
+  "owner_test": "test_founder_keys.FounderKeys.test_fr05_a_development_key_never_speaks_in_production",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

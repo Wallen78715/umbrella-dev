@@ -191,6 +191,17 @@
    "repair": "scripts/commit_checked.py stages ONLY declared paths and refuses while any other change is present",
    "regression": "test wr06; mutant WR06",
    "generalizedIntoControl": true
+  },
+  {
+   "id": "D-T2-019",
+   "experiment": "full-suite run before commit c11bc51",
+   "state": "OPEN -- NOT REPRODUCED",
+   "defect": "one intermittent test failure in a full-suite run; the gate then passed x3 and the commit proceeded",
+   "rootCause": "UNKNOWN: the run's output was discarded, so the failing test was never identified",
+   "evidence": "not reproduced in 2 further full-suite runs nor in 12 runs of every timing-sensitive battery",
+   "repair": "process: full-suite output is now kept, and a failing suite stops the chain BEFORE any commit",
+   "regression": "PENDING a reproduction",
+   "generalizedIntoControl": false
   }
  ]
 }

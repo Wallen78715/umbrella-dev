@@ -1,0 +1,16 @@
+{
+ "register": "FOUNDER PUBLIC KEYS -- HUMAN_RECORD (only the Founder supplies these; Umbrella never generates or holds Founder keys)",
+ "keys": [
+  {
+   "publicKey": "707a9b8838d0c57ff369ad2ae59619ba292773200b03ad52c82d7b6dc1bde1d2",
+   "keyId": "edd6302ce7817237",
+   "fingerprint": "EDD6 302C E781 7237",
+   "state": "DEV_INTEGRATION",
+   "source": "Founder upload 2026-09-26: FOUNDER-SIGNING-PUBLIC-DEV__1_.zip (sha256 0bd7edb55aa30d22530519041bba97e7baecf92083904e858392138451fdd686)",
+   "founderStatement": "README: development/integration only. Contains NO private key. Replace later with a locally generated production Founder key.",
+   "packageChecksumCovers": "the key's DER (SubjectPublicKeyInfo) encoding, not the PEM text (c8dd9a4da7f69dba...)",
+   "verifiedAtIntake": "Ed25519 public key; 32 raw bytes; no private material anywhere in the package; DER checksum matches"
+  }
+ ],
+ "productionStatus": "NOT_CONFIGURED -- a DEV_INTEGRATION key never verifies in production mode"
+}

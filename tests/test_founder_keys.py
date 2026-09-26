@@ -65,5 +65,24 @@ class FounderKeys(unittest.TestCase):
                       {"publicKey": self.pa, "state": "ACTIVE", "source": "ruling"}])     # never again
 
 
+    def test_fr05_a_development_key_never_speaks_in_production(self):
+        dev = [{"publicKey": self.pa, "state": "DEV_INTEGRATION", "source": "dev package"}]
+        prod = self.reg(dev)
+        self.assertEqual(prod["status"], "NOT_CONFIGURED")
+        self.assertEqual(K.verify(prod, decision(self.a, time.time()), SCOPE),
+                         ["KEY_DEV_ONLY: a development key never speaks for the Founder in production"])
+        p = os.path.join(self.d, "FOUNDER-PUBLIC-KEY.json")
+        integ = K.load(p, mode="integration")
+        self.assertEqual((integ["status"], K.verify(integ, decision(self.a, time.time()), SCOPE)), ("CONFIGURED", []))
+
+    def test_fr06_the_registered_founder_key_is_the_uploaded_development_key(self):
+        import json
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "founder", "FOUNDER-PUBLIC-KEY.json")) as f:
+            reg = json.load(f)
+        self.assertEqual([k["state"] for k in reg["keys"]], ["DEV_INTEGRATION"])
+        self.assertEqual(reg["productionStatus"][:14], "NOT_CONFIGURED")
+        self.assertEqual(len(bytes.fromhex(reg["keys"][0]["publicKey"])), 32)
+
+
 if __name__ == "__main__":
     unittest.main()
