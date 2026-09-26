@@ -10,19 +10,19 @@
   "threads": 32
  },
  "concurrentRoutes": {
-  "answered": 800,
+  "answered": 582,
   "note": "16 threads against the default in-flight bound of 8: refusals are the bound working",
   "otherStates": 0,
-  "perSecond": 13462.8,
-  "refusedWithBackpressure": 0,
+  "perSecond": 12900.0,
+  "refusedWithBackpressure": 218,
   "routes": 800,
   "threads": 16
  },
  "durableReplayCheckMs": {
-  "mean": 0.164,
+  "mean": 0.184,
   "n": 1000,
   "note": "fsync per accepted request",
-  "p95": 0.204
+  "p95": 0.363
  },
  "environment": {
   "cpus": 1,
@@ -30,18 +30,18 @@
   "python": "3.12.3"
  },
  "label": "developer machine, reference peers (TEST PEER / SIMULATION) -- not production scale",
- "memoryPeakMiB_300_missions": 1.69,
+ "memoryPeakMiB_300_missions": 2.08,
  "missionLatencyMs": {
-  "mean": 0.596,
+  "mean": 0.705,
   "n": 300,
-  "p95": 0.775,
+  "p95": 0.944,
   "steps": 3
  },
  "routeLatencyMs": {
-  "mean": 0.11,
+  "mean": 0.116,
   "n": 2000,
-  "p50": 0.107,
-  "p95": 0.18,
-  "p99": 0.243
+  "p50": 0.108,
+  "p95": 0.207,
+  "p99": 0.303
  }
 }

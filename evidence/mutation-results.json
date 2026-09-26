@@ -510,6 +510,14 @@
   },
   {
    "status": "PASSED",
+   "test": "test_offline_replay.OfflineReplay.test_or01_offline_claims_nothing_current_and_executes_nothing"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_offline_replay.OfflineReplay.test_or02_a_mission_replays_to_the_identical_outcome_and_tampering_is_named"
+  },
+  {
+   "status": "PASSED",
    "test": "test_onboarding.Onboarding.test_on01_a_declaration_never_asks_for_execution"
   },
   {
@@ -618,6 +626,18 @@
   },
   {
    "status": "PASSED",
+   "test": "test_queue1.Queue1.test_q101_nothing_goes_above_a_peers_declared_sensitivity"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_queue1.Queue1.test_q102_the_version_that_served_is_captured_at_dispatch"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_queue1.Queue1.test_q103_compaction_keeps_every_live_key_and_survives_a_crash"
+  },
+  {
+   "status": "PASSED",
    "test": "test_recovery.Recovery.test_rc01_an_interrupted_write_leaves_the_previous_snapshot"
   },
   {
@@ -675,6 +695,10 @@
   {
    "status": "PASSED",
    "test": "test_secrets.Secrets.test_ss02_fingerprints_cannot_be_linked_across_runs"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_signing.Signing.test_sg02_tampering_spoofing_and_strangers_are_refused_before_any_peer"
   },
   {
    "status": "PASSED",
@@ -882,7 +906,7 @@
   }
  ],
  "counts": {
-  "KILLED": 346
+  "KILLED": 358
  },
  "mutants": [
   {
@@ -3306,22 +3330,106 @@
    "mutant": "PY04 a rejected policy half-applied",
    "owner": "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole",
    "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/kernel.py",
+   "mutant": "QS01 a request routed above the peer's sensitivity",
+   "owner": "test_queue1.Queue1.test_q101_nothing_goes_above_a_peers_declared_sensitivity",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/onboarding.py",
+   "mutant": "QS02 declared privacy not checked against the system",
+   "owner": "test_queue1.Queue1.test_q101_nothing_goes_above_a_peers_declared_sensitivity",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/kernel.py",
+   "mutant": "QS03 the serving version read after the call instead of at dispatch",
+   "owner": "test_queue1.Queue1.test_q102_the_version_that_served_is_captured_at_dispatch",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/envelope.py",
+   "mutant": "QS04 compaction drops live keys",
+   "owner": "test_queue1.Queue1.test_q103_compaction_keeps_every_live_key_and_survives_a_crash",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/envelope.py",
+   "mutant": "QS05 compaction rewrites the log in place",
+   "owner": "test_queue1.Queue1.test_q103_compaction_keeps_every_live_key_and_survives_a_crash",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=3)",
+   "file": "umbrella/core/signing.py",
+   "mutant": "SG01 a signed envelope accepted without verifying the signature",
+   "owner": "test_signing.Signing.test_sg02_tampering_spoofing_and_strangers_are_refused_before_any_peer",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=2)",
+   "file": "umbrella/core/signing.py",
+   "mutant": "SG02 a system signing in another system's name",
+   "owner": "test_signing.Signing.test_sg02_tampering_spoofing_and_strangers_are_refused_before_any_peer",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/signing.py",
+   "mutant": "SG03 an unregistered signer trusted",
+   "owner": "test_signing.Signing.test_sg02_tampering_spoofing_and_strangers_are_refused_before_any_peer",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/offline.py",
+   "mutant": "OF01 an offline view claims a peer is available",
+   "owner": "test_offline_replay.OfflineReplay.test_or01_offline_claims_nothing_current_and_executes_nothing",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/offline.py",
+   "mutant": "OF02 an offline view executes",
+   "owner": "test_offline_replay.OfflineReplay.test_or01_offline_claims_nothing_current_and_executes_nothing",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/replay.py",
+   "mutant": "RP01 replay ignores the recording",
+   "owner": "test_offline_replay.OfflineReplay.test_or02_a_mission_replays_to_the_identical_outcome_and_tampering_is_named",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/replay.py",
+   "mutant": "RP02 the outcome signature ignores step results",
+   "owner": "test_offline_replay.OfflineReplay.test_or02_a_mission_replays_to_the_identical_outcome_and_tampering_is_named",
+   "verdict": "KILLED"
   }
  ],
  "sourceStability": {
   "end": {
-   "commit": "145f0ba35d2cf066649f6295f01c3677497b01f2",
+   "commit": "b8bf83138476b903d87f0524e5ac3111aad47732",
    "dirtyEntries": 3,
-   "tree": "b3366de140c66e3f25b34f99865180398e0bcf56",
-   "worktree": "6a75ea43da7879901e27b14ac816fbca0734c0236746fcff3e3afa4031f87362"
+   "tree": "10fcf669f1e57c05221546e61cc8f92a58aa7994",
+   "worktree": "4bb7124ba9b20ba53638de2cbbf6664df070045d2c940eb719af6f82b8b2b2b2"
   },
   "moved": [],
   "stable": true,
   "start": {
-   "commit": "145f0ba35d2cf066649f6295f01c3677497b01f2",
+   "commit": "b8bf83138476b903d87f0524e5ac3111aad47732",
    "dirtyEntries": 3,
-   "tree": "b3366de140c66e3f25b34f99865180398e0bcf56",
-   "worktree": "6a75ea43da7879901e27b14ac816fbca0734c0236746fcff3e3afa4031f87362"
+   "tree": "10fcf669f1e57c05221546e61cc8f92a58aa7994",
+   "worktree": "4bb7124ba9b20ba53638de2cbbf6664df070045d2c940eb719af6f82b8b2b2b2"
   },
   "verdict": "STABLE"
  },

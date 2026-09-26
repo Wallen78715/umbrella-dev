@@ -1,16 +1,16 @@
 {
  "candidate_unchanged": "umbrella-08-federation-candidate-1 -> f61c843",
- "ceiling": "reconstruction from artefacts proven; NOT independent assurance",
+ "ceiling": "builder-tested reconstruction; NOT independent assurance; NOT a final Empire freeze (\u00a7112)",
  "chaos": {
   "honestCodeViolations": 0,
   "plantedDefectDetected": true
  },
  "claimCheckerOnThisRun": {
   "killed": {
-   "CORRECT": 346
+   "CORRECT": 358
   },
   "reached": {
-   "CORRECT": 346
+   "CORRECT": 358
   }
  },
  "gate": "PASS",
@@ -18,13 +18,26 @@
  "mind_bundle_expected": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
  "proofs_run_in_clean_room": [
   "scripts/requalify_kernel.py",
-  "scripts/gate.py 3 (40 batteries, 270 tests)",
+  "scripts/gate.py 3 (42 batteries, 277 tests)",
   "scripts/run_chaos.py",
   "scripts/load_track2.py",
-  "tests/mutation.py (346, 220 controls)",
-  "tests/reachability.py (346)"
+  "scripts/verify_derived.py",
+  "tests/mutation.py (358, 226 controls)",
+  "tests/reachability.py (358)"
  ],
+ "queue": "EMPTY (docs/track2/QUEUE.json)",
  "same_machine_same_builder": true,
+ "section111": {
+  "cleanRoom": true,
+  "evidenceCensus": "claim checker 358/358",
+  "fullRegression": true,
+  "hostileAndChaos": true,
+  "mutation": true,
+  "portability": "workspace = clean room; code path scan",
+  "queueEmpty": true,
+  "recovery": true,
+  "sourceStability": "STABLE x3 runs"
+ },
  "sourceStability": {
   "gate": "STABLE",
   "mutation": "STABLE",
@@ -32,12 +45,12 @@
  },
  "source_bundles_sha256": {
   "MIND-MASTER.bundle": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
-  "umbrella-145f0ba.bundle": "15d6a70ca5b79b7865608a3bfa630570f19cdbef95c6ad10f181b471f2ff3e12",
+  "umbrella-b8bf831.bundle": "abb8d28d182dc716c956463db8af95b097c64d27d31c19602e05f8d9d3564874",
   "wbx/02_SOURCE/whiteboxx-pre-external-01.bundle": "81fb7ffeadbc7f0f7a444e4e598ececb6303512b5b7a6dbd7e4018d3ad685286"
  },
- "umbrella_commit_tested": "145f0ba35d2cf066649f6295f01c3677497b01f2",
- "what": "TRACK 2 (umbrella-track2-core) clean-room reconstruction #5 green: all work to date incl. the adopted triad, the DEV key, load hardening and the policy compiler (not a candidate)",
+ "umbrella_commit_tested": "b8bf83138476b903d87f0524e5ac3111aad47732",
+ "what": "TRACK 2 ENDGAME clean-room reconstruction (\u00a7111) -- the tested code of umbrella-track2-candidate-1",
  "whiteboxx_handoff_checksums": "11/11 OK",
- "workspace": "/tmp/cleanroom-t2f -- UMBRELLA_WORKSPACE pointed at the clean room itself",
+ "workspace": "/tmp/cleanroom-t2g -- UMBRELLA_WORKSPACE pointed at the clean room itself",
  "writerSession": "session-8fe5278e (R-05-001)"
 }

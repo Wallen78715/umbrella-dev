@@ -1,6 +1,6 @@
 {
  "counts": {
-  "REACHED": 346
+  "REACHED": 358
  },
  "results": [
   {
@@ -2663,7 +2663,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 124,
+   "guard_line": 129,
    "mutant": "KN02 a peer crash propagates into the kernel",
    "owner": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
    "owner_passed_unmutated": true,
@@ -2673,7 +2673,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 133,
+   "guard_line": 138,
    "mutant": "KN03 a timeout reported as something else",
    "owner": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
    "owner_passed_unmutated": true,
@@ -2683,7 +2683,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 95,
+   "guard_line": 100,
    "mutant": "KN04 cycles not detected",
    "owner": "test_kernel.Kernel.test_kn05_cycles_and_runaway_depth_are_refused",
    "owner_passed_unmutated": true,
@@ -2713,7 +2713,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 141,
+   "guard_line": 146,
    "mutant": "KN07 a malformed response passed on",
    "owner": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
    "owner_passed_unmutated": true,
@@ -2723,7 +2723,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 93,
+   "guard_line": 98,
    "mutant": "KN08 depth unbounded",
    "owner": "test_kernel.Kernel.test_kn05_cycles_and_runaway_depth_are_refused",
    "owner_passed_unmutated": true,
@@ -2937,7 +2937,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 98,
+   "guard_line": 103,
    "mutant": "RS05 one breaker shared by every peer",
    "owner": "test_resilience.Resilience.test_rs04_one_peers_breaker_never_touches_another",
    "owner_passed_unmutated": true,
@@ -3127,7 +3127,7 @@
    "file": "umbrella/core/onboarding.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 53,
+   "guard_line": 55,
    "mutant": "ON02 undeclared capabilities tolerated",
    "owner": "test_onboarding.Onboarding.test_on02_the_declaration_is_proven_against_the_real_system",
    "owner_passed_unmutated": true,
@@ -3147,7 +3147,7 @@
    "file": "umbrella/core/onboarding.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 76,
+   "guard_line": 78,
    "mutant": "ON04 a non-conformant system registered",
    "owner": "test_onboarding.Onboarding.test_on03_registration_grants_no_authority",
    "owner_passed_unmutated": true,
@@ -3157,7 +3157,7 @@
    "file": "umbrella/core/onboarding.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 71,
+   "guard_line": 73,
    "mutant": "ON05 undeclared truth states tolerated",
    "owner": "test_onboarding.Onboarding.test_on02_the_declaration_is_proven_against_the_real_system",
    "owner_passed_unmutated": true,
@@ -3167,7 +3167,7 @@
    "file": "umbrella/core/onboarding.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 79,
+   "guard_line": 81,
    "mutant": "ON06 an upgrade replaces silently",
    "owner": "test_onboarding.Onboarding.test_on04_an_upgrade_is_explicit_and_brings_no_new_permission",
    "owner_passed_unmutated": true,
@@ -3317,7 +3317,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 105,
+   "guard_line": 110,
    "mutant": "ID01 two live calls allowed to share one idempotency key",
    "owner": "test_chaos.Chaos.test_ch04_two_live_calls_never_share_one_key",
    "owner_passed_unmutated": true,
@@ -3327,7 +3327,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 145,
+   "guard_line": 150,
    "mutant": "ID02 a peer's refusal reason dropped from the trace",
    "owner": "test_chaos.Chaos.test_ch01_honest_code_survives_chaos_without_violation",
    "owner_passed_unmutated": true,
@@ -3472,22 +3472,142 @@
    "owner": "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole",
    "owner_passed_unmutated": true,
    "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/kernel.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 94,
+   "mutant": "QS01 a request routed above the peer's sensitivity",
+   "owner": "test_queue1.Queue1.test_q101_nothing_goes_above_a_peers_declared_sensitivity",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/onboarding.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 51,
+   "mutant": "QS02 declared privacy not checked against the system",
+   "owner": "test_queue1.Queue1.test_q101_nothing_goes_above_a_peers_declared_sensitivity",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/kernel.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 150,
+   "mutant": "QS03 the serving version read after the call instead of at dispatch",
+   "owner": "test_queue1.Queue1.test_q102_the_version_that_served_is_captured_at_dispatch",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/envelope.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 170,
+   "mutant": "QS04 compaction drops live keys",
+   "owner": "test_queue1.Queue1.test_q103_compaction_keeps_every_live_key_and_survives_a_crash",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/envelope.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 171,
+   "mutant": "QS05 compaction rewrites the log in place",
+   "owner": "test_queue1.Queue1.test_q103_compaction_keeps_every_live_key_and_survives_a_crash",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/signing.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 26,
+   "mutant": "SG01 a signed envelope accepted without verifying the signature",
+   "owner": "test_signing.Signing.test_sg02_tampering_spoofing_and_strangers_are_refused_before_any_peer",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/signing.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 23,
+   "mutant": "SG02 a system signing in another system's name",
+   "owner": "test_signing.Signing.test_sg02_tampering_spoofing_and_strangers_are_refused_before_any_peer",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/signing.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 21,
+   "mutant": "SG03 an unregistered signer trusted",
+   "owner": "test_signing.Signing.test_sg02_tampering_spoofing_and_strangers_are_refused_before_any_peer",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/offline.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 17,
+   "mutant": "OF01 an offline view claims a peer is available",
+   "owner": "test_offline_replay.OfflineReplay.test_or01_offline_claims_nothing_current_and_executes_nothing",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/offline.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 35,
+   "mutant": "OF02 an offline view executes",
+   "owner": "test_offline_replay.OfflineReplay.test_or01_offline_claims_nothing_current_and_executes_nothing",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/replay.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 44,
+   "mutant": "RP01 replay ignores the recording",
+   "owner": "test_offline_replay.OfflineReplay.test_or02_a_mission_replays_to_the_identical_outcome_and_tampering_is_named",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/replay.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 19,
+   "mutant": "RP02 the outcome signature ignores step results",
+   "owner": "test_offline_replay.OfflineReplay.test_or02_a_mission_replays_to_the_identical_outcome_and_tampering_is_named",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
   }
  ],
  "sourceStability": {
   "end": {
-   "commit": "145f0ba35d2cf066649f6295f01c3677497b01f2",
+   "commit": "b8bf83138476b903d87f0524e5ac3111aad47732",
    "dirtyEntries": 4,
-   "tree": "b3366de140c66e3f25b34f99865180398e0bcf56",
-   "worktree": "84000890a611be56c7e1b423a170786b125b9596e6c56bf24394b6aa741a0e73"
+   "tree": "10fcf669f1e57c05221546e61cc8f92a58aa7994",
+   "worktree": "f64ef70068c18a6f84f0f67cc6f6635b36dc92a0da668a1ace2b23a48e094ae1"
   },
   "moved": [],
   "stable": true,
   "start": {
-   "commit": "145f0ba35d2cf066649f6295f01c3677497b01f2",
+   "commit": "b8bf83138476b903d87f0524e5ac3111aad47732",
    "dirtyEntries": 4,
-   "tree": "b3366de140c66e3f25b34f99865180398e0bcf56",
-   "worktree": "84000890a611be56c7e1b423a170786b125b9596e6c56bf24394b6aa741a0e73"
+   "tree": "10fcf669f1e57c05221546e61cc8f92a58aa7994",
+   "worktree": "f64ef70068c18a6f84f0f67cc6f6635b36dc92a0da668a1ace2b23a48e094ae1"
   },
   "verdict": "STABLE"
  },

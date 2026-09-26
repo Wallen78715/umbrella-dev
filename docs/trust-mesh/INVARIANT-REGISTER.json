@@ -2770,7 +2770,7 @@
  {
   "file": "umbrella/core/kernel.py",
   "invariant": "a request routed above the peer's sensitivity",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "QS01",
   "owner_test": "test_queue1.Queue1.test_q101_nothing_goes_above_a_peers_declared_sensitivity",
   "status": "ENFORCED"
@@ -2778,7 +2778,7 @@
  {
   "file": "umbrella/core/onboarding.py",
   "invariant": "declared privacy not checked against the system",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "QS02",
   "owner_test": "test_queue1.Queue1.test_q101_nothing_goes_above_a_peers_declared_sensitivity",
   "status": "ENFORCED"
@@ -2786,7 +2786,7 @@
  {
   "file": "umbrella/core/kernel.py",
   "invariant": "the serving version read after the call instead of at dispatch",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "QS03",
   "owner_test": "test_queue1.Queue1.test_q102_the_version_that_served_is_captured_at_dispatch",
   "status": "ENFORCED"
@@ -2794,7 +2794,7 @@
  {
   "file": "umbrella/core/envelope.py",
   "invariant": "compaction drops live keys",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "QS04",
   "owner_test": "test_queue1.Queue1.test_q103_compaction_keeps_every_live_key_and_survives_a_crash",
   "status": "ENFORCED"
@@ -2802,7 +2802,7 @@
  {
   "file": "umbrella/core/envelope.py",
   "invariant": "compaction rewrites the log in place",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "QS05",
   "owner_test": "test_queue1.Queue1.test_q103_compaction_keeps_every_live_key_and_survives_a_crash",
   "status": "ENFORCED"
@@ -2810,7 +2810,7 @@
  {
   "file": "umbrella/core/signing.py",
   "invariant": "a signed envelope accepted without verifying the signature",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "SG01",
   "owner_test": "test_signing.Signing.test_sg02_tampering_spoofing_and_strangers_are_refused_before_any_peer",
   "status": "ENFORCED"
@@ -2818,7 +2818,7 @@
  {
   "file": "umbrella/core/signing.py",
   "invariant": "a system signing in another system's name",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "SG02",
   "owner_test": "test_signing.Signing.test_sg02_tampering_spoofing_and_strangers_are_refused_before_any_peer",
   "status": "ENFORCED"
@@ -2826,7 +2826,7 @@
  {
   "file": "umbrella/core/signing.py",
   "invariant": "an unregistered signer trusted",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "SG03",
   "owner_test": "test_signing.Signing.test_sg02_tampering_spoofing_and_strangers_are_refused_before_any_peer",
   "status": "ENFORCED"
@@ -2834,7 +2834,7 @@
  {
   "file": "umbrella/core/offline.py",
   "invariant": "an offline view claims a peer is available",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "OF01",
   "owner_test": "test_offline_replay.OfflineReplay.test_or01_offline_claims_nothing_current_and_executes_nothing",
   "status": "ENFORCED"
@@ -2842,7 +2842,7 @@
  {
   "file": "umbrella/core/offline.py",
   "invariant": "an offline view executes",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "OF02",
   "owner_test": "test_offline_replay.OfflineReplay.test_or01_offline_claims_nothing_current_and_executes_nothing",
   "status": "ENFORCED"
@@ -2850,7 +2850,7 @@
  {
   "file": "umbrella/core/replay.py",
   "invariant": "replay ignores the recording",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "RP01",
   "owner_test": "test_offline_replay.OfflineReplay.test_or02_a_mission_replays_to_the_identical_outcome_and_tampering_is_named",
   "status": "ENFORCED"
@@ -2858,7 +2858,7 @@
  {
   "file": "umbrella/core/replay.py",
   "invariant": "the outcome signature ignores step results",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "RP02",
   "owner_test": "test_offline_replay.OfflineReplay.test_or02_a_mission_replays_to_the_identical_outcome_and_tampering_is_named",
   "status": "ENFORCED"
