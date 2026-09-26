@@ -29,7 +29,7 @@ class RecoveryRefused(ValueError):
 def snapshot(kernel, missions, approvals=None, evidence_refs=(), now=None):
     body = {"kind": "UMBRELLA_FEDERATION_SNAPSHOT", "version": 1, "takenAt": time.time() if now is None else now,
             "historical": True,
-            "peers": [p.identity for p in kernel.peers.values()],
+            "peers": [dict(p.identity, capabilities=sorted(p.capabilities)) for p in kernel.peers.values()],
             "circuits": {sid: {"state": b.state, "failures": b.failures, "lastError": b.last_error}
                          for sid, b in kernel.breakers.items()},
             "missions": [{"id": m.id, "purpose": m.purpose, "state": m.state, "reason": m.reason, "history": m.history,

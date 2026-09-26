@@ -2808,6 +2808,62 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/core/signing.py",
+  "invariant": "a signed envelope accepted without verifying the signature",
+  "last_verdict": "NOT_RUN",
+  "mutant": "SG01",
+  "owner_test": "test_signing.Signing.test_sg02_tampering_spoofing_and_strangers_are_refused_before_any_peer",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/signing.py",
+  "invariant": "a system signing in another system's name",
+  "last_verdict": "NOT_RUN",
+  "mutant": "SG02",
+  "owner_test": "test_signing.Signing.test_sg02_tampering_spoofing_and_strangers_are_refused_before_any_peer",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/signing.py",
+  "invariant": "an unregistered signer trusted",
+  "last_verdict": "NOT_RUN",
+  "mutant": "SG03",
+  "owner_test": "test_signing.Signing.test_sg02_tampering_spoofing_and_strangers_are_refused_before_any_peer",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/offline.py",
+  "invariant": "an offline view claims a peer is available",
+  "last_verdict": "NOT_RUN",
+  "mutant": "OF01",
+  "owner_test": "test_offline_replay.OfflineReplay.test_or01_offline_claims_nothing_current_and_executes_nothing",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/offline.py",
+  "invariant": "an offline view executes",
+  "last_verdict": "NOT_RUN",
+  "mutant": "OF02",
+  "owner_test": "test_offline_replay.OfflineReplay.test_or01_offline_claims_nothing_current_and_executes_nothing",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/replay.py",
+  "invariant": "replay ignores the recording",
+  "last_verdict": "NOT_RUN",
+  "mutant": "RP01",
+  "owner_test": "test_offline_replay.OfflineReplay.test_or02_a_mission_replays_to_the_identical_outcome_and_tampering_is_named",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/replay.py",
+  "invariant": "the outcome signature ignores step results",
+  "last_verdict": "NOT_RUN",
+  "mutant": "RP02",
+  "owner_test": "test_offline_replay.OfflineReplay.test_or02_a_mission_replays_to_the_identical_outcome_and_tampering_is_named",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

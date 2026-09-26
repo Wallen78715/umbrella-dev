@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at cbf5058",
+ "derived_from": "scripts/mesh_census.py over the repository at 0fefc88",
  "last_evidence": {
   "controls": 220,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 273,
+  "count": 277,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -259,6 +259,8 @@
    "test_notech.NoTech.test_nt02_gated_or_high_assurance_requests_become_decisions",
    "test_notech.NoTech.test_nt03_nothing_undeclared_is_guessed",
    "test_notech.NoTech.test_nt04_questions_are_answered_from_the_registry",
+   "test_offline_replay.OfflineReplay.test_or01_offline_claims_nothing_current_and_executes_nothing",
+   "test_offline_replay.OfflineReplay.test_or02_a_mission_replays_to_the_identical_outcome_and_tampering_is_named",
    "test_onboarding.Onboarding.test_on01_a_declaration_never_asks_for_execution",
    "test_onboarding.Onboarding.test_on02_the_declaration_is_proven_against_the_real_system",
    "test_onboarding.Onboarding.test_on03_registration_grants_no_authority",
@@ -310,6 +312,8 @@
    "test_secrets.Secrets.test_ss01_every_planted_kind_is_found_and_none_is_leaked",
    "test_secrets.Secrets.test_ss02_fingerprints_cannot_be_linked_across_runs",
    "test_secrets.Secrets.test_ss03_the_repository_holds_no_secret",
+   "test_signing.Signing.test_sg01_a_correctly_signed_envelope_is_routed",
+   "test_signing.Signing.test_sg02_tampering_spoofing_and_strangers_are_refused_before_any_peer",
    "test_synergy.Synergy.test_s01_mind_reasons_whiteboxx_adjudicates_founder_decides",
    "test_synergy.Synergy.test_s02_tampered_or_foreign_claims_are_refused",
    "test_synergy.Synergy.test_s03_stale_claims_are_expired_never_current",
