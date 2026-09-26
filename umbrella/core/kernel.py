@@ -23,6 +23,8 @@ class Kernel:
         self.authority, self.max_depth = authority, max_depth
         self.peers, self.guard, self.trace, self._requests = {}, E.ReplayGuard(), [], {}
         self.breakers, self._bargs, self.inflight = {}, (failure_threshold, cooldown), InFlight(max_inflight)
+        self.observers, self.quarantine = [], {}                        # §094/§095: runtime monitor hooks
+        self._post = lambda r: r                                          # identity; a test hook to simulate a defect
 
     def register(self, peer):
         idt = peer.identity
@@ -60,6 +62,20 @@ class Kernel:
         return seen
 
     def route(self, env, now=None):
+        """Route, then let every observer check the kernel boundary; a violation fails CLOSED and quarantines the route."""
+        key = (env.get("sourceSystem"), env.get("targetSystem"), env.get("targetCapability"))
+        if key in self.quarantine:
+            return self._refuse(env, "REFUSED", "INCIDENT_QUARANTINE: %s" % self.quarantine[key])
+        ctx = {"raw": None}
+        out = self._route(env, now, ctx)
+        for obs in self.observers:
+            incident = obs(env, ctx["raw"], out)
+            if incident:
+                self.quarantine[key] = incident["incidentId"]
+                return self._refuse(env, "REFUSED", "INCIDENT: %s (%s)" % (incident["invariants"], incident["incidentId"]))
+        return out
+
+    def _route(self, env, now, ctx):
         errs = E.validate_request(env, self.guard, now)
         if errs:
             return self._refuse(env, "REFUSED", "ENVELOPE: " + "; ".join(errs))
@@ -109,5 +125,7 @@ class Kernel:
         rerrs = E.validate_response(box.get("r"), env)
         if rerrs:
             return self._refuse(env, "REFUSED", "RESPONSE_REJECTED: " + "; ".join(rerrs))
-        self._log(env, box["r"]["state"])
-        return box["r"]
+        ctx["raw"] = box["r"]
+        out = self._post(dict(box["r"]))
+        self._log(env, out["state"])
+        return out

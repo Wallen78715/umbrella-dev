@@ -2560,6 +2560,86 @@
   "status": "ENFORCED"
  },
  {
+  "file": "umbrella/core/compiler.py",
+  "invariant": "a plan compiled without checking authority",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CP01",
+  "owner_test": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/compiler.py",
+  "invariant": "a consequential step without a degraded path accepted",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CP02",
+  "owner_test": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/compiler.py",
+  "invariant": "an invalid plan executed",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CP03",
+  "owner_test": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/compiler.py",
+  "invariant": "a dry run that acts",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CP04",
+  "owner_test": "test_compiler.Compiler.test_cp02_a_dry_run_shows_everything_and_touches_nothing",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/compiler.py",
+  "invariant": "cycles not detected by the compiler",
+  "last_verdict": "NOT_RUN",
+  "mutant": "CP05",
+  "owner_test": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/monitor.py",
+  "invariant": "the boundary comparison switched off",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MO01",
+  "owner_test": "test_monitor.Monitor.test_mo02_a_strengthened_unknown_never_reaches_the_caller",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/kernel.py",
+  "invariant": "a violated route not quarantined",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MO02",
+  "owner_test": "test_monitor.Monitor.test_mo02_a_strengthened_unknown_never_reaches_the_caller",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/kernel.py",
+  "invariant": "an incident that does not fail closed",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MO03",
+  "owner_test": "test_monitor.Monitor.test_mo02_a_strengthened_unknown_never_reaches_the_caller",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/monitor.py",
+  "invariant": "the incident log carries payloads",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MO04",
+  "owner_test": "test_monitor.Monitor.test_mo04_the_incident_log_keeps_hashes_not_payloads",
+  "status": "ENFORCED"
+ },
+ {
+  "file": "umbrella/core/monitor.py",
+  "invariant": "a fabricated kernel result tolerated",
+  "last_verdict": "NOT_RUN",
+  "mutant": "MO05",
+  "owner_test": "test_monitor.Monitor.test_mo03_the_kernel_never_authors_a_result",
+  "status": "ENFORCED"
+ },
+ {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at f442af5",
+ "derived_from": "scripts/mesh_census.py over the repository at bb250a7",
  "last_evidence": {
   "controls": 204,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 250,
+  "count": 256,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -119,6 +119,8 @@
    "test_cockpit.Cockpit.test_ck01_the_page_says_what_the_registry_says",
    "test_cockpit.Cockpit.test_ck02_the_claim_law_reads_what_people_read",
    "test_cockpit.Cockpit.test_ck03_the_committed_page_is_the_generated_page",
+   "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
+   "test_compiler.Compiler.test_cp02_a_dry_run_shows_everything_and_touches_nothing",
    "test_console.Console.test_cs01_refusals_are_counted_by_their_code_and_degradation_is_shown",
    "test_console.Console.test_cs02_explain_route_uses_only_the_trace",
    "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
@@ -243,6 +245,10 @@
    "test_mission.Missions.test_ms05_a_retry_with_the_same_key_never_doubles_the_effect",
    "test_mission.Missions.test_ms06_only_a_verified_founder_decision_for_this_step_approves",
    "test_mission.Missions.test_ms07_a_runaway_mission_expires_on_its_budget",
+   "test_monitor.Monitor.test_mo01_honest_routes_raise_no_incident",
+   "test_monitor.Monitor.test_mo02_a_strengthened_unknown_never_reaches_the_caller",
+   "test_monitor.Monitor.test_mo03_the_kernel_never_authors_a_result",
+   "test_monitor.Monitor.test_mo04_the_incident_log_keeps_hashes_not_payloads",
    "test_notech.NoTech.test_nt01_fix_healthkidz_mobile_is_a_bounded_blocked_job",
    "test_notech.NoTech.test_nt02_gated_or_high_assurance_requests_become_decisions",
    "test_notech.NoTech.test_nt03_nothing_undeclared_is_guessed",
