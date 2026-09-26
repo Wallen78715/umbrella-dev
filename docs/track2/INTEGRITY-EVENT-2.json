@@ -1,0 +1,30 @@
+{
+ "event": "INTEGRITY EVENT 2 -- a concurrent writer (Track 2 \u00a7003)",
+ "facts": {
+  "commitsByAnotherRun": [
+   {
+    "commit": "c11bc51",
+    "at": "09:08:33Z",
+    "what": "declared Integrity Event 1's quarantined work its own and restored it"
+   },
+   {
+    "commit": "87b29d6",
+    "at": "09:17:28Z",
+    "what": "took in the Founder DEV/INTEGRATION public key"
+   }
+  ],
+  "cause": "two branches of this conversation drove the same workspace; both runs carry the same git identity, so the identity lock could not tell them apart",
+  "founderSignal": "the Founder then uploaded the same key package (sha256 0bd7edb5...) into THIS conversation (09:19:18Z): this conversation continues",
+  "otherRunQuietSince": "09:17:28Z"
+ },
+ "adoption": {
+  "decision": "the other run's two commits are ADOPTED after re-verification, not on its own attribution",
+  "reviewed": "triad.py, presentation.py, commit_checked.py, founder_keys.py (DEV_INTEGRATION speaks only in integration mode; production stays NOT_CONFIGURED), the envelope 'payload' field, the campaign changes (D-T2-017) -- read before anything ran",
+  "keyPackage": "pure Ed25519 PUBLIC key 707a9b88...e1d2 (key id edd6302ce7817237); README: development/integration only, no private key; its checksum covers the key's DER encoding, not the PEM text",
+  "reverified": "full suite over 39 batteries OK; gate PASS x3 over 267 tests at 87b29d6, source STABLE, frozen trees unchanged; a clean room follows"
+ },
+ "control": {
+  "lock": "the writer lock is now SESSION-BOUND (holder 'umbrella-builder (Claude Opus 5.5) session-...'); a commit without the session marker was refused at the hook",
+  "limit": "a run that deliberately copied the marker could pass; the builder's rules forbid taking another writer's lock without a Founder ruling -- the gain is that silent collisions become loud refusals"
+ }
+}

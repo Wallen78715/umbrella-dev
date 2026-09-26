@@ -159,8 +159,8 @@
    "rootCause": "`git add -A` without comparing the staged set to the intended set; no guard on the working tree between commits",
    "evidence": "docs/track2/INTEGRITY-EVENT-1.json; tag integrity-event-1-a0acabd",
    "repair": "contained: preserved and restored to 5986b17 content; a named-files commit guard is the next step",
-   "regression": "PENDING",
-   "generalizedIntoControl": false
+   "regression": "resolved by adoption after re-verification (see D-T2-019-IE2)",
+   "generalizedIntoControl": true
   },
   {
    "id": "D-T2-016",
@@ -202,6 +202,16 @@
    "repair": "process: full-suite output is now kept, and a failing suite stops the chain BEFORE any commit",
    "regression": "PENDING a reproduction",
    "generalizedIntoControl": false
+  },
+  {
+   "id": "D-T2-019-IE2",
+   "experiment": "Founder uploads while two conversation branches shared one workspace",
+   "defect": "two runs of the builder wrote to one repository; the identity-only lock admitted both",
+   "rootCause": "a lock keyed on a name both runs share",
+   "evidence": "docs/track2/INTEGRITY-EVENT-2.json",
+   "repair": "session-bound lock; unmarked commits refused (proven); named-file commits (scripts/commit_checked.py)",
+   "regression": "the refused probe commit; commit_checked refuses undeclared changes",
+   "generalizedIntoControl": true
   }
  ]
 }
