@@ -1,5 +1,5 @@
 {
- "at": "2026-09-26 08:51:18",
+ "at": "2026-09-26 08:30:36",
  "frozen_after": {
   "CAPTAIN_MIND": {
    "commit": "3018537ed5e2cc9ae651870de77bd1a2ae88b798",
@@ -35,46 +35,46 @@
   }
  },
  "frozen_unchanged": true,
- "gate": "FAIL",
+ "gate": "PASS",
  "runs": [
   {
-   "ok": 263,
-   "ran": 264,
-   "result_lines": 264,
-   "returncode": 1,
-   "tail": "FAILED (failures=1)"
+   "ok": 260,
+   "ran": 260,
+   "result_lines": 260,
+   "returncode": 0,
+   "tail": "OK"
   },
   {
-   "ok": 263,
-   "ran": 264,
-   "result_lines": 264,
-   "returncode": 1,
-   "tail": "FAILED (failures=1)"
+   "ok": 260,
+   "ran": 260,
+   "result_lines": 260,
+   "returncode": 0,
+   "tail": "OK"
   },
   {
-   "ok": 263,
-   "ran": 264,
-   "result_lines": 264,
-   "returncode": 1,
-   "tail": "FAILED (failures=1)"
+   "ok": 260,
+   "ran": 260,
+   "result_lines": 260,
+   "returncode": 0,
+   "tail": "OK"
   }
  ],
  "sourceStability": {
   "end": {
-   "commit": "5986b17c3d3c4815ba01c71f67ab2180f14c57c0",
-   "dirtyEntries": 19,
-   "tree": "afec42878de9fd42491fa41d7dd9de079e344a49",
-   "worktree": "fc38426dd916894035d7a1c86f762d2ec1551f902bfa7094a9cf4e9c8b6c262f"
+   "commit": "380588a2e44ced9753432014f81cac7f78a312f3",
+   "dirtyEntries": 0,
+   "tree": "8aa10c1c7b3ca1b93a02b1f4ac3fdc44f459d879",
+   "worktree": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "moved": [],
   "stable": true,
   "start": {
-   "commit": "5986b17c3d3c4815ba01c71f67ab2180f14c57c0",
-   "dirtyEntries": 19,
-   "tree": "afec42878de9fd42491fa41d7dd9de079e344a49",
-   "worktree": "fc38426dd916894035d7a1c86f762d2ec1551f902bfa7094a9cf4e9c8b6c262f"
+   "commit": "380588a2e44ced9753432014f81cac7f78a312f3",
+   "dirtyEntries": 0,
+   "tree": "8aa10c1c7b3ca1b93a02b1f4ac3fdc44f459d879",
+   "worktree": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "verdict": "STABLE"
  },
- "umbrella_head_at_run": "5986b17c3d3c4815ba01c71f67ab2180f14c57c0"
+ "umbrella_head_at_run": "380588a2e44ced9753432014f81cac7f78a312f3"
 }

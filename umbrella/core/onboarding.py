@@ -64,7 +64,7 @@ def conformance(peer, d, now=None):
                "createdAt": t, "expiresAt": t + 60, "freshnessCeiling": 30.0, "nonce": "ONB-N-%d" % i, "replayToken": "onb",
                "authorityCeiling": "ADVISORY", "truthSemantics": "PRESERVE", "provenance": ["onboarding probe"],
                "sensitivity": "INTERNAL", "expectedResponse": "any", "timeoutMs": 2000, "cancellation": "NOT_CANCELLABLE",
-               "idempotencyKey": None, "payload": {}}
+               "idempotencyKey": None}
         r = scratch.route(env, now=t)
         if r["responder"] == K.KERNEL:
             findings.append("RESPONSE_INVALID: %s -> %s" % (name, r["refusalReason"]))

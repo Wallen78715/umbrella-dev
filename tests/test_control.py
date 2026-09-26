@@ -99,7 +99,7 @@ class Control(unittest.TestCase):
                      "protocolVersion": "2.0", "schemaVersion": "2.0", "capabilityVersion": "1", "createdAt": n, "expiresAt": n + 60,
                      "freshnessCeiling": 30.0, "nonce": "HN%d" % i, "replayToken": "r", "authorityCeiling": "ADVISORY",
                      "truthSemantics": "PRESERVE", "provenance": [], "sensitivity": "INTERNAL", "expectedResponse": "x",
-                     "timeoutMs": 2000, "cancellation": "NOT_CANCELLABLE", "idempotencyKey": None, "payload": {}})
+                     "timeoutMs": 2000, "cancellation": "NOT_CANCELLABLE", "idempotencyKey": None})
         k.unregister("QUIET")
         h = C.health(k)
         self.assertEqual(h["UP"]["availability"], "RESPONDING")

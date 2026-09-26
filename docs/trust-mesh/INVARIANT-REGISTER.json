@@ -2672,54 +2672,6 @@
   "status": "ENFORCED"
  },
  {
-  "file": "umbrella/core/triad.py",
-  "invariant": "MIND's answer replaced by a summary",
-  "last_verdict": "NOT_RUN",
-  "mutant": "TR01",
-  "owner_test": "test_triad.Triad.test_tr01_mind_travels_verbatim_and_is_never_promoted",
-  "status": "ENFORCED"
- },
- {
-  "file": "umbrella/core/triad.py",
-  "invariant": "a question MIND did not understand reported as an answer",
-  "last_verdict": "NOT_RUN",
-  "mutant": "TR02",
-  "owner_test": "test_triad.Triad.test_tr01_mind_travels_verbatim_and_is_never_promoted",
-  "status": "ENFORCED"
- },
- {
-  "file": "umbrella/core/triad.py",
-  "invariant": "WHITEBOXX's scope dropped",
-  "last_verdict": "NOT_RUN",
-  "mutant": "TR03",
-  "owner_test": "test_triad.Triad.test_tr02_whiteboxx_keeps_its_scope",
-  "status": "ENFORCED"
- },
- {
-  "file": "umbrella/core/triad.py",
-  "invariant": "WHITEBOXX's verdict re-labelled as success",
-  "last_verdict": "NOT_RUN",
-  "mutant": "TR04",
-  "owner_test": "test_triad.Triad.test_tr02_whiteboxx_keeps_its_scope",
-  "status": "ENFORCED"
- },
- {
-  "file": "umbrella/core/presentation.py",
-  "invariant": "a degradation left unsaid",
-  "last_verdict": "NOT_RUN",
-  "mutant": "PR01",
-  "owner_test": "test_triad.Triad.test_tr03_without_whiteboxx_nothing_is_presented_as_verified",
-  "status": "ENFORCED"
- },
- {
-  "file": "umbrella/core/presentation.py",
-  "invariant": "unsupported absolutes allowed",
-  "last_verdict": "NOT_RUN",
-  "mutant": "PR02",
-  "owner_test": "test_triad.Triad.test_tr03_without_whiteboxx_nothing_is_presented_as_verified",
-  "status": "ENFORCED"
- },
- {
   "invariant": "a product cannot bypass its Edge gate",
   "last_verdict": "KILLED",
   "mutant": "MM20",

@@ -1,0 +1,46 @@
+{
+ "event": "INTEGRITY EVENT 1 (Track 2 \u00a7003, \u00a7116 stop condition 3)",
+ "detectedAt": "2026-09-26, during the intake of the Founder's upload batch",
+ "facts": {
+  "lastCleanCommit": "5986b17 (2026-09-26T08:38:47Z, clean room #4 evidence)",
+  "unobservedWritesUTC": "08:44:04 to 08:48:02 -- envelope.py, presentation.py, triad.py, test_triad.py, gate.py, mutation.py, INVARIANT-REGISTER.json and others",
+  "builderRegisterWritten": "08:55:35 (docs/track2/INTAKE-2026-09-26.json)",
+  "howItEnteredHistory": "the builder committed with `git add -A` and did not review the staged set; the writer lock guards COMMITS, not the working tree",
+  "files": [
+   "docs/track2/FAILURE-REGISTER.json",
+   "docs/track2/INTAKE-2026-09-26.json",
+   "docs/trust-mesh/INVARIANT-REGISTER.json",
+   "docs/trust-mesh/TRUST-MESH-CENSUS.json",
+   "evidence/gate-results.json",
+   "evidence/secret-scan.json",
+   "scripts/gate.py",
+   "scripts/mesh_census.py",
+   "tests/mutation.py",
+   "tests/test_control.py",
+   "tests/test_core.py",
+   "tests/test_kernel.py",
+   "tests/test_mission.py",
+   "tests/test_phase8.py",
+   "tests/test_resilience.py",
+   "tests/test_triad.py",
+   "umbrella/core/envelope.py",
+   "umbrella/core/onboarding.py",
+   "umbrella/core/presentation.py",
+   "umbrella/core/triad.py",
+   "umbrella/lab/chaos.py"
+  ],
+  "unobservedTreeInA0acabd": "434e32069609666673b98eae88fdcafa04ba451a",
+  "otherProcesses": "none besides system services at inspection time",
+  "content": "coherent Track-2 work: the real frozen triad as kernel peers (triad.py), fixed presentation phrases (presentation.py), an envelope 'payload' field, a triad battery and mutants, and failure entry D-T2-016 -- in the builder's style; most likely a run of this builder whose conversation record is not visible to it, but that is NOT verified"
+ },
+ "containment": {
+  "preserved": [
+   "tag integrity-event-1-a0acabd -> a0acabd",
+   "branch quarantine/unobserved-2026-09-26 -> a0acabd"
+  ],
+  "restored": "every unobserved change restored to its 5986b17 content in a new commit; the builder's intake register kept",
+  "executed": "NONE of the unobserved code was executed"
+ },
+ "status": "UNOBSERVED_WORK_QUARANTINED -- may be adopted only after re-verification (review of every line, then the full gate, campaigns and a clean room)",
+ "lesson": "commit only NAMED files and compare the staged set with the intended set before every commit"
+}

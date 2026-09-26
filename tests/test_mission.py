@@ -25,7 +25,7 @@ def envelope_for(mission, step, key):
             "schemaVersion": "2.0", "capabilityVersion": "1.0", "createdAt": now, "expiresAt": now + 60, "freshnessCeiling": 30.0,
             "nonce": "MN-%d" % _n[0], "replayToken": "RT", "authorityCeiling": "EXECUTE_WITH_HUMAN_APPROVAL",
             "truthSemantics": "PRESERVE", "provenance": [mission.id], "sensitivity": "INTERNAL", "expectedResponse": "receipt",
-            "timeoutMs": step.get("timeoutMs", 2000), "cancellation": "NOT_CANCELLABLE", "idempotencyKey": key, "payload": {}}
+            "timeoutMs": step.get("timeoutMs", 2000), "cancellation": "NOT_CANCELLABLE", "idempotencyKey": key}
 
 
 def step(sid, target, **kw):
