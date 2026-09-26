@@ -21,7 +21,7 @@ def env(source="UMBRELLA", target="VERIFIER", capability="verify.hash", parent=N
          "purpose": purpose, "protocolVersion": "2.0", "schemaVersion": "2.0", "capabilityVersion": "1.0", "createdAt": now,
          "expiresAt": now + 60, "freshnessCeiling": 30.0, "nonce": "N-%d" % _n[0], "replayToken": "RT", "authorityCeiling": "VERIFY",
          "truthSemantics": "PRESERVE", "provenance": ["test"], "sensitivity": "INTERNAL", "expectedResponse": "answer",
-         "timeoutMs": timeout_ms, "cancellation": "CANCEL_REQUEST_ONLY", "idempotencyKey": None}
+         "timeoutMs": timeout_ms, "cancellation": "CANCEL_REQUEST_ONLY", "idempotencyKey": None, "payload": {}}
     e.update(over)
     return e
 

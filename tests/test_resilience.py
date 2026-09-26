@@ -17,7 +17,7 @@ def env(target, at, timeout_ms=2000):
             "protocolVersion": "2.0", "schemaVersion": "2.0", "capabilityVersion": "1", "createdAt": at, "expiresAt": at + 600,
             "freshnessCeiling": 600.0, "nonce": "RN%d" % _n[0], "replayToken": "r", "authorityCeiling": "ADVISORY",
             "truthSemantics": "PRESERVE", "provenance": [], "sensitivity": "INTERNAL", "expectedResponse": "x",
-            "timeoutMs": timeout_ms, "cancellation": "NOT_CANCELLABLE", "idempotencyKey": None}
+            "timeoutMs": timeout_ms, "cancellation": "NOT_CANCELLABLE", "idempotencyKey": None, "payload": {}}
 
 
 class Resilience(unittest.TestCase):

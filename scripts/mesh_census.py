@@ -42,7 +42,7 @@ def git(*a):
 
 def tests():
     out = []
-    for mod in ("test_umbrella", "test_mesh", "test_synergy", "test_federation", "test_portfolio", "test_captain", "test_work", "test_safety", "test_journeys", "test_knowledge", "test_lab", "test_founder_kit", "test_degraded", "test_intake", "test_cockpit", "test_policy", "test_packets", "test_content", "test_notech", "test_secrets", "test_writer", "test_derived", "test_founder_keys", "test_integrity", "test_core", "test_orchestra", "test_kernel", "test_mission", "test_control", "test_resilience", "test_phase8", "test_evidence", "test_recovery", "test_onboarding", "test_console", "test_compiler", "test_monitor", "test_chaos"):
+    for mod in ("test_umbrella", "test_mesh", "test_synergy", "test_federation", "test_portfolio", "test_captain", "test_work", "test_safety", "test_journeys", "test_knowledge", "test_lab", "test_founder_kit", "test_degraded", "test_intake", "test_cockpit", "test_policy", "test_packets", "test_content", "test_notech", "test_secrets", "test_writer", "test_derived", "test_founder_keys", "test_integrity", "test_core", "test_orchestra", "test_kernel", "test_mission", "test_control", "test_resilience", "test_phase8", "test_evidence", "test_recovery", "test_onboarding", "test_console", "test_compiler", "test_monitor", "test_chaos", "test_triad"):
         with open(os.path.join(ROOT, "tests", mod + ".py")) as f:
             tree = ast.parse(f.read())
         out += ["%s.%s.%s" % (mod, c.name, fn.name) for c in tree.body if isinstance(c, ast.ClassDef)

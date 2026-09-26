@@ -1,0 +1,53 @@
+{
+ "register": "TRACK 2 INTAKE -- 2026-09-26 upload batch (read-only; quarantined; nothing executed; nothing merged)",
+ "boundary": "umbrella-empire-track1 is the Collection account's repository (Track 1): inspected as an immutable package only (Track 2 \u00a7003, \u00a7109)",
+ "files": [
+  {
+   "file": "umbrella-empire-track1__2_.bundle",
+   "sha256": "ea662ffca11d29d6b031c045f6978f2759ea12b3fad9bd1b33c97a6ade16d1f5",
+   "checksum": "MATCHES its .sha256",
+   "identity": {
+    "branch": "track1-empire-01 @ cca466a",
+    "latestCandidateTag": "track1-empire-01-candidate-19 -> 71de010f",
+    "candidateTags": 20,
+    "commits": 100,
+    "root": "a48c15d1 (2026-09-25)",
+    "builder": "umbrella-empire-builder (Claude Opus 5.5)"
+   },
+   "relationToTrack2": "no shared history (f61c8430, cadab704 and the Track-2 head are absent); none of Track 2's kernel modules exist there -- complementary, not duplicated",
+   "selfDeclared": "Builder-tested only. Not independently reviewed. No two systems are connected. (README)"
+  },
+  {
+   "file": "files__7_.zip",
+   "sha256": "40bb1532125f9d5f...",
+   "classification": "BYTE_IDENTICAL_DUPLICATE of the Track-1 bundle + checksum"
+  },
+  {
+   "file": "wetransfer_bundle-mind-v1-complete-tar-gz-sha256_2026-09-26_0832.zip",
+   "sha256": "6979260b33470c71...",
+   "contents": {
+    "BUNDLE-MIND-V1-COMPLETE.tar.gz": "checksum OK -- NOT the MIND reasoning system (47f41a4): it is the CAPTAIN MIND V1 local operating system",
+    "captain-mind-CM-05D-frozen-20b23a4": "checksum OK; git HEAD 20b23a4, 67 commits, 19 tags, tree clean; OUR FROZEN CM-04B 3018537 IS AN ANCESTOR (same lineage, 63 commits later); HQ_LIONS unchanged",
+    "captain-mind-CM-05C-frozen-d38e18e": "checksum OK (not unpacked)",
+    "captain-hq-ops-v1-frozen-58b5a05": "checksum OK; git HEAD 58b5a05, 15 commits, tag captain-hq-ops-v1, tree clean; defines NO AI lions ('lion' appears only in entity names)",
+    "commander-vault-ui CV-01 c7b0660 and v1.1 28484e4": "checksums OK",
+    "earlier lineage archives": "CM-04C 814dc22, CM-04C export 53d105b, CM-04D 3fee21c, CM-05B 62d66ea (present, not unpacked)",
+    "claims (REPORTED, not reproduced here)": "CM-05D 1298 tests x3, 434/434 mutants; HQ Ops 171 x3, 29/29; Vault v1.1 153 x3; 3-process E2E 21/21; all external integrations NOT_CONNECTED",
+    "BUNDLE-captain-hq-ops.tar.gz / BUNDLE-commander-vault.tar.gz": "checksums OK; their inner archives are BYTE_IDENTICAL_DUPLICATES of those in the Captain Mind V1 package",
+    "BUNDLE-captain-mind.tar.gz": "CHECKSUM ONLY (00274e3b...) -- THE ARCHIVE IS NOT IN THE PACKAGE",
+    "hollywood-zero-frontier-001-FREEZE-66153f6.bundle": "sha256 dc7df6e0... matches its manifest; tag hz-frontier-001-complete -> 66153f6",
+    "HZ-BUNDLES-ALL-SESSION.zip": "29/29 checksums OK; 5 bundles; tag hz-zero-x-sprint-01 -> eba9b11d7f9b8463d3a2cd0090e9b48d74cbc89f",
+    "LIONLAND-RECOVERY-WAVE8-REGISTER.docx": "register only (canonical baseline 169a581 'll-superbuild-w2'; wave 8 under a separate sole writer); the Lion Land package itself is NOT in this upload"
+   }
+  }
+ ],
+ "resolved": {
+  "laterCaptainMindLineage": "OBSERVED: CM-04C .. CM-05D descend from our frozen CM-04B 3018537",
+  "hollywoodZeroByReference": "hz-zero-x-sprint-01 -> eba9b11d7f9b8463d3a2cd0090e9b48d74cbc89f (expected eba9b11)"
+ },
+ "unchanged": {
+  "lionCanon": "ROLE_CANON_REQUIRED (R-03-004): the first real Captain HQ artefact (HQ Ops v1 58b5a05) does not define the AI lions; Lion Empire Core's HQ Ops v1.0.1 @abbf457 is still not here",
+  "frozenBaseline": "Track 2 keeps MIND 47f41a4, WHITEBOXX 469293d, Captain Mind 3018537 until the Founder decides otherwise"
+ },
+ "ownership": "portfolio products (Hollywood Zero, Lion Land, Commander Vault, HQ Ops as a product) belong to Track 1; Captain Mind is Track 2's reference Captain"
+}

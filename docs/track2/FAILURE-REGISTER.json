@@ -151,6 +151,16 @@
    "repair": "effects are counted per mission step (origin carried in provenance)",
    "regression": "test ch03 (the planted defect must be found); mutant CH01; while fixing it, the campaign's own duplicate-delivery probe was found carrying the mission step's origin and was counted as that step's second execution -- it now carries its own origin",
    "generalizedIntoControl": true
+  },
+  {
+   "id": "D-T2-016",
+   "experiment": "Track 2 \u00a7016 real-triad battery (before commit)",
+   "defect": "the builder's WHITEBOXX peer mapped WHITEBOXX's `verified` flag to success and its test expected VERIFIED; the real WHITEBOXX answers an honest claim PROVENANCE_AND_CURRENTNESS_ADJUDICATED with verified False and isTrue null BY DESIGN -- it adjudicates provenance and currentness and never truth",
+   "rootCause": "an assumption about another system's vocabulary; reference peers could never have exposed it",
+   "evidence": "the proven path's own claim and the builder's claim received identical verdicts from the real WHITEBOXX",
+   "repair": "WHITEBOXX's verdict string travels verbatim AS the truth state; Umbrella re-labels nothing",
+   "regression": "tr02; mutant TR04",
+   "generalizedIntoControl": true
   }
  ]
 }

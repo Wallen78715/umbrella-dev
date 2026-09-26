@@ -1,5 +1,5 @@
 {
- "derived_from": "scripts/mesh_census.py over the repository at 380588a",
+ "derived_from": "scripts/mesh_census.py over the repository at 5986b17",
  "last_evidence": {
   "controls": 213,
   "gate": "PASS",
@@ -107,7 +107,7 @@
   "R-MIND-REVEAL_SECRET"
  ],
  "tests": {
-  "count": 260,
+  "count": 264,
   "names": [
    "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
    "test_captain.Captain.test_c02_onboarding_is_read_only",
@@ -310,6 +310,10 @@
    "test_synergy.Synergy.test_s06_mind_cannot_mint_authority_through_verification",
    "test_synergy.Synergy.test_s07_a_claim_without_a_time_is_unknown_not_clean",
    "test_synergy.Synergy.test_s08_whiteboxx_gone_means_no_answer_and_no_verdict",
+   "test_triad.Triad.test_tr01_mind_travels_verbatim_and_is_never_promoted",
+   "test_triad.Triad.test_tr02_whiteboxx_keeps_its_scope",
+   "test_triad.Triad.test_tr03_without_whiteboxx_nothing_is_presented_as_verified",
+   "test_triad.Triad.test_tr04_captain_is_connected_read_only_and_says_so",
    "test_umbrella.Fresh.test_fu7_capability_expiry_and_stale_timestamp",
    "test_umbrella.Fresh.test_fu7_capability_secret_never_ledgered_or_echoed",
    "test_umbrella.Fresh.test_fu7_captured_proof_cannot_be_reused",

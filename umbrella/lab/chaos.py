@@ -26,7 +26,7 @@ def _envelope(mission, step, key):
             "createdAt": now, "expiresAt": now + 60, "freshnessCeiling": 30.0, "nonce": "CHN-%d" % _seq[0], "replayToken": "r",
             "authorityCeiling": "EXECUTE_WITH_HUMAN_APPROVAL", "truthSemantics": "PRESERVE", "provenance": [mission.id, step["id"]],
             "sensitivity": "INTERNAL", "expectedResponse": "receipt", "timeoutMs": step.get("timeoutMs", 40),
-            "cancellation": "NOT_CANCELLABLE", "idempotencyKey": key}
+            "cancellation": "NOT_CANCELLABLE", "idempotencyKey": key, "payload": {}}
 
 
 class RetryWithNewKey(M.Mission):
