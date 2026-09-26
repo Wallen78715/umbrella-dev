@@ -2562,7 +2562,7 @@
  {
   "file": "umbrella/core/compiler.py",
   "invariant": "a plan compiled without checking authority",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CP01",
   "owner_test": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
   "status": "ENFORCED"
@@ -2570,7 +2570,7 @@
  {
   "file": "umbrella/core/compiler.py",
   "invariant": "a consequential step without a degraded path accepted",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CP02",
   "owner_test": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
   "status": "ENFORCED"
@@ -2578,7 +2578,7 @@
  {
   "file": "umbrella/core/compiler.py",
   "invariant": "an invalid plan executed",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CP03",
   "owner_test": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
   "status": "ENFORCED"
@@ -2586,7 +2586,7 @@
  {
   "file": "umbrella/core/compiler.py",
   "invariant": "a dry run that acts",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CP04",
   "owner_test": "test_compiler.Compiler.test_cp02_a_dry_run_shows_everything_and_touches_nothing",
   "status": "ENFORCED"
@@ -2594,7 +2594,7 @@
  {
   "file": "umbrella/core/compiler.py",
   "invariant": "cycles not detected by the compiler",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CP05",
   "owner_test": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
   "status": "ENFORCED"
@@ -2602,7 +2602,7 @@
  {
   "file": "umbrella/core/monitor.py",
   "invariant": "the boundary comparison switched off",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MO01",
   "owner_test": "test_monitor.Monitor.test_mo02_a_strengthened_unknown_never_reaches_the_caller",
   "status": "ENFORCED"
@@ -2610,7 +2610,7 @@
  {
   "file": "umbrella/core/kernel.py",
   "invariant": "a violated route not quarantined",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MO02",
   "owner_test": "test_monitor.Monitor.test_mo02_a_strengthened_unknown_never_reaches_the_caller",
   "status": "ENFORCED"
@@ -2618,7 +2618,7 @@
  {
   "file": "umbrella/core/kernel.py",
   "invariant": "an incident that does not fail closed",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MO03",
   "owner_test": "test_monitor.Monitor.test_mo02_a_strengthened_unknown_never_reaches_the_caller",
   "status": "ENFORCED"
@@ -2626,7 +2626,7 @@
  {
   "file": "umbrella/core/monitor.py",
   "invariant": "the incident log carries payloads",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MO04",
   "owner_test": "test_monitor.Monitor.test_mo04_the_incident_log_keeps_hashes_not_payloads",
   "status": "ENFORCED"
@@ -2634,7 +2634,7 @@
  {
   "file": "umbrella/core/monitor.py",
   "invariant": "a fabricated kernel result tolerated",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "MO05",
   "owner_test": "test_monitor.Monitor.test_mo03_the_kernel_never_authors_a_result",
   "status": "ENFORCED"
@@ -2642,7 +2642,7 @@
  {
   "file": "umbrella/core/kernel.py",
   "invariant": "two live calls allowed to share one idempotency key",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "ID01",
   "owner_test": "test_chaos.Chaos.test_ch04_two_live_calls_never_share_one_key",
   "status": "ENFORCED"
@@ -2650,7 +2650,7 @@
  {
   "file": "umbrella/core/kernel.py",
   "invariant": "a peer's refusal reason dropped from the trace",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "ID02",
   "owner_test": "test_chaos.Chaos.test_ch01_honest_code_survives_chaos_without_violation",
   "status": "ENFORCED"
@@ -2658,7 +2658,7 @@
  {
   "file": "umbrella/lab/chaos.py",
   "invariant": "double execution counted per key instead of per step",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CH01",
   "owner_test": "test_chaos.Chaos.test_ch03_the_campaign_can_say_no",
   "status": "ENFORCED"
@@ -2666,7 +2666,7 @@
  {
   "file": "umbrella/lab/chaos.py",
   "invariant": "the campaign not driven by its seed",
-  "last_verdict": "NOT_RUN",
+  "last_verdict": "KILLED",
   "mutant": "CH02",
   "owner_test": "test_chaos.Chaos.test_ch02_the_same_seed_gives_the_same_campaign",
   "status": "ENFORCED"

@@ -26,11 +26,35 @@
   },
   {
    "status": "PASSED",
+   "test": "test_chaos.Chaos.test_ch01_honest_code_survives_chaos_without_violation"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_chaos.Chaos.test_ch02_the_same_seed_gives_the_same_campaign"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_chaos.Chaos.test_ch03_the_campaign_can_say_no"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_chaos.Chaos.test_ch04_two_live_calls_never_share_one_key"
+  },
+  {
+   "status": "PASSED",
    "test": "test_cockpit.Cockpit.test_ck01_the_page_says_what_the_registry_says"
   },
   {
    "status": "PASSED",
    "test": "test_cockpit.Cockpit.test_ck02_the_claim_law_reads_what_people_read"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_compiler.Compiler.test_cp02_a_dry_run_shows_everything_and_touches_nothing"
   },
   {
    "status": "PASSED",
@@ -458,6 +482,18 @@
   },
   {
    "status": "PASSED",
+   "test": "test_monitor.Monitor.test_mo02_a_strengthened_unknown_never_reaches_the_caller"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_monitor.Monitor.test_mo03_the_kernel_never_authors_a_result"
+  },
+  {
+   "status": "PASSED",
+   "test": "test_monitor.Monitor.test_mo04_the_incident_log_keeps_hashes_not_payloads"
+  },
+  {
+   "status": "PASSED",
    "test": "test_notech.NoTech.test_nt01_fix_healthkidz_mobile_is_a_bounded_blocked_job"
   },
   {
@@ -818,7 +854,7 @@
   }
  ],
  "counts": {
-  "KILLED": 320
+  "KILLED": 334
  },
  "mutants": [
   {
@@ -3060,22 +3096,120 @@
    "mutant": "CS04 the explanation loses the caller chain",
    "owner": "test_console.Console.test_cs02_explain_route_uses_only_the_trace",
    "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/compiler.py",
+   "mutant": "CP01 a plan compiled without checking authority",
+   "owner": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/compiler.py",
+   "mutant": "CP02 a consequential step without a degraded path accepted",
+   "owner": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/compiler.py",
+   "mutant": "CP03 an invalid plan executed",
+   "owner": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/compiler.py",
+   "mutant": "CP04 a dry run that acts",
+   "owner": "test_compiler.Compiler.test_cp02_a_dry_run_shows_everything_and_touches_nothing",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/compiler.py",
+   "mutant": "CP05 cycles not detected by the compiler",
+   "owner": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/monitor.py",
+   "mutant": "MO01 the boundary comparison switched off",
+   "owner": "test_monitor.Monitor.test_mo02_a_strengthened_unknown_never_reaches_the_caller",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/kernel.py",
+   "mutant": "MO02 a violated route not quarantined",
+   "owner": "test_monitor.Monitor.test_mo02_a_strengthened_unknown_never_reaches_the_caller",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/kernel.py",
+   "mutant": "MO03 an incident that does not fail closed",
+   "owner": "test_monitor.Monitor.test_mo02_a_strengthened_unknown_never_reaches_the_caller",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/monitor.py",
+   "mutant": "MO04 the incident log carries payloads",
+   "owner": "test_monitor.Monitor.test_mo04_the_incident_log_keeps_hashes_not_payloads",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/monitor.py",
+   "mutant": "MO05 a fabricated kernel result tolerated",
+   "owner": "test_monitor.Monitor.test_mo03_the_kernel_never_authors_a_result",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/core/kernel.py",
+   "mutant": "ID01 two live calls allowed to share one idempotency key",
+   "owner": "test_chaos.Chaos.test_ch04_two_live_calls_never_share_one_key",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=2)",
+   "file": "umbrella/core/kernel.py",
+   "mutant": "ID02 a peer's refusal reason dropped from the trace",
+   "owner": "test_chaos.Chaos.test_ch01_honest_code_survives_chaos_without_violation",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/lab/chaos.py",
+   "mutant": "CH01 double execution counted per key instead of per step",
+   "owner": "test_chaos.Chaos.test_ch03_the_campaign_can_say_no",
+   "verdict": "KILLED"
+  },
+  {
+   "detail": "FAILED (failures=1)",
+   "file": "umbrella/lab/chaos.py",
+   "mutant": "CH02 the campaign not driven by its seed",
+   "owner": "test_chaos.Chaos.test_ch02_the_same_seed_gives_the_same_campaign",
+   "verdict": "KILLED"
   }
  ],
  "sourceStability": {
   "end": {
-   "commit": "f442af586d33eaa7b8e67ec812afa32831840f3b",
-   "dirtyEntries": 1,
-   "tree": "e75ec94ef3ab3f84719dcd373dac72306c282a6a",
-   "worktree": "9c34c2d8cfec03132b4fd0f0e8042c28099ee375e0be233b833c1ae224213fa7"
+   "commit": "380588a2e44ced9753432014f81cac7f78a312f3",
+   "dirtyEntries": 2,
+   "tree": "8aa10c1c7b3ca1b93a02b1f4ac3fdc44f459d879",
+   "worktree": "c37d97e6aeb8569357efdf260c058107477f9ce9c6a45de2b9ab679c10078781"
   },
   "moved": [],
   "stable": true,
   "start": {
-   "commit": "f442af586d33eaa7b8e67ec812afa32831840f3b",
-   "dirtyEntries": 1,
-   "tree": "e75ec94ef3ab3f84719dcd373dac72306c282a6a",
-   "worktree": "9c34c2d8cfec03132b4fd0f0e8042c28099ee375e0be233b833c1ae224213fa7"
+   "commit": "380588a2e44ced9753432014f81cac7f78a312f3",
+   "dirtyEntries": 2,
+   "tree": "8aa10c1c7b3ca1b93a02b1f4ac3fdc44f459d879",
+   "worktree": "c37d97e6aeb8569357efdf260c058107477f9ce9c6a45de2b9ab679c10078781"
   },
   "verdict": "STABLE"
  },

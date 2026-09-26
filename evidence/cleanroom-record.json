@@ -1,12 +1,16 @@
 {
  "candidate_unchanged": "umbrella-08-federation-candidate-1 -> f61c843",
  "ceiling": "reconstruction from artefacts proven; NOT independent assurance",
+ "chaos": {
+  "honestCodeViolations": 0,
+  "plantedDefectDetected": true
+ },
  "claimCheckerOnThisRun": {
   "killed": {
-   "CORRECT": 320
+   "CORRECT": 334
   },
   "reached": {
-   "CORRECT": 320
+   "CORRECT": 334
   }
  },
  "gate": "PASS",
@@ -14,9 +18,10 @@
  "mind_bundle_expected": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
  "proofs_run_in_clean_room": [
   "scripts/requalify_kernel.py",
-  "scripts/gate.py 3 (35 batteries, 250 tests)",
-  "tests/mutation.py (320, 204 controls)",
-  "tests/reachability.py (320)"
+  "scripts/gate.py 3 (38 batteries, 260 tests)",
+  "scripts/run_chaos.py (seeds 7/11/23 + planted defect)",
+  "tests/mutation.py (334, 213 controls)",
+  "tests/reachability.py (334)"
  ],
  "same_machine_same_builder": true,
  "sourceStability": {
@@ -26,11 +31,11 @@
  },
  "source_bundles_sha256": {
   "MIND-MASTER.bundle": "f54f6cbc06aeccb3f6907697e276d6a4e7dbadc94d01c90994aa8447c50ec181",
-  "umbrella-f442af5.bundle": "f28c9e13e96218d5833bbc0efa531ffd894250e39a93ab73148a5977b2bae00a",
+  "umbrella-380588a.bundle": "5e2e7d33d08b027d9ee488295b14fb5c3f351781a921a699632940e897f3107a",
   "wbx/02_SOURCE/whiteboxx-pre-external-01.bundle": "81fb7ffeadbc7f0f7a444e4e598ececb6303512b5b7a6dbd7e4018d3ad685286"
  },
- "umbrella_commit_tested": "f442af586d33eaa7b8e67ec812afa32831840f3b",
- "what": "TRACK 2 (umbrella-track2-core) clean-room reconstruction #3 green: phases 10-12 included (not a candidate)",
+ "umbrella_commit_tested": "380588a2e44ced9753432014f81cac7f78a312f3",
+ "what": "TRACK 2 (umbrella-track2-core) clean-room reconstruction #4 green: phases 13-14 included (not a candidate)",
  "whiteboxx_handoff_checksums": "11/11 OK",
- "workspace": "/tmp/cleanroom-t2d -- UMBRELLA_WORKSPACE pointed at the clean room itself"
+ "workspace": "/tmp/cleanroom-t2e -- UMBRELLA_WORKSPACE pointed at the clean room itself"
 }

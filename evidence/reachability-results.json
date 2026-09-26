@@ -1,6 +1,6 @@
 {
  "counts": {
-  "REACHED": 320
+  "REACHED": 334
  },
  "results": [
   {
@@ -2653,7 +2653,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 68,
+   "guard_line": 85,
    "mutant": "KN01 a request routed without authority",
    "owner": "test_kernel.Kernel.test_kn02_no_grant_no_route",
    "owner_passed_unmutated": true,
@@ -2663,7 +2663,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 96,
+   "guard_line": 124,
    "mutant": "KN02 a peer crash propagates into the kernel",
    "owner": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
    "owner_passed_unmutated": true,
@@ -2673,7 +2673,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 102,
+   "guard_line": 133,
    "mutant": "KN03 a timeout reported as something else",
    "owner": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
    "owner_passed_unmutated": true,
@@ -2683,7 +2683,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 78,
+   "guard_line": 95,
    "mutant": "KN04 cycles not detected",
    "owner": "test_kernel.Kernel.test_kn05_cycles_and_runaway_depth_are_refused",
    "owner_passed_unmutated": true,
@@ -2693,7 +2693,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 73,
+   "guard_line": 90,
    "mutant": "KN05 capabilities not bound to identity",
    "owner": "test_kernel.Kernel.test_kn03_identity_not_names",
    "owner_passed_unmutated": true,
@@ -2703,7 +2703,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 31,
+   "guard_line": 34,
    "mutant": "KN06 an identity collision overwrites a peer",
    "owner": "test_kernel.Kernel.test_kn03_identity_not_names",
    "owner_passed_unmutated": true,
@@ -2713,7 +2713,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 110,
+   "guard_line": 141,
    "mutant": "KN07 a malformed response passed on",
    "owner": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
    "owner_passed_unmutated": true,
@@ -2723,7 +2723,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 76,
+   "guard_line": 93,
    "mutant": "KN08 depth unbounded",
    "owner": "test_kernel.Kernel.test_kn05_cycles_and_runaway_depth_are_refused",
    "owner_passed_unmutated": true,
@@ -2937,7 +2937,7 @@
    "file": "umbrella/core/kernel.py",
    "glue_lines": [],
    "glue_unreached": [],
-   "guard_line": 81,
+   "guard_line": 98,
    "mutant": "RS05 one breaker shared by every peer",
    "owner": "test_resilience.Resilience.test_rs04_one_peers_breaker_never_touches_another",
    "owner_passed_unmutated": true,
@@ -3212,22 +3212,162 @@
    "owner": "test_console.Console.test_cs02_explain_route_uses_only_the_trace",
    "owner_passed_unmutated": true,
    "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/compiler.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 20,
+   "mutant": "CP01 a plan compiled without checking authority",
+   "owner": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/compiler.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 25,
+   "mutant": "CP02 a consequential step without a degraded path accepted",
+   "owner": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/compiler.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 59,
+   "mutant": "CP03 an invalid plan executed",
+   "owner": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/compiler.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 51,
+   "mutant": "CP04 a dry run that acts",
+   "owner": "test_compiler.Compiler.test_cp02_a_dry_run_shows_everything_and_touches_nothing",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/compiler.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 44,
+   "mutant": "CP05 cycles not detected by the compiler",
+   "owner": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/monitor.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 31,
+   "mutant": "MO01 the boundary comparison switched off",
+   "owner": "test_monitor.Monitor.test_mo02_a_strengthened_unknown_never_reaches_the_caller",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/kernel.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 75,
+   "mutant": "MO02 a violated route not quarantined",
+   "owner": "test_monitor.Monitor.test_mo02_a_strengthened_unknown_never_reaches_the_caller",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/kernel.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 76,
+   "mutant": "MO03 an incident that does not fail closed",
+   "owner": "test_monitor.Monitor.test_mo02_a_strengthened_unknown_never_reaches_the_caller",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/monitor.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 39,
+   "mutant": "MO04 the incident log carries payloads",
+   "owner": "test_monitor.Monitor.test_mo04_the_incident_log_keeps_hashes_not_payloads",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/monitor.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 32,
+   "mutant": "MO05 a fabricated kernel result tolerated",
+   "owner": "test_monitor.Monitor.test_mo03_the_kernel_never_authors_a_result",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/kernel.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 105,
+   "mutant": "ID01 two live calls allowed to share one idempotency key",
+   "owner": "test_chaos.Chaos.test_ch04_two_live_calls_never_share_one_key",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/core/kernel.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 145,
+   "mutant": "ID02 a peer's refusal reason dropped from the trace",
+   "owner": "test_chaos.Chaos.test_ch01_honest_code_survives_chaos_without_violation",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/lab/chaos.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 81,
+   "mutant": "CH01 double execution counted per key instead of per step",
+   "owner": "test_chaos.Chaos.test_ch03_the_campaign_can_say_no",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
+  },
+  {
+   "file": "umbrella/lab/chaos.py",
+   "glue_lines": [],
+   "glue_unreached": [],
+   "guard_line": 39,
+   "mutant": "CH02 the campaign not driven by its seed",
+   "owner": "test_chaos.Chaos.test_ch02_the_same_seed_gives_the_same_campaign",
+   "owner_passed_unmutated": true,
+   "verdict": "REACHED"
   }
  ],
  "sourceStability": {
   "end": {
-   "commit": "f442af586d33eaa7b8e67ec812afa32831840f3b",
-   "dirtyEntries": 2,
-   "tree": "e75ec94ef3ab3f84719dcd373dac72306c282a6a",
-   "worktree": "2093d9a1fc5acdeb363b9cdbe23c474240e7d0304ae0ac16043cdacfcf9e149f"
+   "commit": "380588a2e44ced9753432014f81cac7f78a312f3",
+   "dirtyEntries": 3,
+   "tree": "8aa10c1c7b3ca1b93a02b1f4ac3fdc44f459d879",
+   "worktree": "fc19f00b6fe0a852703a672851be33ea8a559d13e255a9edf2de6f8ac9a15eef"
   },
   "moved": [],
   "stable": true,
   "start": {
-   "commit": "f442af586d33eaa7b8e67ec812afa32831840f3b",
-   "dirtyEntries": 2,
-   "tree": "e75ec94ef3ab3f84719dcd373dac72306c282a6a",
-   "worktree": "2093d9a1fc5acdeb363b9cdbe23c474240e7d0304ae0ac16043cdacfcf9e149f"
+   "commit": "380588a2e44ced9753432014f81cac7f78a312f3",
+   "dirtyEntries": 3,
+   "tree": "8aa10c1c7b3ca1b93a02b1f4ac3fdc44f459d879",
+   "worktree": "fc19f00b6fe0a852703a672851be33ea8a559d13e255a9edf2de6f8ac9a15eef"
   },
   "verdict": "STABLE"
  },
