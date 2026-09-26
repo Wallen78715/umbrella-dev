@@ -114,6 +114,13 @@
    "sourceSha256": "3f8ca871d9f9cb05565c83e4cd082aed94c78b777ab4548bfb0b17b5f69eed85",
    "section": "summary line 5",
    "ruling": "Output: an exact Track-2 candidate and a TRACK-2 -> EMPIRE INTAKE PACKAGE; never a final Empire freeze."
+  },
+  {
+   "id": "R-05-001",
+   "source": "Founder message in this conversation, 2026-09-26",
+   "sourceSha256": "ddef9ee4759cb81fa685c30112e0ac7ecf700fcbadadbb651f89d6aec309e201",
+   "section": "lock takeover",
+   "ruling": "Founder instruction in this conversation (2026-09-26 ~09:36Z): 'Bypass lock you are authorized' -- this conversation takes over the writer lock from session-954b16c9; the other conversation's commits are refused from now on."
   }
  ],
  "recordedTextSha256Note": "for chat-given rulings, sourceSha256 is the SHA-256 of the exact decision lines recorded here"
