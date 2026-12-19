@@ -1,0 +1,25 @@
+{
+ "record": "GRAND DISCOVERY PASS 6 (\u00a7200)",
+ "at": "2026-09-30T19:14:21Z",
+ "counts": {
+  "independent review": 15,
+  "single process": 4,
+  "one machine / no network": 3,
+  "OS-level isolation": 2,
+  "root rotation": 1,
+  "pinned head": 1,
+  "real hardware": 1,
+  "scale": 1
+ },
+ "reading": "the top buildable entries (single process, one machine) name things this environment cannot test honestly; root rotation is the gap custody itself named",
+ "secondQuestion": {
+  "asked": "does any card still claim a limitation that later evidence has overtaken?",
+  "found": "the durable kernel's card disclaimed multi-process durability after tp06 had demonstrated restore in another process -- corrected, narrowed to concurrent multi-process access and multiple machines"
+ },
+ "decision": "BUILD root rotation with proof of possession, and make a pinned head mean 'the chain must extend this head' (done); ROTATE THE REAL ROOT (done)",
+ "outcome": {
+  "genesisAnchor": "EVK-3d273441f913d034 (unchanged; its private key destroyed after the rotation)",
+  "rootInForce": "EVK-da1c1d2a04a13fe0",
+  "held": "old-root events after rotation, rotation without proof of possession, custody handed back, a fork by the old root against a seen head"
+ }
+}

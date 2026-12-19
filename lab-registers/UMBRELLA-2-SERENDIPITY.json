@@ -1,0 +1,51 @@
+{
+ "register": "UMBRELLA-2-SERENDIPITY (\u00a7199): unexpected discoveries",
+ "at": "2026-09-28T08:44:37Z",
+ "entries": [
+  {
+   "id": "SER-01",
+   "found": "the durable write-ahead log built for crash consistency is also the recovery primitive the agent fabric's kill switch needs: a killed mission is provably not half-done because the log says so",
+   "where": "Wave 9 -> Wave 11"
+  },
+  {
+   "id": "SER-02",
+   "found": "the assurance graph, built to rank weak claims, is a tamper and drift detector: it found one genuinely stale inherited fault (PT01 on paths.py) that nothing else had noticed",
+   "where": "Wave 14"
+  },
+  {
+   "id": "SER-03",
+   "found": "the attack generator, built to fuzz the receiver, is a contract auditor: four holes in a receiver that had already passed hand-written hostile tests",
+   "where": "Wave 13"
+  },
+  {
+   "id": "SER-04",
+   "found": "the synthetic universe, built for scale numbers, is a design instrument: it found the missing degraded path and the missing freshness propagation before any real product could have",
+   "where": "Wave 8"
+  },
+  {
+   "id": "SER-05",
+   "found": "the inherited candidate's lint instruments (unclosed handles, crash-prone assertions) act as a reviewer of every new battery; they caught four defects in this line's own tests",
+   "where": "Waves 3, 8, 10, 13"
+  },
+  {
+   "id": "SER-06",
+   "found": "one shared action vocabulary (\u00a7154) was forced by the first composition of two labs, not designed in advance; every later lab inherited it for free",
+   "where": "Wave 6"
+  },
+  {
+   "id": "SER-07",
+   "found": "a planted fault SURVIVED (L99, the event-log gap check disabled) because the new hash chain refuses the same input as tampering: the guard had become redundant FOR THAT TEST, and the test accepted any refusal. Kills now require the failure reason to match (\u00a7058) -- a gap must be diagnosed as a gap",
+   "where": "hostile-instrument wave"
+  },
+  {
+   "id": "SER-08",
+   "found": "the process boundary exposed two gaps that thirteen modules of in-process testing never could: a peer's refusal had no representation in the Foundation kernel, and the cause of an unknown outcome was thrown away -- a boundary is itself an instrument",
+   "where": "Grand Discovery 3"
+  },
+  {
+   "id": "SER-09",
+   "found": "the single-threaded peer's arrival order had been quietly making status queries safe in most cases; making the peer concurrent removed that accident and exposed a flaw that had existed all along for late deliveries",
+   "where": "Grand Discovery 4"
+  }
+ ]
+}

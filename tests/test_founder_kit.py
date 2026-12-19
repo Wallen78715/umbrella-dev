@@ -5,6 +5,7 @@ import stat
 import tempfile
 import time
 import unittest
+from tests._artifacts import needs  # UMBRELLA 2 Wave 1
 
 from harness import F
 from umbrella.canonical import canonical as umbrella_canonical
@@ -16,6 +17,7 @@ KIT = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(KIT)
 
 
+@needs('captain_mind', 'mind', 'mind_bundle')
 class FounderKit(unittest.TestCase):
     def test_fk01_the_kit_is_byte_compatible_with_umbrella(self):
         for obj in ({"b": 1, "a": [1, 2.5, "é"], "c": None}, {"x": {"y": True}}, [3, "ö", {"k": "v"}]):

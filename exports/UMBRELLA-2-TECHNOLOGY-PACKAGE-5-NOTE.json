@@ -1,0 +1,12 @@
+{
+ "record": "NOTE for UMBRELLA-2-TECHNOLOGY-PACKAGE-5 (delivered 2026-09-30, sha256 0b26e56a...). The package is immutable; this note travels beside it.",
+ "at": "2026-09-30T18:27:05Z",
+ "finding": {
+  "module": "umbrella/lab/federation/peer_server.py (X7 in the package)",
+  "what": "a NOT_DONE status is not final: a request that reaches the peer after its id was answered NOT_DONE still executes (late delivery)",
+  "impact": "a resolver that concludes FAILED from NOT_DONE can be wrong -- the effect may still happen afterwards",
+  "howFound": "the concurrency work (Grand Discovery 4); confirmed against a clean archive of the packaged code"
+ },
+ "recommendation": "with package 5, do NOT conclude FAILED from a peer's NOT_DONE; escalate to a human instead. The next package fences request ids so that NOT_DONE is final.",
+ "status": "SUPERSEDED: package 6 (sha256 9ae30529ee19de2c..., from umbrella-2-frontier-candidate-7) fences request ids so that NOT_DONE is final"
+}

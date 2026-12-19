@@ -1,0 +1,86 @@
+{
+ "register": "UMBRELLA-2-SCRAP-YARD (\u00a7198): built, rejected, kept for what they taught",
+ "at": "2026-09-28T08:44:37Z",
+ "entries": [
+  {
+   "id": "SCRAP-01",
+   "hypothesis": "evidence staleness can be judged by comparing evidence timestamps with the code's commit time",
+   "prototype": "assurance/graph.py first version (_mtime_of_module), Wave 14",
+   "evidence": "called 222 of 339 claims stale because evidence is produced BEFORE the commit that records the code",
+   "whyRejected": "the rule measured the workflow, not the content",
+   "learned": "staleness is a content question: hash the file the evidence is about (lab records carry fileSha256; inherited faults compare with the candidate tag's recorded hashes)"
+  },
+  {
+   "id": "SCRAP-02",
+   "hypothesis": "an asking agent should pay for an agent-to-agent request by running the step in its own mission",
+   "prototype": "agents/fabric.py first ask_agent, Wave 11",
+   "evidence": "test_ag05: a consequential step would have executed twice (once per mission)",
+   "whyRejected": "double execution of a write",
+   "learned": "admission (envelope checks and charging) must be separable from routing; the asker is checked and charged, never routed"
+  },
+  {
+   "id": "SCRAP-03",
+   "hypothesis": "a mission aborts at the first non-RESULT step, whatever its type",
+   "prototype": "missions/compiler.py first execute(), Wave 6-8",
+   "evidence": "scale lab: one adversarial peer aborted a 200-step read-only mission after 16 steps",
+   "whyRejected": "threw away honest answers for missions with no side effects",
+   "learned": "the degraded path belongs to READ_ONLY/ADVISORY/VERIFY missions only; state-changing missions still abort; the outcome is PARTIALLY_SUCCEEDED, never SUCCEEDED"
+  },
+  {
+   "id": "SCRAP-04",
+   "hypothesis": "a composition's authority is bounded by its first link's ceiling",
+   "prototype": "composition/engine.py first compatible(), Wave 16",
+   "evidence": "the trusted explanation refused itself (MIND's advise exceeded product.state's read)",
+   "whyRejected": "the ceiling is the links' highest need; 'no authority added' is a check against a declared limit",
+   "learned": "authority composes as a maximum bounded from outside, not as the first element"
+  },
+  {
+   "id": "SCRAP-05",
+   "hypothesis": "the automatic mutant generator can find owning tests by name alone",
+   "prototype": "generators/mutants.py first owning_tests(), Wave 13",
+   "evidence": "it found its own battery and recursed; the first run exceeded five minutes",
+   "whyRejected": "recursion",
+   "learned": "a generator's own battery is never an owning test; and a survivor must be re-checked by hand before it is believed (stale bytecode produced false survivors)"
+  },
+  {
+   "id": "SCRAP-06",
+   "hypothesis": "an OUTCOME_UNKNOWN step needs no reason",
+   "prototype": "microkernel/kernel.py timeout branch, Wave 2-8",
+   "evidence": "the synthetic universe's assertion 'every non-result carries a reason' failed",
+   "whyRejected": "a non-result without a cause is an anonymous red",
+   "learned": "failure is output: it carries its cause (\u00a7122-\u00a7123)"
+  },
+  {
+   "id": "SCRAP-07",
+   "hypothesis": "an attack that finds nothing to execute or disclose has been held",
+   "prototype": "the boundary campaign's first version (hostile.boundary)",
+   "evidence": "after the stall attack the peer process was dead; three later attacks reported HOLD because a dead peer executes and discloses nothing",
+   "whyRejected": "a hold against a dead target measures the target's absence, not its defence",
+   "learned": "every attack meets a fresh target, and a hold requires the target alive and serving afterwards"
+  },
+  {
+   "id": "SCRAP-08",
+   "hypothesis": "a peer's NOT_DONE status lets a resolver conclude the request FAILED",
+   "prototype": "the peer's status query (both the single-threaded and the first concurrent version)",
+   "evidence": "test_cc04: a request still on its way in executed after NOT_DONE; test_cc05: a late delivery executed after NOT_DONE (also against the packaged single-threaded peer)",
+   "whyRejected": "'not done yet' is not 'never': without a fence, NOT_DONE only describes the past",
+   "learned": "the status query must FENCE the id durably before answering NOT_DONE; only then is the answer final"
+  },
+  {
+   "id": "SCRAP-09",
+   "hypothesis": "a durable kernel should log EXECUTING at the start of a route",
+   "prototype": "DurableMicrokernel.route (Wave 9 to Grand Discovery 7)",
+   "evidence": "the Grand Discovery 7 probe: a route refused by a later check (mission not running) had already logged EXECUTING -- a phantom execution that made the step look uncertain and would block a legitimate retry",
+   "whyRejected": "intent was recorded before the decision to act had been made",
+   "learned": "persist EXECUTING at the last moment before acting -- after every refusal check (a hook the kernel calls just before the handler)"
+  },
+  {
+   "id": "SCRAP-10",
+   "hypothesis": "a planted fault is killed when its owning test goes red",
+   "prototype": "scripts/lab_faults.py (Wave 2 to Grand Discovery 8)",
+   "evidence": "re-measured under the Founder's credit rule: 11 of 151 'kills' were crashes (KeyError/IndexError on the fault's path) -- the test never asserted the property",
+   "whyRejected": "a crash is not a detection",
+   "learned": "credit only an assertion failing in the intended owning test; record the actual detector; tests assert properties with reads that cannot crash on the fault's path"
+  }
+ ]
+}

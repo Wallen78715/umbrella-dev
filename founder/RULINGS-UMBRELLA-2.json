@@ -1,0 +1,19 @@
+{
+ "register": "UMBRELLA 2 FOUNDER RULINGS",
+ "rulings": [
+  {
+   "id": "R-U2-001",
+   "date": "2026-09-27",
+   "status": "CURRENT",
+   "founderText": [
+    "the directive 'LION BRAND STUDIOS / UMBRELLA 2 / FRONTIER FEDERATION / DEEP-TECH SUPERPROGRAMME / ORIGINAL UMBRELLA BUILDER -- TRACK 2' (\u00a7000-\u00a7224), pasted in full",
+    "\"This is  nr 2\" -- in answer to the question whether this conversation is UMBRELLA 2"
+   ],
+   "interpretation": "this conversation is UMBRELLA 2 and the preservation stop of the same day is lifted for UMBRELLA 2 work only. UMBRELLA 2 writes Track 2; Track 2's retired line (umbrella-orchestrator, 48119bc, writer lock RETIRED) and the Empire's worktree (Collection 1) are NOT written. UMBRELLA 2's line is a NEW repository (umbrella-2) cloned from Track 2's own bundle at its candidate umbrella-track2-candidate-1 (2d32ad9, tree d651aa5), branch umbrella-2-frontier, bound to this conversation's writer token. If the Founder meant something else by 'nr 2', this line is discardable: nothing outside it was touched.",
+   "notResolved": [
+    "the Track 2 identity contradiction (umbrella-universal-01 vs 2d32ad9) recorded by the Empire",
+    "the reconciliation of Track 2 chats 1-3 (\u00a7031 of the preservation directive): this line starts from Track 2's own tag and takes no position on it"
+   ]
+  }
+ ]
+}

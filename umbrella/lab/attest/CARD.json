@@ -1,0 +1,33 @@
+{
+ "experiment": "SIGNED EVIDENCE",
+ "stage": "X5 until graduation derives otherwise",
+ "PROBLEM": "evidence records (planted-fault results, clean-room records, hash references) were trusted by content: a forged record with a correct file hash was accepted by the assurance graph, and a forged green clean-room record would have let the tag guard create a candidate (probed in a scratch clone: WOULD TAG)",
+ "HYPOTHESIS": "an Ed25519 signature by a registered key over each record's canonical form, with the private key outside the repository, makes forgery by anyone without the key detectable everywhere evidence is consumed",
+ "NOVEL CAPABILITY": "sign/verify with named refusals (UNSIGNED, UNKNOWN_SIGNER, REGISTRY_MISMATCH, BAD_SIGNATURE); a public-key registry; the fault runner and clean room sign what they produce; the assurance graph counts only authenticated records (the inherited Track 2 record by its hash at the candidate tag inside a signed reference); the tag guard refuses an unauthenticated clean-room record",
+ "WHAT EXISTS": "umbrella/lab/attest/signing.py; evidence/EVIDENCE-SIGNERS.json (public keys only); tests/test_lab_signing.py; faults L113-L117",
+ "WHAT IS SIMULATED": "the signing key is a TEST key held in a file outside the repository; the production evidence key is NOT_CONFIGURED",
+ "WHAT FAILED": "the first regeneration ran without the key in the environment: every record came out UNSIGNED and ZERO of 373 claims were presentable (fail-closed, as designed); two planted faults exposed attack staging where a stronger defence hid the one under test (L112) and an owner that never touched the defended path (L117) -- both restaged",
+ "AUTHORITY BOUNDARY": "a signature proves who signed, never that the signed thing is true; the key holder can sign anything",
+ "PRIVACY BOUNDARY": "public keys only in the repository",
+ "FAILURE MODE": "unauthenticated records are listed and excluded; nothing unauthenticated is presentable",
+ "UNKNOWN MODE": "no key available -> records are marked UNSIGNED, never silently trusted",
+ "NEGATIVE CONTROL": "faults L113-L117",
+ "EVIDENCE": {
+  "tests": "tests/test_lab_signing.py",
+  "faults": "evidence/lab-mutation-results.json"
+ },
+ "POSSIBLE VALUE": "the Empire's evidence (campaign records, reproduction records, distribution records) could carry the same signatures; a hardware key (WHITEBOXX) would make the key holder a device, not a file",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "production-grade key custody (test key in a file)",
+  "key rotation or revocation procedures beyond a status field",
+  "that a signature makes a record true",
+  "any independent review",
+  "that truncation or a fork by a former root is detected WITHOUT a seen head (a verifier must remember the last head it saw)",
+  "recovery from a compromised root in force (its predecessor is destroyed by design)"
+ ],
+ "KEY CUSTODY": "version-2 registry: a custody root (EVK-3d273441f913d034, private key outside the repository) signs every ADD/RETIRE/REVOKE event in a hash chain; signing times travel inside signed content; retired keys keep what they signed before retirement, revoked keys lose everything and re-attestation by an active key restores what was re-verified",
+ "KNOWN OPEN FINDINGS": [
+  "a retired key signs new evidence backdated before its retirement: ACCEPTED -- retirement assumes the key is destroyed; a key that may have been stolen must be REVOKED, which refuses everything it ever signed"
+ ],
+ "ROOT ROTATION": "ROTATE_ROOT events: signed by the root in force and countersigned by the new root (proof of possession); afterwards the old root signs nothing and a former root never returns; the GENESIS root EVK-3d273441f913d034 stays the out-of-band anchor. Performed for real: custody passed to EVK-da1c1d2a04a13fe0 and the genesis root's private key was destroyed"
+}

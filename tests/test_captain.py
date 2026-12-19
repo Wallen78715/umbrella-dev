@@ -5,6 +5,7 @@ import signal
 import subprocess
 import tempfile
 import unittest
+from tests._artifacts import needs  # UMBRELLA 2 Wave 1
 
 from harness import Rig, CAPTAIN_ROOT, frozen_identity
 from umbrella import manifests as M
@@ -12,6 +13,7 @@ from umbrella.federation.captain import CaptainMindAdapter
 from umbrella.federation.journey import Federation, build_packet
 
 
+@needs('captain_mind', 'mind', 'mind_bundle')
 class Captain(unittest.TestCase):
     def setUp(self):
         self.cleanup = []

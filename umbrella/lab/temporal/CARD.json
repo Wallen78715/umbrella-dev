@@ -1,0 +1,27 @@
+{
+ "experiment": "TEMPORAL / CAUSAL ENGINE (clocks, temporal truth, causal graph, evidence invalidation, belief replay, flight recorder)",
+ "stage": "X5 -- HOSTILE-TESTED (7 planted faults killed by their owning tests)",
+ "PROBLEM": "the inherited line has timestamps and a trace, but one clock: event, observation, evidence, decision, execution and receipt times are not distinguished; a claim derived from invalidated evidence keeps its certainty; 'what did the federation believe at t' is answered from the present",
+ "HYPOTHESIS": "if facts carry their own clocks, causality is ordered by causal ids, invalidation cascades through the causal graph and belief is a pure function of an event log, then stale-state failures and after-the-fact certainty become structurally impossible, and audits can replay belief at any moment",
+ "NOVEL CAPABILITY": "truth_at(stamp, t) -> TRUE_AT/OBSERVED_AT/VERIFIED_UNTIL/STALE_AFTER/UNKNOWN_AFTER; CausalGraph with why()/dependents()/invalidate() (cascading) and causal_order() that ignores receipt time; EventLog.believed_at(t) and replay() that names unrecorded non-determinism instead of claiming determinism; FlightRecorder bounded, payload-hashed, hash-chained",
+ "WHAT EXISTS": "umbrella/lab/temporal/engine.py; tests/test_lab_temporal.py (6 tests); faults L19-L25",
+ "WHAT IS SIMULATED": "events and evidence are dicts supplied by tests; no persistence yet (an event-sourced store on disk is not built); no integration with the microkernel's log",
+ "WHAT WAS TESTED": "five temporal statuses; reordered packets resolved causally; why/dependents; cascade over claim->decision->statement with an unrelated claim untouched; believed_at before/during/after invalidation; deterministic digest equality; a partially recorded non-deterministic step; recorder capacity, payload hashing, tamper detection",
+ "WHAT FAILED": "nothing in this pass",
+ "AUTHORITY BOUNDARY": "the engine records and reconstructs; it never decides",
+ "PRIVACY BOUNDARY": "the recorder keeps a payload digest only; the event log keeps whatever the caller asserts (a data-minimization layer is not built)",
+ "FAILURE MODE": "invalidation marks, never deletes: history stays; replay reports 'deterministic: false' with the offending steps named",
+ "UNKNOWN MODE": "UNKNOWN_AT_T before an event and UNKNOWN_AFTER_T after expiry are first-class answers",
+ "NEGATIVE CONTROL": "evidence/lab-mutation-results.json (L19-L25)",
+ "EVIDENCE": {
+  "tests": "tests/test_lab_temporal.py",
+  "faults": "evidence/lab-mutation-results.json"
+ },
+ "POSSIBLE VALUE": "the Empire's knowledge layer (CURRENT/AGING/STALE) and time machine could be re-founded on these primitives: belief as a function of a log, invalidation that reaches every derived claim, one causal order",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "persistence or crash consistency (Wave 9)",
+  "integration with the microkernel or proof-carrying labs",
+  "vector clocks across processes (this is a single-process causal counter)",
+  "any independent review"
+ ]
+}

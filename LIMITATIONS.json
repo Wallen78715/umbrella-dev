@@ -1,0 +1,125 @@
+{
+ "record": "LIMITATIONS -- machine-readable (UMBRELLA 2 \u00a7189); regenerate with scripts/limitations.py",
+ "generatedAt": "2026-09-27T19:40:51Z",
+ "environment": {
+  "os": "Linux-6.18.44-fc-v42-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "machine": "x86_64",
+  "timezone": [
+   "UTC",
+   "UTC"
+  ],
+  "locale": "unset"
+ },
+ "realProductArtifacts": {
+  "mind": {
+   "path": "/home/claude/frozen-systems/mind",
+   "present": true
+  },
+  "whiteboxx": {
+   "path": "/home/claude/frozen-systems/whiteboxx",
+   "present": true
+  },
+  "captain_mind": {
+   "path": "/home/claude/frozen-systems/captain_mind",
+   "present": true
+  },
+  "mind_bundle": {
+   "path": "/home/claude/inputs/MIND-MASTER.bundle",
+   "present": true
+  },
+  "wbx_bundle": {
+   "path": "/home/claude/inputs/whiteboxx-pre-external-01.bundle",
+   "present": true
+  }
+ },
+ "testsRequiringRealArtifacts": {
+  "test_captain.Captain": [
+   "captain_mind",
+   "mind",
+   "mind_bundle"
+  ],
+  "test_degraded.Matrix": [
+   "captain_mind",
+   "mind",
+   "mind_bundle"
+  ],
+  "test_federation.Federation_": [
+   "captain_mind",
+   "mind",
+   "mind_bundle"
+  ],
+  "test_founder_kit.FounderKit": [
+   "captain_mind",
+   "mind",
+   "mind_bundle"
+  ],
+  "test_intake.Intake": [
+   "captain_mind",
+   "mind",
+   "mind_bundle"
+  ],
+  "test_journeys.Journeys": [
+   "captain_mind",
+   "mind",
+   "mind_bundle"
+  ],
+  "test_mesh.Octopus": [
+   "captain_mind",
+   "mind",
+   "mind_bundle"
+  ],
+  "test_mesh.Containment": [
+   "captain_mind",
+   "mind",
+   "mind_bundle"
+  ],
+  "test_mesh.Resilience": [
+   "captain_mind",
+   "mind",
+   "mind_bundle"
+  ],
+  "test_mesh.ProcessBoundary": [
+   "captain_mind",
+   "mind",
+   "mind_bundle"
+  ],
+  "test_mesh.Degraded": [
+   "captain_mind",
+   "mind",
+   "mind_bundle"
+  ],
+  "test_portfolio.Portfolio": [
+   "captain_mind",
+   "mind",
+   "mind_bundle"
+  ],
+  "test_safety.Safety": [
+   "captain_mind",
+   "mind",
+   "mind_bundle"
+  ],
+  "test_synergy.Synergy": [
+   "captain_mind",
+   "mind",
+   "mind_bundle"
+  ],
+  "test_triad.Triad": [
+   "captain_mind",
+   "mind",
+   "mind_bundle"
+  ],
+  "test_umbrella (module)": [
+   "mind",
+   "captain_mind",
+   "mind_bundle"
+  ]
+ },
+ "statements": [
+  "LINUX_ONLY: proofs have run on this environment only; no other platform is claimed",
+  "REAL_PRODUCT_TESTS_SKIP_WITHOUT_ARTIFACTS: 16 test classes/modules skip with EXTERNAL_ARTIFACT_MISSING when the named artefacts are absent (the artefact set per class is a conservative union; a class may need fewer)",
+  "NO_INDEPENDENT_REVIEW: every proof is builder-run",
+  "NO_PRODUCTION_KEY: PRODUCTION_FOUNDER_KEY = NOT_CONFIGURED; test keys only",
+  "SYNTHETIC_FIXTURES_POLICY: UMBRELLA 2 does not use Collection 1's real products except frozen intake packages (\u00a7106); the real-artefact tests above are inherited from the candidate and stay until replaced by synthetic fixtures"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "experiment": "ATTACK GENERATOR + AUTOMATIC MUTANT GENERATOR",
+ "stage": "X5 -- HOSTILE-TESTED (3 planted faults for what the generators found; the generators are themselves tested)",
+ "PROBLEM": "planted faults and hostile cases were curated by hand; hand-curation misses what the author did not think of",
+ "HYPOTHESIS": "attacks derived mechanically from a contract's own field list, and mutants derived mechanically from a module's guard statements, find holes and weak tests that hand curation missed -- and they did, immediately",
+ "NOVEL CAPABILITY": "attacks.generate/campaign: 37 attacks from the proof-carrying contract (missing and wrong-typed fields, forged authority, stale, future, oversized window, unsupported versions, malformed evidence, unicode, oversized payload, widened purpose, replay baseline); acceptances AND crashes are findings. mutants.run: guards read from source, skipped and inverted, credited only with a green control, survivors reported with the guard they targeted; owning tests found by import, the generator's own battery excluded",
+ "WHAT EXISTS": "umbrella/lab/generators/{attacks,mutants}.py; tests/test_lab_generators.py (2 tests); faults L72-L74",
+ "WHAT IS SIMULATED": "the attack surface is the proof-carrying receiver only; the mutant generator understands 'if' guards only (no expression-level mutation)",
+ "WHAT WAS TESTED": "every generated attack refused with a reason; a guard-free module yields zero mutants; a two-guard sample yields four mutants with green controls and at least one kill",
+ "WHAT FAILED": "FOUR REAL HOLES in the proof-carrying receiver (wrong-typed requestId/provenance accepted; wrong-typed sender/capability CRASHED it; future-dated requests accepted; a 300 KB payload accepted) -- all closed with tests and faults; ONE WEAK TEST (NOT_YET_VALID never exercised) -- test added; TWO GENERATOR DEFECTS: it recursed into its own battery, and a mutant written within the same second as the control could be served a stale .pyc (bytecode caching now off) -- both fixed and the second is why a survivor must always be re-checked by hand before it is believed",
+ "AUTHORITY BOUNDARY": "generators produce evidence and findings; they change nothing",
+ "PRIVACY BOUNDARY": "none touched",
+ "FAILURE MODE": "an accepted attack, a crash, or a surviving mutant is a FINDING in the report",
+ "UNKNOWN MODE": "a module without guards reports zero mutants rather than inventing any",
+ "NEGATIVE CONTROL": "evidence/lab-mutation-results.json (L72-L74); the generator's control run",
+ "EVIDENCE": {
+  "tests": "tests/test_lab_generators.py",
+  "faults": "evidence/lab-mutation-results.json"
+ },
+ "POSSIBLE VALUE": "hostile cases and mutants for every contract in Collection 1 without waiting for an author to imagine them",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "that generated mutants are meaningful by construction (\u00a7058: quality is scored by the owning test's reason, which is not yet automated)",
+  "coverage of contracts other than the proof-carrying request",
+  "any independent review"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "record": "RE-CHECK of inherited planted faults whose files changed since the candidate (supersedes the candidate's record for currency only)",
+ "at": "2026-09-30T17:05:53Z",
+ "mutants": [
+  {
+   "name": "PT01 a machine-bound default path reintroduced",
+   "file": "umbrella/paths.py",
+   "owner": "test_integrity.Stability.test_it04_no_machine_bound_path_in_the_code",
+   "verdict": "KILLED",
+   "detail": "scripts/check_mutants.py PT01 re-run: pattern hits once, control PASSED, mutant KILLED",
+   "fileSha256": "0145eafa5dc6cb554b39d2d0464b239b95a2ab7ab780f608d76539a670f565d1"
+  }
+ ],
+ "signature": {
+  "keyId": "EVK-339e842555d2e427",
+  "alg": "Ed25519",
+  "sig": "faa022fe057b853096668847734005547d89db2e9e78d6ec9c526e56813ac820921bb48e34d25ab982fd88f36559295c2a51917b90c84453e1806f75fc13f201"
+ }
+}

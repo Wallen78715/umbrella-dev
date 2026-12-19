@@ -1,0 +1,31 @@
+{
+ "experiment": "TWO-PROCESS FEDERATION PROTOTYPE (bounded)",
+ "stage": "derived by graduation (13 cross-boundary attacks in the hostile instrument's boundary campaign; faults L118-L130)",
+ "PROBLEM": "every lab ran in one process; 'the peer crashed' meant an exception after the handler began, so a crash could not distinguish 'nothing happened' from 'it acted and then died', and recovery was only ever demonstrated inside one process",
+ "HYPOTHESIS": "a real process boundary (a peer process behind a local socket, a kernel process that can die) keeps the write-ahead, breaker, signature and resolution guarantees only if 'nothing was sent' and 'sent, then no reply' are separate outcomes and the peer persists each execution before acknowledging it",
+ "NOVEL CAPABILITY": "RemotePeer: signed length-prefixed frames; PEER_UNREACHABLE (nothing sent) -> FAILED; SENT_NO_REPLY / SENT_UNCERTAIN / SENT_MISBOUND_REPLY -> OUTCOME_UNKNOWN with the cause kept; a peer server that verifies every request's signature, returns the recorded result for a duplicate request id without executing, persists (fsync) before replying, and answers an idempotent STATUS; the kernel passes '<mission>:<step>' as the request id and records a peer's refusal as REFUSED",
+ "WHAT EXISTS": "umbrella/lab/federation/{remote,peer_server}.py; kernel changes (request ids, PEER_REFUSED, the unknown outcome's cause); tests/test_lab_twoprocess.py (7 tests); faults L118-L125",
+ "WHAT IS SIMULATED": "both processes run on one machine over an AF_UNIX socket; the peer's 'execution' is a string; one request per connection; the peer is single-threaded",
+ "WHAT WAS TESTED": "a round trip with evidence; a peer that acted, persisted and died before replying -> OUTCOME_UNKNOWN, then resolved by a NEW peer process's status without re-execution; an unreachable peer -> FAILED 'nothing was sent', isolated by the breaker after three attempts (the fourth never touched the socket); unsigned, stranger-signed and altered requests refused by the peer and recorded by the kernel as REFUSED, never executed; a duplicate delivery executed once; a KERNEL PROCESS killed mid-mission (exit 137) restored in another process, resolved by status, re-execution refused; a hanging peer -> OUTCOME_UNKNOWN and, because it cannot answer its status either, HUMAN_ESCALATION",
+ "WHAT FAILED": "the first run: the kernel DISCARDED the cause of an unknown outcome (a generic 'no answer' replaced SENT_NO_REPLY) -- repaired; found while building: the Foundation kernel had no notion of a peer's refusal (a {'state': 'REFUSED'} answer would have been recorded as a result) -- repaired; the concurrent peer's first version had no fence: a request still on its way in executed after its status said NOT_DONE (a false FAILED resolution) -- and the single-threaded peer already shipped had the same flaw for late deliveries",
+ "AUTHORITY BOUNDARY": "the peer executes only what a registered kernel key signed; nothing in a reply grants anything",
+ "PRIVACY BOUNDARY": "payloads are the test's strings; the peer's store holds request ids and results",
+ "FAILURE MODE": "FAILED only when nothing was sent; otherwise OUTCOME_UNKNOWN with its cause",
+ "UNKNOWN MODE": "resolved by the peer's persisted status (DONE/NOT_DONE) or by a human when the peer cannot answer",
+ "NEGATIVE CONTROL": "faults L118-L125",
+ "EVIDENCE": {
+  "tests": "tests/test_lab_twoprocess.py",
+  "faults": "evidence/lab-mutation-results.json"
+ },
+ "MEASURED": "the seven cross-process tests run in about 1.3 seconds on this machine; no performance claim beyond it",
+ "POSSIBLE VALUE": "the Empire's seam to real product processes could adopt the same split (unreachable vs unknown), the persist-before-acknowledge rule for any peer that acts, and status-based resolution instead of retries",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "multi-machine or network behaviour (one machine, AF_UNIX)",
+  "any independent review",
+  "resistance to connection floods beyond the worker count plus the read deadline (no rate limiting)",
+  "multi-machine behaviour (one machine, AF_UNIX)"
+ ],
+ "HOSTILE": "the boundary campaign (umbrella/lab/generators/hostile.py): corrected first run found four peer weaknesses (a departed client killed the peer; a stalled connection held it; unsigned status disclosed results; unknown frame types executed) -- all repaired; the kernel side held both malicious-peer attacks from the start",
+ "CONCURRENCY": "the peer serves up to 8 connections at once; claiming a request id is atomic, concurrent duplicates wait for the one execution; IN_PROGRESS is never reported as NOT_DONE; NOT_DONE is FINAL because a status query fences the id durably before answering",
+ "PROOF PEER": "proof_peer.py: the proof-carrying protocol judged in its own process under its own clock; strict schema; parameters bound by digest; order from sender epoch and sequence only (any authenticated request advances the epoch); persisted replay guard; signed status that returns the stored response or fences the id; a verdict per dimension; responses bound to the request digest"
+}

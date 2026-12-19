@@ -1,0 +1,28 @@
+{
+ "register": "CROSSROADS (\u00a7100, \u00a7181): bounded alternatives measured, not decided by taste",
+ "at": "2026-09-28T08:44:37Z",
+ "entries": [
+  {
+   "id": "XR-01",
+   "question": "authority as a five-part exact grant (inherited kernel) versus an eight-part capability calculus with temporal state (microkernel lab)",
+   "measured": {
+    "perDecisionMs": {
+     "inherited": 0.00015,
+     "calculus": 0.00056
+    },
+    "environment": "recorded in umbrella/lab/microkernel/CARD.json"
+   },
+   "correctness": "the calculus expresses conditions, lifetime, side effects, delegation and temporal state that the inherited grant cannot; both are non-transitive by construction",
+   "complexity": "calculus: 1 module, 12 planted faults; inherited: 1 module, part of a 358-fault campaign",
+   "failureBehaviour": "calculus verdicts name the temporal state; inherited verdicts are allow/deny",
+   "recoverability": "calculus grants are replayed from the durable log (Wave 9); inherited grants are compiled by the Empire from gates",
+   "decision": "NOT DECIDED: both alternatives stay; the Empire may adopt the calculus through the export package and its own intake, never by replacement"
+  },
+  {
+   "id": "XR-02",
+   "question": "monolith (the inherited kernel with orchestra, missions, recovery, compilers inside) versus microkernel (identity, authority, routing, mission state, evidence references only)",
+   "measured": "16 conformance scenarios, three runs preserved (evidence/lab-convergence.json): now 13 EQUIVALENT and 3 MICRO_STRONGER (expiry, revocation cascade, undeclared side effects); failure isolation became equivalent once the microkernel gained a per-peer breaker",
+   "decision": "NOT DECIDED by this line: on these 16 behaviours the microkernel is equivalent or stronger, but the inherited kernel carries far more (orchestra, recovery, compilers, 358 planted faults) and is Track 2's frozen candidate; replacing anything is Collection 1's intake decision, never this line's"
+  }
+ ]
+}

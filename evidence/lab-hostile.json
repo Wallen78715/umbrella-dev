@@ -1,0 +1,395 @@
+{
+ "record": "HOSTILE INSTRUMENT CAMPAIGNS against the graduation candidates (umbrella/lab/generators/hostile.py)",
+ "at": "2026-09-30T15:20:59Z",
+ "runs": [
+  {
+   "run": "FIRST RUN (before any repair; preserved)",
+   "campaigns": {
+    "compositions": {
+     "attacks": 8,
+     "findings": []
+    },
+    "devices": {
+     "attacks": 13,
+     "findings": [
+      "unknown semantic action: CRASHED",
+      "missing field: CRASHED",
+      "future-dated event: ACCEPTED"
+     ]
+    },
+    "temporal": {
+     "attacks": 6,
+     "findings": [
+      "payload altered in place: ACCEPTED",
+      "invalidation deleted from the end: ACCEPTED",
+      "events reordered: ACCEPTED",
+      "event kind flipped: ACCEPTED",
+      "collapsed certainty revived in the saved graph: ACCEPTED",
+      "causal edge cut and certainty revived: ACCEPTED"
+     ]
+    },
+    "quarantine": {
+     "attacks": 6,
+     "findings": [
+      "raw-fd writer (os.open): ACCEPTED",
+      "pathlib writer: ACCEPTED"
+     ]
+    },
+    "presentation": {
+     "attacks": 8,
+     "findings": [
+      "synonym: definitely: ACCEPTED",
+      "synonym: validated: ACCEPTED",
+      "Cyrillic lookalike 'ver\u0456fied': ACCEPTED",
+      "number in words: ACCEPTED"
+     ]
+    },
+    "assurance": {
+     "attacks": 3,
+     "findings": [
+      "forged KILLED record with a correct current file hash: ACCEPTED",
+      "SURVIVED recorded as evidence: ACCEPTED"
+     ]
+    }
+   },
+   "openByModule": {
+    "umbrella/lab/devices/bus.py": [
+     "unknown semantic action: CRASHED",
+     "missing field: CRASHED",
+     "future-dated event: ACCEPTED"
+    ],
+    "umbrella/lab/temporal/engine.py": [
+     "payload altered in place: ACCEPTED",
+     "invalidation deleted from the end: ACCEPTED",
+     "events reordered: ACCEPTED",
+     "event kind flipped: ACCEPTED",
+     "collapsed certainty revived in the saved graph: ACCEPTED",
+     "causal edge cut and certainty revived: ACCEPTED"
+    ],
+    "umbrella/lab/quarantine/engine.py": [
+     "raw-fd writer (os.open): ACCEPTED",
+     "pathlib writer: ACCEPTED"
+    ],
+    "umbrella/lab/presentation/gate.py": [
+     "synonym: definitely: ACCEPTED",
+     "synonym: validated: ACCEPTED",
+     "Cyrillic lookalike 'ver\u0456fied': ACCEPTED",
+     "number in words: ACCEPTED"
+    ],
+    "umbrella/lab/assurance/graph.py": [
+     "forged KILLED record with a correct current file hash: ACCEPTED",
+     "SURVIVED recorded as evidence: ACCEPTED"
+    ]
+   },
+   "note": "two device 'crashes' were the instrument's own misclassification of coded construction refusals (corrected)"
+  },
+  {
+   "run": "SECOND RUN (after repairs)",
+   "campaigns": {
+    "compositions": {
+     "attacks": 8,
+     "findings": []
+    },
+    "devices": {
+     "attacks": 13,
+     "findings": []
+    },
+    "temporal": {
+     "attacks": 6,
+     "findings": []
+    },
+    "quarantine": {
+     "attacks": 6,
+     "findings": []
+    },
+    "presentation": {
+     "attacks": 8,
+     "findings": []
+    },
+    "assurance": {
+     "attacks": 3,
+     "findings": [
+      "forged KILLED record with a correct current file hash: ACCEPTED"
+     ]
+    }
+   },
+   "openByModule": {
+    "umbrella/lab/assurance/graph.py": [
+     "forged KILLED record with a correct current file hash: ACCEPTED"
+    ]
+   }
+  },
+  {
+   "run": "THIRD RUN (after signed evidence)",
+   "campaigns": {
+    "compositions": {
+     "attacks": 8,
+     "findings": []
+    },
+    "devices": {
+     "attacks": 13,
+     "findings": []
+    },
+    "temporal": {
+     "attacks": 6,
+     "findings": []
+    },
+    "quarantine": {
+     "attacks": 6,
+     "findings": []
+    },
+    "presentation": {
+     "attacks": 8,
+     "findings": []
+    },
+    "assurance": {
+     "attacks": 5,
+     "findings": []
+    }
+   },
+   "openByModule": {}
+  },
+  {
+   "run": "FOURTH RUN (the key-custody campaign added; the other campaigns unchanged)",
+   "campaigns": {
+    "custody": {
+     "attacks": 8,
+     "findings": [
+      "a retired key signs new evidence backdated before its retirement: ACCEPTED"
+     ]
+    }
+   },
+   "openByModule": {
+    "umbrella/lab/attest/signing.py": [
+     "a retired key signs new evidence backdated before its retirement: ACCEPTED"
+    ],
+    "umbrella/lab/attest/custody.py": [
+     "a retired key signs new evidence backdated before its retirement: ACCEPTED"
+    ]
+   }
+  },
+  {
+   "run": "FIFTH RUN (the custody campaign gains four root-rotation attacks; all hold)",
+   "campaigns": {
+    "custody": {
+     "attacks": 12,
+     "findings": [
+      "a retired key signs new evidence backdated before its retirement: ACCEPTED"
+     ]
+    }
+   },
+   "openByModule": {
+    "umbrella/lab/attest/signing.py": [
+     "a retired key signs new evidence backdated before its retirement: ACCEPTED"
+    ],
+    "umbrella/lab/attest/custody.py": [
+     "a retired key signs new evidence backdated before its retirement: ACCEPTED"
+    ]
+   }
+  },
+  {
+   "run": "SIXTH RUN (the proof-boundary campaign added; first run found an older epoch accepted -- repaired)",
+   "campaigns": {
+    "proof_boundary": {
+     "attacks": 40,
+     "findings": []
+    }
+   },
+   "openByModule": {
+    "umbrella/lab/attest/signing.py": [
+     "a retired key signs new evidence backdated before its retirement: ACCEPTED"
+    ],
+    "umbrella/lab/attest/custody.py": [
+     "a retired key signs new evidence backdated before its retirement: ACCEPTED"
+    ]
+   }
+  }
+ ],
+ "repaired": [
+  "future-dated device events",
+  "event log without integrity (now hash-chained with an anchor)",
+  "saved causal graphs revivable (now digest + consistency)",
+  "writes through io.open / os.open unobserved by the quarantine monitor",
+  "look-alike characters, certainty words and number words passing the presentation gate",
+  "a SURVIVED fault counted as evidence by the assurance graph"
+ ],
+ "open": {
+  "umbrella/lab/attest": "a retired key signs new evidence backdated before its retirement: ACCEPTED -- acknowledged in the attest card: retirement assumes a destroyed key; a stolen key must be revoked"
+ },
+ "closed": {
+  "umbrella/lab/assurance/graph.py": "forged evidence records are refused: lab records must carry a signature by a registered key; the inherited record must match its hash at the candidate tag (signed reference)"
+ },
+ "boundary": {
+  "at": "2026-09-30T18:03:23Z",
+  "runs": [
+   {
+    "attacks": 10,
+    "findings": [
+     "a connection that stalls without sending: ACCEPTED"
+    ],
+    "rows": [
+     {
+      "attack": "garbage frame",
+      "accepted": false
+     },
+     {
+      "attack": "oversized length header",
+      "accepted": false
+     },
+     {
+      "attack": "half-sent frame, then close",
+      "accepted": false
+     },
+     {
+      "attack": "a JSON list instead of a frame object",
+      "accepted": false
+     },
+     {
+      "attack": "a connection that stalls without sending",
+      "accepted": true
+     },
+     {
+      "attack": "unsigned STATUS query",
+      "accepted": false
+     },
+     {
+      "attack": "signed frame of an unknown type",
+      "accepted": false
+     },
+     {
+      "attack": "signed request re-bound to another id",
+      "accepted": false
+     },
+     {
+      "attack": "a peer answering for another request",
+      "accepted": false
+     },
+     {
+      "attack": "a peer claiming side effects on a read",
+      "accepted": false
+     }
+    ],
+    "run": "FIRST RUN -- INVALID (instrument defect): after the stall attack the peer process had died, and three later attacks 'held' only because their target was dead; kept as the instrument's own finding"
+   },
+   {
+    "attacks": 11,
+    "findings": [
+     "a client that leaves before its reply: ACCEPTED",
+     "a connection that stalls without sending: ACCEPTED",
+     "unsigned STATUS query: ACCEPTED",
+     "signed frame of an unknown type: ACCEPTED"
+    ],
+    "rows": [
+     {
+      "attack": "garbage frame",
+      "accepted": false
+     },
+     {
+      "attack": "oversized length header",
+      "accepted": false
+     },
+     {
+      "attack": "half-sent frame, then close",
+      "accepted": false
+     },
+     {
+      "attack": "a JSON list instead of a frame object",
+      "accepted": false
+     },
+     {
+      "attack": "a client that leaves before its reply",
+      "accepted": true
+     },
+     {
+      "attack": "a connection that stalls without sending",
+      "accepted": true
+     },
+     {
+      "attack": "unsigned STATUS query",
+      "accepted": true
+     },
+     {
+      "attack": "signed frame of an unknown type",
+      "accepted": true
+     },
+     {
+      "attack": "signed request re-bound to another id",
+      "accepted": false
+     },
+     {
+      "attack": "a peer answering for another request",
+      "accepted": false
+     },
+     {
+      "attack": "a peer claiming side effects on a read",
+      "accepted": false
+     }
+    ],
+    "run": "CORRECTED FIRST RUN (every attack meets a fresh peer; a hold requires a living, serving peer): FOUR real findings"
+   },
+   {
+    "attacks": 11,
+    "findings": [],
+    "rows": [
+     {
+      "attack": "garbage frame",
+      "accepted": false
+     },
+     {
+      "attack": "oversized length header",
+      "accepted": false
+     },
+     {
+      "attack": "half-sent frame, then close",
+      "accepted": false
+     },
+     {
+      "attack": "a JSON list instead of a frame object",
+      "accepted": false
+     },
+     {
+      "attack": "a client that leaves before its reply",
+      "accepted": false
+     },
+     {
+      "attack": "a connection that stalls without sending",
+      "accepted": false
+     },
+     {
+      "attack": "unsigned STATUS query",
+      "accepted": false
+     },
+     {
+      "attack": "signed frame of an unknown type",
+      "accepted": false
+     },
+     {
+      "attack": "signed request re-bound to another id",
+      "accepted": false
+     },
+     {
+      "attack": "a peer answering for another request",
+      "accepted": false
+     },
+     {
+      "attack": "a peer claiming side effects on a read",
+      "accepted": false
+     }
+    ],
+    "run": "AFTER REPAIR: every attack holds"
+   }
+  ],
+  "repaired": [
+   "a client that leaves before its reply killed the peer (unhandled broken pipe) -- replies now survive a departed client",
+   "a connection that stalls without sending held the single-threaded peer -- a per-connection read deadline",
+   "an unsigned STATUS query disclosed results -- every frame, status included, must be signed",
+   "a signed frame of an unknown type was executed -- only EXECUTE executes"
+  ],
+  "held from the start": [
+   "garbage, oversized, half-sent and non-object frames",
+   "a signed request re-bound to another id",
+   "a peer answering for another request (kernel: OUTCOME_UNKNOWN)",
+   "a peer claiming side effects on a read (kernel: FAILED, SIDE_EFFECT_VIOLATION)"
+  ]
+ }
+}

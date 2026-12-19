@@ -1,0 +1,27 @@
+{
+ "experiment": "DEVICE / EDGE FEDERATION (trust states, semantic action bus, typed events, event firewall, constrained-device negotiation)",
+ "stage": "X5 -- HOSTILE-TESTED (6 planted faults killed)",
+ "PROBLEM": "future devices (Lion Paws, phones, consoles, sensors, WHITEBOXX hardware) would be trusted because they connected, would inject events any subscriber could receive, and would force products to understand device physics",
+ "HYPOTHESIS": "a proven device trust state machine (evidence required for ATTESTED and CALIBRATED; UNTRUSTED terminal), a semantic action vocabulary the bus never interprets, strict events, and a firewall that checks authority, purpose, subject, privacy, version, freshness and device trust make device federation safe by construction without pretending real hardware exists",
+ "NOVEL CAPABILITY": "DeviceRegistry with legal transitions and evidence-gated states; negotiate() declaring LOW_POWER / OFFLINE_QUEUE modes with their reason; event() refusing incomplete or non-semantic events; Firewall.deliver with seven named refusals; interpret() per product world",
+ "WHAT EXISTS": "umbrella/lab/devices/bus.py; tests/test_lab_devices.py (4 tests, 7 subtests); faults L66-L71",
+ "WHAT IS SIMULATED": "everything: no hardware, no radio, no attestation cryptography (attestation is an evidence record whose provenance would come from the WHITEBOXX bridge, Frontier 97)",
+ "WHAT WAS TESTED": "attestation and calibration need evidence and order; UNTRUSTED is terminal; the full history is kept; an unattested device cannot inject; each firewall refusal; a PERSONAL event never reaches a PUBLIC-only subscriber; unknown semantic actions refused; two products interpret STEP differently with the event unchanged; degraded modes declared with their cause",
+ "WHAT FAILED": "nothing in this pass",
+ "AUTHORITY BOUNDARY": "subscribing to a type grants nothing; a device's state grants nothing beyond injection; interpretation is the product's sovereignty",
+ "PRIVACY BOUNDARY": "privacy is a field on every event and a scope on every subscription; child subjects need explicit subscription",
+ "FAILURE MODE": "refusals with the failing check named; illegal transitions raise",
+ "UNKNOWN MODE": "DEVICE_UNKNOWN and UNINTERPRETED are first-class answers",
+ "NEGATIVE CONTROL": "evidence/lab-mutation-results.json (L66-L71)",
+ "EVIDENCE": {
+  "tests": "tests/test_lab_devices.py",
+  "faults": "evidence/lab-mutation-results.json"
+ },
+ "POSSIBLE VALUE": "Lion Paws and Lion Land could meet on this bus: the device says STEP, Lion Land walks the lion, Hollywood Zero advances a scene, and neither product learns the other's physics",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "any real device",
+  "attestation strength (no cryptography here)",
+  "timing behaviour of real radios",
+  "any independent review"
+ ]
+}

@@ -20,6 +20,8 @@ FROZEN_BEFORE = {}
 
 
 def setUpModule():
+    from umbrella import paths
+    paths.require("mind", "captain_mind", "mind_bundle")            # UMBRELLA 2 Wave 1: skip with EXTERNAL_ARTIFACT_MISSING
     FROZEN_BEFORE["MIND"] = frozen_identity(MIND_ROOT)
     FROZEN_BEFORE["WHITEBOXX"] = frozen_identity(WBX_ROOT)
 

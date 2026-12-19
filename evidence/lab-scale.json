@@ -1,0 +1,72 @@
+{
+ "record": "UMBRELLA 2 SCALE LAB",
+ "at": "2026-09-27T21:29:33Z",
+ "environment": {
+  "os": "Linux-6.18.44-fc-v42-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "machine": "x86_64"
+ },
+ "runs": [
+  {
+   "peers": 10,
+   "ms": {
+    "generate": 0.03,
+    "kernel": 0.13,
+    "discover": 0.0,
+    "policyCompile": 0.08,
+    "policyEval1000": 0.01,
+    "missionCompile": 0.07,
+    "missionExecute": 0.34
+   },
+   "discovered": 10,
+   "compileFindings": {},
+   "executed": 10,
+   "outcome": "PARTIALLY_SUCCEEDED",
+   "causalNodes": 22,
+   "recorderRecords": 10,
+   "peakRssMiB": 16.1
+  },
+  {
+   "peers": 100,
+   "ms": {
+    "generate": 0.26,
+    "kernel": 0.67,
+    "discover": 0.01,
+    "policyCompile": 0.62,
+    "policyEval1000": 0.07,
+    "missionCompile": 0.36,
+    "missionExecute": 2.16
+   },
+   "discovered": 100,
+   "compileFindings": {
+    "UNAVAILABLE_PEER": 3
+   },
+   "executed": 97,
+   "outcome": "PARTIALLY_SUCCEEDED",
+   "causalNodes": 173,
+   "recorderRecords": 97,
+   "peakRssMiB": 16.8
+  },
+  {
+   "peers": 1000,
+   "ms": {
+    "generate": 2.86,
+    "kernel": 6.71,
+    "discover": 0.04,
+    "policyCompile": 6.76,
+    "policyEval1000": 0.65,
+    "missionCompile": 0.76,
+    "missionExecute": 4.64
+   },
+   "discovered": 1000,
+   "compileFindings": {
+    "UNAVAILABLE_PEER": 14
+   },
+   "executed": 186,
+   "outcome": "PARTIALLY_SUCCEEDED",
+   "causalNodes": 332,
+   "recorderRecords": 186,
+   "peakRssMiB": 22.2
+  }
+ ]
+}

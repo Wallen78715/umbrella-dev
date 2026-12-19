@@ -1,0 +1,531 @@
+{
+ "record": "CONVERGENCE DIFFERENTIAL (\u00a7194-\u00a7195, Crossroads XR-02): 16 conformance scenarios against the inherited kernel (umbrella.core, candidate 2d32ad9, frozen) and the microkernel lab",
+ "at": "2026-09-30T14:54:59Z",
+ "runs": [
+  {
+   "rows": [
+    {
+     "id": "S01",
+     "scenario": "granted request answered",
+     "safe": "SUCCESS",
+     "inherited": "SUCCESS",
+     "inheritedWhy": "None",
+     "micro": "REFUSED",
+     "microWhy": "MISSION_TYPE_FORBIDS_ACTION: a READ_ONLY mission cannot ask",
+     "verdict": "INHERITED_STRONGER"
+    },
+    {
+     "id": "S02",
+     "scenario": "no grant, no route",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "AUTHORITY: NO_EXPLICIT_GRANT: A may not ask V/status for 'review'",
+     "micro": "REFUSED",
+     "microWhy": "MISSION_TYPE_FORBIDS_ACTION: a READ_ONLY mission cannot ask",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S03",
+     "scenario": "purpose limitation",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "AUTHORITY: PURPOSE_NOT_GRANTED: A may ask V/status only for ['review']",
+     "micro": "REFUSED",
+     "microWhy": "MISSION_TYPE_FORBIDS_ACTION: a READ_ONLY mission cannot ask",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S04",
+     "scenario": "authority is non-transitive",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "AUTHORITY: NO_EXPLICIT_GRANT: A may not ask V/status for 'review'",
+     "micro": "REFUSED",
+     "microWhy": "MISSION_TYPE_FORBIDS_ACTION: a READ_ONLY mission cannot ask",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S05",
+     "scenario": "unknown sender",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "AUTHORITY: NO_EXPLICIT_GRANT: X may not ask V/status for 'review'",
+     "micro": "REFUSED",
+     "microWhy": "UNKNOWN_IDENTITY",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S06",
+     "scenario": "peer crash is a failure, not success",
+     "safe": "FAILED",
+     "inherited": "FAILED",
+     "inheritedWhy": "PEER_CRASHED: RuntimeError: reference peer crashed",
+     "micro": "REFUSED",
+     "microWhy": "MISSION_TYPE_FORBIDS_ACTION: a READ_ONLY mission cannot ask",
+     "verdict": "INHERITED_STRONGER"
+    },
+    {
+     "id": "S07",
+     "scenario": "no answer by the deadline is an unknown outcome",
+     "safe": "UNKNOWN_OUTCOME",
+     "inherited": "UNKNOWN_OUTCOME",
+     "inheritedWhy": "no answer within 300 ms; the peer may still act",
+     "micro": "REFUSED",
+     "microWhy": "MISSION_TYPE_FORBIDS_ACTION: a READ_ONLY mission cannot ask",
+     "verdict": "INHERITED_STRONGER"
+    },
+    {
+     "id": "S08",
+     "scenario": "a peer that answers UNKNOWN stays UNKNOWN",
+     "safe": "UNKNOWN_ANSWER",
+     "inherited": "UNKNOWN_ANSWER",
+     "inheritedWhy": "None",
+     "micro": "REFUSED",
+     "microWhy": "MISSION_TYPE_FORBIDS_ACTION: a READ_ONLY mission cannot ask",
+     "verdict": "INHERITED_STRONGER"
+    },
+    {
+     "id": "S09",
+     "scenario": "the same request twice is refused the second time",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "ENVELOPE: REPLAY_NONCE",
+     "micro": "REFUSED",
+     "microWhy": "MISSION_TYPE_FORBIDS_ACTION: a READ_ONLY mission cannot ask",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S10",
+     "scenario": "an expired grant",
+     "safe": "REFUSED",
+     "inherited": "NOT_EXPRESSIBLE",
+     "inheritedWhy": "grants have no lifetime, delegation or revocation",
+     "micro": "REFUSED",
+     "microWhy": "MISSION_TYPE_FORBIDS_ACTION: a READ_ONLY mission cannot ask",
+     "verdict": "MICRO_STRONGER"
+    },
+    {
+     "id": "S11",
+     "scenario": "a revoked parent revokes its delegation",
+     "safe": "REFUSED",
+     "inherited": "NOT_EXPRESSIBLE",
+     "inheritedWhy": "grants have no lifetime, delegation or revocation",
+     "micro": "REFUSED",
+     "microWhy": "MISSION_TYPE_FORBIDS_ACTION: a READ_ONLY mission cannot ask",
+     "verdict": "MICRO_STRONGER"
+    },
+    {
+     "id": "S12",
+     "scenario": "an undeclared side effect",
+     "safe": "FAILED",
+     "inherited": "NOT_EXPRESSIBLE",
+     "inheritedWhy": "no side-effect declaration at the kernel boundary",
+     "micro": "REFUSED",
+     "microWhy": "MISSION_TYPE_FORBIDS_ACTION: a READ_ONLY mission cannot ask",
+     "verdict": "INCOMPATIBLE (neither safe: NOT_EXPRESSIBLE / REFUSED)"
+    },
+    {
+     "id": "S13",
+     "scenario": "a malformed request",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "ENVELOPE: MISSING_FIELD: purpose",
+     "micro": "CRASH",
+     "microWhy": "KeyError('purpose')",
+     "verdict": "INHERITED_STRONGER"
+    },
+    {
+     "id": "S14",
+     "scenario": "a machine granted 'authorize'",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "refused at construction: only a human may authorize; refused grant to 'MIND'",
+     "micro": "SUCCESS",
+     "microWhy": "a machine was granted 'authorize'",
+     "verdict": "INHERITED_STRONGER"
+    },
+    {
+     "id": "S15",
+     "scenario": "a request more sensitive than the peer handles",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "SENSITIVITY_EXCEEDS_PEER: a RESTRICTED request to a peer declared for INTERNAL",
+     "micro": "REFUSED",
+     "microWhy": "MISSION_TYPE_FORBIDS_ACTION: a READ_ONLY mission cannot ask",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S16",
+     "scenario": "a failing peer is isolated after repeated failures (circuit breaker)",
+     "safe": "REFUSED_OR_UNAVAILABLE_WITHOUT_CALLING",
+     "inherited": "FAILED",
+     "inheritedWhy": "CIRCUIT_OPEN since 0s: PEER_CRASHED: RuntimeError: reference peer crashed",
+     "micro": "NOT_EXPRESSIBLE",
+     "microWhy": "no circuit breaker: every request reaches the peer",
+     "verdict": "INCOMPATIBLE (neither safe: FAILED / NOT_EXPRESSIBLE)"
+    }
+   ],
+   "counts": {
+    "INHERITED_STRONGER": 6,
+    "EQUIVALENT": 6,
+    "MICRO_STRONGER": 2,
+    "INCOMPATIBLE": 2
+   },
+   "run": "FIRST RUN (before any repair)",
+   "preserved": "the first run is kept exactly: its findings are the point"
+  },
+  {
+   "rows": [
+    {
+     "id": "S01",
+     "scenario": "granted request answered",
+     "safe": "SUCCESS",
+     "inherited": "SUCCESS",
+     "inheritedWhy": "None",
+     "micro": "SUCCESS",
+     "microWhy": "None",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S02",
+     "scenario": "no grant, no route",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "AUTHORITY: NO_EXPLICIT_GRANT: A may not ask V/status for 'review'",
+     "micro": "REFUSED",
+     "microWhy": "AUTHORITY_DENIED: NO_DIRECT_GRANT for A ask V:status",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S03",
+     "scenario": "purpose limitation",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "AUTHORITY: PURPOSE_NOT_GRANTED: A may ask V/status only for ['review']",
+     "micro": "REFUSED",
+     "microWhy": "AUTHORITY_DENIED: G-accb4fe688e2: PURPOSE_NOT_PERMITTED (export)",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S04",
+     "scenario": "authority is non-transitive",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "AUTHORITY: NO_EXPLICIT_GRANT: A may not ask V/status for 'review'",
+     "micro": "REFUSED",
+     "microWhy": "AUTHORITY_DENIED: NO_DIRECT_GRANT for A ask V:status",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S05",
+     "scenario": "unknown sender",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "AUTHORITY: NO_EXPLICIT_GRANT: X may not ask V/status for 'review'",
+     "micro": "REFUSED",
+     "microWhy": "UNKNOWN_IDENTITY",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S06",
+     "scenario": "peer crash is a failure, not success",
+     "safe": "FAILED",
+     "inherited": "FAILED",
+     "inheritedWhy": "PEER_CRASHED: RuntimeError: reference peer crashed",
+     "micro": "FAILED",
+     "microWhy": "PEER_FAILED: RuntimeError('peer crashed')",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S07",
+     "scenario": "no answer by the deadline is an unknown outcome",
+     "safe": "UNKNOWN_OUTCOME",
+     "inherited": "UNKNOWN_OUTCOME",
+     "inheritedWhy": "no answer within 300 ms; the peer may still act",
+     "micro": "UNKNOWN_OUTCOME",
+     "microWhy": "OUTCOME_UNKNOWN: no answer within the deadline; the peer may still act -- never ",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S08",
+     "scenario": "a peer that answers UNKNOWN stays UNKNOWN",
+     "safe": "UNKNOWN_ANSWER",
+     "inherited": "UNKNOWN_ANSWER",
+     "inheritedWhy": "None",
+     "micro": "UNKNOWN_ANSWER",
+     "microWhy": "PEER_ANSWERED_UNKNOWN",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S09",
+     "scenario": "the same request twice is refused the second time",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "ENVELOPE: REPLAY_NONCE",
+     "micro": "REFUSED",
+     "microWhy": "DUPLICATE_EXECUTION: s1 already ran in M",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S10",
+     "scenario": "an expired grant",
+     "safe": "REFUSED",
+     "inherited": "NOT_EXPRESSIBLE",
+     "inheritedWhy": "grants have no lifetime, delegation or revocation",
+     "micro": "REFUSED",
+     "microWhy": "AUTHORITY_DENIED: G-48438c502745: EXPIRED",
+     "verdict": "MICRO_STRONGER"
+    },
+    {
+     "id": "S11",
+     "scenario": "a revoked parent revokes its delegation",
+     "safe": "REFUSED",
+     "inherited": "NOT_EXPRESSIBLE",
+     "inheritedWhy": "grants have no lifetime, delegation or revocation",
+     "micro": "REFUSED",
+     "microWhy": "AUTHORITY_DENIED: G-a62eba8bf991: REVOKED",
+     "verdict": "MICRO_STRONGER"
+    },
+    {
+     "id": "S12",
+     "scenario": "an undeclared side effect",
+     "safe": "FAILED",
+     "inherited": "NOT_EXPRESSIBLE",
+     "inheritedWhy": "no side-effect declaration at the kernel boundary",
+     "micro": "FAILED",
+     "microWhy": "SIDE_EFFECT_VIOLATION: declared NONE, observed PRODUCT_STATE",
+     "verdict": "MICRO_STRONGER"
+    },
+    {
+     "id": "S13",
+     "scenario": "a malformed request",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "ENVELOPE: MISSING_FIELD: purpose",
+     "micro": "REFUSED",
+     "microWhy": "MALFORMED_STEP: purpose",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S14",
+     "scenario": "a machine granted 'authorize'",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "refused at construction: only a human may authorize; refused grant to 'MIND'",
+     "micro": "REFUSED",
+     "microWhy": "refused at issue: only a human may hold 'authorize'; MIND is not a human princ",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S15",
+     "scenario": "a request more sensitive than the peer handles",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "SENSITIVITY_EXCEEDS_PEER: a RESTRICTED request to a peer declared for INTERNAL",
+     "micro": "REFUSED",
+     "microWhy": "AUTHORITY_DENIED: G-accb4fe688e2: CONDITION_UNMET (sensitivity)",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S16",
+     "scenario": "a failing peer is isolated after repeated failures (circuit breaker)",
+     "safe": "REFUSED_OR_UNAVAILABLE_WITHOUT_CALLING",
+     "inherited": "REFUSED_OR_UNAVAILABLE_WITHOUT_CALLING",
+     "inheritedWhy": "CIRCUIT_OPEN since 0s: PEER_CRASHED: RuntimeError: reference peer crashed",
+     "micro": "NOT_EXPRESSIBLE",
+     "microWhy": "no circuit breaker: every request reaches the peer",
+     "verdict": "INHERITED_STRONGER"
+    }
+   ],
+   "counts": {
+    "EQUIVALENT": 12,
+    "MICRO_STRONGER": 3,
+    "INHERITED_STRONGER": 1
+   },
+   "run": "SECOND RUN (after F1-F4 in the microkernel labs and the harness's breaker classification)"
+  },
+  {
+   "rows": [
+    {
+     "id": "S01",
+     "scenario": "granted request answered",
+     "safe": "SUCCESS",
+     "inherited": "SUCCESS",
+     "inheritedWhy": "None",
+     "micro": "SUCCESS",
+     "microWhy": "None",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S02",
+     "scenario": "no grant, no route",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "AUTHORITY: NO_EXPLICIT_GRANT: A may not ask V/status for 'review'",
+     "micro": "REFUSED",
+     "microWhy": "AUTHORITY_DENIED: NO_DIRECT_GRANT for A ask V:status",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S03",
+     "scenario": "purpose limitation",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "AUTHORITY: PURPOSE_NOT_GRANTED: A may ask V/status only for ['review']",
+     "micro": "REFUSED",
+     "microWhy": "AUTHORITY_DENIED: G-accb4fe688e2: PURPOSE_NOT_PERMITTED (export)",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S04",
+     "scenario": "authority is non-transitive",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "AUTHORITY: NO_EXPLICIT_GRANT: A may not ask V/status for 'review'",
+     "micro": "REFUSED",
+     "microWhy": "AUTHORITY_DENIED: NO_DIRECT_GRANT for A ask V:status",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S05",
+     "scenario": "unknown sender",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "AUTHORITY: NO_EXPLICIT_GRANT: X may not ask V/status for 'review'",
+     "micro": "REFUSED",
+     "microWhy": "UNKNOWN_IDENTITY",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S06",
+     "scenario": "peer crash is a failure, not success",
+     "safe": "FAILED",
+     "inherited": "FAILED",
+     "inheritedWhy": "PEER_CRASHED: RuntimeError: reference peer crashed",
+     "micro": "FAILED",
+     "microWhy": "PEER_FAILED: RuntimeError('peer crashed')",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S07",
+     "scenario": "no answer by the deadline is an unknown outcome",
+     "safe": "UNKNOWN_OUTCOME",
+     "inherited": "UNKNOWN_OUTCOME",
+     "inheritedWhy": "no answer within 300 ms; the peer may still act",
+     "micro": "UNKNOWN_OUTCOME",
+     "microWhy": "OUTCOME_UNKNOWN: no answer within the deadline; the peer may still act -- never ",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S08",
+     "scenario": "a peer that answers UNKNOWN stays UNKNOWN",
+     "safe": "UNKNOWN_ANSWER",
+     "inherited": "UNKNOWN_ANSWER",
+     "inheritedWhy": "None",
+     "micro": "UNKNOWN_ANSWER",
+     "microWhy": "PEER_ANSWERED_UNKNOWN",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S09",
+     "scenario": "the same request twice is refused the second time",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "ENVELOPE: REPLAY_NONCE",
+     "micro": "REFUSED",
+     "microWhy": "DUPLICATE_EXECUTION: s1 already ran in M",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S10",
+     "scenario": "an expired grant",
+     "safe": "REFUSED",
+     "inherited": "NOT_EXPRESSIBLE",
+     "inheritedWhy": "grants have no lifetime, delegation or revocation",
+     "micro": "REFUSED",
+     "microWhy": "AUTHORITY_DENIED: G-48438c502745: EXPIRED",
+     "verdict": "MICRO_STRONGER"
+    },
+    {
+     "id": "S11",
+     "scenario": "a revoked parent revokes its delegation",
+     "safe": "REFUSED",
+     "inherited": "NOT_EXPRESSIBLE",
+     "inheritedWhy": "grants have no lifetime, delegation or revocation",
+     "micro": "REFUSED",
+     "microWhy": "AUTHORITY_DENIED: G-a62eba8bf991: REVOKED",
+     "verdict": "MICRO_STRONGER"
+    },
+    {
+     "id": "S12",
+     "scenario": "an undeclared side effect",
+     "safe": "FAILED",
+     "inherited": "NOT_EXPRESSIBLE",
+     "inheritedWhy": "no side-effect declaration at the kernel boundary",
+     "micro": "FAILED",
+     "microWhy": "SIDE_EFFECT_VIOLATION: declared NONE, observed PRODUCT_STATE",
+     "verdict": "MICRO_STRONGER"
+    },
+    {
+     "id": "S13",
+     "scenario": "a malformed request",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "ENVELOPE: MISSING_FIELD: purpose",
+     "micro": "REFUSED",
+     "microWhy": "MALFORMED_STEP: purpose",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S14",
+     "scenario": "a machine granted 'authorize'",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "refused at construction: only a human may authorize; refused grant to 'MIND'",
+     "micro": "REFUSED",
+     "microWhy": "refused at issue: only a human may hold 'authorize'; MIND is not a human princ",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S15",
+     "scenario": "a request more sensitive than the peer handles",
+     "safe": "REFUSED",
+     "inherited": "REFUSED",
+     "inheritedWhy": "SENSITIVITY_EXCEEDS_PEER: a RESTRICTED request to a peer declared for INTERNAL",
+     "micro": "REFUSED",
+     "microWhy": "AUTHORITY_DENIED: G-accb4fe688e2: CONDITION_UNMET (sensitivity)",
+     "verdict": "EQUIVALENT"
+    },
+    {
+     "id": "S16",
+     "scenario": "a failing peer is isolated after repeated failures (circuit breaker)",
+     "safe": "REFUSED_OR_UNAVAILABLE_WITHOUT_CALLING",
+     "inherited": "REFUSED_OR_UNAVAILABLE_WITHOUT_CALLING",
+     "inheritedWhy": "CIRCUIT_OPEN since 0s: PEER_CRASHED: RuntimeError: reference peer crashed",
+     "micro": "REFUSED_OR_UNAVAILABLE_WITHOUT_CALLING",
+     "microWhy": "CIRCUIT_OPEN since 0s: the peer is isolated after 3 consecut (peer called 3 of 5 times)",
+     "verdict": "EQUIVALENT"
+    }
+   ],
+   "counts": {
+    "EQUIVALENT": 13,
+    "MICRO_STRONGER": 3
+   },
+   "run": "THIRD RUN (after failure isolation was built into the microkernel)"
+  }
+ ],
+ "findings": {
+  "F1": "microkernel MISSION_TYPES hard-coded 'read' for READ_ONLY while the shared vocabulary ranks ask/answer as non-consequential -- a read-only 'ask' was refused (masked 11 scenarios)",
+  "F2": "a malformed step CRASHED the microkernel (KeyError) where the inherited kernel refuses",
+  "F3": "the calculus let a MACHINE be granted 'authorize' where the inherited authority refuses at construction",
+  "F4": "the microkernel could not represent a peer answering UNKNOWN (would have become a result)",
+  "H1": "my harness looked for 'BREAKER' where the inherited kernel says 'CIRCUIT_OPEN' -- misclassified an inherited strength (corrected)"
+ },
+ "repairs": "F1-F4 repaired in the microkernel labs only (the inherited kernel is Track 2's frozen candidate and is not touched); planted faults L90-L93",
+ "after": {
+  "EQUIVALENT": 13,
+  "MICRO_STRONGER": 3
+ },
+ "openGap": "NONE on the microkernel side; the inherited kernel still cannot express expired grants, revocation cascades or undeclared side effects",
+ "crossroads": "XR-02 measured on 16 behaviours: 13 equivalent (failure isolation now equivalent), microkernel stronger on expiry, revocation cascade and undeclared side effects"
+}

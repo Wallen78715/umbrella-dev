@@ -1,0 +1,1 @@
+"""UMBRELLA 2 LAB -- ATTACK AND MUTANT GENERATORS (Wave 13; Frontier 31-33, §057-§059, §186). Stage: CARD.json."""

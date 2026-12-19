@@ -1,0 +1,21 @@
+{
+ "record": "GRAND DISCOVERY PASS 4 (\u00a7200)",
+ "at": "2026-09-30T18:27:05Z",
+ "counts": {
+  "independent review": 15,
+  "one machine / no network": 3,
+  "single process": 3,
+  "key custody": 2,
+  "OS-level isolation": 2,
+  "real hardware": 1,
+  "concurrency / connection floods": 1,
+  "scale": 1
+ },
+ "correction": "the previous checkpoint said concurrency led 'by the records'; the count does not say that (1 card). It was chosen on CONSEQUENCE: at-most-once is the boundary's core safety property and was proven only for a peer serving one connection at a time; the 'single process' entries describe modules that remain in-process, and 'one machine' cannot be tested meaningfully in this environment",
+ "decision": "BUILD a concurrent peer and test at-most-once under simultaneous delivery (done)",
+ "outcome": {
+  "held": "at-most-once under twenty simultaneous duplicates; concurrent service; status while a request hangs",
+  "found": "NOT_DONE was not final -- a late or in-flight request could execute after it (also in the packaged single-threaded peer)",
+  "repaired": "durable fencing of request ids at status time"
+ }
+}

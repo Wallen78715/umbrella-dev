@@ -1,0 +1,37 @@
+{
+ "record": "TRACK-2 -> EMPIRE TECHNOLOGY PACKAGE 5 (\u00a7210) -- supersedes packages 1-4",
+ "file": "UMBRELLA-2-TECHNOLOGY-PACKAGE-5.zip",
+ "sha256": "0b26e56a1108ffb8e9b3d9ec4f7c6d17b8ce6aaafe765d82963bd60848589489",
+ "bytes": 150057,
+ "source": {
+  "tag": "umbrella-2-frontier-candidate-6",
+  "commit": "a986667",
+  "builtFrom": "git archive of the tag"
+ },
+ "signer": {
+  "keyId": "EVK-339e842555d2e427",
+  "kind": "TEST KEY (production evidence key NOT_CONFIGURED)",
+  "outOfBand": "verify.py prints the signer key id; it must equal this one"
+ },
+ "contents": {
+  "foundation": 15,
+  "instruments": 3,
+  "owningTests": 17,
+  "crossProcessBatteryInside": true,
+  "excludedTests": {
+   "tests/test_lab_assurance.py": "reads the source repository",
+   "tests/test_lab_signing.py": "imports the source repository's tag guard and reads its evidence"
+  },
+  "plantedFaults": 121,
+  "killed": 121
+ },
+ "carries": [
+  "the two Foundation-kernel repairs named in package 4's note (a peer's refusal is REFUSED, never a result; an unknown outcome keeps its cause)",
+  "the two-process federation prototype, hardened by the boundary campaign"
+ ],
+ "verification": {
+  "freshUnzip": "all checksums OK; manifest signature VALID (EVK-339e842555d2e427); 17 owning tests OK inside the package, the cross-process battery included",
+  "tamper": "a one-byte change to peer_server.py -> MISMATCH"
+ },
+ "status": "DELIVERED, NOT INTAKEN"
+}

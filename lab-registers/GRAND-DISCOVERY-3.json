@@ -1,0 +1,24 @@
+{
+ "record": "GRAND DISCOVERY PASS 3 (\u00a7200)",
+ "at": "2026-09-30T17:48:36Z",
+ "method": "counted, across all 16 lab cards, which limitation themes recur under 'WHAT MUST NOT YET BE CLAIMED'",
+ "counts": {
+  "independent review": 14,
+  "single process / no process boundary": 4,
+  "persistence / durability": 3,
+  "key custody": 2,
+  "OS-level isolation": 2,
+  "real hardware": 1,
+  "scale": 1
+ },
+ "reading": "the most frequent limitation, independent review, cannot be built by this line (it is the Founder's); the most frequent BUILDABLE one is the absence of a process boundary",
+ "decision": "BUILD a bounded two-process prototype (done)",
+ "outcome": {
+  "built": "umbrella/lab/federation (7 cross-process tests, faults L118-L125)",
+  "findings": [
+   "the kernel discarded the cause of an unknown outcome",
+   "the Foundation kernel had no notion of a peer's refusal"
+  ],
+  "proved": "the write-ahead log, the breaker, signatures and status-based resolution hold across a real process boundary, including a kernel process that dies mid-mission"
+ }
+}

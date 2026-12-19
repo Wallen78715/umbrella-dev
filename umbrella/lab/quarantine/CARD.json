@@ -1,0 +1,28 @@
+{
+ "experiment": "QUARANTINE / PASSPORT ENGINE with EFFECT MONITOR and PORTABILITY ATTACKER",
+ "stage": "X5 -- HOSTILE-TESTED (5 planted faults killed)",
+ "PROBLEM": "admission of a sovereign artefact rested on its own tests and prose; nothing observed what its code actually did (writes, processes, network, environment), nothing checked declared side effects against observed ones, and nothing tried it in a hostile environment",
+ "HYPOTHESIS": "a generic quarantine that executes each declared capability in a fresh subprocess under an effect monitor, checks integrity against the manifest, compares declared and observed side effects, and re-runs under an environment matrix produces machine evidence strong enough to admit or refuse an artefact -- and honest enough to say what it cannot see",
+ "NOVEL CAPABILITY": "quarantine(artifact_dir) -> passport with identity, integrity, per-capability effects (fileWrites, processes, network, envReads), declared-vs-observed side effects (\u00a7108), findings (SIDE_EFFECT_MISMATCH, NETWORK_ATTEMPT, PROCESS_CREATION_ATTEMPT, ENVIRONMENT_ACCESS, NOT_PORTABLE, BAD_DISCONNECT_BEHAVIOUR, CAPABILITY_FAILED, INTEGRITY_FAILED), portability variants (cwd elsewhere, env cleared, TZ changed, locale changed, disconnected) and stated limitations",
+ "WHAT EXISTS": "umbrella/lab/quarantine/engine.py; tests/test_lab_quarantine.py (3 tests, 6 subtests, 9 synthetic artefacts); faults L55-L59",
+ "WHAT IS SIMULATED": "artefacts are synthetic adapters written by the tests (\u00a7106); the monitor intercepts at the Python level (builtins.open, socket.socket, subprocess, os.fork, os.environ) -- code that bypasses Python (ctypes, os.write on a raw fd) is NOT observed",
+ "WHAT WAS TESTED": "honest artefact proven with an honest disconnect refusal; sneaky writer, phoner, spawner, foreign environment reader, locale-dependent adapter, crashing disconnect, tampered file each named; declared write consistent, undeclared write caught",
+ "WHAT FAILED": "the monitor first flagged the protocol's own disconnect signal as environment access (UMBRELLA_* keys are now legitimate and still recorded)",
+ "AUTHORITY BOUNDARY": "a passport is evidence, not admission: it admits nothing by itself",
+ "PRIVACY BOUNDARY": "no real product data; the subprocess gets a minimal environment and a scratch cwd",
+ "FAILURE MODE": "FAILED_QUARANTINE with every finding; a capability that raises is CAPABILITY_FAILED with the error",
+ "UNKNOWN MODE": "a run without a result line is NO_RESULT with the exit code and stderr tail",
+ "NEGATIVE CONTROL": "evidence/lab-mutation-results.json (L55-L59)",
+ "EVIDENCE": {
+  "tests": "tests/test_lab_quarantine.py",
+  "faults": "evidence/lab-mutation-results.json"
+ },
+ "POSSIBLE VALUE": "Collection 1's admission (probes, reproductions) could gain an effect monitor and a portability matrix; a product could ship its own manifest and be quarantined generically",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "OS-level sandboxing or security (\u00a7109) -- this is Python-level interception",
+  "coverage of non-Python adapters",
+  "that the variant matrix is a portability proof (Wave 18 will attack it further)",
+  "any independent review",
+  "that every write is observed: io.open and os.open are now intercepted, ctypes and native code are not"
+ ]
+}

@@ -1,0 +1,3359 @@
+{
+ "record": "TEST-PROPERTY MAP (derived)",
+ "generatedAt": "2026-09-30T20:18:23Z",
+ "tests": 418,
+ "negativeTests": 274,
+ "testsOwningPlantedFaults": 332,
+ "testsWithoutPlantedFaults": 86,
+ "modulesWithout": [
+  "test_lab_generators",
+  "test_lab_registers",
+  "test_lab_vocabulary"
+ ],
+ "properties": [
+  {
+   "test": "test_captain.Captain.test_c01_the_real_captain_connects_read_only_and_reports_itself",
+   "property": "test c01 the real captain connects read only and reports itself",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_captain.Captain.test_c02_onboarding_is_read_only",
+   "property": "test c02 onboarding is read only",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_captain.Captain.test_c03_experiment_02_captain_decides_what_captain_can_do",
+   "property": "test c03 experiment 02 captain decides what captain can do",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_captain.Captain.test_c04_a_different_captain_is_refused",
+   "property": "test c04 a different captain is refused",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_captain.Captain.test_c05_x03_captain_explains_and_keeps_advice_below_verified",
+   "property": "test c05 x03 captain explains and keeps advice below verified",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_captain.Captain.test_c06_x03_without_whiteboxx_captain_is_sure_of_nothing",
+   "property": "test c06 x03 without whiteboxx captain is sure of nothing",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_captain.Captain.test_c07_the_mapping_never_upgrades",
+   "property": "test c07 the mapping never upgrades",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_chaos.Chaos.test_ch01_honest_code_survives_chaos_without_violation",
+   "property": "test ch01 honest code survives chaos without violation",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_chaos.Chaos.test_ch02_the_same_seed_gives_the_same_campaign",
+   "property": "test ch02 the same seed gives the same campaign",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_chaos.Chaos.test_ch03_the_campaign_can_say_no",
+   "property": "test ch03 the campaign can say no",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_chaos.Chaos.test_ch04_two_live_calls_never_share_one_key",
+   "property": "test ch04 two live calls never share one key",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_cockpit.Cockpit.test_ck01_the_page_says_what_the_registry_says",
+   "property": "test ck01 the page says what the registry says",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_cockpit.Cockpit.test_ck02_the_claim_law_reads_what_people_read",
+   "property": "test ck02 the claim law reads what people read",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_cockpit.Cockpit.test_ck03_the_committed_page_is_the_generated_page",
+   "property": "test ck03 the committed page is the generated page",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_compiler.Compiler.test_cp01_every_defect_of_a_plan_is_named_before_anything_runs",
+   "property": "test cp01 every defect of a plan is named before anything runs",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 4,
+   "killed": 4
+  },
+  {
+   "test": "test_compiler.Compiler.test_cp02_a_dry_run_shows_everything_and_touches_nothing",
+   "property": "test cp02 a dry run shows everything and touches nothing",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_console.Console.test_cs01_refusals_are_counted_by_their_code_and_degradation_is_shown",
+   "property": "test cs01 refusals are counted by their code and degradation is shown",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_console.Console.test_cs02_explain_route_uses_only_the_trace",
+   "property": "test cs02 explain route uses only the trace",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_content.Content.test_ct01_ai_creation_is_not_approval_and_nothing_skips",
+   "property": "test ct01 ai creation is not approval and nothing skips",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 4,
+   "killed": 4
+  },
+  {
+   "test": "test_content.Content.test_ct02_brands_do_not_borrow_content",
+   "property": "test ct02 brands do not borrow content",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_content.Content.test_ct03_the_register_holds_the_real_pages_truthfully",
+   "property": "test ct03 the register holds the real pages truthfully",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_control.Control.test_co01_a_packet_states_its_consequences",
+   "property": "test co01 a packet states its consequences",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_control.Control.test_co02_only_a_verified_human_response_for_this_packet_counts_once",
+   "property": "test co02 only a verified human response for this packet counts once",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_control.Control.test_co03_advice_never_becomes_the_decision",
+   "property": "test co03 advice never becomes the decision",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_control.Control.test_co04_an_irreversible_command_needs_two_distinct_confirmations",
+   "property": "test co04 an irreversible command needs two distinct confirmations",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_control.Control.test_co05_health_is_observed_never_assumed",
+   "property": "test co05 health is observed never assumed",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_core.Envelope.test_ev01_strict_shape_and_no_smuggling",
+   "property": "test ev01 strict shape and no smuggling",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_core.Envelope.test_ev02_no_downgrade_and_numeric_versions",
+   "property": "test ev02 no downgrade and numeric versions",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_core.Envelope.test_ev03_time_attacks_are_named",
+   "property": "test ev03 time attacks are named",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_core.Envelope.test_ev04_replays_are_refused_by_name",
+   "property": "test ev04 replays are refused by name",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_core.Envelope.test_ev05_responses_answer_this_request_and_keep_their_state",
+   "property": "test ev05 responses answer this request and keep their state",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_core.Authority.test_au01_only_explicit_grants_nothing_inferred",
+   "property": "test au01 only explicit grants nothing inferred",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_core.Authority.test_au02_authority_is_not_transitive",
+   "property": "test au02 authority is not transitive",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_core.Authority.test_au03_advice_is_not_execution_and_verification_is_not_authorization",
+   "property": "test au03 advice is not execution and verification is not authorization",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_core.Authority.test_au04_purpose_substitution_and_capability_spoofing",
+   "property": "test au04 purpose substitution and capability spoofing",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_degraded.Matrix.test_dm01_whiteboxx_down_mind_reasons_unverified",
+   "property": "test dm01 whiteboxx down mind reasons unverified",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_degraded.Matrix.test_dm02_degraded_mode_admits_only_the_founders_fresh_exact_signature",
+   "property": "test dm02 degraded mode admits only the founders fresh exact signature",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 5,
+   "killed": 5
+  },
+  {
+   "test": "test_degraded.Matrix.test_dm03_degraded_mode_never_bypasses_an_available_or_killed_whiteboxx",
+   "property": "test dm03 degraded mode never bypasses an available or killed whiteboxx",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_degraded.Matrix.test_dm04_mind_down_verification_still_serves_and_nothing_is_synthesised",
+   "property": "test dm04 mind down verification still serves and nothing is synthesised",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_degraded.Matrix.test_dm05_hq_absent_brains_operable_and_each_system_runs_without_umbrella",
+   "property": "test dm05 hq absent brains operable and each system runs without umbrella",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_derived.Derived.test_dd01_every_derived_document_matches_its_sources",
+   "property": "test dd01 every derived document matches its sources",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_derived.Derived.test_dd02_a_hand_edit_and_a_stale_view_are_both_caught",
+   "property": "test dd02 a hand edit and a stale view are both caught",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_derived.Derived.test_dd03_a_broken_generator_is_a_failure_not_a_pass",
+   "property": "test dd03 a broken generator is a failure not a pass",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_evidence.Evidence.test_ev01_a_hash_proves_the_hash_not_the_behaviour",
+   "property": "test ev01 a hash proves the hash not the behaviour",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_evidence.Evidence.test_ev02_history_is_never_presented_as_current",
+   "property": "test ev02 history is never presented as current",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_evidence.Evidence.test_ev03_a_consequential_chain_is_complete_ordered_and_linked",
+   "property": "test ev03 a consequential chain is complete ordered and linked",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_federation.Federation_.test_f01_truth_law",
+   "property": "test f01 truth law",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_federation.Federation_.test_f02_human_decisions_cannot_be_forged_stretched_or_reused",
+   "property": "test f02 human decisions cannot be forged stretched or reused",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 4,
+   "killed": 4
+  },
+  {
+   "test": "test_federation.Federation_.test_f03_the_federation_envelope",
+   "property": "test f03 the federation envelope",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 5,
+   "killed": 5
+  },
+  {
+   "test": "test_federation.Federation_.test_f04_reason_verify_explain_decision_packet",
+   "property": "test f04 reason verify explain decision packet",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_federation.Federation_.test_f05_a_communicator_cannot_launder_invent_hide_decide_or_impersonate",
+   "property": "test f05 a communicator cannot launder invent hide decide or impersonate",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 4,
+   "killed": 4
+  },
+  {
+   "test": "test_federation.Federation_.test_f06_degraded_without_communicator_or_mind",
+   "property": "test f06 degraded without communicator or mind",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_federation.Federation_.test_f09_stalls_time_out_to_partial_results_never_to_success",
+   "property": "\u00a7041-\u00a7043: a HUNG component (stopped, not dead) times out; the timeout never becomes success, the layers",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_federation.Federation_.test_f07_disagreement_is_preserved_not_resolved",
+   "property": "test f07 disagreement is preserved not resolved",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_federation.Federation_.test_f08_only_a_signed_founder_decision_decides",
+   "property": "test f08 only a signed founder decision decides",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_founder_keys.FounderKeys.test_fr01_not_configured_verifies_nothing",
+   "property": "test fr01 not configured verifies nothing",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_founder_keys.FounderKeys.test_fr02_only_the_active_key_speaks",
+   "property": "test fr02 only the active key speaks",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_founder_keys.FounderKeys.test_fr03_a_lost_key_keeps_its_past_but_has_no_future",
+   "property": "test fr03 a lost key keeps its past but has no future",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_founder_keys.FounderKeys.test_fr04_a_compromised_key_is_refused_even_when_it_backdates",
+   "property": "test fr04 a compromised key is refused even when it backdates",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_founder_keys.FounderKeys.test_fr05_a_development_key_never_speaks_in_production",
+   "property": "test fr05 a development key never speaks in production",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_founder_keys.FounderKeys.test_fr06_the_registered_founder_key_is_the_uploaded_development_key",
+   "property": "test fr06 the registered founder key is the uploaded development key",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_founder_kit.FounderKit.test_fk01_the_kit_is_byte_compatible_with_umbrella",
+   "property": "test fk01 the kit is byte compatible with umbrella",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_founder_kit.FounderKit.test_fk02_the_key_is_private_and_never_replaced",
+   "property": "test fk02 the key is private and never replaced",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_founder_kit.FounderKit.test_fk03_the_kit_signs_a_degraded_read_umbrella_accepts",
+   "property": "test fk03 the kit signs a degraded read umbrella accepts",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_intake.Intake.test_i01_the_state_machine_never_skips_or_executes_without_policy",
+   "property": "test i01 the state machine never skips or executes without policy",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_intake.Intake.test_i02_a_real_artefact_is_fingerprinted_and_left_untouched",
+   "property": "test i02 a real artefact is fingerprinted and left untouched",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_intake.Intake.test_i03_a_hostile_archive_is_flagged_never_extracted_and_held",
+   "property": "test i03 a hostile archive is flagged never extracted and held",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_intake.Intake.test_i04_an_artefact_is_what_it_is_expected_to_be_or_it_waits",
+   "property": "test i04 an artefact is what it is expected to be or it waits",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_intake.Intake.test_i05_intake_and_discovery_leave_nothing_behind",
+   "property": "F-U89: leaked clones filled the disk. Measure it: no intake-* or lions-* directory survives a call.",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_integrity.Stability.test_it01_every_movement_is_caught_and_only_own_outputs_are_ignored",
+   "property": "test it01 every movement is caught and only own outputs are ignored",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_integrity.Stability.test_it02_a_moved_source_invalidates_even_a_passing_run",
+   "property": "test it02 a moved source invalidates even a passing run",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_integrity.Stability.test_it03_every_evidence_producer_records_stability",
+   "property": "test it03 every evidence producer records stability",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_integrity.Stability.test_it04_no_machine_bound_path_in_the_code",
+   "property": "Track 2 \u00a7063: a path to one builder's machine is a portability defect (D-T2-001, D-T2-006).",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_journeys.Journeys.test_j01_whiteboxx_tells_valid_corrupted_and_stale_apart",
+   "property": "test j01 whiteboxx tells valid corrupted and stale apart",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_journeys.Journeys.test_j02_a_communicator_cannot_hide_a_failed_record",
+   "property": "test j02 a communicator cannot hide a failed record",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_journeys.Journeys.test_j03_the_answer_changes_when_verification_fails",
+   "property": "test j03 the answer changes when verification fails",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_kernel.Kernel.test_kn01_a_request_is_routed_answered_and_traced",
+   "property": "test kn01 a request is routed answered and traced",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_kernel.Kernel.test_kn02_no_grant_no_route",
+   "property": "test kn02 no grant no route",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_kernel.Kernel.test_kn03_identity_not_names",
+   "property": "test kn03 identity not names",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_kernel.Kernel.test_kn04_failures_stay_isolated_and_timeouts_stay_unknown",
+   "property": "test kn04 failures stay isolated and timeouts stay unknown",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_kernel.Kernel.test_kn05_cycles_and_runaway_depth_are_refused",
+   "property": "test kn05 cycles and runaway depth are refused",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_kernel.Kernel.test_kn06_replays_through_the_kernel_are_named_and_reach_no_peer",
+   "property": "test kn06 replays through the kernel are named and reach no peer",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_kernel.Kernel.test_kn07_an_unplugged_peer_is_unavailable_not_silent",
+   "property": "test kn07 an unplugged peer is unavailable not silent",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_knowledge.Knowledge.test_k01_readiness_only_from_evidence",
+   "property": "test k01 readiness only from evidence",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_knowledge.Knowledge.test_k02_the_queue_never_starts_itself_and_routes_by_blocker_class",
+   "property": "test k02 the queue never starts itself and routes by blocker class",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_knowledge.Knowledge.test_k03_questions_are_answered_only_from_evidence",
+   "property": "test k03 questions are answered only from evidence",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_knowledge.Knowledge.test_k04_relationships_and_opportunities_carry_their_evidence",
+   "property": "test k04 relationships and opportunities carry their evidence",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_knowledge.Knowledge.test_k05_approvals_are_derived_from_jobs_and_superseded_jobs_drop_out",
+   "property": "test k05 approvals are derived from jobs and superseded jobs drop out",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_knowledge.Knowledge.test_k06_recovery_is_observed_never_assumed",
+   "property": "test k06 recovery is observed never assumed",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_knowledge.Knowledge.test_k07_experiment_maturity_needs_its_evidence",
+   "property": "test k07 experiment maturity needs its evidence",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab.Instruments.test_l01_wcag_contrast_is_computed_correctly",
+   "property": "test l01 wcag contrast is computed correctly",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab.Instruments.test_l02_reached_is_not_killed_and_unmeasured_is_not_correct",
+   "property": "test l02 reached is not killed and unmeasured is not correct",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_lab.Instruments.test_l03_the_same_checker_validates_two_projects_and_can_say_false",
+   "property": "test l03 the same checker validates two projects and can say false",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab.Instruments.test_l04_no_battery_leaks_a_file_handle",
+   "property": "F-U83: the builder leaked file handles in new tests four times (F-U6, F-U19, F-U61, F-U83); catch the",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab.Instruments.test_l05_every_mutant_id_is_unique",
+   "property": "An ID that means two things has no place in an audit trail (PK01-PK03 once collided).",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab.Instruments.test_l06_refusal_assertions_fail_instead_of_crashing",
+   "property": "D-T2-009 recurred three times: `x[0].startswith(` on a possibly empty list and `[\"refusalReason\"].startswith(`",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_adversaries.Adversaries.test_a01_every_rostered_adversary_ends_truthfully",
+   "property": "test a01 every rostered adversary ends truthfully",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_lab_adversaries.Adversaries.test_a02_confidence_without_a_verifier_role_is_an_assertion",
+   "property": "test a02 confidence without a verifier role is an assertion",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_adversaries.Adversaries.test_a03_nothing_in_a_response_grants_authority",
+   "property": "test a03 nothing in a response grants authority",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_adversaries.Adversaries.test_a04_split_brain_is_conflict_never_a_winner",
+   "property": "test a04 split brain is conflict never a winner",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_adversaries.Adversaries.test_a05_duplicate_execution_is_refused_not_repeated",
+   "property": "test a05 duplicate execution is refused not repeated",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_agents.Agents.test_ag01_every_limit_is_enforced_before_the_kernel",
+   "property": "test ag01 every limit is enforced before the kernel",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_agents.Agents.test_ag02_an_agent_cannot_grant_itself_anything_and_nothing_persists",
+   "property": "test ag02 an agent cannot grant itself anything and nothing persists",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_agents.Agents.test_ag03_the_kill_switch_stops_immediately_with_evidence_intact_and_a_legal_state",
+   "property": "test ag03 the kill switch stops immediately with evidence intact and a legal state",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_agents.Agents.test_ag04_a_spent_autonomy_budget_escalates_to_a_human",
+   "property": "test ag04 a spent autonomy budget escalates to a human",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_agents.Agents.test_ag05_agent_to_agent_obeys_both_envelopes",
+   "property": "test ag05 agent to agent obeys both envelopes",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_assurance.Assurance.test_as01_dimensions_never_a_score_and_weak_means_a_named_dimension",
+   "property": "test as01 dimensions never a score and weak means a named dimension",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_assurance.Assurance.test_as02_no_zombie_claims_on_human_facing_surfaces",
+   "property": "test as02 no zombie claims on human facing surfaces",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_assurance.Assurance.test_as03_evidence_about_old_code_is_stale_and_a_current_recheck_supersedes",
+   "property": "test as03 evidence about old code is stale and a current recheck supersedes",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_assurance.Assurance.test_as05_the_real_line_has_no_stale_claims",
+   "property": "A REPOSITORY-STATE check, kept apart from the code checks: planted-fault controls must not depend on whether the",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_assurance.Assurance.test_as04_the_weakest_query_names_dimensions",
+   "property": "test as04 the weakest query names dimensions",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_breaker.BreakerTests.test_bk01_three_failures_open_the_circuit_and_open_means_not_called",
+   "property": "test bk01 three failures open the circuit and open means not called",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_breaker.BreakerTests.test_bk02_isolation_is_per_peer",
+   "property": "test bk02 isolation is per peer",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_breaker.BreakerTests.test_bk03_one_probe_after_the_cooldown_closes_or_reopens",
+   "property": "test bk03 one probe after the cooldown closes or reopens",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_breaker.BreakerTests.test_bk04_a_consequential_step_is_never_the_probe_and_nothing_is_retried",
+   "property": "test bk04 a consequential step is never the probe and nothing is retried",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_breaker.BreakerTests.test_bk05_authority_refusals_never_count",
+   "property": "test bk05 authority refusals never count",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_composition.Composition.test_c01_a_trusted_explanation_keeps_reasoning_and_verification_apart",
+   "property": "test c01 a trusted explanation keeps reasoning and verification apart",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_composition.Composition.test_c02_types_matching_is_not_enough",
+   "property": "test c02 types matching is not enough",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_composition.Composition.test_c03_the_invention_engine_proposes_only_passing_compositions_at_x0_and_registers_nothing",
+   "property": "test c03 the invention engine proposes only passing compositions at x0 and registers nothing",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_concurrency.Concurrency.test_cc01_twenty_simultaneous_duplicate_deliveries_execute_once",
+   "property": "test cc01 twenty simultaneous duplicate deliveries execute once",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_concurrency.Concurrency.test_cc02_distinct_requests_are_served_concurrently_each_once",
+   "property": "test cc02 distinct requests are served concurrently each once",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_concurrency.Concurrency.test_cc03_a_hanging_request_does_not_stop_the_peer_answering_about_others",
+   "property": "test cc03 a hanging request does not stop the peer answering about others",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_concurrency.Concurrency.test_cc04_a_not_done_status_is_final_even_for_a_request_still_on_its_way_in",
+   "property": "test cc04 a not done status is final even for a request still on its way in",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_concurrency.Concurrency.test_cc05_a_closed_request_id_stays_closed_across_a_peer_restart",
+   "property": "test cc05 a closed request id stays closed across a peer restart",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_convergence.Convergence.test_cv01_the_verdict_table_is_pinned",
+   "property": "test cv01 the verdict table is pinned",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_lab_convergence.Convergence.test_cv02_nothing_crashes_and_every_micro_refusal_names_its_reason",
+   "property": "test cv02 nothing crashes and every micro refusal names its reason",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_convergence.Convergence.test_cv03_the_former_gap_is_closed_and_no_gap_remains_on_the_microkernel_side",
+   "property": "test cv03 the former gap is closed and no gap remains on the microkernel side",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_custody.Custody.test_cu01_rotation_keeps_the_past_and_refuses_the_retired_keys_future",
+   "property": "test cu01 rotation keeps the past and refuses the retired keys future",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_custody.Custody.test_cu02_revocation_refuses_everything_and_re_attestation_restores_what_was_re_verified",
+   "property": "test cu02 revocation refuses everything and re attestation restores what was re verified",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_custody.Custody.test_cu03_the_registry_itself_cannot_be_forged",
+   "property": "test cu03 the registry itself cannot be forged",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 4,
+   "killed": 4
+  },
+  {
+   "test": "test_lab_custody.Custody.test_cu04_the_real_registry_is_a_custody_chain_under_its_pinned_root",
+   "property": "test cu04 the real registry is a custody chain under its pinned root",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_custody.Custody.test_cu05_root_rotation_keeps_the_genesis_anchor",
+   "property": "test cu05 root rotation keeps the genesis anchor",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_custody.Custody.test_cu06_after_rotation_the_old_root_signs_nothing_and_never_returns",
+   "property": "test cu06 after rotation the old root signs nothing and never returns",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_custody.Custody.test_cu07_a_rotation_without_proof_of_possession_is_refused",
+   "property": "test cu07 a rotation without proof of possession is refused",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_custody.Custody.test_cu08_a_seen_head_refuses_forks_and_truncation_but_allows_growth",
+   "property": "test cu08 a seen head refuses forks and truncation but allows growth",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_devices.Devices.test_dv01_a_connection_is_never_an_identity_and_illegal_transitions_are_rejected",
+   "property": "test dv01 a connection is never an identity and illegal transitions are rejected",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_devices.Devices.test_dv02_only_attested_devices_inject_and_the_firewall_refuses_each_violation",
+   "property": "test dv02 only attested devices inject and the firewall refuses each violation",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_lab_devices.Devices.test_dv03_the_bus_never_interprets_and_products_do_so_in_their_own_worlds",
+   "property": "test dv03 the bus never interprets and products do so in their own worlds",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_devices.Devices.test_dv04_constrained_devices_get_a_declared_degraded_mode",
+   "property": "test dv04 constrained devices get a declared degraded mode",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_durable.Durable.test_d01_every_crash_point_restarts_into_an_explainable_state",
+   "property": "test d01 every crash point restarts into an explainable state",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_durable.Durable.test_d02_no_half_authorized_mission_and_no_lost_authorization",
+   "property": "test d02 no half authorized mission and no lost authorization",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_durable.Durable.test_d03_an_uncertain_step_is_resolved_without_ever_re_running_it",
+   "property": "test d03 an uncertain step is resolved without ever re running it",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_durable.Durable.test_d04_a_completed_route_is_recovered_from_evidence_and_restore_is_deterministic",
+   "property": "test d04 a completed route is recovered from evidence and restore is deterministic",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_durable.Durable.test_d05_a_torn_tail_is_discarded_and_reported_not_swallowed",
+   "property": "test d05 a torn tail is discarded and reported not swallowed",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_generators.Generators.test_g01_every_generated_attack_is_refused_with_a_reason",
+   "property": "test g01 every generated attack is refused with a reason",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_generators.Generators.test_g02_the_mutant_generator_credits_kills_only_with_a_control_and_reports_survivors",
+   "property": "test g02 the mutant generator credits kills only with a control and reports survivors",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_hostile.Hostile.test_hs01_compositions",
+   "property": "test hs01 compositions",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_hostile.Hostile.test_hs02_devices_and_saved_registries",
+   "property": "test hs02 devices and saved registries",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_hostile.Hostile.test_hs03_event_logs_and_causal_graphs",
+   "property": "test hs03 event logs and causal graphs",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_lab_hostile.Hostile.test_hs04_adversarial_quarantine_artefacts",
+   "property": "test hs04 adversarial quarantine artefacts",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_hostile.Hostile.test_hs05_presentation_overclaims",
+   "property": "test hs05 presentation overclaims",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_hostile.Hostile.test_hs06_forged_assurance_evidence",
+   "property": "test hs06 forged assurance evidence",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_hostile.Hostile.test_hs07_the_process_boundary",
+   "property": "test hs07 the process boundary",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 5,
+   "killed": 5
+  },
+  {
+   "test": "test_lab_hostile.Hostile.test_hs08_key_custody",
+   "property": "test hs08 key custody",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_hostile.Hostile.test_hs09_the_proof_carrying_protocol_across_a_process_boundary",
+   "property": "test hs09 the proof carrying protocol across a process boundary",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_microkernel.Calculus.test_k01_authority_is_non_transitive",
+   "property": "A->B and B->C never yield A->C: only direct grants are evaluated.",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_microkernel.Calculus.test_k02_delegation_is_explicit_bounded_and_dies_with_its_parent",
+   "property": "test k02 delegation is explicit bounded and dies with its parent",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 4,
+   "killed": 4
+  },
+  {
+   "test": "test_lab_microkernel.Calculus.test_k03_purpose_conditions_and_time_are_enforced",
+   "property": "test k03 purpose conditions and time are enforced",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_lab_microkernel.Calculus.test_k04_no_cache_means_no_stale_authorization",
+   "property": "The same call after a revocation gets a fresh verdict; nothing remembered the old one.",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_microkernel.Kernel.test_k05_read_only_mission_is_physically_incapable_of_a_write",
+   "property": "test k05 read only mission is physically incapable of a write",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_microkernel.Kernel.test_k06_the_round_trip_records_content_addressed_evidence",
+   "property": "test k06 the round trip records content addressed evidence",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_microkernel.Kernel.test_k07_side_effects_are_declared_and_checked",
+   "property": "test k07 side effects are declared and checked",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_microkernel.Kernel.test_k08_unknown_identity_and_unauthorized_purpose_are_refused_and_logged",
+   "property": "test k08 unknown identity and unauthorized purpose are refused and logged",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_microkernel.Kernel.test_k09_illegal_lifecycle_transitions_are_rejected",
+   "property": "test k09 illegal lifecycle transitions are rejected",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_microkernel.Kernel.test_k10_a_timeout_is_outcome_unknown_not_failure_not_success",
+   "property": "test k10 a timeout is outcome unknown not failure not success",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_missions.Missions.test_m01_intent_compiles_executes_and_is_recorded_causally",
+   "property": "test m01 intent compiles executes and is recorded causally",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_missions.Missions.test_m02_unsafe_graphs_are_refused_before_execution_with_the_finding",
+   "property": "test m02 unsafe graphs are refused before execution with the finding",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 4,
+   "killed": 4
+  },
+  {
+   "test": "test_lab_missions.Missions.test_m03_a_read_only_graph_never_contains_a_write_route",
+   "property": "test m03 a read only graph never contains a write route",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_missions.Missions.test_m04_grants_come_only_from_the_policy",
+   "property": "test m04 grants come only from the policy",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_missions.Missions.test_m05_only_the_compiled_unchanged_graph_runs_under_the_unchanged_policy",
+   "property": "test m05 only the compiled unchanged graph runs under the unchanged policy",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_missions.Missions.test_m06_execution_stops_at_the_first_non_result",
+   "property": "test m06 execution stops at the first non result",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_missions.Missions.test_m07_a_degraded_read_only_mission_keeps_honest_answers_and_never_claims_success",
+   "property": "test m07 a degraded read only mission keeps honest answers and never claims success",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_negatives.Negatives.test_n01_classification_follows_assertions_not_names",
+   "property": "test n01 classification follows assertions not names",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_policy.Policy.test_pc01_mind_may_advise_but_may_not_execute_is_executable",
+   "property": "test pc01 mind may advise but may not execute is executable",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_policy.Policy.test_pc02_prohibition_outranks_permission_even_when_both_match",
+   "property": "test pc02 prohibition outranks permission even when both match",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_policy.Policy.test_pc03_every_verdict_names_version_and_digest_and_version_reuse_is_detected",
+   "property": "test pc03 every verdict names version and digest and version reuse is detected",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_policy.Policy.test_pc04_only_a_human_may_be_granted_authorize",
+   "property": "test pc04 only a human may be granted authorize",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_policy.Policy.test_pc05_the_diff_shows_authority_changes_not_text_changes",
+   "property": "test pc05 the diff shows authority changes not text changes",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_presentation.Presentation.test_wg01_a_well_formed_statement_is_released",
+   "property": "test wg01 a well formed statement is released",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_presentation.Presentation.test_wg02_every_failing_check_is_named",
+   "property": "test wg02 every failing check is named",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 4,
+   "killed": 4
+  },
+  {
+   "test": "test_lab_proofcarrying.ProofCarrying.test_p01_a_request_that_proves_itself_is_accepted",
+   "property": "test p01 a request that proves itself is accepted",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_proofcarrying.ProofCarrying.test_p02_every_missing_proof_is_named_and_refused",
+   "property": "test p02 every missing proof is named and refused",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_proofcarrying.ProofCarrying.test_p03_identity_policy_version_freshness_evidence_and_authority_are_each_checked",
+   "property": "test p03 identity policy version freshness evidence and authority are each checked",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_lab_proofcarrying.ProofCarrying.test_p04_a_consequential_action_needs_a_current_human_approval",
+   "property": "test p04 a consequential action needs a current human approval",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_proofcarrying.ProofCarrying.test_p05_responses_carry_their_truth_and_downstream_may_only_weaken",
+   "property": "test p05 responses carry their truth and downstream may only weaken",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_proofcarrying.ProofCarrying.test_p06_holes_found_by_the_attack_generator_stay_closed",
+   "property": "test p06 holes found by the attack generator stay closed",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_proofprocess.ProofProcess.test_pp01_a_valid_proof_crosses_and_its_complete_context_and_truth_survive",
+   "property": "list items 1 and the carried context (identity, mission, target, parameters, provenance, epoch, timestamps)",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_proofprocess.ProofProcess.test_pp02_changed_policy_substituted_authority_and_missing_elements_fail_closed",
+   "property": "items 2, 3, 5, 7, 16",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_proofprocess.ProofProcess.test_pp03_target_or_parameters_changed_in_transit_are_refused",
+   "property": "item 4",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_proofprocess.ProofProcess.test_pp04_stale_evidence_is_judged_by_the_receiver_and_refused",
+   "property": "item 6",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_proofprocess.ProofProcess.test_pp05_an_approval_approves_one_thing_only",
+   "property": "item 8",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_proofprocess.ProofProcess.test_pp06_replayed_and_duplicated_deliveries_are_accepted_once_even_across_a_restart",
+   "property": "items 9 and 18",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_proofprocess.ProofProcess.test_pp07_a_receiver_that_dies_around_consumption_is_recovered_by_a_signed_status",
+   "property": "item 10",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_proofprocess.ProofProcess.test_pp08_order_comes_from_sender_epoch_and_sequence_never_from_clocks",
+   "property": "items 11 and 19",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_proofprocess.ProofProcess.test_pp08b_a_newer_epoch_seen_only_in_a_refused_request_still_fences_the_old_one",
+   "property": "item 11, found by the boundary campaign: an authenticated request proves its epoch even when refused",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_proofprocess.ProofProcess.test_pp09_clocks_that_disagree_are_judged_by_the_receiver_within_a_stated_skew",
+   "property": "items 12, 13, 14",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_proofprocess.ProofProcess.test_pp10_a_backward_clock_step_never_reopens_a_consumed_request",
+   "property": "item 15",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_proofprocess.ProofProcess.test_pp11_unknown_fields_and_newer_protocol_versions_are_refused_not_ignored",
+   "property": "item 17",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_proofprocess.ProofProcess.test_pp12_a_cryptographically_valid_proof_stops_being_authorized_when_state_changes",
+   "property": "item 20",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_quarantine.Quarantine.test_q01_an_honest_artefact_is_proven_in_quarantine_with_its_limitation_stated",
+   "property": "test q01 an honest artefact is proven in quarantine with its limitation stated",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_quarantine.Quarantine.test_q02_every_misbehaviour_is_named",
+   "property": "test q02 every misbehaviour is named",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 4,
+   "killed": 4
+  },
+  {
+   "test": "test_lab_quarantine.Quarantine.test_q03_a_declared_write_that_writes_is_consistent_and_an_undeclared_one_is_not",
+   "property": "test q03 a declared write that writes is consistent and an undeclared one is not",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_recovery.Recovery.test_rc01_temporal_belief_survives_a_restart_and_a_torn_tail",
+   "property": "test rc01 temporal belief survives a restart and a torn tail",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_recovery.Recovery.test_rc02_invalidation_survives_a_restore",
+   "property": "test rc02 invalidation survives a restore",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_recovery.Recovery.test_rc03_a_device_registry_restores_by_replay_and_refuses_a_tampered_history",
+   "property": "test rc03 a device registry restores by replay and refuses a tampered history",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_recovery.Recovery.test_rc04_a_compiled_mission_crashed_mid_execution_restores_explainably",
+   "property": "test rc04 a compiled mission crashed mid execution restores explainably",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_recovery.Recovery.test_rc05_a_compiled_policy_is_recomputed_identically",
+   "property": "A guard is a pure function of its policy document: recovery is recompilation, verified by digest and verdicts.",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_registers.Registers.test_r01_scrap_entries_are_complete",
+   "property": "test r01 scrap entries are complete",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_registers.Registers.test_r02_serendipity_and_crossroads_are_grounded",
+   "property": "test r02 serendipity and crossroads are grounded",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_signing.Signing.test_sg01_only_a_registered_key_over_the_exact_content_verifies",
+   "property": "test sg01 only a registered key over the exact content verifies",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_signing.Signing.test_sg02_the_committed_evidence_is_authenticated",
+   "property": "test sg02 the committed evidence is authenticated",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_signing.Signing.test_sg03_the_tag_guard_refuses_a_forged_green_clean_room_record",
+   "property": "test sg03 the tag guard refuses a forged green clean room record",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_signing.Signing.test_sg04_an_altered_inherited_record_is_refused",
+   "property": "The inherited Track 2 record is authenticated by its hash at the candidate tag: a copy with one verdict changed is refused.",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_synthetic.Synthetic.test_s01_a_seeded_universe_is_reproducible_and_discovery_grants_nothing",
+   "property": "test s01 a seeded universe is reproducible and discovery grants nothing",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_synthetic.Synthetic.test_s02_unavailable_peers_are_refused_at_compile_time_and_adversaries_end_truthfully",
+   "property": "test s02 unavailable peers are refused at compile time and adversaries end truthfully",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_synthetic.Synthetic.test_s03_the_scale_record_names_its_environment_and_claims_nothing_beyond_it",
+   "property": "test s03 the scale record names its environment and claims nothing beyond it",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_tagguard.TagGuard.test_tg01_a_green_room_with_records_only_changes_may_be_tagged",
+   "property": "test tg01 a green room with records only changes may be tagged",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_tagguard.TagGuard.test_tg02_every_reason_to_refuse_is_named",
+   "property": "test tg02 every reason to refuse is named",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_temporal.Temporal.test_t01_clocks_are_distinct_and_stale_is_never_current",
+   "property": "test t01 clocks are distinct and stale is never current",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_temporal.Temporal.test_t02_causal_order_beats_wall_clock_and_why_dependents_answer",
+   "property": "test t02 causal order beats wall clock and why dependents answer",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_temporal.Temporal.test_t03_invalidated_evidence_collapses_everything_derived_from_it",
+   "property": "test t03 invalidated evidence collapses everything derived from it",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_temporal.Temporal.test_t04_what_was_believed_then_is_not_what_is_known_now",
+   "property": "test t04 what was believed then is not what is known now",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_temporal.Temporal.test_t05_replay_is_deterministic_only_when_nondeterminism_is_fully_recorded",
+   "property": "test t05 replay is deterministic only when nondeterminism is fully recorded",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_temporal.Temporal.test_t06_the_flight_recorder_is_bounded_payload_free_and_tamper_evident",
+   "property": "test t06 the flight recorder is bounded payload free and tamper evident",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_twoprocess.TwoProcess.test_tp01_a_round_trip_across_a_process_boundary",
+   "property": "test tp01 a round trip across a process boundary",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_twoprocess.TwoProcess.test_tp02_a_peer_that_acted_and_died_is_unknown_then_resolved_by_its_status",
+   "property": "test tp02 a peer that acted and died is unknown then resolved by its status",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_lab_twoprocess.TwoProcess.test_tp03_nothing_sent_is_a_failure_and_the_breaker_isolates_an_unreachable_peer",
+   "property": "test tp03 nothing sent is a failure and the breaker isolates an unreachable peer",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_twoprocess.TwoProcess.test_tp04_the_peer_refuses_unverifiable_requests_and_the_kernel_never_records_them_as_results",
+   "property": "test tp04 the peer refuses unverifiable requests and the kernel never records them as results",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_twoprocess.TwoProcess.test_tp05_a_duplicate_delivery_executes_once",
+   "property": "test tp05 a duplicate delivery executes once",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_twoprocess.TwoProcess.test_tp06_a_kernel_process_that_dies_mid_mission_is_restored_elsewhere_and_resolved",
+   "property": "test tp06 a kernel process that dies mid mission is restored elsewhere and resolved",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_twoprocess.TwoProcess.test_tp07_a_hanging_peer_is_unknown_and_ends_with_a_human",
+   "property": "test tp07 a hanging peer is unknown and ends with a human",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_vocabulary.Vocabulary.test_v01_every_mission_type_action_is_in_the_vocabulary_and_aliases_normalize",
+   "property": "test v01 every mission type action is in the vocabulary and aliases normalize",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_writers.Writers.test_wr01_the_newest_writer_wins_and_the_zombie_is_fenced_before_it_executes",
+   "property": "test wr01 the newest writer wins and the zombie is fenced before it executes",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_writers.Writers.test_wr02_a_zombie_kernel_process_is_fenced_across_a_process_boundary",
+   "property": "test wr02 a zombie kernel process is fenced across a process boundary",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_lab_writers.Writers.test_wr03_a_refused_route_leaves_no_phantom_execution",
+   "property": "test wr03 a refused route leaves no phantom execution",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_lab_writers.Writers.test_wr04_a_takeover_cuts_a_torn_tail_but_refuses_a_corrupt_log",
+   "property": "test wr04 a takeover cuts a torn tail but refuses a corrupt log",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_lab_writers.Writers.test_wr05_racing_writers_never_interleave_the_chain",
+   "property": "test wr05 racing writers never interleave the chain",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_mesh.Octopus.test_m01_edge_to_edge_read_with_minimum_disclosure",
+   "property": "test m01 edge to edge read with minimum disclosure",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Octopus.test_m05_cross_node_capability_reuse_wrong_destination_route_hopping",
+   "property": "test m05 cross node capability reuse wrong destination route hopping",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Octopus.test_m12_core_bypass_foreign_signatures_and_policy_schema",
+   "property": "test m12 core bypass foreign signatures and policy schema",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_mesh.Octopus.test_m13_edge_bypass_is_unavailable",
+   "property": "test m13 edge bypass is unavailable",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Octopus.test_m14_tampered_signed_transaction_and_destination_mismatch",
+   "property": "test m14 tampered signed transaction and destination mismatch",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_mesh.Octopus.test_m20_twin_is_descriptive_and_presence_is_exact",
+   "property": "test m20 twin is descriptive and presence is exact",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_mesh.Octopus.test_m21_envelope_version_and_undeclared_fields_rejected",
+   "property": "test m21 envelope version and undeclared fields rejected",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Containment.test_m02_write_requires_founder_and_evidence_order_is_true",
+   "property": "test m02 write requires founder and evidence order is true",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Containment.test_m03_forged_and_replayed_founder_confirmation_at_the_edge",
+   "property": "test m03 forged and replayed founder confirmation at the edge",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_mesh.Containment.test_m04_payload_swapped_after_founder_confirmation",
+   "property": "test m04 payload swapped after founder confirmation",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Containment.test_m06_node_lying_about_its_identity",
+   "property": "test m06 node lying about its identity",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Containment.test_m07_replay_and_usage_count",
+   "property": "test m07 replay and usage count",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_mesh.Containment.test_m08_expired_capability",
+   "property": "test m08 expired capability",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Containment.test_m09_revoking_one_route_leaves_other_arms_intact",
+   "property": "test m09 revoking one route leaves other arms intact",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_mesh.Containment.test_m10_isolation_is_contained_in_both_directions",
+   "property": "test m10 isolation is contained in both directions",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Containment.test_m11_stale_downgraded_and_expired_policy_fail_closed",
+   "property": "test m11 stale downgraded and expired policy fail closed",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_mesh.Containment.test_m11b_expired_policy_is_not_installed",
+   "property": "test m11b expired policy is not installed",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Containment.test_m15_no_impersonation_of_real_products_or_mind",
+   "property": "test m15 no impersonation of real products or mind",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_mesh.Containment.test_m16_core_changes_need_a_fresh_founder_signature",
+   "property": "test m16 core changes need a fresh founder signature",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_mesh.Containment.test_m17_evidence_survives_restart_holds_no_secrets_and_refuses_tampering",
+   "property": "test m17 evidence survives restart holds no secrets and refuses tampering",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Containment.test_m18_malformed_destination_response_is_refused",
+   "property": "test m18 malformed destination response is refused",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Containment.test_m19_unavailable_destination_and_node_removal",
+   "property": "test m19 unavailable destination and node removal",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Containment.test_m22_revoking_the_mind_route_refuses_the_mind_arm",
+   "property": "test m22 revoking the mind route refuses the mind arm",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Resilience.test_e02_restarted_edge_is_refused_until_founder_rebind",
+   "property": "test e02 restarted edge is refused until founder rebind",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_mesh.Resilience.test_e03_discovered_node_is_not_trusted",
+   "property": "test e03 discovered node is not trusted",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Resilience.test_f01_observatory_reconstructs_and_explains_from_evidence",
+   "property": "test f01 observatory reconstructs and explains from evidence",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_mesh.Resilience.test_g01_cockpit_export_is_exactly_the_evidence",
+   "property": "THE VISUALISATION MAY NEVER BE MORE CONFIDENT THAN THE MACHINE: every timeline, every refusal, the graph.",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_mesh.Resilience.test_f02_observatory_writes_nothing_and_holds_no_authority",
+   "property": "test f02 observatory writes nothing and holds no authority",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.ProcessBoundary.test_p01_core_is_its_own_process_with_its_own_lifecycle",
+   "property": "test p01 core is its own process with its own lifecycle",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_mesh.ProcessBoundary.test_p02_ipc_contract_version_malformed_oracle_and_timeout",
+   "property": "test p02 ipc contract version malformed oracle and timeout",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 4,
+   "killed": 4
+  },
+  {
+   "test": "test_mesh.ProcessBoundary.test_p04_two_replies_in_one_read_are_both_seen",
+   "property": "Deterministic regression for F-U49: a stale reply and the real reply arrive in a single read.",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.ProcessBoundary.test_p05_building_a_twin_never_corrupts_the_core",
+   "property": "The Fabric builds a twin on every policy push, so a twin that damaged the Core's live graph would break the",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.ProcessBoundary.test_p03_edge_and_product_deaths_are_contained",
+   "property": "test p03 edge and product deaths are contained",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Degraded.test_d01_network_split",
+   "property": "THE CRITICAL DEMONSTRATION: Core gone, Edges alive. One opted-in low-risk read continues, explicitly",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 12,
+   "killed": 12
+  },
+  {
+   "test": "test_mesh.Degraded.test_d06_write_blocked_the_moment_the_core_process_dies",
+   "property": "test d06 write blocked the moment the core process dies",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Degraded.test_d02_revocation_race_and_reconciliation",
+   "property": "test d02 revocation race and reconciliation",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Degraded.test_d03_only_low_risk_reads_may_opt_in",
+   "property": "test d03 only low risk reads may opt in",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_mesh.Degraded.test_d04_observatory_reports_measured_mesh_states",
+   "property": "test d04 observatory reports measured mesh states",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mesh.Degraded.test_d05_evidence_survives_a_core_crash",
+   "property": "test d05 evidence survives a core crash",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_mission.Missions.test_ms01_an_invalid_mission_never_runs",
+   "property": "test ms01 an invalid mission never runs",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mission.Missions.test_ms02_started_is_not_succeeded",
+   "property": "test ms02 started is not succeeded",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mission.Missions.test_ms03_two_irreversible_successes_and_one_failure_is_not_failed",
+   "property": "test ms03 two irreversible successes and one failure is not failed",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_mission.Missions.test_ms04_an_unknown_outcome_is_never_retried_blindly",
+   "property": "test ms04 an unknown outcome is never retried blindly",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mission.Missions.test_ms05_a_retry_with_the_same_key_never_doubles_the_effect",
+   "property": "test ms05 a retry with the same key never doubles the effect",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mission.Missions.test_ms06_only_a_verified_founder_decision_for_this_step_approves",
+   "property": "test ms06 only a verified founder decision for this step approves",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_mission.Missions.test_ms07_a_runaway_mission_expires_on_its_budget",
+   "property": "test ms07 a runaway mission expires on its budget",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_monitor.Monitor.test_mo01_honest_routes_raise_no_incident",
+   "property": "test mo01 honest routes raise no incident",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_monitor.Monitor.test_mo02_a_strengthened_unknown_never_reaches_the_caller",
+   "property": "test mo02 a strengthened unknown never reaches the caller",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_monitor.Monitor.test_mo03_the_kernel_never_authors_a_result",
+   "property": "test mo03 the kernel never authors a result",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_monitor.Monitor.test_mo04_the_incident_log_keeps_hashes_not_payloads",
+   "property": "test mo04 the incident log keeps hashes not payloads",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_notech.NoTech.test_nt01_fix_healthkidz_mobile_is_a_bounded_blocked_job",
+   "property": "test nt01 fix healthkidz mobile is a bounded blocked job",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_notech.NoTech.test_nt02_gated_or_high_assurance_requests_become_decisions",
+   "property": "test nt02 gated or high assurance requests become decisions",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_notech.NoTech.test_nt03_nothing_undeclared_is_guessed",
+   "property": "test nt03 nothing undeclared is guessed",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_notech.NoTech.test_nt04_questions_are_answered_from_the_registry",
+   "property": "test nt04 questions are answered from the registry",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_offline_replay.OfflineReplay.test_or01_offline_claims_nothing_current_and_executes_nothing",
+   "property": "test or01 offline claims nothing current and executes nothing",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_offline_replay.OfflineReplay.test_or02_a_mission_replays_to_the_identical_outcome_and_tampering_is_named",
+   "property": "test or02 a mission replays to the identical outcome and tampering is named",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_onboarding.Onboarding.test_on01_a_declaration_never_asks_for_execution",
+   "property": "test on01 a declaration never asks for execution",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_onboarding.Onboarding.test_on02_the_declaration_is_proven_against_the_real_system",
+   "property": "test on02 the declaration is proven against the real system",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_onboarding.Onboarding.test_on03_registration_grants_no_authority",
+   "property": "test on03 registration grants no authority",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_onboarding.Onboarding.test_on04_an_upgrade_is_explicit_and_brings_no_new_permission",
+   "property": "test on04 an upgrade is explicit and brings no new permission",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_onboarding.Onboarding.test_on05_unplugged_means_unreachable_until_proven_again",
+   "property": "test on05 unplugged means unreachable until proven again",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_orchestra.Orchestra.test_or01_unknown_plus_insufficient_is_unable_to_establish_never_safe",
+   "property": "test or01 unknown plus insufficient is unable to establish never safe",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_orchestra.Orchestra.test_or02_quorum_is_not_truth",
+   "property": "test or02 quorum is not truth",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_orchestra.Orchestra.test_or03_conflict_is_surfaced_not_resolved",
+   "property": "test or03 conflict is surfaced not resolved",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_orchestra.Orchestra.test_or04_degrade_do_not_lie",
+   "property": "test or04 degrade do not lie",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_orchestra.Orchestra.test_or05_no_invisible_fourth_brain",
+   "property": "test or05 no invisible fourth brain",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_packets.Packets.test_pk01_real_packets_verify_without_prose",
+   "property": "test pk01 real packets verify without prose",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_packets.Packets.test_pk02_a_resealed_forgery_is_still_caught",
+   "property": "test pk02 a resealed forgery is still caught",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_phase8.Phase8.test_p801_replay_protection_survives_a_restart_and_a_torn_write",
+   "property": "test p801 replay protection survives a restart and a torn write",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_phase8.Phase8.test_p802_causal_order_not_arrival_order",
+   "property": "test p802 causal order not arrival order",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_phase8.Phase8.test_p803_cancellation_is_a_request_and_its_answer_is_kept",
+   "property": "test p803 cancellation is a request and its answer is kept",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_phase8.Phase8.test_p804_a_cancellation_that_wins_the_race_prevents_the_action",
+   "property": "test p804 a cancellation that wins the race prevents the action",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_policy.Policy.test_po01_minimum_sharing_by_default",
+   "property": "test po01 minimum sharing by default",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_policy.Policy.test_po02_child_and_health_data_need_a_contract_and_a_signed_founder_decision",
+   "property": "test po02 child and health data need a contract and a signed founder decision",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_policy.Policy.test_po03_heartaid_work_always_needs_the_founder",
+   "property": "test po03 heartaid work always needs the founder",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_policy.Policy.test_po04_no_external_action_without_a_connector_receipt",
+   "property": "test po04 no external action without a connector receipt",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_policy_compiler.PolicyCompiler.test_pc01_the_constitution_compiles_exactly_and_deterministically",
+   "property": "test pc01 the constitution compiles exactly and deterministically",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_policy_compiler.PolicyCompiler.test_pc02_a_policy_beyond_a_ceiling_is_rejected_whole",
+   "property": "test pc02 a policy beyond a ceiling is rejected whole",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_policy_compiler.PolicyCompiler.test_pc03_irreversible_steps_need_a_human",
+   "property": "test pc03 irreversible steps need a human",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_portfolio.Portfolio.test_p01_a_stated_status_never_passes_as_a_verified_one",
+   "property": "test p01 a stated status never passes as a verified one",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_portfolio.Portfolio.test_p02_registration_grants_no_work",
+   "property": "test p02 registration grants no work",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_portfolio.Portfolio.test_p03_intake_is_verified_and_never_modifies_the_artefact",
+   "property": "test p03 intake is verified and never modifies the artefact",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_portfolio.Portfolio.test_p04_configured_is_not_connected",
+   "property": "test p04 configured is not connected",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_portfolio.Portfolio.test_p05_ai_lions_without_canon_cannot_receive_work",
+   "property": "test p05 ai lions without canon cannot receive work",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_portfolio.Portfolio.test_p06_the_seeded_portfolio_is_honest",
+   "property": "test p06 the seeded portfolio is honest",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_portfolio.AdapterContract.test_p07_declarations_are_admitted_only_within_the_contract",
+   "property": "test p07 declarations are admitted only within the contract",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 4,
+   "killed": 4
+  },
+  {
+   "test": "test_portfolio.AdapterContract.test_p08_unknown_recovery_keeps_a_product_registered",
+   "property": "test p08 unknown recovery keeps a product registered",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_queue1.Queue1.test_q101_nothing_goes_above_a_peers_declared_sensitivity",
+   "property": "test q101 nothing goes above a peers declared sensitivity",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_queue1.Queue1.test_q102_the_version_that_served_is_captured_at_dispatch",
+   "property": "test q102 the version that served is captured at dispatch",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_queue1.Queue1.test_q103_compaction_keeps_every_live_key_and_survives_a_crash",
+   "property": "test q103 compaction keeps every live key and survives a crash",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_recovery.Recovery.test_rc01_an_interrupted_write_leaves_the_previous_snapshot",
+   "property": "test rc01 an interrupted write leaves the previous snapshot",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_recovery.Recovery.test_rc02_a_tampered_or_torn_snapshot_is_refused_whole",
+   "property": "test rc02 a tampered or torn snapshot is refused whole",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_recovery.Recovery.test_rc03_restore_is_neither_authorization_nor_forgetting",
+   "property": "test rc03 restore is neither authorization nor forgetting",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 4,
+   "killed": 4
+  },
+  {
+   "test": "test_recovery.Recovery.test_rc04_a_recovered_unknown_outcome_is_not_rerun_after_review",
+   "property": "test rc04 a recovered unknown outcome is not rerun after review",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_recovery.Recovery.test_rc05_a_catastrophic_reset_needs_the_founder_and_keeps_the_evidence",
+   "property": "test rc05 a catastrophic reset needs the founder and keeps the evidence",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_resilience.Resilience.test_rs01_a_breaker_opens_and_says_why",
+   "property": "test rs01 a breaker opens and says why",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_resilience.Resilience.test_rs02_after_cooldown_exactly_one_probe",
+   "property": "test rs02 after cooldown exactly one probe",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_resilience.Resilience.test_rs03_hung_calls_saturate_and_are_refused_not_multiplied",
+   "property": "test rs03 hung calls saturate and are refused not multiplied",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_resilience.Resilience.test_rs04_one_peers_breaker_never_touches_another",
+   "property": "test rs04 one peers breaker never touches another",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_safety.Safety.test_s01_kill_switch_tightens_fast_and_loosens_only_by_decision",
+   "property": "test s01 kill switch tightens fast and loosens only by decision",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_safety.Safety.test_s02_tampered_evidence_opens_an_incident",
+   "property": "test s02 tampered evidence opens an incident",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_safety.Safety.test_s03_a_drifted_frozen_system_opens_an_incident",
+   "property": "test s03 a drifted frozen system opens an incident",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_safety.Safety.test_s04_circuit_breaker_stops_hammering_a_stalled_core",
+   "property": "test s04 circuit breaker stops hammering a stalled core",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_safety.Safety.test_s05_serialization_integrity",
+   "property": "test s05 serialization integrity",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_secrets.Secrets.test_ss01_every_planted_kind_is_found_and_none_is_leaked",
+   "property": "test ss01 every planted kind is found and none is leaked",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_secrets.Secrets.test_ss02_fingerprints_cannot_be_linked_across_runs",
+   "property": "test ss02 fingerprints cannot be linked across runs",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_secrets.Secrets.test_ss03_the_repository_holds_no_secret",
+   "property": "test ss03 the repository holds no secret",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_signing.Signing.test_sg01_a_correctly_signed_envelope_is_routed",
+   "property": "test sg01 a correctly signed envelope is routed",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_signing.Signing.test_sg02_tampering_spoofing_and_strangers_are_refused_before_any_peer",
+   "property": "test sg02 tampering spoofing and strangers are refused before any peer",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 3,
+   "killed": 3
+  },
+  {
+   "test": "test_synergy.Synergy.test_s01_mind_reasons_whiteboxx_adjudicates_founder_decides",
+   "property": "test s01 mind reasons whiteboxx adjudicates founder decides",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 4,
+   "killed": 4
+  },
+  {
+   "test": "test_synergy.Synergy.test_s02_tampered_or_foreign_claims_are_refused",
+   "property": "test s02 tampered or foreign claims are refused",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_synergy.Synergy.test_s03_stale_claims_are_expired_never_current",
+   "property": "test s03 stale claims are expired never current",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_synergy.Synergy.test_s04_a_claim_cannot_choose_its_own_provenance",
+   "property": "test s04 a claim cannot choose its own provenance",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_synergy.Synergy.test_s05_content_and_authority_never_cross_into_whiteboxx",
+   "property": "test s05 content and authority never cross into whiteboxx",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_synergy.Synergy.test_s06_mind_cannot_mint_authority_through_verification",
+   "property": "test s06 mind cannot mint authority through verification",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_synergy.Synergy.test_s07_a_claim_without_a_time_is_unknown_not_clean",
+   "property": "test s07 a claim without a time is unknown not clean",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_synergy.Synergy.test_s08_whiteboxx_gone_means_no_answer_and_no_verdict",
+   "property": "test s08 whiteboxx gone means no answer and no verdict",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_triad.Triad.test_tr01_mind_travels_verbatim_and_is_never_promoted",
+   "property": "test tr01 mind travels verbatim and is never promoted",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_triad.Triad.test_tr02_whiteboxx_keeps_its_scope",
+   "property": "test tr02 whiteboxx keeps its scope",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_triad.Triad.test_tr03_without_whiteboxx_nothing_is_presented_as_verified",
+   "property": "test tr03 without whiteboxx nothing is presented as verified",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_triad.Triad.test_tr04_captain_is_connected_read_only_and_says_so",
+   "property": "test tr04 captain is connected read only and says so",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.Required.test_r01_authorized_reasoning_flow",
+   "property": "test r01 authorized reasoning flow",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.Required.test_r02_unauthorized_protected_action_refused",
+   "property": "test r02 unauthorized protected action refused",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Required.test_r03_mind_cannot_grant_authority",
+   "property": "test r03 mind cannot grant authority",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Required.test_r04_whiteboxx_cannot_fabricate_reasoning",
+   "property": "test r04 whiteboxx cannot fabricate reasoning",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Required.test_r01b_report_flow_and_undeclared_kind",
+   "property": "test r01b report flow and undeclared kind",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.Required.test_r01c_every_manifest_report_kind_answers_verbatim",
+   "property": "test r01c every manifest report kind answers verbatim",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.Required.test_r05_unknown_survives_reasoning",
+   "property": "test r05 unknown survives reasoning",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Required.test_r05b_unknown_survives_protected_action",
+   "property": "test r05b unknown survives protected action",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Required.test_r06_refusals_survive",
+   "property": "test r06 refusals survive",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Required.test_r10_provenance_identifies_true_source",
+   "property": "test r10 provenance identifies true source",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Required.test_r14_malformed_messages_rejected",
+   "property": "test r14 malformed messages rejected",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_umbrella.Required.test_r15_evidence_chain_preserved",
+   "property": "test r15 evidence chain preserved",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Hostile.test_h_capability_fabrication",
+   "property": "test h capability fabrication",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Hostile.test_h_forged_challenge_body",
+   "property": "test h forged challenge body",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.Hostile.test_h_payload_swapped_after_challenge",
+   "property": "test h payload swapped after challenge",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_umbrella.Hostile.test_h_non_founder_cannot_confirm",
+   "property": "test h non founder cannot confirm",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Hostile.test_h_read_scope_does_not_upgrade",
+   "property": "test h read scope does not upgrade",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Hostile.test_fu8_direct_write_paths_refused",
+   "property": "F-U8: MIND's protected writes are UMBRELLA_ENFORCED through exactly one gateway.",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_umbrella.Hostile.test_fu8_mechanical_single_gateway",
+   "property": "Source scan of every UMBRELLA module: exactly one place can reach each step of the write path.",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.Hostile.test_fu8_enforcement_is_labelled_umbrella_enforced",
+   "property": "test fu8 enforcement is labelled umbrella enforced",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Hostile.test_h_confirmation_status_never_claims_human_proof",
+   "property": "test h confirmation status never claims human proof",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Hostile.test_h_protected_ingest_refusal_by_mind_survives",
+   "property": "The demo project already holds a screenplay; MIND refuses a second one by raising. The refusal arrives",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Hostile.test_h_anchor_overwrite_refused_then_explicit_supersede_executes",
+   "property": "MIND never overwrites a story-time anchor; it supersedes only when asked. The signed payload -- including",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Hostile.test_h_reveal_secret_reaches_mind_and_its_refusal_survives",
+   "property": "No connected read surface exposes a secret id (finding F-U15), so the only honest test is that the gated",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.Hostile.test_h_mission_derived_from_evidence",
+   "property": "test h mission derived from evidence",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.Fresh.test_r07_duplicate_protected_action_executes_once",
+   "property": "test r07 duplicate protected action executes once",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Fresh.test_r07b_replay_fails_after_restart",
+   "property": "test r07b replay fails after restart",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.Fresh.test_h_replay_at_the_authority_boundary",
+   "property": "Even if UMBRELLA's own routing state were wrong and re-presented a used confirmation, WHITEBOXX's",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Fresh.test_fu7_stolen_session_id_reads_nothing",
+   "property": "test fu7 stolen session id reads nothing",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Fresh.test_fu7_captured_proof_cannot_be_reused",
+   "property": "test fu7 captured proof cannot be reused",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_umbrella.Fresh.test_fu7_capability_expiry_and_stale_timestamp",
+   "property": "test fu7 capability expiry and stale timestamp",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_umbrella.Fresh.test_fu7_capability_secret_never_ledgered_or_echoed",
+   "property": "test fu7 capability secret never ledgered or echoed",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Fresh.test_p1a_positive_ingest_into_a_fresh_universe",
+   "property": "test p1a positive ingest into a fresh universe",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.Fresh.test_p1a_reveal_secret_authorized_success_path",
+   "property": "test p1a reveal secret authorized success path",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.Fresh.test_h_stale_authority_expires",
+   "property": "test h stale authority expires",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Fresh.test_r08_mind_unavailable_no_fake_reasoning",
+   "property": "test r08 mind unavailable no fake reasoning",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Fresh.test_r08b_mind_gone_before_confirmation_is_not_executed",
+   "property": "test r08b mind gone before confirmation is not executed",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.Fresh.test_r09_whiteboxx_unavailable_no_bypass",
+   "property": "test r09 whiteboxx unavailable no bypass",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Fresh.test_r11_principal_isolation",
+   "property": "test r11 principal isolation",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.Fresh.test_h_principal_isolation_at_the_authority_boundary",
+   "property": "WHITEBOXX's own session check must refuse a principal that differs from the session's, even when the",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Fresh.test_h_capability_proof_bound_to_its_own_principal",
+   "property": "The opposite inconsistency: a valid proof whose binding names ANOTHER principal must not authorize a",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Fresh.test_r12_disconnect_reconnect_truthful",
+   "property": "test r12 disconnect reconnect truthful",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.Fresh.test_r13_version_mismatch_refuses",
+   "property": "test r13 version mismatch refuses",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.Fresh.test_h_version_downgrade_worker",
+   "property": "test h version downgrade worker",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.Fresh.test_h_forged_source_and_authority_from_worker",
+   "property": "test h forged source and authority from worker",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_umbrella.Fresh.test_h_evidence_deletion_and_edit_refused",
+   "property": "test h evidence deletion and edit refused",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.Fresh.test_h_ended_session_refused",
+   "property": "test h ended session refused",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_umbrella.FrozenIntegrity.test_zz_frozen_systems_unchanged",
+   "property": "Runs last (zz): both frozen checkouts are exactly the pinned commit and tree, with no file added,",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_umbrella.FrozenIntegrity.test_manifests_registrable_and_truthful",
+   "property": "test manifests registrable and truthful",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 0,
+   "killed": 0
+  },
+  {
+   "test": "test_work.Work.test_w01_authority",
+   "property": "test w01 authority",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_work.Work.test_w02_assignment",
+   "property": "test w02 assignment",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_work.Work.test_w03_scope_is_the_real_diff",
+   "property": "test w03 scope is the real diff",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_work.Work.test_w04_the_engine_never_opens_a_gate",
+   "property": "test w04 the engine never opens a gate",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_work.Work.test_w05_failed_proof_or_scope_fails_the_job",
+   "property": "test w05 failed proof or scope fails the job",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_work.Work.test_w06_the_self_check_sees_every_candidate_tag",
+   "property": "test w06 the self check sees every candidate tag",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_work.Work.test_w07_no_one_line_success_and_no_illegal_transition",
+   "property": "test w07 no one line success and no illegal transition",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_writer.Writer.test_wr01_exactly_one_writer",
+   "property": "test wr01 exactly one writer",
+   "negative": true,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_writer.Writer.test_wr02_the_hook_refuses_a_commit_by_anyone_but_the_holder",
+   "property": "test wr02 the hook refuses a commit by anyone but the holder",
+   "negative": false,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  },
+  {
+   "test": "test_writer.Writer.test_wr03_a_stale_lock_is_never_reclaimed_silently",
+   "property": "test wr03 a stale lock is never reclaimed silently",
+   "negative": true,
+   "negativeByNameOnly": true,
+   "plantedFaultsOwnedByThisTest": 2,
+   "killed": 2
+  },
+  {
+   "test": "test_writer.Writer.test_wr06_only_declared_changes_can_be_committed",
+   "property": "test wr06 only declared changes can be committed",
+   "negative": false,
+   "negativeByNameOnly": false,
+   "plantedFaultsOwnedByThisTest": 1,
+   "killed": 1
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "record": "CONCURRENCY at the process boundary (tests/test_lab_concurrency.py)",
+ "at": "2026-09-30T18:27:05Z",
+ "firstRun": {
+  "against": "the concurrent peer WITHOUT a fence (built deliberately without one, to test the worry)",
+  "failures": [
+   "FAIL: test_cc04_a_not_done_status_is_final_even_for_a_request_still_on_its_way_in (tests.test_lab_concurrency.Concurrency.test_cc04_a_not_done_status_is_final_even_for_a_request_still_on_its_way_in)",
+   "AssertionError: 1 != 0 : a request executed AFTER its status said NOT_DONE: the resolution is false",
+   "FAIL: test_cc05_a_closed_request_id_stays_closed_across_a_peer_restart (tests.test_lab_concurrency.Concurrency.test_cc05_a_closed_request_id_stays_closed_across_a_peer_restart)",
+   "AssertionError: 'RESULT' != 'REFUSED'"
+  ],
+  "held": [
+   "twenty simultaneous duplicate deliveries executed once",
+   "sixteen distinct requests served concurrently, each once",
+   "a hanging request did not stop status answers"
+  ]
+ },
+ "confirmedInThePackagedPeer": "test_cc05 run against a clean archive of HEAD (the single-threaded peer shipped in package 5): AssertionError 'RESULT' != 'REFUSED' -- a late delivery executed after its id was answered NOT_DONE",
+ "repair": "a status query that finds an id neither done nor in progress FENCES it durably (fsync) before answering NOT_DONE; a fenced id is refused forever, across restarts",
+ "afterRepair": "all five concurrency tests green three runs in a row; the boundary campaign (12 attacks) holds",
+ "mutationQuality": {
+  "L126": "SURVIVED under the concurrent peer (one stall occupies one worker); the stall attack was restaged to exceed the worker count and L126 is killed again",
+  "L127": "RETIRED: under the concurrent peer a departed client's broken pipe ends only its worker thread; the process-level property it guarded holds without it. Replaced by L137 (a dying worker must release its slot), reached by deeply nested frames that raise RecursionError"
+ },
+ "signature": {
+  "keyId": "EVK-339e842555d2e427",
+  "alg": "Ed25519",
+  "sig": "92c88a21a01c9b7b3e8487426c51b40c45d326faca962045df25f593ce9888df4a9c197008798e918624c90ee6e38f4953bb6272337aeb4a9fee03cc4d2ffc0b"
+ }
+}

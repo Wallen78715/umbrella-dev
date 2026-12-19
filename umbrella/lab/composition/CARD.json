@@ -1,0 +1,26 @@
+{
+ "experiment": "CAPABILITY COMPOSITION ENGINE + INVENTION ENGINE",
+ "stage": "X5 -- HOSTILE-TESTED (4 planted faults killed)",
+ "PROBLEM": "capabilities compose today because their types fit; composing can silently add authority, widen privacy, present an inference as verified, or produce a thing whose failures nobody declared",
+ "HYPOTHESIS": "if every composition is refused unless schemas, authority, privacy, epistemics, versions and failure states all fit, and the composed truth is the weakest link with every link's own status preserved, then a 'trusted explanation' can exist without ever becoming more trusted than its evidence",
+ "NOVEL CAPABILITY": "compatible()/compose()/chain() with six named refusals; a composition's ceiling is exactly the links' highest need and can be bounded by a limit; truthProvenance keeps MIND's INFERENCE and WHITEBOXX's VERIFICATION apart inside the same chain (\u00a7094); a SIMULATION output can only feed a consumer expecting one; propose() invents pairwise compositions and leaves them at X0, unregistered, with value UNKNOWN until built",
+ "WHAT EXISTS": "umbrella/lab/composition/engine.py; tests/test_lab_composition.py (3 tests, 6 subtests); faults L82-L85",
+ "WHAT IS SIMULATED": "the four capabilities in the tests are synthetic contracts of product.state, mind.reason, whiteboxx.verify and captain.explain; no real product contract is composed",
+ "WHAT WAS TESTED": "the four-link trusted explanation composes with truth INFERENCE (the weakest link), full provenance, a ceiling equal to the links' need and the union of failure states; a read-only limit refuses it; each dimension refuses; simulation cannot feed a real consumer; proposals are X0, unregistered, exclude what is known, and change no registry",
+ "WHAT FAILED": "my first authority rule compared each link against the FIRST link's ceiling and refused the trusted explanation itself; replaced by 'the links' highest need, bounded by a declared limit'",
+ "AUTHORITY BOUNDARY": "composing adds no authority; a limit makes the mission's ceiling binding at composition time",
+ "PRIVACY BOUNDARY": "a composition's data class is the highest its links produce; a link that accepts less refuses",
+ "FAILURE MODE": "REFUSED with every incompatible dimension named",
+ "UNKNOWN MODE": "a proposal's value is UNKNOWN; no score, no ranking",
+ "NEGATIVE CONTROL": "evidence/lab-mutation-results.json (L82-L85)",
+ "EVIDENCE": {
+  "tests": "tests/test_lab_composition.py",
+  "faults": "evidence/lab-mutation-results.json"
+ },
+ "POSSIBLE VALUE": "the Empire's bridges could be composed and refused by contract instead of by hand; Captain's explanation of a verification would carry the verification's provenance, not inherit its status",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "that the invention engine finds valuable things (it finds compatible things)",
+  "n-ary or conditional compositions",
+  "any independent review"
+ ]
+}

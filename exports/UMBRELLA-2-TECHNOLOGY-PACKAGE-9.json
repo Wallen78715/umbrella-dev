@@ -1,0 +1,33 @@
+{
+ "record": "TRACK-2 -> EMPIRE TECHNOLOGY PACKAGE 9 (\u00a7210) -- supersedes packages 1-8",
+ "file": "UMBRELLA-2-TECHNOLOGY-PACKAGE-9.zip",
+ "sha256": "d63fd8fb4200e68f45e12bc62a477bfb868919f5511650852c4981401b9af7b6",
+ "bytes": 171150,
+ "source": {
+  "tag": "umbrella-2-frontier-candidate-10",
+  "commit": "3e3ea26",
+  "builtFrom": "git archive of the tag"
+ },
+ "outOfBandAnchor": {
+  "genesisRoot": "EVK-3d273441f913d034",
+  "registryEvents": 2,
+  "rootInForce": "EVK-da1c1d2a04a13fe0",
+  "evidenceSigner": "EVK-339e842555d2e427 (ACTIVE)"
+ },
+ "contents": {
+  "foundation": 16,
+  "owningTests": 20,
+  "writersBatteryInside": true,
+  "plantedFaults": 142,
+  "killed": 142
+ },
+ "carries": [
+  "one writer at a time on a durable log: epochs, fenced compare-and-append, takeover that cuts only a torn tail",
+  "no phantom EXECUTING records (both named in package 8's note)"
+ ],
+ "verification": {
+  "freshUnzip": "all checksums OK; custody root EVK-3d273441f913d034, 2 events, root in force EVK-da1c1d2a04a13fe0; manifest signer ACTIVE; 20 owning tests OK inside the package, the writers battery and its cross-process zombie included",
+  "tamper": "a one-byte change to durable/kernel.py -> MISMATCH"
+ },
+ "status": "DELIVERED, NOT INTAKEN"
+}

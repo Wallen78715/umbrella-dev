@@ -1,0 +1,149 @@
+{
+ "record": "GRAND DISCOVERY 8 -- THE PROOF-CARRYING PROTOCOL ACROSS A REAL PROCESS BOUNDARY",
+ "at": "2026-09-30T20:18:23Z",
+ "probe": "the protocol's receiver accepted the SAME signed request on first delivery, again at once, and again 50 s later: a pure validator with no replay state; neither its card nor its tests had ever addressed replay",
+ "creditDiscipline": {
+  "rule": "FAULT -> TARGET PROPERTY -> INTENDED DETECTOR -> ACTUAL DETECTOR -> RESULT; only an assertion failing in the intended owning test earns a kill",
+  "reMeasured": "under the strict rule 11 of the previously reported 151 kills were CRASHES (KeyError/IndexError on the fault's path), not assertions -- the earlier figure overstated",
+  "crashKills": [
+   {
+    "fault": "L06 expiry ignored",
+    "actualDetector": {
+     "kind": "ERROR",
+     "test": "test_k03_purpose_conditions_and_time_are_enforced",
+     "exception": "IndexError"
+    }
+   },
+   {
+    "fault": "L18 incomplete proof context accepted",
+    "actualDetector": {
+     "kind": "ERROR",
+     "test": "test_p02_every_missing_proof_is_named_and_refused",
+     "exception": "KeyError"
+    }
+   },
+   {
+    "fault": "L38 graph digest not verified",
+    "actualDetector": {
+     "kind": "ERROR",
+     "test": "test_m05_only_the_compiled_unchanged_graph_runs_under_the_unchanged_policy",
+     "exception": "KeyError"
+    }
+   },
+   {
+    "fault": "L39 execution continues after a failed step",
+    "actualDetector": {
+     "kind": "ERROR",
+     "test": "test_m06_execution_stops_at_the_first_non_result",
+     "exception": "KeyError"
+    }
+   },
+   {
+    "fault": "L44 duplicate execution re-runs the step",
+    "actualDetector": {
+     "kind": "ERROR",
+     "test": "test_a05_duplicate_execution_is_refused_not_repeated",
+     "exception": "KeyError"
+    }
+   },
+   {
+    "fault": "L68 a PERSONAL event delivered to a PUBLIC-only subscriber",
+    "actualDetector": {
+     "kind": "ERROR",
+     "test": "test_dv02_only_attested_devices_inject_and_the_firewall_refuses_each_violation",
+     "exception": "KeyError"
+    }
+   },
+   {
+    "fault": "L69 an unattested device may inject events",
+    "actualDetector": {
+     "kind": "ERROR",
+     "test": "test_dv02_only_attested_devices_inject_and_the_firewall_refuses_each_violation",
+     "exception": "KeyError"
+    }
+   },
+   {
+    "fault": "L71 a constrained device silently keeps FULL mode",
+    "actualDetector": {
+     "kind": "ERROR",
+     "test": "test_dv04_constrained_devices_get_a_declared_degraded_mode",
+     "exception": "KeyError"
+    }
+   },
+   {
+    "fault": "L74 the automatic generator's survivor: NOT_YET_VALID never enforced",
+    "actualDetector": {
+     "kind": "ERROR",
+     "test": "test_k03_purpose_conditions_and_time_are_enforced",
+     "exception": "IndexError"
+    }
+   },
+   {
+    "fault": "L120 the peer executes unverified requests",
+    "actualDetector": {
+     "kind": "ERROR",
+     "test": "test_tp04_the_peer_refuses_unverifiable_requests_and_the_kernel_never_records_them_as_results",
+     "exception": "KeyError"
+    }
+   },
+   {
+    "fault": "L147 a pinned head demands equality (growth refused)",
+    "actualDetector": {
+     "kind": "ERROR",
+     "test": "test_cu08_a_seen_head_refuses_forks_and_truncation_but_allows_growth",
+     "exception": "FAILED (errors=1)"
+    }
+   }
+  ],
+  "repair": "each of the 11 owning tests now asserts its property; all 168 faults (151 + 17 new) are killed by assertion"
+ },
+ "campaign": {
+  "firstRun": "40 attacks; ONE finding: a replaced sender (older writer epoch) was ACCEPTED because the receiver advanced an epoch only on ACCEPTED requests",
+  "repair": "any AUTHENTICATED request advances the sender's epoch durably, even when refused",
+  "secondRun": {
+   "attacks": 40,
+   "findings": []
+  }
+ },
+ "otherFindings": [
+  "the calculus had not applied the shared vocabulary (a request naming 'mutate' was judged literally against a grant for 'write')",
+  "human approvals had no scope (any CURRENT decision approved anything)",
+  "evidence dependencies had no lifetime",
+  "the valid baseline in the campaign originally reused one id and sequence for every attack (masking) -- restaged"
+ ],
+ "coverage": {
+  "1 valid proof across two processes": "pp01",
+  "2 policy version changed": "pp02",
+  "3 authority proof changed or substituted": "pp02",
+  "4 target/parameters changed in transit": "pp03",
+  "5 evidence dependency missing": "pp02",
+  "6 stale evidence": "pp04",
+  "7 human approval absent": "pp02",
+  "8 approval for a different action": "pp05",
+  "9 replay": "pp06",
+  "10 receiver restarted before consumption": "pp07",
+  "11 sender replaced by a newer writer epoch": "pp08, pp08b",
+  "12 clocks disagree materially": "pp09",
+  "13 receiver behind": "pp09",
+  "14 receiver ahead": "pp09",
+  "15 wall-clock discontinuity": "pp10",
+  "16 incomplete/truncated context": "pp02 (+ frame-level truncation in the campaign)",
+  "17 unknown field / newer version": "pp11",
+  "18 duplicated delivery": "pp06",
+  "19 reordered delivery": "pp08",
+  "20 cryptographically valid but no longer authorized": "pp12"
+ },
+ "dimensions": "every reply carries FORM, CRYPTOGRAPHIC, FRESHNESS, ORDER, EVIDENCE and AUTHORIZATION separately; a form failure marks the rest NOT_EVALUATED",
+ "clocks": "freshness is judged by the RECEIVER's wall clock within a 30 s skew; ORDER comes only from the sender's writer epoch and sequence number; the two processes' clocks are never compared to order anything; a backward clock step cannot re-open a consumed request (the replay guard is not time-based) and makes fresh requests fail closed until clocks agree",
+ "notEstablished": [
+  "cross-machine ordering, delivery or clock behaviour (both processes share one machine and one kernel clock; the offset is a test hook)",
+  "resistance to a sender that controls its own key (it can mint any epoch)",
+  "network transport (AF_UNIX only)"
+ ],
+ "signedAt": "2026-09-30T20:18:23Z",
+ "signature": {
+  "keyId": "EVK-339e842555d2e427",
+  "alg": "Ed25519",
+  "sig": "00af461fafe0d19e8ab69ef43a63d5de3f1e4e6e1c9f655a4328674d33f235559d02a3bfdbb4776e1ea49d7c2ebed4b2046fac28181940c2cdad02e658fad406"
+ }
+}

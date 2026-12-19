@@ -6,6 +6,7 @@ import stat
 import subprocess
 import tempfile
 import unittest
+from tests._artifacts import needs  # UMBRELLA 2 Wave 1
 import zipfile
 
 import harness  # noqa: F401
@@ -22,6 +23,7 @@ def tmp(case):
     return d
 
 
+@needs('captain_mind', 'mind', 'mind_bundle')
 class Intake(unittest.TestCase):
     def test_i01_the_state_machine_never_skips_or_executes_without_policy(self):
         r = {"stage": "KNOWN", "history": [], "holds": []}

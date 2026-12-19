@@ -1,0 +1,23 @@
+{
+ "record": "ERRATA for UMBRELLA-2-TECHNOLOGY-PACKAGE-1 (delivered 2026-09-30, sha256 bf5d59ee...). The package is immutable and is NOT rewritten; this errata travels beside it.",
+ "at": "2026-09-30T14:54:59Z",
+ "defectsInTheDeliveredPackage": [
+  {
+   "module": "umbrella/lab/microkernel/kernel.py (X7 FOUNDATION in the package)",
+   "defects": [
+    "F1 read-only 'ask' refused (hard-coded mission-type actions)",
+    "F2 a malformed step crashes the kernel",
+    "F4 an UNKNOWN answer is recorded as a result"
+   ]
+  },
+  {
+   "module": "umbrella/lab/microkernel/calculus.py (X5 dependency in the package)",
+   "defects": [
+    "F3 a machine may be granted 'authorize'"
+   ]
+  }
+ ],
+ "foundBy": "the convergence differential (evidence/lab-convergence.json), after the package was built; the graduation gates (\u00a7209) did not include differential conformance -- that gap is itself a finding",
+ "recommendation": "do NOT intake package 1; intake package 2 (built after the repairs from a guarded candidate) when it is delivered",
+ "status": "SUPERSEDED: package 2 (sha256 25a827abe282aff7..., from umbrella-2-frontier-candidate-3) carries the repairs; package 1 remains as delivered and must not be intaken"
+}

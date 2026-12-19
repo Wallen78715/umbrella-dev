@@ -1,0 +1,1 @@
+"""UMBRELLA 2 LAB -- QUARANTINE / PASSPORT ENGINE (Wave 10; Frontier 72-77, §106-§111). Stage: CARD.json."""

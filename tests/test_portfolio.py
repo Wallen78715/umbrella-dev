@@ -4,6 +4,7 @@ import os
 import subprocess
 import tempfile
 import unittest
+from tests._artifacts import needs  # UMBRELLA 2 Wave 1
 
 from harness import F
 from umbrella.portfolio import registry as R
@@ -12,6 +13,7 @@ from umbrella import paths as _paths  # noqa: E402
 WBX_BUNDLE, MIND_BUNDLE = _paths.wbx_bundle(), _paths.mind_bundle()
 
 
+@needs('captain_mind', 'mind', 'mind_bundle')
 class Portfolio(unittest.TestCase):
     def test_p01_a_stated_status_never_passes_as_a_verified_one(self):
         with self.assertRaises(R.RegistryViolation):

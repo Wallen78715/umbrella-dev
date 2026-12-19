@@ -8,6 +8,7 @@ import shutil
 import tempfile
 import time
 import unittest
+from tests._artifacts import needs  # UMBRELLA 2 Wave 1
 
 from harness import MIND_ROOT, WBX_ROOT, F, P
 from umbrella import manifests as M
@@ -102,6 +103,7 @@ class Mesh:
         shutil.rmtree(self.dir, ignore_errors=True)
 
 
+@needs('captain_mind', 'mind', 'mind_bundle')
 class Octopus(unittest.TestCase):
     """Shared mesh for read-mostly proofs. Routes: A->B, A->C, B->C; MIND arm from the Founder channel."""
 
@@ -245,6 +247,7 @@ class Octopus(unittest.TestCase):
         self.assertIn("CLASSIFICATION_MISMATCH", r.get("reasons", []))
 
 
+@needs('captain_mind', 'mind', 'mind_bundle')
 class Containment(unittest.TestCase):
     """State-changing proofs: each gets its own mesh."""
 
@@ -486,6 +489,7 @@ class Containment(unittest.TestCase):
 
 
 
+@needs('captain_mind', 'mind', 'mind_bundle')
 class Resilience(unittest.TestCase):
     def setUp(self):
         self.meshes = []
@@ -620,6 +624,7 @@ class _Fresh(unittest.TestCase):
         return m
 
 
+@needs('captain_mind', 'mind', 'mind_bundle')
 class ProcessBoundary(_Fresh):
     def test_p01_core_is_its_own_process_with_its_own_lifecycle(self):
         m = self.mesh(nodes=(A, B), with_mind=False)
@@ -731,6 +736,7 @@ class ProcessBoundary(_Fresh):
         self.assertTrue(m.fabric.edges[A].alive() and m.fabric.edges[C].alive())
 
 
+@needs('captain_mind', 'mind', 'mind_bundle')
 class Degraded(_Fresh):
     def test_d01_network_split(self):
         """THE CRITICAL DEMONSTRATION: Core gone, Edges alive. One opted-in low-risk read continues, explicitly

@@ -1,0 +1,41 @@
+{
+ "record": "KEY CUSTODY REGISTRY (version 2): a custody root signs every change; evidence keys sign evidence; public keys only",
+ "version": 2,
+ "root": {
+  "keyId": "EVK-3d273441f913d034",
+  "publicKey": "3e039d9d60f0a44f0f7c261dcdf2ac1c3fc80e8d994952b18f53dee8ef43df92"
+ },
+ "events": [
+  {
+   "seq": 1,
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "op": "ADD",
+   "keyId": "EVK-339e842555d2e427",
+   "at": "2026-09-30T17:04:03Z",
+   "reason": "migrated from the version-1 registry (TEST_KEY (the production evidence key is NOT_CONFIGURED))",
+   "signedAt": "2026-09-30T17:04:03Z",
+   "publicKey": "1ad645fff5426c762ef9ed00329728ef3f1d1a93fb5a477a8004d67e2b2e1cb6",
+   "signature": {
+    "keyId": "EVK-3d273441f913d034",
+    "alg": "Ed25519",
+    "sig": "c6c58ce6c7626f1cf53e87745f46d892909e9121b0f956fa419ad4ba7cd5478ed783934cedca393eb45063c0d68eff946e096dc8c0e7ebd54c7ee44717c2710f"
+   }
+  },
+  {
+   "seq": 2,
+   "prev": "59a5fde0ac541c8f5d2af97fca21ce2e39ecdd30bf1a046d14f07656afdb5b1d",
+   "op": "ROTATE_ROOT",
+   "keyId": "EVK-da1c1d2a04a13fe0",
+   "publicKey": "86e6e843623e2e888ee4385cb36671549bbe4adc25ffdc00ab35952e3543f165",
+   "at": "2026-09-30T19:14:02Z",
+   "reason": "scheduled rotation of the custody root; the genesis root stays the out-of-band anchor",
+   "signedAt": "2026-09-30T19:14:02Z",
+   "newRootProof": "bec99dade63e79f5062449c6959ebbbb9414b7e641285f36e2b1562fe6fb6c71a4fd5de590867b53f65cc46eeffbf12409cbdb10c62d5c990a6b45876f6cfd08",
+   "signature": {
+    "keyId": "EVK-3d273441f913d034",
+    "alg": "Ed25519",
+    "sig": "1af54fd8bf21fe8d050a285d95fc13b46b14447619d8912d5a58e744251625f256f54f93ca6005403f4c4413dad6c7edb7094ce47517984ba4b574acac35ae04"
+   }
+  }
+ ]
+}

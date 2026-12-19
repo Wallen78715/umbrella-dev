@@ -4,6 +4,7 @@ import os
 import tempfile
 import time
 import unittest
+from tests._artifacts import needs  # UMBRELLA 2 Wave 1
 
 from harness import Rig, F
 from umbrella import claims as CL
@@ -20,6 +21,7 @@ def sign_decision(key_path, packet_id, *, ttl=300.0, decision_id=None, authority
     return {"decision": d, "signature": CL._key(key_path).sign(canonical(d)).hex()}
 
 
+@needs('captain_mind', 'mind', 'mind_bundle')
 class Federation_(unittest.TestCase):
     def setUp(self):
         self.cleanup = []

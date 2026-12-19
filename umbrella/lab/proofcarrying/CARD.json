@@ -1,0 +1,29 @@
+{
+ "experiment": "PROOF-CARRYING FEDERATION (requests, responses, claim ontology, simulation firewall)",
+ "stage": "X5 -- HOSTILE-TESTED (6 planted faults killed by their owning tests; no recovery/portability record of its own)",
+ "PROBLEM": "the inherited envelope answers 'who sent this?' (signature, source) but not 'what exactly authorizes this under the policy currently in force?'; responses carry provenance but no truth status or uncertainty, so downstream can silently strengthen a claim",
+ "HYPOTHESIS": "if every consequential message carries its proof context and receivers refuse incomplete context, a class of authority and epistemic failures becomes structurally impossible: acting under a superseded policy, acting without the grant in force, presenting inference as verification, presenting simulation as anything real",
+ "NOVEL CAPABILITY": "REQ_PROOF (12 fields incl. policyVersion, capabilityVersion, authorityProof, evidenceDependencies, humanApproval for consequential actions) checked by accept_request with named refusals; RESP_PROOF (11 fields incl. truthStatus from a 10-term claim ontology, uncertainty, policyContext, executionState); present() lets a claim only weaken; SIMULATION is terminal",
+ "WHAT EXISTS": "umbrella/lab/proofcarrying/protocol.py; tests/test_lab_proofcarrying.py (5 tests, 12 subtests); faults L13-L18",
+ "WHAT IS SIMULATED": "policy versions and capability versions are strings supplied by the receiver's configuration; decisions are a dict; no network",
+ "WHAT WAS TESTED": "acceptance of a self-proving request; each of the 12 proof fields missing; forged identity; policy version mismatch; capability version mismatch; expiry; over-long window; unresolved evidence dependency; wrong purpose; forged authority proof; consequential action without / with / with superseded approval; response correlation, completeness, uncertainty; illegal conversions; SIMULATION terminal",
+ "WHAT FAILED": "nothing in this pass",
+ "AUTHORITY BOUNDARY": "the receiver evaluates proofs against the calculus and the policy version in force; it issues nothing; a human approval is a referenced CURRENT decision, never inferred",
+ "PRIVACY BOUNDARY": "evidence dependencies are content references, not payloads",
+ "FAILURE MODE": "refusal with every failing proof named (not just the first)",
+ "UNKNOWN MODE": "uncertainty is a required response field; its absence is a refusal",
+ "NEGATIVE CONTROL": "evidence/lab-mutation-results.json (L13-L18)",
+ "EVIDENCE": {
+  "tests": "tests/test_lab_proofcarrying.py",
+  "faults": "evidence/lab-mutation-results.json"
+ },
+ "POSSIBLE VALUE": "a wire contract Collection 1's transport could adopt: refusals that say which proof failed; policy-versioned authority; a truth status on every answer",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "policy compilation (Wave 5) -- the policy version is a label here",
+  "that the 10-term ontology is complete",
+  "any independent review",
+  "that the validator alone prevents replay (it does not; use a stateful receiver)",
+  "cross-machine operation (local processes only)"
+ ],
+ "GRAND DISCOVERY 8": "crossed a real process boundary behind umbrella/lab/federation/proof_peer.py; the protocol gained evidence lifetimes and scoped human approvals; ALONE IT IS A VALIDATOR: it accepts the same signed request repeatedly -- a receiver must add replay, order and fencing state (the proof peer does)"
+}

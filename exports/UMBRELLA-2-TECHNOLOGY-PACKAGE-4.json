@@ -1,0 +1,36 @@
+{
+ "record": "TRACK-2 -> EMPIRE TECHNOLOGY PACKAGE 4 (\u00a7210) -- supersedes packages 1-3; the first with a SIGNED manifest",
+ "file": "UMBRELLA-2-TECHNOLOGY-PACKAGE-4.zip",
+ "sha256": "c56d0191760936145aef4490ffc607f3470fa80ff9f31d82977c3deea00b9a47",
+ "bytes": 134903,
+ "source": {
+  "tag": "umbrella-2-frontier-candidate-5",
+  "commit": "f004fd3",
+  "builtFrom": "git archive of the tag"
+ },
+ "signer": {
+  "keyId": "EVK-339e842555d2e427",
+  "kind": "TEST KEY (production evidence key NOT_CONFIGURED)",
+  "outOfBand": "verify.py prints the signer key id; it must equal this one, published outside the package"
+ },
+ "contents": {
+  "foundation": 13,
+  "instruments": 3,
+  "owningTests": 16,
+  "excludedTests": {
+   "tests/test_lab_assurance.py": "reads the source repository",
+   "tests/test_lab_signing.py": "imports the source repository's tag guard and reads its evidence"
+  },
+  "plantedFaults": 108,
+  "killed": 108
+ },
+ "verification": {
+  "freshUnzip": "all checksums OK; verify.py: hashes OK, manifest signature VALID (EVK-339e842555d2e427), 16 owning tests OK in a minimal environment",
+  "tamper": {
+   "a file changed": "hash MISMATCH",
+   "the manifest changed": "signature INVALID",
+   "manifest re-signed by an attacker who swapped the registry": "caught ONLY by comparing the printed key id (EVK-4e27ab8f4414a4f9) with the published one -- in-package verification cannot defeat a full re-signing; the out-of-band key id is the anchor"
+  }
+ },
+ "status": "DELIVERED, NOT INTAKEN"
+}

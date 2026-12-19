@@ -11,6 +11,7 @@ import subprocess
 import sys
 import time
 import unittest
+from tests._artifacts import needs  # UMBRELLA 2 Wave 1
 
 from harness import Rig, CAPTAIN_ROOT, MIND_ROOT, WBX_ROOT
 from umbrella import claims as CL, degraded as DG, protocol as P
@@ -31,6 +32,7 @@ def degraded(g, question, *, key=None, principal="founder", issued_at=None, capa
     return g.u.handle(env)
 
 
+@needs('captain_mind', 'mind', 'mind_bundle')
 class Matrix(unittest.TestCase):
     def setUp(self):
         self.cleanup = []

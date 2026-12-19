@@ -4,6 +4,7 @@ import json
 import os
 import time
 import unittest
+from tests._artifacts import needs  # UMBRELLA 2 Wave 1
 
 from harness import Rig, FAKE_MIND, REGISTER, F, P
 from umbrella import claims as CL
@@ -22,6 +23,7 @@ def resign(rig, claim, **changes):
     return body
 
 
+@needs('captain_mind', 'mind', 'mind_bundle')
 class Synergy(unittest.TestCase):
     def setUp(self):
         self.rigs = []

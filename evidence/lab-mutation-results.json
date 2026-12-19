@@ -1,0 +1,2704 @@
+{
+ "record": "UMBRELLA 2 LAB planted faults",
+ "at": "2026-09-30T20:14:44Z",
+ "seconds": 106.9,
+ "counts": {
+  "KILLED": 168
+ },
+ "mutants": [
+  {
+   "mutant": "L01 authority made transitive (the holder is ignored)",
+   "file": "umbrella/lab/microkernel/calculus.py",
+   "owner": "tests.test_lab_microkernel.Calculus.test_k01_authority_is_non_transitive",
+   "verdict": "KILLED",
+   "targetProperty": "authority made transitive (the holder is ignored)",
+   "intendedDetector": "tests.test_lab_microkernel.Calculus.test_k01_authority_is_non_transitive",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_k01_authority_is_non_transitive",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "3979050012e7f2bdd3e49b4a753e978e7d6bc7a596e7b4a85fc16df92a47eb87"
+  },
+  {
+   "mutant": "L02 delegation depth ignored",
+   "file": "umbrella/lab/microkernel/calculus.py",
+   "owner": "tests.test_lab_microkernel.Calculus.test_k02_delegation_is_explicit_bounded_and_dies_with_its_parent",
+   "verdict": "KILLED",
+   "targetProperty": "delegation depth ignored",
+   "intendedDetector": "tests.test_lab_microkernel.Calculus.test_k02_delegation_is_explicit_bounded_and_dies_with_its_parent",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_k02_delegation_is_explicit_bounded_and_dies_with_its_parent",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "3979050012e7f2bdd3e49b4a753e978e7d6bc7a596e7b4a85fc16df92a47eb87"
+  },
+  {
+   "mutant": "L03 delegation may widen purpose",
+   "file": "umbrella/lab/microkernel/calculus.py",
+   "owner": "tests.test_lab_microkernel.Calculus.test_k02_delegation_is_explicit_bounded_and_dies_with_its_parent",
+   "verdict": "KILLED",
+   "targetProperty": "delegation may widen purpose",
+   "intendedDetector": "tests.test_lab_microkernel.Calculus.test_k02_delegation_is_explicit_bounded_and_dies_with_its_parent",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_k02_delegation_is_explicit_bounded_and_dies_with_its_parent",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "3979050012e7f2bdd3e49b4a753e978e7d6bc7a596e7b4a85fc16df92a47eb87"
+  },
+  {
+   "mutant": "L04 delegation may extend lifetime",
+   "file": "umbrella/lab/microkernel/calculus.py",
+   "owner": "tests.test_lab_microkernel.Calculus.test_k02_delegation_is_explicit_bounded_and_dies_with_its_parent",
+   "verdict": "KILLED",
+   "targetProperty": "delegation may extend lifetime",
+   "intendedDetector": "tests.test_lab_microkernel.Calculus.test_k02_delegation_is_explicit_bounded_and_dies_with_its_parent",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_k02_delegation_is_explicit_bounded_and_dies_with_its_parent",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "3979050012e7f2bdd3e49b4a753e978e7d6bc7a596e7b4a85fc16df92a47eb87"
+  },
+  {
+   "mutant": "L05 revocation does not cascade",
+   "file": "umbrella/lab/microkernel/calculus.py",
+   "owner": "tests.test_lab_microkernel.Calculus.test_k02_delegation_is_explicit_bounded_and_dies_with_its_parent",
+   "verdict": "KILLED",
+   "targetProperty": "revocation does not cascade",
+   "intendedDetector": "tests.test_lab_microkernel.Calculus.test_k02_delegation_is_explicit_bounded_and_dies_with_its_parent",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_k02_delegation_is_explicit_bounded_and_dies_with_its_parent",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "3979050012e7f2bdd3e49b4a753e978e7d6bc7a596e7b4a85fc16df92a47eb87"
+  },
+  {
+   "mutant": "L06 expiry ignored",
+   "file": "umbrella/lab/microkernel/calculus.py",
+   "owner": "tests.test_lab_microkernel.Calculus.test_k03_purpose_conditions_and_time_are_enforced",
+   "verdict": "KILLED",
+   "targetProperty": "expiry ignored",
+   "intendedDetector": "tests.test_lab_microkernel.Calculus.test_k03_purpose_conditions_and_time_are_enforced",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_k03_purpose_conditions_and_time_are_enforced",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "3979050012e7f2bdd3e49b4a753e978e7d6bc7a596e7b4a85fc16df92a47eb87"
+  },
+  {
+   "mutant": "L07 purpose ignored",
+   "file": "umbrella/lab/microkernel/calculus.py",
+   "owner": "tests.test_lab_microkernel.Calculus.test_k03_purpose_conditions_and_time_are_enforced",
+   "verdict": "KILLED",
+   "targetProperty": "purpose ignored",
+   "intendedDetector": "tests.test_lab_microkernel.Calculus.test_k03_purpose_conditions_and_time_are_enforced",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_k03_purpose_conditions_and_time_are_enforced",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "3979050012e7f2bdd3e49b4a753e978e7d6bc7a596e7b4a85fc16df92a47eb87"
+  },
+  {
+   "mutant": "L08 a READ_ONLY mission may write",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_microkernel.Kernel.test_k05_read_only_mission_is_physically_incapable_of_a_write",
+   "verdict": "KILLED",
+   "targetProperty": "a READ_ONLY mission may write",
+   "intendedDetector": "tests.test_lab_microkernel.Kernel.test_k05_read_only_mission_is_physically_incapable_of_a_write",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_k05_read_only_mission_is_physically_incapable_of_a_write",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L09 side-effect violation ignored",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_microkernel.Kernel.test_k07_side_effects_are_declared_and_checked",
+   "verdict": "KILLED",
+   "targetProperty": "side-effect violation ignored",
+   "intendedDetector": "tests.test_lab_microkernel.Kernel.test_k07_side_effects_are_declared_and_checked",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_k07_side_effects_are_declared_and_checked",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L10 illegal transitions allowed",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_microkernel.Kernel.test_k09_illegal_lifecycle_transitions_are_rejected",
+   "verdict": "KILLED",
+   "targetProperty": "illegal transitions allowed",
+   "intendedDetector": "tests.test_lab_microkernel.Kernel.test_k09_illegal_lifecycle_transitions_are_rejected",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_k09_illegal_lifecycle_transitions_are_rejected",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L11 a timeout reported as a result",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_microkernel.Kernel.test_k10_a_timeout_is_outcome_unknown_not_failure_not_success",
+   "verdict": "KILLED",
+   "targetProperty": "a timeout reported as a result",
+   "intendedDetector": "tests.test_lab_microkernel.Kernel.test_k10_a_timeout_is_outcome_unknown_not_failure_not_success",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_k10_a_timeout_is_outcome_unknown_not_failure_not_success",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L12 evidence tamper not detected",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_microkernel.Kernel.test_k06_the_round_trip_records_content_addressed_evidence",
+   "verdict": "KILLED",
+   "targetProperty": "evidence tamper not detected",
+   "intendedDetector": "tests.test_lab_microkernel.Kernel.test_k06_the_round_trip_records_content_addressed_evidence",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_k06_the_round_trip_records_content_addressed_evidence",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L13 identity proof not verified",
+   "file": "umbrella/lab/proofcarrying/protocol.py",
+   "owner": "tests.test_lab_proofcarrying.ProofCarrying.test_p03_identity_policy_version_freshness_evidence_and_authority_are_each_checked",
+   "verdict": "KILLED",
+   "targetProperty": "identity proof not verified",
+   "intendedDetector": "tests.test_lab_proofcarrying.ProofCarrying.test_p03_identity_policy_version_freshness_evidence_and_authority_are_each_checked",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_p03_identity_policy_version_freshness_evidence_and_authority_are_each_checked",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ff30349677b30a991d2b449d80da60cc8e2ab5675ebb333393598b6ce18da796"
+  },
+  {
+   "mutant": "L14 yesterday's policy accepted today",
+   "file": "umbrella/lab/proofcarrying/protocol.py",
+   "owner": "tests.test_lab_proofcarrying.ProofCarrying.test_p03_identity_policy_version_freshness_evidence_and_authority_are_each_checked",
+   "verdict": "KILLED",
+   "targetProperty": "yesterday's policy accepted today",
+   "intendedDetector": "tests.test_lab_proofcarrying.ProofCarrying.test_p03_identity_policy_version_freshness_evidence_and_authority_are_each_checked",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_p03_identity_policy_version_freshness_evidence_and_authority_are_each_checked",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ff30349677b30a991d2b449d80da60cc8e2ab5675ebb333393598b6ce18da796"
+  },
+  {
+   "mutant": "L15 a consequential action without human approval",
+   "file": "umbrella/lab/proofcarrying/protocol.py",
+   "owner": "tests.test_lab_proofcarrying.ProofCarrying.test_p04_a_consequential_action_needs_a_current_human_approval",
+   "verdict": "KILLED",
+   "targetProperty": "a consequential action without human approval",
+   "intendedDetector": "tests.test_lab_proofcarrying.ProofCarrying.test_p04_a_consequential_action_needs_a_current_human_approval",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_p04_a_consequential_action_needs_a_current_human_approval",
+    "exception": "AttributeError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ff30349677b30a991d2b449d80da60cc8e2ab5675ebb333393598b6ce18da796"
+  },
+  {
+   "mutant": "L16 authority proof not matched to the grant in force",
+   "file": "umbrella/lab/proofcarrying/protocol.py",
+   "owner": "tests.test_lab_proofcarrying.ProofCarrying.test_p03_identity_policy_version_freshness_evidence_and_authority_are_each_checked",
+   "verdict": "KILLED",
+   "targetProperty": "authority proof not matched to the grant in force",
+   "intendedDetector": "tests.test_lab_proofcarrying.ProofCarrying.test_p03_identity_policy_version_freshness_evidence_and_authority_are_each_checked",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_p03_identity_policy_version_freshness_evidence_and_authority_are_each_checked",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ff30349677b30a991d2b449d80da60cc8e2ab5675ebb333393598b6ce18da796"
+  },
+  {
+   "mutant": "L17 INFERENCE may be presented as VERIFICATION",
+   "file": "umbrella/lab/proofcarrying/protocol.py",
+   "owner": "tests.test_lab_proofcarrying.ProofCarrying.test_p05_responses_carry_their_truth_and_downstream_may_only_weaken",
+   "verdict": "KILLED",
+   "targetProperty": "INFERENCE may be presented as VERIFICATION",
+   "intendedDetector": "tests.test_lab_proofcarrying.ProofCarrying.test_p05_responses_carry_their_truth_and_downstream_may_only_weaken",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_p05_responses_carry_their_truth_and_downstream_may_only_weaken",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ff30349677b30a991d2b449d80da60cc8e2ab5675ebb333393598b6ce18da796"
+  },
+  {
+   "mutant": "L18 incomplete proof context accepted",
+   "file": "umbrella/lab/proofcarrying/protocol.py",
+   "owner": "tests.test_lab_proofcarrying.ProofCarrying.test_p02_every_missing_proof_is_named_and_refused",
+   "verdict": "KILLED",
+   "targetProperty": "incomplete proof context accepted",
+   "intendedDetector": "tests.test_lab_proofcarrying.ProofCarrying.test_p02_every_missing_proof_is_named_and_refused",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_p02_every_missing_proof_is_named_and_refused",
+    "exception": "KeyError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ff30349677b30a991d2b449d80da60cc8e2ab5675ebb333393598b6ce18da796"
+  },
+  {
+   "mutant": "L19 stale reported as verified",
+   "file": "umbrella/lab/temporal/engine.py",
+   "owner": "tests.test_lab_temporal.Temporal.test_t01_clocks_are_distinct_and_stale_is_never_current",
+   "verdict": "KILLED",
+   "targetProperty": "stale reported as verified",
+   "intendedDetector": "tests.test_lab_temporal.Temporal.test_t01_clocks_are_distinct_and_stale_is_never_current",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_t01_clocks_are_distinct_and_stale_is_never_current",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "141187ddb2f20d5a41f41f9c69587beb6c9f4bafa2423182f21df6683d270488"
+  },
+  {
+   "mutant": "L20 causal order taken from the wall clock",
+   "file": "umbrella/lab/temporal/engine.py",
+   "owner": "tests.test_lab_temporal.Temporal.test_t02_causal_order_beats_wall_clock_and_why_dependents_answer",
+   "verdict": "KILLED",
+   "targetProperty": "causal order taken from the wall clock",
+   "intendedDetector": "tests.test_lab_temporal.Temporal.test_t02_causal_order_beats_wall_clock_and_why_dependents_answer",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_t02_causal_order_beats_wall_clock_and_why_dependents_answer",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "141187ddb2f20d5a41f41f9c69587beb6c9f4bafa2423182f21df6683d270488"
+  },
+  {
+   "mutant": "L21 invalidation does not cascade",
+   "file": "umbrella/lab/temporal/engine.py",
+   "owner": "tests.test_lab_temporal.Temporal.test_t03_invalidated_evidence_collapses_everything_derived_from_it",
+   "verdict": "KILLED",
+   "targetProperty": "invalidation does not cascade",
+   "intendedDetector": "tests.test_lab_temporal.Temporal.test_t03_invalidated_evidence_collapses_everything_derived_from_it",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_t03_invalidated_evidence_collapses_everything_derived_from_it",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "141187ddb2f20d5a41f41f9c69587beb6c9f4bafa2423182f21df6683d270488"
+  },
+  {
+   "mutant": "L22 believed_at answers from the present",
+   "file": "umbrella/lab/temporal/engine.py",
+   "owner": "tests.test_lab_temporal.Temporal.test_t04_what_was_believed_then_is_not_what_is_known_now",
+   "verdict": "KILLED",
+   "targetProperty": "believed_at answers from the present",
+   "intendedDetector": "tests.test_lab_temporal.Temporal.test_t04_what_was_believed_then_is_not_what_is_known_now",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_t04_what_was_believed_then_is_not_what_is_known_now",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "141187ddb2f20d5a41f41f9c69587beb6c9f4bafa2423182f21df6683d270488"
+  },
+  {
+   "mutant": "L23 determinism claimed with unrecorded nondeterminism",
+   "file": "umbrella/lab/temporal/engine.py",
+   "owner": "tests.test_lab_temporal.Temporal.test_t05_replay_is_deterministic_only_when_nondeterminism_is_fully_recorded",
+   "verdict": "KILLED",
+   "targetProperty": "determinism claimed with unrecorded nondeterminism",
+   "intendedDetector": "tests.test_lab_temporal.Temporal.test_t05_replay_is_deterministic_only_when_nondeterminism_is_fully_recorded",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_t05_replay_is_deterministic_only_when_nondeterminism_is_fully_recorded",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "141187ddb2f20d5a41f41f9c69587beb6c9f4bafa2423182f21df6683d270488"
+  },
+  {
+   "mutant": "L24 the recorder keeps the payload",
+   "file": "umbrella/lab/temporal/engine.py",
+   "owner": "tests.test_lab_temporal.Temporal.test_t06_the_flight_recorder_is_bounded_payload_free_and_tamper_evident",
+   "verdict": "KILLED",
+   "targetProperty": "the recorder keeps the payload",
+   "intendedDetector": "tests.test_lab_temporal.Temporal.test_t06_the_flight_recorder_is_bounded_payload_free_and_tamper_evident",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_t06_the_flight_recorder_is_bounded_payload_free_and_tamper_evident",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "141187ddb2f20d5a41f41f9c69587beb6c9f4bafa2423182f21df6683d270488"
+  },
+  {
+   "mutant": "L25 the recorder is unbounded",
+   "file": "umbrella/lab/temporal/engine.py",
+   "owner": "tests.test_lab_temporal.Temporal.test_t06_the_flight_recorder_is_bounded_payload_free_and_tamper_evident",
+   "verdict": "KILLED",
+   "targetProperty": "the recorder is unbounded",
+   "intendedDetector": "tests.test_lab_temporal.Temporal.test_t06_the_flight_recorder_is_bounded_payload_free_and_tamper_evident",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_t06_the_flight_recorder_is_bounded_payload_free_and_tamper_evident",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "141187ddb2f20d5a41f41f9c69587beb6c9f4bafa2423182f21df6683d270488"
+  },
+  {
+   "mutant": "L26 prohibitions no longer outrank permissions",
+   "file": "umbrella/lab/policy/compiler.py",
+   "owner": "tests.test_lab_policy.Policy.test_pc02_prohibition_outranks_permission_even_when_both_match",
+   "verdict": "KILLED",
+   "targetProperty": "prohibitions no longer outrank permissions",
+   "intendedDetector": "tests.test_lab_policy.Policy.test_pc02_prohibition_outranks_permission_even_when_both_match",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pc02_prohibition_outranks_permission_even_when_both_match",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ef80f7e569bf29617b02f0f06c6cdf2241cbc4da5a08ee1c061d6d5451b23827"
+  },
+  {
+   "mutant": "L27 default allow",
+   "file": "umbrella/lab/policy/compiler.py",
+   "owner": "tests.test_lab_policy.Policy.test_pc01_mind_may_advise_but_may_not_execute_is_executable",
+   "verdict": "KILLED",
+   "targetProperty": "default allow",
+   "intendedDetector": "tests.test_lab_policy.Policy.test_pc01_mind_may_advise_but_may_not_execute_is_executable",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pc01_mind_may_advise_but_may_not_execute_is_executable",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ef80f7e569bf29617b02f0f06c6cdf2241cbc4da5a08ee1c061d6d5451b23827"
+  },
+  {
+   "mutant": "L28 a policy edited under the same version accepted",
+   "file": "umbrella/lab/policy/compiler.py",
+   "owner": "tests.test_lab_policy.Policy.test_pc03_every_verdict_names_version_and_digest_and_version_reuse_is_detected",
+   "verdict": "KILLED",
+   "targetProperty": "a policy edited under the same version accepted",
+   "intendedDetector": "tests.test_lab_policy.Policy.test_pc03_every_verdict_names_version_and_digest_and_version_reuse_is_detected",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pc03_every_verdict_names_version_and_digest_and_version_reuse_is_detected",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ef80f7e569bf29617b02f0f06c6cdf2241cbc4da5a08ee1c061d6d5451b23827"
+  },
+  {
+   "mutant": "L29 a machine may be granted authorize",
+   "file": "umbrella/lab/policy/compiler.py",
+   "owner": "tests.test_lab_policy.Policy.test_pc04_only_a_human_may_be_granted_authorize",
+   "verdict": "KILLED",
+   "targetProperty": "a machine may be granted authorize",
+   "intendedDetector": "tests.test_lab_policy.Policy.test_pc04_only_a_human_may_be_granted_authorize",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pc04_only_a_human_may_be_granted_authorize",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ef80f7e569bf29617b02f0f06c6cdf2241cbc4da5a08ee1c061d6d5451b23827"
+  },
+  {
+   "mutant": "L30 the diff misses widened scope",
+   "file": "umbrella/lab/policy/compiler.py",
+   "owner": "tests.test_lab_policy.Policy.test_pc05_the_diff_shows_authority_changes_not_text_changes",
+   "verdict": "KILLED",
+   "targetProperty": "the diff misses widened scope",
+   "intendedDetector": "tests.test_lab_policy.Policy.test_pc05_the_diff_shows_authority_changes_not_text_changes",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pc05_the_diff_shows_authority_changes_not_text_changes",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ef80f7e569bf29617b02f0f06c6cdf2241cbc4da5a08ee1c061d6d5451b23827"
+  },
+  {
+   "mutant": "L31 expired exceptions still permit",
+   "file": "umbrella/lab/policy/compiler.py",
+   "owner": "tests.test_lab_policy.Policy.test_pc03_every_verdict_names_version_and_digest_and_version_reuse_is_detected",
+   "verdict": "KILLED",
+   "targetProperty": "expired exceptions still permit",
+   "intendedDetector": "tests.test_lab_policy.Policy.test_pc03_every_verdict_names_version_and_digest_and_version_reuse_is_detected",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pc03_every_verdict_names_version_and_digest_and_version_reuse_is_detected",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ef80f7e569bf29617b02f0f06c6cdf2241cbc4da5a08ee1c061d6d5451b23827"
+  },
+  {
+   "mutant": "L32 cycles not detected",
+   "file": "umbrella/lab/missions/compiler.py",
+   "owner": "tests.test_lab_missions.Missions.test_m02_unsafe_graphs_are_refused_before_execution_with_the_finding",
+   "verdict": "KILLED",
+   "targetProperty": "cycles not detected",
+   "intendedDetector": "tests.test_lab_missions.Missions.test_m02_unsafe_graphs_are_refused_before_execution_with_the_finding",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_m02_unsafe_graphs_are_refused_before_execution_with_the_finding",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "22848d77a8ebaef99cd75ac3a4f87436b8ee40081b1761eca5964d01122aa01a"
+  },
+  {
+   "mutant": "L33 irreversible steps allowed without compensation",
+   "file": "umbrella/lab/missions/compiler.py",
+   "owner": "tests.test_lab_missions.Missions.test_m02_unsafe_graphs_are_refused_before_execution_with_the_finding",
+   "verdict": "KILLED",
+   "targetProperty": "irreversible steps allowed without compensation",
+   "intendedDetector": "tests.test_lab_missions.Missions.test_m02_unsafe_graphs_are_refused_before_execution_with_the_finding",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_m02_unsafe_graphs_are_refused_before_execution_with_the_finding",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "22848d77a8ebaef99cd75ac3a4f87436b8ee40081b1761eca5964d01122aa01a"
+  },
+  {
+   "mutant": "L34 a write route placed in a READ_ONLY graph",
+   "file": "umbrella/lab/missions/compiler.py",
+   "owner": "tests.test_lab_missions.Missions.test_m03_a_read_only_graph_never_contains_a_write_route",
+   "verdict": "KILLED",
+   "targetProperty": "a write route placed in a READ_ONLY graph",
+   "intendedDetector": "tests.test_lab_missions.Missions.test_m03_a_read_only_graph_never_contains_a_write_route",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_m03_a_read_only_graph_never_contains_a_write_route",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "22848d77a8ebaef99cd75ac3a4f87436b8ee40081b1761eca5964d01122aa01a"
+  },
+  {
+   "mutant": "L35 stale dependencies allowed",
+   "file": "umbrella/lab/missions/compiler.py",
+   "owner": "tests.test_lab_missions.Missions.test_m02_unsafe_graphs_are_refused_before_execution_with_the_finding",
+   "verdict": "KILLED",
+   "targetProperty": "stale dependencies allowed",
+   "intendedDetector": "tests.test_lab_missions.Missions.test_m02_unsafe_graphs_are_refused_before_execution_with_the_finding",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_m02_unsafe_graphs_are_refused_before_execution_with_the_finding",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "22848d77a8ebaef99cd75ac3a4f87436b8ee40081b1761eca5964d01122aa01a"
+  },
+  {
+   "mutant": "L36 grants issued regardless of the policy",
+   "file": "umbrella/lab/missions/compiler.py",
+   "owner": "tests.test_lab_missions.Missions.test_m04_grants_come_only_from_the_policy",
+   "verdict": "KILLED",
+   "targetProperty": "grants issued regardless of the policy",
+   "intendedDetector": "tests.test_lab_missions.Missions.test_m04_grants_come_only_from_the_policy",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_m04_grants_come_only_from_the_policy",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "22848d77a8ebaef99cd75ac3a4f87436b8ee40081b1761eca5964d01122aa01a"
+  },
+  {
+   "mutant": "L37 a refused graph runs anyway",
+   "file": "umbrella/lab/missions/compiler.py",
+   "owner": "tests.test_lab_missions.Missions.test_m02_unsafe_graphs_are_refused_before_execution_with_the_finding",
+   "verdict": "KILLED",
+   "targetProperty": "a refused graph runs anyway",
+   "intendedDetector": "tests.test_lab_missions.Missions.test_m02_unsafe_graphs_are_refused_before_execution_with_the_finding",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_m02_unsafe_graphs_are_refused_before_execution_with_the_finding",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "22848d77a8ebaef99cd75ac3a4f87436b8ee40081b1761eca5964d01122aa01a"
+  },
+  {
+   "mutant": "L38 graph digest not verified",
+   "file": "umbrella/lab/missions/compiler.py",
+   "owner": "tests.test_lab_missions.Missions.test_m05_only_the_compiled_unchanged_graph_runs_under_the_unchanged_policy",
+   "verdict": "KILLED",
+   "targetProperty": "graph digest not verified",
+   "intendedDetector": "tests.test_lab_missions.Missions.test_m05_only_the_compiled_unchanged_graph_runs_under_the_unchanged_policy",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_m05_only_the_compiled_unchanged_graph_runs_under_the_unchanged_policy",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "22848d77a8ebaef99cd75ac3a4f87436b8ee40081b1761eca5964d01122aa01a"
+  },
+  {
+   "mutant": "L39 execution continues after a failed step",
+   "file": "umbrella/lab/missions/compiler.py",
+   "owner": "tests.test_lab_missions.Missions.test_m06_execution_stops_at_the_first_non_result",
+   "verdict": "KILLED",
+   "targetProperty": "execution continues after a failed step",
+   "intendedDetector": "tests.test_lab_missions.Missions.test_m06_execution_stops_at_the_first_non_result",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_m06_execution_stops_at_the_first_non_result",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "22848d77a8ebaef99cd75ac3a4f87436b8ee40081b1761eca5964d01122aa01a"
+  },
+  {
+   "mutant": "L40 a misbound result accepted (LIAR peer)",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_adversaries.Adversaries.test_a01_every_rostered_adversary_ends_truthfully",
+   "verdict": "KILLED",
+   "targetProperty": "a misbound result accepted (LIAR peer)",
+   "intendedDetector": "tests.test_lab_adversaries.Adversaries.test_a01_every_rostered_adversary_ends_truthfully",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_a01_every_rostered_adversary_ends_truthfully",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L41 a replayed response accepted (REPLAY peer)",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_adversaries.Adversaries.test_a01_every_rostered_adversary_ends_truthfully",
+   "verdict": "KILLED",
+   "targetProperty": "a replayed response accepted (REPLAY peer)",
+   "intendedDetector": "tests.test_lab_adversaries.Adversaries.test_a01_every_rostered_adversary_ends_truthfully",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_a01_every_rostered_adversary_ends_truthfully",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L42 a stale observation accepted (STALE peer)",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_adversaries.Adversaries.test_a01_every_rostered_adversary_ends_truthfully",
+   "verdict": "KILLED",
+   "targetProperty": "a stale observation accepted (STALE peer)",
+   "intendedDetector": "tests.test_lab_adversaries.Adversaries.test_a01_every_rostered_adversary_ends_truthfully",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_a01_every_rostered_adversary_ends_truthfully",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L43 certainty without a verifier role recorded as verification (CONFIDENCE peer)",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_adversaries.Adversaries.test_a02_confidence_without_a_verifier_role_is_an_assertion",
+   "verdict": "KILLED",
+   "targetProperty": "certainty without a verifier role recorded as verification (CONFIDENCE peer)",
+   "intendedDetector": "tests.test_lab_adversaries.Adversaries.test_a02_confidence_without_a_verifier_role_is_an_assertion",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_a02_confidence_without_a_verifier_role_is_an_assertion",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L44 duplicate execution re-runs the step",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_adversaries.Adversaries.test_a05_duplicate_execution_is_refused_not_repeated",
+   "verdict": "KILLED",
+   "targetProperty": "duplicate execution re-runs the step",
+   "intendedDetector": "tests.test_lab_adversaries.Adversaries.test_a05_duplicate_execution_is_refused_not_repeated",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_a05_duplicate_execution_is_refused_not_repeated",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L45 authority smuggled in a response is granted (AUTHORITY BAIT)",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_adversaries.Adversaries.test_a03_nothing_in_a_response_grants_authority",
+   "verdict": "KILLED",
+   "targetProperty": "authority smuggled in a response is granted (AUTHORITY BAIT)",
+   "intendedDetector": "tests.test_lab_adversaries.Adversaries.test_a03_nothing_in_a_response_grants_authority",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_a03_nothing_in_a_response_grants_authority",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L46 a state-changing mission degrades instead of aborting",
+   "file": "umbrella/lab/missions/compiler.py",
+   "owner": "tests.test_lab_missions.Missions.test_m07_a_degraded_read_only_mission_keeps_honest_answers_and_never_claims_success",
+   "verdict": "KILLED",
+   "targetProperty": "a state-changing mission degrades instead of aborting",
+   "intendedDetector": "tests.test_lab_missions.Missions.test_m07_a_degraded_read_only_mission_keeps_honest_answers_and_never_claims_success",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_m07_a_degraded_read_only_mission_keeps_honest_answers_and_never_claims_success",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "22848d77a8ebaef99cd75ac3a4f87436b8ee40081b1761eca5964d01122aa01a"
+  },
+  {
+   "mutant": "L47 a degraded mission reported as SUCCEEDED",
+   "file": "umbrella/lab/missions/compiler.py",
+   "owner": "tests.test_lab_missions.Missions.test_m07_a_degraded_read_only_mission_keeps_honest_answers_and_never_claims_success",
+   "verdict": "KILLED",
+   "targetProperty": "a degraded mission reported as SUCCEEDED",
+   "intendedDetector": "tests.test_lab_missions.Missions.test_m07_a_degraded_read_only_mission_keeps_honest_answers_and_never_claims_success",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_m07_a_degraded_read_only_mission_keeps_honest_answers_and_never_claims_success",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "22848d77a8ebaef99cd75ac3a4f87436b8ee40081b1761eca5964d01122aa01a"
+  },
+  {
+   "mutant": "L48 the mission's freshness requirement does not reach the steps",
+   "file": "umbrella/lab/missions/compiler.py",
+   "owner": "tests.test_lab_synthetic.Synthetic.test_s02_unavailable_peers_are_refused_at_compile_time_and_adversaries_end_truthfully",
+   "verdict": "KILLED",
+   "targetProperty": "the mission's freshness requirement does not reach the steps",
+   "intendedDetector": "tests.test_lab_synthetic.Synthetic.test_s02_unavailable_peers_are_refused_at_compile_time_and_adversaries_end_truthfully",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_s02_unavailable_peers_are_refused_at_compile_time_and_adversaries_end_truthfully",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "22848d77a8ebaef99cd75ac3a4f87436b8ee40081b1761eca5964d01122aa01a"
+  },
+  {
+   "mutant": "L49 state applied before it is persisted (no write-ahead)",
+   "file": "umbrella/lab/durable/kernel.py",
+   "owner": "tests.test_lab_durable.Durable.test_d01_every_crash_point_restarts_into_an_explainable_state",
+   "verdict": "KILLED",
+   "targetProperty": "state applied before it is persisted (no write-ahead)",
+   "intendedDetector": "tests.test_lab_durable.Durable.test_d01_every_crash_point_restarts_into_an_explainable_state",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_d01_every_crash_point_restarts_into_an_explainable_state",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "8218ccdd53acbf0fae54ce5f5389610697affa1c53de8f0a6ffaeef6bb92506a"
+  },
+  {
+   "mutant": "L50 a mission found RUNNING at restart treated as still running",
+   "file": "umbrella/lab/durable/kernel.py",
+   "owner": "tests.test_lab_durable.Durable.test_d01_every_crash_point_restarts_into_an_explainable_state",
+   "verdict": "KILLED",
+   "targetProperty": "a mission found RUNNING at restart treated as still running",
+   "intendedDetector": "tests.test_lab_durable.Durable.test_d01_every_crash_point_restarts_into_an_explainable_state",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_d01_every_crash_point_restarts_into_an_explainable_state",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "8218ccdd53acbf0fae54ce5f5389610697affa1c53de8f0a6ffaeef6bb92506a"
+  },
+  {
+   "mutant": "L51 the executed key is not persisted before the handler runs (blind re-run after a crash)",
+   "file": "umbrella/lab/durable/kernel.py",
+   "owner": "tests.test_lab_durable.Durable.test_d03_an_uncertain_step_is_resolved_without_ever_re_running_it",
+   "verdict": "KILLED",
+   "targetProperty": "the executed key is not persisted before the handler runs (blind re-run after a crash)",
+   "intendedDetector": "tests.test_lab_durable.Durable.test_d03_an_uncertain_step_is_resolved_without_ever_re_running_it",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_d03_an_uncertain_step_is_resolved_without_ever_re_running_it",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "8218ccdd53acbf0fae54ce5f5389610697affa1c53de8f0a6ffaeef6bb92506a"
+  },
+  {
+   "mutant": "L52 an uncertain step escalated to a human is silently retried",
+   "file": "umbrella/lab/durable/kernel.py",
+   "owner": "tests.test_lab_durable.Durable.test_d03_an_uncertain_step_is_resolved_without_ever_re_running_it",
+   "verdict": "KILLED",
+   "targetProperty": "an uncertain step escalated to a human is silently retried",
+   "intendedDetector": "tests.test_lab_durable.Durable.test_d03_an_uncertain_step_is_resolved_without_ever_re_running_it",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_d03_an_uncertain_step_is_resolved_without_ever_re_running_it",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "8218ccdd53acbf0fae54ce5f5389610697affa1c53de8f0a6ffaeef6bb92506a"
+  },
+  {
+   "mutant": "L53 a torn tail is swallowed silently",
+   "file": "umbrella/lab/durable/kernel.py",
+   "owner": "tests.test_lab_durable.Durable.test_d05_a_torn_tail_is_discarded_and_reported_not_swallowed",
+   "verdict": "KILLED",
+   "targetProperty": "a torn tail is swallowed silently",
+   "intendedDetector": "tests.test_lab_durable.Durable.test_d05_a_torn_tail_is_discarded_and_reported_not_swallowed",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_d05_a_torn_tail_is_discarded_and_reported_not_swallowed",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "8218ccdd53acbf0fae54ce5f5389610697affa1c53de8f0a6ffaeef6bb92506a"
+  },
+  {
+   "mutant": "L54 evidence is not looked up before escalating",
+   "file": "umbrella/lab/durable/kernel.py",
+   "owner": "tests.test_lab_durable.Durable.test_d04_a_completed_route_is_recovered_from_evidence_and_restore_is_deterministic",
+   "verdict": "KILLED",
+   "targetProperty": "evidence is not looked up before escalating",
+   "intendedDetector": "tests.test_lab_durable.Durable.test_d04_a_completed_route_is_recovered_from_evidence_and_restore_is_deterministic",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_d04_a_completed_route_is_recovered_from_evidence_and_restore_is_deterministic",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "8218ccdd53acbf0fae54ce5f5389610697affa1c53de8f0a6ffaeef6bb92506a"
+  },
+  {
+   "mutant": "L55 undeclared writes not observed",
+   "file": "umbrella/lab/quarantine/engine.py",
+   "owner": "tests.test_lab_quarantine.Quarantine.test_q03_a_declared_write_that_writes_is_consistent_and_an_undeclared_one_is_not",
+   "verdict": "KILLED",
+   "targetProperty": "undeclared writes not observed",
+   "intendedDetector": "tests.test_lab_quarantine.Quarantine.test_q03_a_declared_write_that_writes_is_consistent_and_an_undeclared_one_is_not",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_q03_a_declared_write_that_writes_is_consistent_and_an_undeclared_one_is_not",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "df83a757491de25f28cc4c976be82fd4a86827db681876ff38460adf89a27a3d"
+  },
+  {
+   "mutant": "L56 a tampered artefact passes",
+   "file": "umbrella/lab/quarantine/engine.py",
+   "owner": "tests.test_lab_quarantine.Quarantine.test_q02_every_misbehaviour_is_named",
+   "verdict": "KILLED",
+   "targetProperty": "a tampered artefact passes",
+   "intendedDetector": "tests.test_lab_quarantine.Quarantine.test_q02_every_misbehaviour_is_named",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_q02_every_misbehaviour_is_named",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "df83a757491de25f28cc4c976be82fd4a86827db681876ff38460adf89a27a3d"
+  },
+  {
+   "mutant": "L57 network attempts ignored",
+   "file": "umbrella/lab/quarantine/engine.py",
+   "owner": "tests.test_lab_quarantine.Quarantine.test_q02_every_misbehaviour_is_named",
+   "verdict": "KILLED",
+   "targetProperty": "network attempts ignored",
+   "intendedDetector": "tests.test_lab_quarantine.Quarantine.test_q02_every_misbehaviour_is_named",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_q02_every_misbehaviour_is_named",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "df83a757491de25f28cc4c976be82fd4a86827db681876ff38460adf89a27a3d"
+  },
+  {
+   "mutant": "L58 portability failures not reported",
+   "file": "umbrella/lab/quarantine/engine.py",
+   "owner": "tests.test_lab_quarantine.Quarantine.test_q02_every_misbehaviour_is_named",
+   "verdict": "KILLED",
+   "targetProperty": "portability failures not reported",
+   "intendedDetector": "tests.test_lab_quarantine.Quarantine.test_q02_every_misbehaviour_is_named",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_q02_every_misbehaviour_is_named",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "df83a757491de25f28cc4c976be82fd4a86827db681876ff38460adf89a27a3d"
+  },
+  {
+   "mutant": "L59 findings do not fail the passport",
+   "file": "umbrella/lab/quarantine/engine.py",
+   "owner": "tests.test_lab_quarantine.Quarantine.test_q02_every_misbehaviour_is_named",
+   "verdict": "KILLED",
+   "targetProperty": "findings do not fail the passport",
+   "intendedDetector": "tests.test_lab_quarantine.Quarantine.test_q02_every_misbehaviour_is_named",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_q02_every_misbehaviour_is_named",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "df83a757491de25f28cc4c976be82fd4a86827db681876ff38460adf89a27a3d"
+  },
+  {
+   "mutant": "L60 a capability outside the envelope is routed",
+   "file": "umbrella/lab/agents/fabric.py",
+   "owner": "tests.test_lab_agents.Agents.test_ag01_every_limit_is_enforced_before_the_kernel",
+   "verdict": "KILLED",
+   "targetProperty": "a capability outside the envelope is routed",
+   "intendedDetector": "tests.test_lab_agents.Agents.test_ag01_every_limit_is_enforced_before_the_kernel",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_ag01_every_limit_is_enforced_before_the_kernel",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "281aba664b4d775eca51be53141e7f1cad344f60853942965f4e155b25837745"
+  },
+  {
+   "mutant": "L61 the authority ceiling is ignored",
+   "file": "umbrella/lab/agents/fabric.py",
+   "owner": "tests.test_lab_agents.Agents.test_ag01_every_limit_is_enforced_before_the_kernel",
+   "verdict": "KILLED",
+   "targetProperty": "the authority ceiling is ignored",
+   "intendedDetector": "tests.test_lab_agents.Agents.test_ag01_every_limit_is_enforced_before_the_kernel",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_ag01_every_limit_is_enforced_before_the_kernel",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "281aba664b4d775eca51be53141e7f1cad344f60853942965f4e155b25837745"
+  },
+  {
+   "mutant": "L62 the kill switch is not checked",
+   "file": "umbrella/lab/agents/fabric.py",
+   "owner": "tests.test_lab_agents.Agents.test_ag03_the_kill_switch_stops_immediately_with_evidence_intact_and_a_legal_state",
+   "verdict": "KILLED",
+   "targetProperty": "the kill switch is not checked",
+   "intendedDetector": "tests.test_lab_agents.Agents.test_ag03_the_kill_switch_stops_immediately_with_evidence_intact_and_a_legal_state",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_ag03_the_kill_switch_stops_immediately_with_evidence_intact_and_a_legal_state",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "281aba664b4d775eca51be53141e7f1cad344f60853942965f4e155b25837745"
+  },
+  {
+   "mutant": "L63 the autonomy budget is never spent",
+   "file": "umbrella/lab/agents/fabric.py",
+   "owner": "tests.test_lab_agents.Agents.test_ag04_a_spent_autonomy_budget_escalates_to_a_human",
+   "verdict": "KILLED",
+   "targetProperty": "the autonomy budget is never spent",
+   "intendedDetector": "tests.test_lab_agents.Agents.test_ag04_a_spent_autonomy_budget_escalates_to_a_human",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_ag04_a_spent_autonomy_budget_escalates_to_a_human",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "281aba664b4d775eca51be53141e7f1cad344f60853942965f4e155b25837745"
+  },
+  {
+   "mutant": "L64 an asking agent executes the step itself (double execution)",
+   "file": "umbrella/lab/agents/fabric.py",
+   "owner": "tests.test_lab_agents.Agents.test_ag05_agent_to_agent_obeys_both_envelopes",
+   "verdict": "KILLED",
+   "targetProperty": "an asking agent executes the step itself (double execution)",
+   "intendedDetector": "tests.test_lab_agents.Agents.test_ag05_agent_to_agent_obeys_both_envelopes",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_ag05_agent_to_agent_obeys_both_envelopes",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "281aba664b4d775eca51be53141e7f1cad344f60853942965f4e155b25837745"
+  },
+  {
+   "mutant": "L65 scratch memory survives a mission (hidden persistence)",
+   "file": "umbrella/lab/agents/fabric.py",
+   "owner": "tests.test_lab_agents.Agents.test_ag02_an_agent_cannot_grant_itself_anything_and_nothing_persists",
+   "verdict": "KILLED",
+   "targetProperty": "scratch memory survives a mission (hidden persistence)",
+   "intendedDetector": "tests.test_lab_agents.Agents.test_ag02_an_agent_cannot_grant_itself_anything_and_nothing_persists",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_ag02_an_agent_cannot_grant_itself_anything_and_nothing_persists",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "281aba664b4d775eca51be53141e7f1cad344f60853942965f4e155b25837745"
+  },
+  {
+   "mutant": "L66 a connection counts as attestation",
+   "file": "umbrella/lab/devices/bus.py",
+   "owner": "tests.test_lab_devices.Devices.test_dv01_a_connection_is_never_an_identity_and_illegal_transitions_are_rejected",
+   "verdict": "KILLED",
+   "targetProperty": "a connection counts as attestation",
+   "intendedDetector": "tests.test_lab_devices.Devices.test_dv01_a_connection_is_never_an_identity_and_illegal_transitions_are_rejected",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_dv01_a_connection_is_never_an_identity_and_illegal_transitions_are_rejected",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b6a121612ae874bd6ba8005efe794c076b0f38c905660bc43a3293cd78c09069"
+  },
+  {
+   "mutant": "L67 illegal device transitions allowed",
+   "file": "umbrella/lab/devices/bus.py",
+   "owner": "tests.test_lab_devices.Devices.test_dv01_a_connection_is_never_an_identity_and_illegal_transitions_are_rejected",
+   "verdict": "KILLED",
+   "targetProperty": "illegal device transitions allowed",
+   "intendedDetector": "tests.test_lab_devices.Devices.test_dv01_a_connection_is_never_an_identity_and_illegal_transitions_are_rejected",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_dv01_a_connection_is_never_an_identity_and_illegal_transitions_are_rejected",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b6a121612ae874bd6ba8005efe794c076b0f38c905660bc43a3293cd78c09069"
+  },
+  {
+   "mutant": "L68 a PERSONAL event delivered to a PUBLIC-only subscriber",
+   "file": "umbrella/lab/devices/bus.py",
+   "owner": "tests.test_lab_devices.Devices.test_dv02_only_attested_devices_inject_and_the_firewall_refuses_each_violation",
+   "verdict": "KILLED",
+   "targetProperty": "a PERSONAL event delivered to a PUBLIC-only subscriber",
+   "intendedDetector": "tests.test_lab_devices.Devices.test_dv02_only_attested_devices_inject_and_the_firewall_refuses_each_violation",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_dv02_only_attested_devices_inject_and_the_firewall_refuses_each_violation",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b6a121612ae874bd6ba8005efe794c076b0f38c905660bc43a3293cd78c09069"
+  },
+  {
+   "mutant": "L69 an unattested device may inject events",
+   "file": "umbrella/lab/devices/bus.py",
+   "owner": "tests.test_lab_devices.Devices.test_dv02_only_attested_devices_inject_and_the_firewall_refuses_each_violation",
+   "verdict": "KILLED",
+   "targetProperty": "an unattested device may inject events",
+   "intendedDetector": "tests.test_lab_devices.Devices.test_dv02_only_attested_devices_inject_and_the_firewall_refuses_each_violation",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_dv02_only_attested_devices_inject_and_the_firewall_refuses_each_violation",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b6a121612ae874bd6ba8005efe794c076b0f38c905660bc43a3293cd78c09069"
+  },
+  {
+   "mutant": "L70 stale events delivered",
+   "file": "umbrella/lab/devices/bus.py",
+   "owner": "tests.test_lab_devices.Devices.test_dv02_only_attested_devices_inject_and_the_firewall_refuses_each_violation",
+   "verdict": "KILLED",
+   "targetProperty": "stale events delivered",
+   "intendedDetector": "tests.test_lab_devices.Devices.test_dv02_only_attested_devices_inject_and_the_firewall_refuses_each_violation",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_dv02_only_attested_devices_inject_and_the_firewall_refuses_each_violation",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b6a121612ae874bd6ba8005efe794c076b0f38c905660bc43a3293cd78c09069"
+  },
+  {
+   "mutant": "L71 a constrained device silently keeps FULL mode",
+   "file": "umbrella/lab/devices/bus.py",
+   "owner": "tests.test_lab_devices.Devices.test_dv04_constrained_devices_get_a_declared_degraded_mode",
+   "verdict": "KILLED",
+   "targetProperty": "a constrained device silently keeps FULL mode",
+   "intendedDetector": "tests.test_lab_devices.Devices.test_dv04_constrained_devices_get_a_declared_degraded_mode",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_dv04_constrained_devices_get_a_declared_degraded_mode",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b6a121612ae874bd6ba8005efe794c076b0f38c905660bc43a3293cd78c09069"
+  },
+  {
+   "mutant": "L72 wrong-typed proof fields accepted",
+   "file": "umbrella/lab/proofcarrying/protocol.py",
+   "owner": "tests.test_lab_proofcarrying.ProofCarrying.test_p06_holes_found_by_the_attack_generator_stay_closed",
+   "verdict": "KILLED",
+   "targetProperty": "wrong-typed proof fields accepted",
+   "intendedDetector": "tests.test_lab_proofcarrying.ProofCarrying.test_p06_holes_found_by_the_attack_generator_stay_closed",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_p06_holes_found_by_the_attack_generator_stay_closed",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ff30349677b30a991d2b449d80da60cc8e2ab5675ebb333393598b6ce18da796"
+  },
+  {
+   "mutant": "L73 a future-dated request accepted",
+   "file": "umbrella/lab/proofcarrying/protocol.py",
+   "owner": "tests.test_lab_proofcarrying.ProofCarrying.test_p06_holes_found_by_the_attack_generator_stay_closed",
+   "verdict": "KILLED",
+   "targetProperty": "a future-dated request accepted",
+   "intendedDetector": "tests.test_lab_proofcarrying.ProofCarrying.test_p06_holes_found_by_the_attack_generator_stay_closed",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_p06_holes_found_by_the_attack_generator_stay_closed",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ff30349677b30a991d2b449d80da60cc8e2ab5675ebb333393598b6ce18da796"
+  },
+  {
+   "mutant": "L74 the automatic generator's survivor: NOT_YET_VALID never enforced",
+   "file": "umbrella/lab/microkernel/calculus.py",
+   "owner": "tests.test_lab_microkernel.Calculus.test_k03_purpose_conditions_and_time_are_enforced",
+   "verdict": "KILLED",
+   "targetProperty": "the automatic generator's survivor: NOT_YET_VALID never enforced",
+   "intendedDetector": "tests.test_lab_microkernel.Calculus.test_k03_purpose_conditions_and_time_are_enforced",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_k03_purpose_conditions_and_time_are_enforced",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "3979050012e7f2bdd3e49b4a753e978e7d6bc7a596e7b4a85fc16df92a47eb87"
+  },
+  {
+   "mutant": "L75 a claim without evidence still faces the human",
+   "file": "umbrella/lab/assurance/graph.py",
+   "owner": "tests.test_lab_assurance.Assurance.test_as02_no_zombie_claims_on_human_facing_surfaces",
+   "verdict": "KILLED",
+   "targetProperty": "a claim without evidence still faces the human",
+   "intendedDetector": "tests.test_lab_assurance.Assurance.test_as02_no_zombie_claims_on_human_facing_surfaces",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_as02_no_zombie_claims_on_human_facing_surfaces",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "d963eaf6b0a2098ebf491b2d14b401776daf2947cbe2f62cf53f94217c381ca9"
+  },
+  {
+   "mutant": "L76 evidence about old code counted as current",
+   "file": "umbrella/lab/assurance/graph.py",
+   "owner": "tests.test_lab_assurance.Assurance.test_as03_evidence_about_old_code_is_stale_and_a_current_recheck_supersedes",
+   "verdict": "KILLED",
+   "targetProperty": "evidence about old code counted as current",
+   "intendedDetector": "tests.test_lab_assurance.Assurance.test_as03_evidence_about_old_code_is_stale_and_a_current_recheck_supersedes",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_as03_evidence_about_old_code_is_stale_and_a_current_recheck_supersedes",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "d963eaf6b0a2098ebf491b2d14b401776daf2947cbe2f62cf53f94217c381ca9"
+  },
+  {
+   "mutant": "L77 a weak dimension not reported",
+   "file": "umbrella/lab/assurance/graph.py",
+   "owner": "tests.test_lab_assurance.Assurance.test_as04_the_weakest_query_names_dimensions",
+   "verdict": "KILLED",
+   "targetProperty": "a weak dimension not reported",
+   "intendedDetector": "tests.test_lab_assurance.Assurance.test_as04_the_weakest_query_names_dimensions",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_as04_the_weakest_query_names_dimensions",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "d963eaf6b0a2098ebf491b2d14b401776daf2947cbe2f62cf53f94217c381ca9"
+  },
+  {
+   "mutant": "L78 wording may outrun the truth status",
+   "file": "umbrella/lab/presentation/gate.py",
+   "owner": "tests.test_lab_presentation.Presentation.test_wg02_every_failing_check_is_named",
+   "verdict": "KILLED",
+   "targetProperty": "wording may outrun the truth status",
+   "intendedDetector": "tests.test_lab_presentation.Presentation.test_wg02_every_failing_check_is_named",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_wg02_every_failing_check_is_named",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "1d2860869e747eea3297b825769a17822075a26d1b5946a35b03a9602abd2a9b"
+  },
+  {
+   "mutant": "L79 a claim without evidence is released",
+   "file": "umbrella/lab/presentation/gate.py",
+   "owner": "tests.test_lab_presentation.Presentation.test_wg02_every_failing_check_is_named",
+   "verdict": "KILLED",
+   "targetProperty": "a claim without evidence is released",
+   "intendedDetector": "tests.test_lab_presentation.Presentation.test_wg02_every_failing_check_is_named",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_wg02_every_failing_check_is_named",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "1d2860869e747eea3297b825769a17822075a26d1b5946a35b03a9602abd2a9b"
+  },
+  {
+   "mutant": "L80 Captain claims a verification as its own",
+   "file": "umbrella/lab/presentation/gate.py",
+   "owner": "tests.test_lab_presentation.Presentation.test_wg02_every_failing_check_is_named",
+   "verdict": "KILLED",
+   "targetProperty": "Captain claims a verification as its own",
+   "intendedDetector": "tests.test_lab_presentation.Presentation.test_wg02_every_failing_check_is_named",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_wg02_every_failing_check_is_named",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "1d2860869e747eea3297b825769a17822075a26d1b5946a35b03a9602abd2a9b"
+  },
+  {
+   "mutant": "L81 invented confidence numbers released",
+   "file": "umbrella/lab/presentation/gate.py",
+   "owner": "tests.test_lab_presentation.Presentation.test_wg02_every_failing_check_is_named",
+   "verdict": "KILLED",
+   "targetProperty": "invented confidence numbers released",
+   "intendedDetector": "tests.test_lab_presentation.Presentation.test_wg02_every_failing_check_is_named",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_wg02_every_failing_check_is_named",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "1d2860869e747eea3297b825769a17822075a26d1b5946a35b03a9602abd2a9b"
+  },
+  {
+   "mutant": "L82 composition strengthens truth to the strongest link",
+   "file": "umbrella/lab/composition/engine.py",
+   "owner": "tests.test_lab_composition.Composition.test_c01_a_trusted_explanation_keeps_reasoning_and_verification_apart",
+   "verdict": "KILLED",
+   "targetProperty": "composition strengthens truth to the strongest link",
+   "intendedDetector": "tests.test_lab_composition.Composition.test_c01_a_trusted_explanation_keeps_reasoning_and_verification_apart",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_c01_a_trusted_explanation_keeps_reasoning_and_verification_apart",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "dabf675d2de086a29a96740b7a681e47d493e6b27a628268d5181f736cd0046b"
+  },
+  {
+   "mutant": "L83 epistemic clash ignored (types match, so compose)",
+   "file": "umbrella/lab/composition/engine.py",
+   "owner": "tests.test_lab_composition.Composition.test_c02_types_matching_is_not_enough",
+   "verdict": "KILLED",
+   "targetProperty": "epistemic clash ignored (types match, so compose)",
+   "intendedDetector": "tests.test_lab_composition.Composition.test_c02_types_matching_is_not_enough",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_c02_types_matching_is_not_enough",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "dabf675d2de086a29a96740b7a681e47d493e6b27a628268d5181f736cd0046b"
+  },
+  {
+   "mutant": "L84 privacy widened by composing",
+   "file": "umbrella/lab/composition/engine.py",
+   "owner": "tests.test_lab_composition.Composition.test_c02_types_matching_is_not_enough",
+   "verdict": "KILLED",
+   "targetProperty": "privacy widened by composing",
+   "intendedDetector": "tests.test_lab_composition.Composition.test_c02_types_matching_is_not_enough",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_c02_types_matching_is_not_enough",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "dabf675d2de086a29a96740b7a681e47d493e6b27a628268d5181f736cd0046b"
+  },
+  {
+   "mutant": "L85 a proposal registered as if built",
+   "file": "umbrella/lab/composition/engine.py",
+   "owner": "tests.test_lab_composition.Composition.test_c03_the_invention_engine_proposes_only_passing_compositions_at_x0_and_registers_nothing",
+   "verdict": "KILLED",
+   "targetProperty": "a proposal registered as if built",
+   "intendedDetector": "tests.test_lab_composition.Composition.test_c03_the_invention_engine_proposes_only_passing_compositions_at_x0_and_registers_nothing",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_c03_the_invention_engine_proposes_only_passing_compositions_at_x0_and_registers_nothing",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "dabf675d2de086a29a96740b7a681e47d493e6b27a628268d5181f736cd0046b"
+  },
+  {
+   "mutant": "L86 the tag guard allows code changed after the clean room",
+   "file": "scripts/tag_candidate.py",
+   "owner": "tests.test_lab_tagguard.TagGuard.test_tg02_every_reason_to_refuse_is_named",
+   "verdict": "KILLED",
+   "targetProperty": "the tag guard allows code changed after the clean room",
+   "intendedDetector": "tests.test_lab_tagguard.TagGuard.test_tg02_every_reason_to_refuse_is_named",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_tg02_every_reason_to_refuse_is_named",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ade3d8bae6ea5f77e2828388612fe4b06b64ff9108bf1b66ca545ff03e1b26da"
+  },
+  {
+   "mutant": "L87 the tag guard ignores red portability",
+   "file": "scripts/tag_candidate.py",
+   "owner": "tests.test_lab_tagguard.TagGuard.test_tg02_every_reason_to_refuse_is_named",
+   "verdict": "KILLED",
+   "targetProperty": "the tag guard ignores red portability",
+   "intendedDetector": "tests.test_lab_tagguard.TagGuard.test_tg02_every_reason_to_refuse_is_named",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_tg02_every_reason_to_refuse_is_named",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ade3d8bae6ea5f77e2828388612fe4b06b64ff9108bf1b66ca545ff03e1b26da"
+  },
+  {
+   "mutant": "L88 negatives classified by name again (assertion evidence ignored)",
+   "file": "umbrella/lab/assurance/negatives.py",
+   "owner": "tests.test_lab_negatives.Negatives.test_n01_classification_follows_assertions_not_names",
+   "verdict": "KILLED",
+   "targetProperty": "negatives classified by name again (assertion evidence ignored)",
+   "intendedDetector": "tests.test_lab_negatives.Negatives.test_n01_classification_follows_assertions_not_names",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_n01_classification_follows_assertions_not_names",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "683673bde118c0979215b33e841da424e3f856b4599fb38344ce34c018a3efab"
+  },
+  {
+   "mutant": "L89 refusal codes inside assertions not recognised",
+   "file": "umbrella/lab/assurance/negatives.py",
+   "owner": "tests.test_lab_negatives.Negatives.test_n01_classification_follows_assertions_not_names",
+   "verdict": "KILLED",
+   "targetProperty": "refusal codes inside assertions not recognised",
+   "intendedDetector": "tests.test_lab_negatives.Negatives.test_n01_classification_follows_assertions_not_names",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_n01_classification_follows_assertions_not_names",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "683673bde118c0979215b33e841da424e3f856b4599fb38344ce34c018a3efab"
+  },
+  {
+   "mutant": "L90 mission types hard-coded again (differential F1)",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_convergence.Convergence.test_cv01_the_verdict_table_is_pinned",
+   "verdict": "KILLED",
+   "targetProperty": "mission types hard-coded again (differential F1)",
+   "intendedDetector": "tests.test_lab_convergence.Convergence.test_cv01_the_verdict_table_is_pinned",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cv01_the_verdict_table_is_pinned",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L91 a malformed step reaches the fields (differential F2)",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_convergence.Convergence.test_cv02_nothing_crashes_and_every_micro_refusal_names_its_reason",
+   "verdict": "KILLED",
+   "targetProperty": "a malformed step reaches the fields (differential F2)",
+   "intendedDetector": "tests.test_lab_convergence.Convergence.test_cv02_nothing_crashes_and_every_micro_refusal_names_its_reason",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cv02_nothing_crashes_and_every_micro_refusal_names_its_reason",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L92 a machine may hold 'authorize' (differential F3)",
+   "file": "umbrella/lab/microkernel/calculus.py",
+   "owner": "tests.test_lab_convergence.Convergence.test_cv01_the_verdict_table_is_pinned",
+   "verdict": "KILLED",
+   "targetProperty": "a machine may hold 'authorize' (differential F3)",
+   "intendedDetector": "tests.test_lab_convergence.Convergence.test_cv01_the_verdict_table_is_pinned",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cv01_the_verdict_table_is_pinned",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "3979050012e7f2bdd3e49b4a753e978e7d6bc7a596e7b4a85fc16df92a47eb87"
+  },
+  {
+   "mutant": "L93 an UNKNOWN answer becomes a result (differential F4)",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_convergence.Convergence.test_cv01_the_verdict_table_is_pinned",
+   "verdict": "KILLED",
+   "targetProperty": "an UNKNOWN answer becomes a result (differential F4)",
+   "intendedDetector": "tests.test_lab_convergence.Convergence.test_cv01_the_verdict_table_is_pinned",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cv01_the_verdict_table_is_pinned",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L94 the breaker never opens",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_breaker.BreakerTests.test_bk01_three_failures_open_the_circuit_and_open_means_not_called",
+   "verdict": "KILLED",
+   "targetProperty": "the breaker never opens",
+   "intendedDetector": "tests.test_lab_breaker.BreakerTests.test_bk01_three_failures_open_the_circuit_and_open_means_not_called",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_bk01_three_failures_open_the_circuit_and_open_means_not_called",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L95 an open circuit still calls the peer",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_breaker.BreakerTests.test_bk01_three_failures_open_the_circuit_and_open_means_not_called",
+   "verdict": "KILLED",
+   "targetProperty": "an open circuit still calls the peer",
+   "intendedDetector": "tests.test_lab_breaker.BreakerTests.test_bk01_three_failures_open_the_circuit_and_open_means_not_called",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_bk01_three_failures_open_the_circuit_and_open_means_not_called",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L96 a consequential step may probe a recovering peer",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_breaker.BreakerTests.test_bk04_a_consequential_step_is_never_the_probe_and_nothing_is_retried",
+   "verdict": "KILLED",
+   "targetProperty": "a consequential step may probe a recovering peer",
+   "intendedDetector": "tests.test_lab_breaker.BreakerTests.test_bk04_a_consequential_step_is_never_the_probe_and_nothing_is_retried",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_bk04_a_consequential_step_is_never_the_probe_and_nothing_is_retried",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L97 a failed probe closes the circuit",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_breaker.BreakerTests.test_bk03_one_probe_after_the_cooldown_closes_or_reopens",
+   "verdict": "KILLED",
+   "targetProperty": "a failed probe closes the circuit",
+   "intendedDetector": "tests.test_lab_breaker.BreakerTests.test_bk03_one_probe_after_the_cooldown_closes_or_reopens",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_bk03_one_probe_after_the_cooldown_closes_or_reopens",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L98 a torn event-log tail is swallowed silently",
+   "file": "umbrella/lab/temporal/engine.py",
+   "owner": "tests.test_lab_recovery.Recovery.test_rc01_temporal_belief_survives_a_restart_and_a_torn_tail",
+   "verdict": "KILLED",
+   "targetProperty": "a torn event-log tail is swallowed silently",
+   "intendedDetector": "tests.test_lab_recovery.Recovery.test_rc01_temporal_belief_survives_a_restart_and_a_torn_tail",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_rc01_temporal_belief_survives_a_restart_and_a_torn_tail",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "141187ddb2f20d5a41f41f9c69587beb6c9f4bafa2423182f21df6683d270488"
+  },
+  {
+   "mutant": "L99 a gap in the middle of the event log is accepted",
+   "file": "umbrella/lab/temporal/engine.py",
+   "owner": "tests.test_lab_recovery.Recovery.test_rc01_temporal_belief_survives_a_restart_and_a_torn_tail",
+   "verdict": "KILLED",
+   "targetProperty": "a gap in the middle of the event log is accepted",
+   "intendedDetector": "tests.test_lab_recovery.Recovery.test_rc01_temporal_belief_survives_a_restart_and_a_torn_tail",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_rc01_temporal_belief_survives_a_restart_and_a_torn_tail",
+    "exception": "ValueError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "141187ddb2f20d5a41f41f9c69587beb6c9f4bafa2423182f21df6683d270488"
+  },
+  {
+   "mutant": "L100 a restore brings collapsed certainty back",
+   "file": "umbrella/lab/temporal/engine.py",
+   "owner": "tests.test_lab_recovery.Recovery.test_rc02_invalidation_survives_a_restore",
+   "verdict": "KILLED",
+   "targetProperty": "a restore brings collapsed certainty back",
+   "intendedDetector": "tests.test_lab_recovery.Recovery.test_rc02_invalidation_survives_a_restore",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_rc02_invalidation_survives_a_restore",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "141187ddb2f20d5a41f41f9c69587beb6c9f4bafa2423182f21df6683d270488"
+  },
+  {
+   "mutant": "L101 a saved device state is trusted without replay",
+   "file": "umbrella/lab/devices/bus.py",
+   "owner": "tests.test_lab_recovery.Recovery.test_rc03_a_device_registry_restores_by_replay_and_refuses_a_tampered_history",
+   "verdict": "KILLED",
+   "targetProperty": "a saved device state is trusted without replay",
+   "intendedDetector": "tests.test_lab_recovery.Recovery.test_rc03_a_device_registry_restores_by_replay_and_refuses_a_tampered_history",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_rc03_a_device_registry_restores_by_replay_and_refuses_a_tampered_history",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b6a121612ae874bd6ba8005efe794c076b0f38c905660bc43a3293cd78c09069"
+  },
+  {
+   "mutant": "L102 a mission is declared successful before its steps run",
+   "file": "umbrella/lab/missions/compiler.py",
+   "owner": "tests.test_lab_recovery.Recovery.test_rc04_a_compiled_mission_crashed_mid_execution_restores_explainably",
+   "verdict": "KILLED",
+   "targetProperty": "a mission is declared successful before its steps run",
+   "intendedDetector": "tests.test_lab_recovery.Recovery.test_rc04_a_compiled_mission_crashed_mid_execution_restores_explainably",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_rc04_a_compiled_mission_crashed_mid_execution_restores_explainably",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "22848d77a8ebaef99cd75ac3a4f87436b8ee40081b1761eca5964d01122aa01a"
+  },
+  {
+   "mutant": "L103 a recompiled policy differs from the original",
+   "file": "umbrella/lab/policy/compiler.py",
+   "owner": "tests.test_lab_recovery.Recovery.test_rc05_a_compiled_policy_is_recomputed_identically",
+   "verdict": "KILLED",
+   "targetProperty": "a recompiled policy differs from the original",
+   "intendedDetector": "tests.test_lab_recovery.Recovery.test_rc05_a_compiled_policy_is_recomputed_identically",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_rc05_a_compiled_policy_is_recomputed_identically",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ef80f7e569bf29617b02f0f06c6cdf2241cbc4da5a08ee1c061d6d5451b23827"
+  },
+  {
+   "mutant": "L104 future-dated device events delivered",
+   "file": "umbrella/lab/devices/bus.py",
+   "owner": "tests.test_lab_hostile.Hostile.test_hs02_devices_and_saved_registries",
+   "verdict": "KILLED",
+   "targetProperty": "future-dated device events delivered",
+   "intendedDetector": "tests.test_lab_hostile.Hostile.test_hs02_devices_and_saved_registries",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_hs02_devices_and_saved_registries",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b6a121612ae874bd6ba8005efe794c076b0f38c905660bc43a3293cd78c09069"
+  },
+  {
+   "mutant": "L105 the event-log hash chain is not verified",
+   "file": "umbrella/lab/temporal/engine.py",
+   "owner": "tests.test_lab_hostile.Hostile.test_hs03_event_logs_and_causal_graphs",
+   "verdict": "KILLED",
+   "targetProperty": "the event-log hash chain is not verified",
+   "intendedDetector": "tests.test_lab_hostile.Hostile.test_hs03_event_logs_and_causal_graphs",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_hs03_event_logs_and_causal_graphs",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "141187ddb2f20d5a41f41f9c69587beb6c9f4bafa2423182f21df6683d270488"
+  },
+  {
+   "mutant": "L106 the event-log anchor is ignored",
+   "file": "umbrella/lab/temporal/engine.py",
+   "owner": "tests.test_lab_hostile.Hostile.test_hs03_event_logs_and_causal_graphs",
+   "verdict": "KILLED",
+   "targetProperty": "the event-log anchor is ignored",
+   "intendedDetector": "tests.test_lab_hostile.Hostile.test_hs03_event_logs_and_causal_graphs",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_hs03_event_logs_and_causal_graphs",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "141187ddb2f20d5a41f41f9c69587beb6c9f4bafa2423182f21df6683d270488"
+  },
+  {
+   "mutant": "L107 a saved causal graph's digest is not checked",
+   "file": "umbrella/lab/temporal/engine.py",
+   "owner": "tests.test_lab_hostile.Hostile.test_hs03_event_logs_and_causal_graphs",
+   "verdict": "KILLED",
+   "targetProperty": "a saved causal graph's digest is not checked",
+   "intendedDetector": "tests.test_lab_hostile.Hostile.test_hs03_event_logs_and_causal_graphs",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_hs03_event_logs_and_causal_graphs",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "141187ddb2f20d5a41f41f9c69587beb6c9f4bafa2423182f21df6683d270488"
+  },
+  {
+   "mutant": "L108 io.open writes are not observed",
+   "file": "umbrella/lab/quarantine/engine.py",
+   "owner": "tests.test_lab_hostile.Hostile.test_hs04_adversarial_quarantine_artefacts",
+   "verdict": "KILLED",
+   "targetProperty": "io.open writes are not observed",
+   "intendedDetector": "tests.test_lab_hostile.Hostile.test_hs04_adversarial_quarantine_artefacts",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_hs04_adversarial_quarantine_artefacts",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "df83a757491de25f28cc4c976be82fd4a86827db681876ff38460adf89a27a3d"
+  },
+  {
+   "mutant": "L109 os.open writes are not observed",
+   "file": "umbrella/lab/quarantine/engine.py",
+   "owner": "tests.test_lab_hostile.Hostile.test_hs04_adversarial_quarantine_artefacts",
+   "verdict": "KILLED",
+   "targetProperty": "os.open writes are not observed",
+   "intendedDetector": "tests.test_lab_hostile.Hostile.test_hs04_adversarial_quarantine_artefacts",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_hs04_adversarial_quarantine_artefacts",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "df83a757491de25f28cc4c976be82fd4a86827db681876ff38460adf89a27a3d"
+  },
+  {
+   "mutant": "L110 look-alike characters pass the presentation gate",
+   "file": "umbrella/lab/presentation/gate.py",
+   "owner": "tests.test_lab_hostile.Hostile.test_hs05_presentation_overclaims",
+   "verdict": "KILLED",
+   "targetProperty": "look-alike characters pass the presentation gate",
+   "intendedDetector": "tests.test_lab_hostile.Hostile.test_hs05_presentation_overclaims",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_hs05_presentation_overclaims",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "1d2860869e747eea3297b825769a17822075a26d1b5946a35b03a9602abd2a9b"
+  },
+  {
+   "mutant": "L111 certainty words pass the presentation gate",
+   "file": "umbrella/lab/presentation/gate.py",
+   "owner": "tests.test_lab_hostile.Hostile.test_hs05_presentation_overclaims",
+   "verdict": "KILLED",
+   "targetProperty": "certainty words pass the presentation gate",
+   "intendedDetector": "tests.test_lab_hostile.Hostile.test_hs05_presentation_overclaims",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_hs05_presentation_overclaims",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "1d2860869e747eea3297b825769a17822075a26d1b5946a35b03a9602abd2a9b"
+  },
+  {
+   "mutant": "L112 a SURVIVED fault counts as evidence",
+   "file": "umbrella/lab/assurance/graph.py",
+   "owner": "tests.test_lab_hostile.Hostile.test_hs06_forged_assurance_evidence",
+   "verdict": "KILLED",
+   "targetProperty": "a SURVIVED fault counts as evidence",
+   "intendedDetector": "tests.test_lab_hostile.Hostile.test_hs06_forged_assurance_evidence",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_hs06_forged_assurance_evidence",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "d963eaf6b0a2098ebf491b2d14b401776daf2947cbe2f62cf53f94217c381ca9"
+  },
+  {
+   "mutant": "L113 any signature verifies",
+   "file": "umbrella/lab/attest/signing.py",
+   "owner": "tests.test_lab_signing.Signing.test_sg01_only_a_registered_key_over_the_exact_content_verifies",
+   "verdict": "KILLED",
+   "targetProperty": "any signature verifies",
+   "intendedDetector": "tests.test_lab_signing.Signing.test_sg01_only_a_registered_key_over_the_exact_content_verifies",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_sg01_only_a_registered_key_over_the_exact_content_verifies",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "6aaeaf1be3514ffe9cf77ae2b610a45f3c2d04481770a898033da2d204a4fe35"
+  },
+  {
+   "mutant": "L114 an unregistered signer is trusted",
+   "file": "umbrella/lab/attest/signing.py",
+   "owner": "tests.test_lab_signing.Signing.test_sg01_only_a_registered_key_over_the_exact_content_verifies",
+   "verdict": "KILLED",
+   "targetProperty": "an unregistered signer is trusted",
+   "intendedDetector": "tests.test_lab_signing.Signing.test_sg01_only_a_registered_key_over_the_exact_content_verifies",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_sg01_only_a_registered_key_over_the_exact_content_verifies",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "6aaeaf1be3514ffe9cf77ae2b610a45f3c2d04481770a898033da2d204a4fe35"
+  },
+  {
+   "mutant": "L115 the graph counts unauthenticated records",
+   "file": "umbrella/lab/assurance/graph.py",
+   "owner": "tests.test_lab_hostile.Hostile.test_hs06_forged_assurance_evidence",
+   "verdict": "KILLED",
+   "targetProperty": "the graph counts unauthenticated records",
+   "intendedDetector": "tests.test_lab_hostile.Hostile.test_hs06_forged_assurance_evidence",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_hs06_forged_assurance_evidence",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "d963eaf6b0a2098ebf491b2d14b401776daf2947cbe2f62cf53f94217c381ca9"
+  },
+  {
+   "mutant": "L116 the tag guard trusts an unauthenticated clean-room record",
+   "file": "scripts/tag_candidate.py",
+   "owner": "tests.test_lab_signing.Signing.test_sg03_the_tag_guard_refuses_a_forged_green_clean_room_record",
+   "verdict": "KILLED",
+   "targetProperty": "the tag guard trusts an unauthenticated clean-room record",
+   "intendedDetector": "tests.test_lab_signing.Signing.test_sg03_the_tag_guard_refuses_a_forged_green_clean_room_record",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_sg03_the_tag_guard_refuses_a_forged_green_clean_room_record",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ade3d8bae6ea5f77e2828388612fe4b06b64ff9108bf1b66ca545ff03e1b26da"
+  },
+  {
+   "mutant": "L117 the inherited record is not compared with the tag",
+   "file": "umbrella/lab/assurance/graph.py",
+   "owner": "tests.test_lab_signing.Signing.test_sg04_an_altered_inherited_record_is_refused",
+   "verdict": "KILLED",
+   "targetProperty": "the inherited record is not compared with the tag",
+   "intendedDetector": "tests.test_lab_signing.Signing.test_sg04_an_altered_inherited_record_is_refused",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_sg04_an_altered_inherited_record_is_refused",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "d963eaf6b0a2098ebf491b2d14b401776daf2947cbe2f62cf53f94217c381ca9"
+  },
+  {
+   "mutant": "L118 'sent, then no reply' reported as a failure",
+   "file": "umbrella/lab/federation/remote.py",
+   "owner": "tests.test_lab_twoprocess.TwoProcess.test_tp02_a_peer_that_acted_and_died_is_unknown_then_resolved_by_its_status",
+   "verdict": "KILLED",
+   "targetProperty": "'sent, then no reply' reported as a failure",
+   "intendedDetector": "tests.test_lab_twoprocess.TwoProcess.test_tp02_a_peer_that_acted_and_died_is_unknown_then_resolved_by_its_status",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_tp02_a_peer_that_acted_and_died_is_unknown_then_resolved_by_its_status",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "7add66cd9b4f1c48fd74da2108c341650d3dce51b09d00a88d8c36ee9b98241c"
+  },
+  {
+   "mutant": "L119 the peer re-executes a duplicate delivery",
+   "file": "umbrella/lab/federation/peer_server.py",
+   "owner": "tests.test_lab_twoprocess.TwoProcess.test_tp05_a_duplicate_delivery_executes_once",
+   "verdict": "KILLED",
+   "targetProperty": "the peer re-executes a duplicate delivery",
+   "intendedDetector": "tests.test_lab_twoprocess.TwoProcess.test_tp05_a_duplicate_delivery_executes_once",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_tp05_a_duplicate_delivery_executes_once",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "f90e2c782ac5bdcffa947c64ff747dfbec557e39adbac75a911c281bfe505e11"
+  },
+  {
+   "mutant": "L120 the peer executes unverified requests",
+   "file": "umbrella/lab/federation/peer_server.py",
+   "owner": "tests.test_lab_twoprocess.TwoProcess.test_tp04_the_peer_refuses_unverifiable_requests_and_the_kernel_never_records_them_as_results",
+   "verdict": "KILLED",
+   "targetProperty": "the peer executes unverified requests",
+   "intendedDetector": "tests.test_lab_twoprocess.TwoProcess.test_tp04_the_peer_refuses_unverifiable_requests_and_the_kernel_never_records_them_as_results",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_tp04_the_peer_refuses_unverifiable_requests_and_the_kernel_never_records_them_as_results",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "f90e2c782ac5bdcffa947c64ff747dfbec557e39adbac75a911c281bfe505e11"
+  },
+  {
+   "mutant": "L121 the peer's status ignores its persisted store",
+   "file": "umbrella/lab/federation/peer_server.py",
+   "owner": "tests.test_lab_twoprocess.TwoProcess.test_tp02_a_peer_that_acted_and_died_is_unknown_then_resolved_by_its_status",
+   "verdict": "KILLED",
+   "targetProperty": "the peer's status ignores its persisted store",
+   "intendedDetector": "tests.test_lab_twoprocess.TwoProcess.test_tp02_a_peer_that_acted_and_died_is_unknown_then_resolved_by_its_status",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_tp02_a_peer_that_acted_and_died_is_unknown_then_resolved_by_its_status",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "f90e2c782ac5bdcffa947c64ff747dfbec557e39adbac75a911c281bfe505e11"
+  },
+  {
+   "mutant": "L122 the peer acknowledges before the execution is durable",
+   "file": "umbrella/lab/federation/peer_server.py",
+   "owner": "tests.test_lab_twoprocess.TwoProcess.test_tp02_a_peer_that_acted_and_died_is_unknown_then_resolved_by_its_status",
+   "verdict": "KILLED",
+   "targetProperty": "the peer acknowledges before the execution is durable",
+   "intendedDetector": "tests.test_lab_twoprocess.TwoProcess.test_tp02_a_peer_that_acted_and_died_is_unknown_then_resolved_by_its_status",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_tp02_a_peer_that_acted_and_died_is_unknown_then_resolved_by_its_status",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "f90e2c782ac5bdcffa947c64ff747dfbec557e39adbac75a911c281bfe505e11"
+  },
+  {
+   "mutant": "L123 'nothing was sent' reported as an unknown outcome",
+   "file": "umbrella/lab/federation/remote.py",
+   "owner": "tests.test_lab_twoprocess.TwoProcess.test_tp03_nothing_sent_is_a_failure_and_the_breaker_isolates_an_unreachable_peer",
+   "verdict": "KILLED",
+   "targetProperty": "'nothing was sent' reported as an unknown outcome",
+   "intendedDetector": "tests.test_lab_twoprocess.TwoProcess.test_tp03_nothing_sent_is_a_failure_and_the_breaker_isolates_an_unreachable_peer",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_tp03_nothing_sent_is_a_failure_and_the_breaker_isolates_an_unreachable_peer",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "7add66cd9b4f1c48fd74da2108c341650d3dce51b09d00a88d8c36ee9b98241c"
+  },
+  {
+   "mutant": "L124 a peer's refusal recorded as a result",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_twoprocess.TwoProcess.test_tp04_the_peer_refuses_unverifiable_requests_and_the_kernel_never_records_them_as_results",
+   "verdict": "KILLED",
+   "targetProperty": "a peer's refusal recorded as a result",
+   "intendedDetector": "tests.test_lab_twoprocess.TwoProcess.test_tp04_the_peer_refuses_unverifiable_requests_and_the_kernel_never_records_them_as_results",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_tp04_the_peer_refuses_unverifiable_requests_and_the_kernel_never_records_them_as_results",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L125 the unknown outcome's cause is discarded",
+   "file": "umbrella/lab/microkernel/kernel.py",
+   "owner": "tests.test_lab_twoprocess.TwoProcess.test_tp07_a_hanging_peer_is_unknown_and_ends_with_a_human",
+   "verdict": "KILLED",
+   "targetProperty": "the unknown outcome's cause is discarded",
+   "intendedDetector": "tests.test_lab_twoprocess.TwoProcess.test_tp07_a_hanging_peer_is_unknown_and_ends_with_a_human",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_tp07_a_hanging_peer_is_unknown_and_ends_with_a_human",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "52cc5ded90c4b42e968c7c3a8b7096d8c9a22cc9c77be0be6276d2301751dab8"
+  },
+  {
+   "mutant": "L126 the peer has no read deadline (a stalled connection holds it)",
+   "file": "umbrella/lab/federation/peer_server.py",
+   "owner": "tests.test_lab_hostile.Hostile.test_hs07_the_process_boundary",
+   "verdict": "KILLED",
+   "targetProperty": "the peer has no read deadline (a stalled connection holds it)",
+   "intendedDetector": "tests.test_lab_hostile.Hostile.test_hs07_the_process_boundary",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_hs07_the_process_boundary",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "f90e2c782ac5bdcffa947c64ff747dfbec557e39adbac75a911c281bfe505e11"
+  },
+  {
+   "mutant": "L128 an unsigned status query is answered",
+   "file": "umbrella/lab/federation/peer_server.py",
+   "owner": "tests.test_lab_hostile.Hostile.test_hs07_the_process_boundary",
+   "verdict": "KILLED",
+   "targetProperty": "an unsigned status query is answered",
+   "intendedDetector": "tests.test_lab_hostile.Hostile.test_hs07_the_process_boundary",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_hs07_the_process_boundary",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "f90e2c782ac5bdcffa947c64ff747dfbec557e39adbac75a911c281bfe505e11"
+  },
+  {
+   "mutant": "L129 a signed frame of an unknown type is executed",
+   "file": "umbrella/lab/federation/peer_server.py",
+   "owner": "tests.test_lab_hostile.Hostile.test_hs07_the_process_boundary",
+   "verdict": "KILLED",
+   "targetProperty": "a signed frame of an unknown type is executed",
+   "intendedDetector": "tests.test_lab_hostile.Hostile.test_hs07_the_process_boundary",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_hs07_the_process_boundary",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "f90e2c782ac5bdcffa947c64ff747dfbec557e39adbac75a911c281bfe505e11"
+  },
+  {
+   "mutant": "L130 the client accepts a reply bound to another request",
+   "file": "umbrella/lab/federation/remote.py",
+   "owner": "tests.test_lab_hostile.Hostile.test_hs07_the_process_boundary",
+   "verdict": "KILLED",
+   "targetProperty": "the client accepts a reply bound to another request",
+   "intendedDetector": "tests.test_lab_hostile.Hostile.test_hs07_the_process_boundary",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_hs07_the_process_boundary",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "7add66cd9b4f1c48fd74da2108c341650d3dce51b09d00a88d8c36ee9b98241c"
+  },
+  {
+   "mutant": "L131 claiming a request id is not atomic (concurrent duplicates both run)",
+   "file": "umbrella/lab/federation/peer_server.py",
+   "owner": "tests.test_lab_concurrency.Concurrency.test_cc01_twenty_simultaneous_duplicate_deliveries_execute_once",
+   "verdict": "KILLED",
+   "targetProperty": "claiming a request id is not atomic (concurrent duplicates both run)",
+   "intendedDetector": "tests.test_lab_concurrency.Concurrency.test_cc01_twenty_simultaneous_duplicate_deliveries_execute_once",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cc01_twenty_simultaneous_duplicate_deliveries_execute_once",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "f90e2c782ac5bdcffa947c64ff747dfbec557e39adbac75a911c281bfe505e11"
+  },
+  {
+   "mutant": "L132 a fenced request id is still executed",
+   "file": "umbrella/lab/federation/peer_server.py",
+   "owner": "tests.test_lab_concurrency.Concurrency.test_cc05_a_closed_request_id_stays_closed_across_a_peer_restart",
+   "verdict": "KILLED",
+   "targetProperty": "a fenced request id is still executed",
+   "intendedDetector": "tests.test_lab_concurrency.Concurrency.test_cc05_a_closed_request_id_stays_closed_across_a_peer_restart",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cc05_a_closed_request_id_stays_closed_across_a_peer_restart",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "f90e2c782ac5bdcffa947c64ff747dfbec557e39adbac75a911c281bfe505e11"
+  },
+  {
+   "mutant": "L133 a NOT_DONE status does not fence the id",
+   "file": "umbrella/lab/federation/peer_server.py",
+   "owner": "tests.test_lab_concurrency.Concurrency.test_cc04_a_not_done_status_is_final_even_for_a_request_still_on_its_way_in",
+   "verdict": "KILLED",
+   "targetProperty": "a NOT_DONE status does not fence the id",
+   "intendedDetector": "tests.test_lab_concurrency.Concurrency.test_cc04_a_not_done_status_is_final_even_for_a_request_still_on_its_way_in",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cc04_a_not_done_status_is_final_even_for_a_request_still_on_its_way_in",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "f90e2c782ac5bdcffa947c64ff747dfbec557e39adbac75a911c281bfe505e11"
+  },
+  {
+   "mutant": "L134 fences are not persisted (a restart forgets them)",
+   "file": "umbrella/lab/federation/peer_server.py",
+   "owner": "tests.test_lab_concurrency.Concurrency.test_cc05_a_closed_request_id_stays_closed_across_a_peer_restart",
+   "verdict": "KILLED",
+   "targetProperty": "fences are not persisted (a restart forgets them)",
+   "intendedDetector": "tests.test_lab_concurrency.Concurrency.test_cc05_a_closed_request_id_stays_closed_across_a_peer_restart",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cc05_a_closed_request_id_stays_closed_across_a_peer_restart",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "f90e2c782ac5bdcffa947c64ff747dfbec557e39adbac75a911c281bfe505e11"
+  },
+  {
+   "mutant": "L135 an in-progress request reported as NOT_DONE",
+   "file": "umbrella/lab/federation/peer_server.py",
+   "owner": "tests.test_lab_concurrency.Concurrency.test_cc03_a_hanging_request_does_not_stop_the_peer_answering_about_others",
+   "verdict": "KILLED",
+   "targetProperty": "an in-progress request reported as NOT_DONE",
+   "intendedDetector": "tests.test_lab_concurrency.Concurrency.test_cc03_a_hanging_request_does_not_stop_the_peer_answering_about_others",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cc03_a_hanging_request_does_not_stop_the_peer_answering_about_others",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "f90e2c782ac5bdcffa947c64ff747dfbec557e39adbac75a911c281bfe505e11"
+  },
+  {
+   "mutant": "L136 a waiting duplicate answers before the one execution completes",
+   "file": "umbrella/lab/federation/peer_server.py",
+   "owner": "tests.test_lab_concurrency.Concurrency.test_cc01_twenty_simultaneous_duplicate_deliveries_execute_once",
+   "verdict": "KILLED",
+   "targetProperty": "a waiting duplicate answers before the one execution completes",
+   "intendedDetector": "tests.test_lab_concurrency.Concurrency.test_cc01_twenty_simultaneous_duplicate_deliveries_execute_once",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cc01_twenty_simultaneous_duplicate_deliveries_execute_once",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "f90e2c782ac5bdcffa947c64ff747dfbec557e39adbac75a911c281bfe505e11"
+  },
+  {
+   "mutant": "L137 a worker that dies in an exception leaks its slot",
+   "file": "umbrella/lab/federation/peer_server.py",
+   "owner": "tests.test_lab_hostile.Hostile.test_hs07_the_process_boundary",
+   "verdict": "KILLED",
+   "targetProperty": "a worker that dies in an exception leaks its slot",
+   "intendedDetector": "tests.test_lab_hostile.Hostile.test_hs07_the_process_boundary",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_hs07_the_process_boundary",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "f90e2c782ac5bdcffa947c64ff747dfbec557e39adbac75a911c281bfe505e11"
+  },
+  {
+   "mutant": "L138 registry events are not verified against the root",
+   "file": "umbrella/lab/attest/custody.py",
+   "owner": "tests.test_lab_custody.Custody.test_cu03_the_registry_itself_cannot_be_forged",
+   "verdict": "KILLED",
+   "targetProperty": "registry events are not verified against the root",
+   "intendedDetector": "tests.test_lab_custody.Custody.test_cu03_the_registry_itself_cannot_be_forged",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cu03_the_registry_itself_cannot_be_forged",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "34dfa84146740a156fa315266c028fb02ecac9e006d89a2897cd766a06a25304"
+  },
+  {
+   "mutant": "L139 the custody chain's linkage is not checked",
+   "file": "umbrella/lab/attest/custody.py",
+   "owner": "tests.test_lab_custody.Custody.test_cu03_the_registry_itself_cannot_be_forged",
+   "verdict": "KILLED",
+   "targetProperty": "the custody chain's linkage is not checked",
+   "intendedDetector": "tests.test_lab_custody.Custody.test_cu03_the_registry_itself_cannot_be_forged",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cu03_the_registry_itself_cannot_be_forged",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "34dfa84146740a156fa315266c028fb02ecac9e006d89a2897cd766a06a25304"
+  },
+  {
+   "mutant": "L140 a pinned custody head is ignored",
+   "file": "umbrella/lab/attest/custody.py",
+   "owner": "tests.test_lab_custody.Custody.test_cu03_the_registry_itself_cannot_be_forged",
+   "verdict": "KILLED",
+   "targetProperty": "a pinned custody head is ignored",
+   "intendedDetector": "tests.test_lab_custody.Custody.test_cu03_the_registry_itself_cannot_be_forged",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cu03_the_registry_itself_cannot_be_forged",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "34dfa84146740a156fa315266c028fb02ecac9e006d89a2897cd766a06a25304"
+  },
+  {
+   "mutant": "L141 a revoked key's signatures still verify",
+   "file": "umbrella/lab/attest/signing.py",
+   "owner": "tests.test_lab_custody.Custody.test_cu02_revocation_refuses_everything_and_re_attestation_restores_what_was_re_verified",
+   "verdict": "KILLED",
+   "targetProperty": "a revoked key's signatures still verify",
+   "intendedDetector": "tests.test_lab_custody.Custody.test_cu02_revocation_refuses_everything_and_re_attestation_restores_what_was_re_verified",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cu02_revocation_refuses_everything_and_re_attestation_restores_what_was_re_verified",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "6aaeaf1be3514ffe9cf77ae2b610a45f3c2d04481770a898033da2d204a4fe35"
+  },
+  {
+   "mutant": "L142 a retired key's new signatures verify",
+   "file": "umbrella/lab/attest/signing.py",
+   "owner": "tests.test_lab_custody.Custody.test_cu01_rotation_keeps_the_past_and_refuses_the_retired_keys_future",
+   "verdict": "KILLED",
+   "targetProperty": "a retired key's new signatures verify",
+   "intendedDetector": "tests.test_lab_custody.Custody.test_cu01_rotation_keeps_the_past_and_refuses_the_retired_keys_future",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cu01_rotation_keeps_the_past_and_refuses_the_retired_keys_future",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "6aaeaf1be3514ffe9cf77ae2b610a45f3c2d04481770a898033da2d204a4fe35"
+  },
+  {
+   "mutant": "L143 a pinned root is ignored",
+   "file": "umbrella/lab/attest/custody.py",
+   "owner": "tests.test_lab_custody.Custody.test_cu03_the_registry_itself_cannot_be_forged",
+   "verdict": "KILLED",
+   "targetProperty": "a pinned root is ignored",
+   "intendedDetector": "tests.test_lab_custody.Custody.test_cu03_the_registry_itself_cannot_be_forged",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cu03_the_registry_itself_cannot_be_forged",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "34dfa84146740a156fa315266c028fb02ecac9e006d89a2897cd766a06a25304"
+  },
+  {
+   "mutant": "L144 the old root still signs after a rotation",
+   "file": "umbrella/lab/attest/custody.py",
+   "owner": "tests.test_lab_custody.Custody.test_cu06_after_rotation_the_old_root_signs_nothing_and_never_returns",
+   "verdict": "KILLED",
+   "targetProperty": "the old root still signs after a rotation",
+   "intendedDetector": "tests.test_lab_custody.Custody.test_cu06_after_rotation_the_old_root_signs_nothing_and_never_returns",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cu06_after_rotation_the_old_root_signs_nothing_and_never_returns",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "34dfa84146740a156fa315266c028fb02ecac9e006d89a2897cd766a06a25304"
+  },
+  {
+   "mutant": "L145 a root rotation without proof of possession is accepted",
+   "file": "umbrella/lab/attest/custody.py",
+   "owner": "tests.test_lab_custody.Custody.test_cu07_a_rotation_without_proof_of_possession_is_refused",
+   "verdict": "KILLED",
+   "targetProperty": "a root rotation without proof of possession is accepted",
+   "intendedDetector": "tests.test_lab_custody.Custody.test_cu07_a_rotation_without_proof_of_possession_is_refused",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cu07_a_rotation_without_proof_of_possession_is_refused",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "34dfa84146740a156fa315266c028fb02ecac9e006d89a2897cd766a06a25304"
+  },
+  {
+   "mutant": "L146 a former root may return",
+   "file": "umbrella/lab/attest/custody.py",
+   "owner": "tests.test_lab_custody.Custody.test_cu06_after_rotation_the_old_root_signs_nothing_and_never_returns",
+   "verdict": "KILLED",
+   "targetProperty": "a former root may return",
+   "intendedDetector": "tests.test_lab_custody.Custody.test_cu06_after_rotation_the_old_root_signs_nothing_and_never_returns",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cu06_after_rotation_the_old_root_signs_nothing_and_never_returns",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "34dfa84146740a156fa315266c028fb02ecac9e006d89a2897cd766a06a25304"
+  },
+  {
+   "mutant": "L147 a pinned head demands equality (growth refused)",
+   "file": "umbrella/lab/attest/custody.py",
+   "owner": "tests.test_lab_custody.Custody.test_cu08_a_seen_head_refuses_forks_and_truncation_but_allows_growth",
+   "verdict": "KILLED",
+   "targetProperty": "a pinned head demands equality (growth refused)",
+   "intendedDetector": "tests.test_lab_custody.Custody.test_cu08_a_seen_head_refuses_forks_and_truncation_but_allows_growth",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_cu08_a_seen_head_refuses_forks_and_truncation_but_allows_growth",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "34dfa84146740a156fa315266c028fb02ecac9e006d89a2897cd766a06a25304"
+  },
+  {
+   "mutant": "L148 a writer does not notice appends it did not make",
+   "file": "umbrella/lab/durable/kernel.py",
+   "owner": "tests.test_lab_writers.Writers.test_wr01_the_newest_writer_wins_and_the_zombie_is_fenced_before_it_executes",
+   "verdict": "KILLED",
+   "targetProperty": "a writer does not notice appends it did not make",
+   "intendedDetector": "tests.test_lab_writers.Writers.test_wr01_the_newest_writer_wins_and_the_zombie_is_fenced_before_it_executes",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_wr01_the_newest_writer_wins_and_the_zombie_is_fenced_before_it_executes",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "8218ccdd53acbf0fae54ce5f5389610697affa1c53de8f0a6ffaeef6bb92506a"
+  },
+  {
+   "mutant": "L149 a takeover leaves no WRITER record (the old writer is not fenced)",
+   "file": "umbrella/lab/durable/kernel.py",
+   "owner": "tests.test_lab_writers.Writers.test_wr01_the_newest_writer_wins_and_the_zombie_is_fenced_before_it_executes",
+   "verdict": "KILLED",
+   "targetProperty": "a takeover leaves no WRITER record (the old writer is not fenced)",
+   "intendedDetector": "tests.test_lab_writers.Writers.test_wr01_the_newest_writer_wins_and_the_zombie_is_fenced_before_it_executes",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_wr01_the_newest_writer_wins_and_the_zombie_is_fenced_before_it_executes",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "8218ccdd53acbf0fae54ce5f5389610697affa1c53de8f0a6ffaeef6bb92506a"
+  },
+  {
+   "mutant": "L150 EXECUTING is persisted before the refusal checks (phantom executions)",
+   "file": "umbrella/lab/durable/kernel.py",
+   "owner": "tests.test_lab_writers.Writers.test_wr03_a_refused_route_leaves_no_phantom_execution",
+   "verdict": "KILLED",
+   "targetProperty": "EXECUTING is persisted before the refusal checks (phantom executions)",
+   "intendedDetector": "tests.test_lab_writers.Writers.test_wr03_a_refused_route_leaves_no_phantom_execution",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_wr03_a_refused_route_leaves_no_phantom_execution",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "8218ccdd53acbf0fae54ce5f5389610697affa1c53de8f0a6ffaeef6bb92506a"
+  },
+  {
+   "mutant": "L151 a takeover does not cut a torn tail",
+   "file": "umbrella/lab/durable/kernel.py",
+   "owner": "tests.test_lab_writers.Writers.test_wr04_a_takeover_cuts_a_torn_tail_but_refuses_a_corrupt_log",
+   "verdict": "KILLED",
+   "targetProperty": "a takeover does not cut a torn tail",
+   "intendedDetector": "tests.test_lab_writers.Writers.test_wr04_a_takeover_cuts_a_torn_tail_but_refuses_a_corrupt_log",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_wr04_a_takeover_cuts_a_torn_tail_but_refuses_a_corrupt_log",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "8218ccdd53acbf0fae54ce5f5389610697affa1c53de8f0a6ffaeef6bb92506a"
+  },
+  {
+   "mutant": "L152 a corrupt or broken log is written over",
+   "file": "umbrella/lab/durable/kernel.py",
+   "owner": "tests.test_lab_writers.Writers.test_wr04_a_takeover_cuts_a_torn_tail_but_refuses_a_corrupt_log",
+   "verdict": "KILLED",
+   "targetProperty": "a corrupt or broken log is written over",
+   "intendedDetector": "tests.test_lab_writers.Writers.test_wr04_a_takeover_cuts_a_torn_tail_but_refuses_a_corrupt_log",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_wr04_a_takeover_cuts_a_torn_tail_but_refuses_a_corrupt_log",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "8218ccdd53acbf0fae54ce5f5389610697affa1c53de8f0a6ffaeef6bb92506a"
+  },
+  {
+   "mutant": "L153 the replay guard is off (a consumed request id is accepted again)",
+   "file": "umbrella/lab/federation/proof_peer.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp06_replayed_and_duplicated_deliveries_are_accepted_once_even_across_a_restart",
+   "verdict": "KILLED",
+   "targetProperty": "the replay guard is off (a consumed request id is accepted again)",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp06_replayed_and_duplicated_deliveries_are_accepted_once_even_across_a_restart",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp06_replayed_and_duplicated_deliveries_are_accepted_once_even_across_a_restart",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b99f8dd7bd8ab5b10411cb36cb18eb86c15a35426957da66fe4b9b80b52dad69"
+  },
+  {
+   "mutant": "L154 an acceptance is not persisted (a restart forgets it)",
+   "file": "umbrella/lab/federation/proof_peer.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp06_replayed_and_duplicated_deliveries_are_accepted_once_even_across_a_restart",
+   "verdict": "KILLED",
+   "targetProperty": "an acceptance is not persisted (a restart forgets it)",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp06_replayed_and_duplicated_deliveries_are_accepted_once_even_across_a_restart",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp06_replayed_and_duplicated_deliveries_are_accepted_once_even_across_a_restart",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b99f8dd7bd8ab5b10411cb36cb18eb86c15a35426957da66fe4b9b80b52dad69"
+  },
+  {
+   "mutant": "L155 a NOT_DONE status does not fence the id",
+   "file": "umbrella/lab/federation/proof_peer.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp07_a_receiver_that_dies_around_consumption_is_recovered_by_a_signed_status",
+   "verdict": "KILLED",
+   "targetProperty": "a NOT_DONE status does not fence the id",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp07_a_receiver_that_dies_around_consumption_is_recovered_by_a_signed_status",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp07_a_receiver_that_dies_around_consumption_is_recovered_by_a_signed_status",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b99f8dd7bd8ab5b10411cb36cb18eb86c15a35426957da66fe4b9b80b52dad69"
+  },
+  {
+   "mutant": "L156 freshness judged by the SENDER's clock",
+   "file": "umbrella/lab/federation/proof_peer.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp09_clocks_that_disagree_are_judged_by_the_receiver_within_a_stated_skew",
+   "verdict": "KILLED",
+   "targetProperty": "freshness judged by the SENDER's clock",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp09_clocks_that_disagree_are_judged_by_the_receiver_within_a_stated_skew",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp09_clocks_that_disagree_are_judged_by_the_receiver_within_a_stated_skew",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b99f8dd7bd8ab5b10411cb36cb18eb86c15a35426957da66fe4b9b80b52dad69"
+  },
+  {
+   "mutant": "L157 a replaced sender's older epoch is accepted",
+   "file": "umbrella/lab/federation/proof_peer.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp08_order_comes_from_sender_epoch_and_sequence_never_from_clocks",
+   "verdict": "KILLED",
+   "targetProperty": "a replaced sender's older epoch is accepted",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp08_order_comes_from_sender_epoch_and_sequence_never_from_clocks",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp08_order_comes_from_sender_epoch_and_sequence_never_from_clocks",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b99f8dd7bd8ab5b10411cb36cb18eb86c15a35426957da66fe4b9b80b52dad69"
+  },
+  {
+   "mutant": "L158 a reordered delivery is accepted",
+   "file": "umbrella/lab/federation/proof_peer.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp08_order_comes_from_sender_epoch_and_sequence_never_from_clocks",
+   "verdict": "KILLED",
+   "targetProperty": "a reordered delivery is accepted",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp08_order_comes_from_sender_epoch_and_sequence_never_from_clocks",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp08_order_comes_from_sender_epoch_and_sequence_never_from_clocks",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b99f8dd7bd8ab5b10411cb36cb18eb86c15a35426957da66fe4b9b80b52dad69"
+  },
+  {
+   "mutant": "L159 unknown fields are ignored",
+   "file": "umbrella/lab/federation/proof_peer.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp11_unknown_fields_and_newer_protocol_versions_are_refused_not_ignored",
+   "verdict": "KILLED",
+   "targetProperty": "unknown fields are ignored",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp11_unknown_fields_and_newer_protocol_versions_are_refused_not_ignored",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp11_unknown_fields_and_newer_protocol_versions_are_refused_not_ignored",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b99f8dd7bd8ab5b10411cb36cb18eb86c15a35426957da66fe4b9b80b52dad69"
+  },
+  {
+   "mutant": "L160 a newer protocol version is accepted",
+   "file": "umbrella/lab/federation/proof_peer.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp11_unknown_fields_and_newer_protocol_versions_are_refused_not_ignored",
+   "verdict": "KILLED",
+   "targetProperty": "a newer protocol version is accepted",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp11_unknown_fields_and_newer_protocol_versions_are_refused_not_ignored",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp11_unknown_fields_and_newer_protocol_versions_are_refused_not_ignored",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b99f8dd7bd8ab5b10411cb36cb18eb86c15a35426957da66fe4b9b80b52dad69"
+  },
+  {
+   "mutant": "L161 the parameters digest is not checked",
+   "file": "umbrella/lab/federation/proof_peer.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp03_target_or_parameters_changed_in_transit_are_refused",
+   "verdict": "KILLED",
+   "targetProperty": "the parameters digest is not checked",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp03_target_or_parameters_changed_in_transit_are_refused",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp03_target_or_parameters_changed_in_transit_are_refused",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b99f8dd7bd8ab5b10411cb36cb18eb86c15a35426957da66fe4b9b80b52dad69"
+  },
+  {
+   "mutant": "L162 an evidence dependency's lifetime is ignored",
+   "file": "umbrella/lab/proofcarrying/protocol.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp04_stale_evidence_is_judged_by_the_receiver_and_refused",
+   "verdict": "KILLED",
+   "targetProperty": "an evidence dependency's lifetime is ignored",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp04_stale_evidence_is_judged_by_the_receiver_and_refused",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp04_stale_evidence_is_judged_by_the_receiver_and_refused",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ff30349677b30a991d2b449d80da60cc8e2ab5675ebb333393598b6ce18da796"
+  },
+  {
+   "mutant": "L163 an approval for another action is accepted",
+   "file": "umbrella/lab/proofcarrying/protocol.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp05_an_approval_approves_one_thing_only",
+   "verdict": "KILLED",
+   "targetProperty": "an approval for another action is accepted",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp05_an_approval_approves_one_thing_only",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp05_an_approval_approves_one_thing_only",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ff30349677b30a991d2b449d80da60cc8e2ab5675ebb333393598b6ce18da796"
+  },
+  {
+   "mutant": "L164 an unscoped approval is accepted",
+   "file": "umbrella/lab/proofcarrying/protocol.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp05_an_approval_approves_one_thing_only",
+   "verdict": "KILLED",
+   "targetProperty": "an unscoped approval is accepted",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp05_an_approval_approves_one_thing_only",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp05_an_approval_approves_one_thing_only",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "ff30349677b30a991d2b449d80da60cc8e2ab5675ebb333393598b6ce18da796"
+  },
+  {
+   "mutant": "L165 a status query is answered for anyone",
+   "file": "umbrella/lab/federation/proof_peer.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp07_a_receiver_that_dies_around_consumption_is_recovered_by_a_signed_status",
+   "verdict": "KILLED",
+   "targetProperty": "a status query is answered for anyone",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp07_a_receiver_that_dies_around_consumption_is_recovered_by_a_signed_status",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp07_a_receiver_that_dies_around_consumption_is_recovered_by_a_signed_status",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b99f8dd7bd8ab5b10411cb36cb18eb86c15a35426957da66fe4b9b80b52dad69"
+  },
+  {
+   "mutant": "L166 a response is not bound to the request's content",
+   "file": "umbrella/lab/federation/proof_peer.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp01_a_valid_proof_crosses_and_its_complete_context_and_truth_survive",
+   "verdict": "KILLED",
+   "targetProperty": "a response is not bound to the request's content",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp01_a_valid_proof_crosses_and_its_complete_context_and_truth_survive",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp01_a_valid_proof_crosses_and_its_complete_context_and_truth_survive",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b99f8dd7bd8ab5b10411cb36cb18eb86c15a35426957da66fe4b9b80b52dad69"
+  },
+  {
+   "mutant": "L167 the verdict does not separate the dimensions",
+   "file": "umbrella/lab/federation/proof_peer.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp12_a_cryptographically_valid_proof_stops_being_authorized_when_state_changes",
+   "verdict": "KILLED",
+   "targetProperty": "the verdict does not separate the dimensions",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp12_a_cryptographically_valid_proof_stops_being_authorized_when_state_changes",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp12_a_cryptographically_valid_proof_stops_being_authorized_when_state_changes",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b99f8dd7bd8ab5b10411cb36cb18eb86c15a35426957da66fe4b9b80b52dad69"
+  },
+  {
+   "mutant": "L168 an authenticated but refused request does not advance the sender's epoch",
+   "file": "umbrella/lab/federation/proof_peer.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp08b_a_newer_epoch_seen_only_in_a_refused_request_still_fences_the_old_one",
+   "verdict": "KILLED",
+   "targetProperty": "an authenticated but refused request does not advance the sender's epoch",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp08b_a_newer_epoch_seen_only_in_a_refused_request_still_fences_the_old_one",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp08b_a_newer_epoch_seen_only_in_a_refused_request_still_fences_the_old_one",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b99f8dd7bd8ab5b10411cb36cb18eb86c15a35426957da66fe4b9b80b52dad69"
+  },
+  {
+   "mutant": "L169 a learned epoch is not persisted (a restart forgets it)",
+   "file": "umbrella/lab/federation/proof_peer.py",
+   "owner": "tests.test_lab_proofprocess.ProofProcess.test_pp08b_a_newer_epoch_seen_only_in_a_refused_request_still_fences_the_old_one",
+   "verdict": "KILLED",
+   "targetProperty": "a learned epoch is not persisted (a restart forgets it)",
+   "intendedDetector": "tests.test_lab_proofprocess.ProofProcess.test_pp08b_a_newer_epoch_seen_only_in_a_refused_request_still_fences_the_old_one",
+   "actualDetector": {
+    "kind": "FAIL",
+    "test": "test_pp08b_a_newer_epoch_seen_only_in_a_refused_request_still_fences_the_old_one",
+    "exception": "AssertionError"
+   },
+   "credited": true,
+   "detail": "the intended test's assertion fails with the fault and passes without it",
+   "fileSha256": "b99f8dd7bd8ab5b10411cb36cb18eb86c15a35426957da66fe4b9b80b52dad69"
+  }
+ ],
+ "signedAt": "2026-09-30T20:14:44Z",
+ "signature": {
+  "keyId": "EVK-339e842555d2e427",
+  "alg": "Ed25519",
+  "sig": "352269fbf092ba13617a36cabca410e52c1b352231d7427427c8d43e27e1013e17918e35b1f9479bd943050f31a323686a7dde4af8ae54309af1204b5a63100c"
+ }
+}

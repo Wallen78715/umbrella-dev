@@ -1,0 +1,27 @@
+{
+ "experiment": "MISSION COMPILER (intent -> validated graph -> bounded execution) -- the labs joined",
+ "stage": "X5 -- HOSTILE-TESTED (8 planted faults killed by their owning tests)",
+ "PROBLEM": "workflows were hand-coded; nothing analysed a mission graph before execution, nothing bound execution to the analysed graph, and authority, policy, time and evidence lived in separate mechanisms",
+ "HYPOTHESIS": "if grants are derived from the compiled policy, static analysis refuses unsafe graphs before execution, the mission type restricts routes at compile time, and execution runs only a digest-bound unchanged graph under an unchanged policy through the microkernel, then 'a workflow did something its policy, type or analysis did not allow' becomes structurally impossible",
+ "NOVEL CAPABILITY": "grants_from_policy (Wave 5 -> Wave 2), compile_mission with nine BLOCKING findings (MISSING_CAPABILITY, ILLEGAL_AUTHORITY, CYCLE, IRREVERSIBLE_WITHOUT_COMPENSATION, UNAVAILABLE_PEER, STALE_DEPENDENCY, PRIVACY_VIOLATION, UNSUPPORTED_VERSION, TYPE_VIOLATION), a graph digest covering steps AND analysis outcome, execute() through the microkernel recorded in the causal graph (COMMAND -> APPROVAL -> MISSION -> ROUTE -> EVIDENCE) and the flight recorder, failure-aware paths (primary, degraded, abort, escalation, recovery), one action vocabulary for every lab (\u00a7154)",
+ "WHAT EXISTS": "umbrella/lab/missions/compiler.py, umbrella/lab/vocabulary.py; tests/test_lab_missions.py (6 tests, 7 subtests); faults L32-L39",
+ "WHAT IS SIMULATED": "the capability registry is a dict; peers are handlers; the requester's identity is a label (signatures live in the proof-carrying lab and are not yet on this path)",
+ "WHAT WAS TESTED": "compile-execute-record round trip with dependency order; each of the nine unsafe classes refused before execution and refused again at execute(); a write never placed in a READ_ONLY graph; grants only from MAY rules with the policy digest carried; tampered graph, forced executable flag and changed policy all refused; execution stops at the first non-RESULT step",
+ "WHAT FAILED": "two things, both fixed: the labs disagreed on the action vocabulary ('mutate' vs 'write'); the graph digest did not cover the analysis outcome, so a forced 'executable' flag could have run a refused graph",
+ "AUTHORITY BOUNDARY": "the compiler derives grants from a human-authored policy and never invents one; execute() adds no authority; a READ_ONLY mission has no write route to exercise",
+ "PRIVACY BOUNDARY": "CHILD or SENSITIVE data needs an explicit permit in the intent or the graph is refused",
+ "FAILURE MODE": "REFUSED_BEFORE_EXECUTION with codes; at run time FAILED or OUTCOME_UNKNOWN with the aborting step named; nothing after an abort runs",
+ "UNKNOWN MODE": "OUTCOME_UNKNOWN propagates to the mission and stops it; the escalation path names it for a human",
+ "NEGATIVE CONTROL": "evidence/lab-mutation-results.json (L32-L39)",
+ "EVIDENCE": {
+  "tests": "tests/test_lab_missions.py",
+  "faults": "evidence/lab-mutation-results.json"
+ },
+ "POSSIBLE VALUE": "Collection 1's missions.compile()/seam could become this: analysis before execution, a digest-bound graph, and one policy as the source of every grant",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "signed requests on this path (the proof-carrying lab is not yet wired in)",
+  "persistence or crash consistency",
+  "any independent review",
+  "performance"
+ ]
+}

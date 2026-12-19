@@ -1,0 +1,32 @@
+{
+ "record": "TRACK-2 -> EMPIRE TECHNOLOGY PACKAGE 3 (\u00a7210) -- supersedes packages 1 and 2",
+ "file": "UMBRELLA-2-TECHNOLOGY-PACKAGE-3.zip",
+ "sha256": "91515de4153040b4c82da9b49676131f762ebe4607ba516c5b5c95eeb0d56517",
+ "bytes": 126973,
+ "source": {
+  "tag": "umbrella-2-frontier-candidate-4",
+  "commit": "8ab0a61",
+  "builtFrom": "git archive of the tag; Foundation from the tag's FOUNDATION.json; import closure to a fixed point"
+ },
+ "contents": {
+  "foundation": 12,
+  "instruments": 3,
+  "owningTests": 15,
+  "excludedTests": {
+   "tests/test_lab_assurance.py": "reads the source repository's test tree and evidence",
+   "tests/test_lab_hostile.py": "its assurance and presentation campaigns read the source repository"
+  },
+  "plantedFaults": 104,
+  "killed": 104
+ },
+ "verification": {
+  "freshUnzip": "every checksum OK; verify.py: hashes OK and 15 owning tests OK in a minimal environment",
+  "tamper": "a one-byte change to temporal/engine.py -> MISMATCH"
+ },
+ "carries": [
+  "package 1's errata",
+  "package 2's classification note",
+  "the differential, hostile and mutation evidence"
+ ],
+ "status": "DELIVERED, NOT INTAKEN"
+}

@@ -1,0 +1,8 @@
+{
+ "event": "INTEGRITY FINDING (clean room, Wave 18): umbrella/lab/quarantine/ was never committed",
+ "at": "2026-09-28T08:51:57Z",
+ "cause": "the inherited .gitignore ignores 'quarantine/' (Track 2's scratch directory for quarantined artefacts); the lab package of the same name was silently excluded by every commit since Wave 10 (29715ae)",
+ "consequence": "Wave 10's tests passed in the builder's tree and in the gate (which runs in the tree) while the repository carried no such module; the clean room, restoring from a bundle, is the only check that could see it -- and did",
+ "repair": ".gitignore now ignores only the root /quarantine/ and un-ignores umbrella/lab/quarantine/; the module is committed with this record",
+ "lesson": "a gate that runs in the working tree can never prove what the repository carries; the clean room must run before any candidate is frozen (\u00a7110)"
+}

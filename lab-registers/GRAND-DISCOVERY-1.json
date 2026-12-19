@@ -1,0 +1,45 @@
+{
+ "record": "GRAND DISCOVERY PASS 1 (\u00a7200) -- answers derived from the census, graduation, assurance and registers at umbrella-2-frontier-candidate-2",
+ "at": "2026-09-30T11:16:17Z",
+ "q1_assumptionLimitingUs": {
+  "answer": "SINGLE PROCESS: the calculus, the causal counter, the durable log, the agent fabric and the kernel all assume one process and one writer",
+  "evidence": "every lab CARD lists multi-process behaviour under WHAT MUST NOT YET BE CLAIMED"
+ },
+ "q2_primitiveNow": {
+  "answer": "the NAME-BASED negative-test classifier: graduation and the census read test names, so the calculus's refusal tests ('non_transitive', 'dies_with_its_parent') are invisible and a Foundation-quality module stays X5",
+  "evidence": "FOUNDATION.json classifierLimits; microkernel.calculus X5"
+ },
+ "q3_removeAClassOfBugs": {
+  "answer": "CONTENT-ADDRESSED CURRENCY everywhere: the assurance graph proved it for evidence (0 false stales after the switch from timestamps); every tag, package and human-facing claim can use it",
+  "evidence": "SCRAP-01, Wave 14"
+ },
+ "q4_proceduralToMechanical": {
+  "answer": "'run the clean room before tagging' was a procedure this line FORGOT once (candidate 2 needed a re-run after a Foundation refactor); a tag guard can refuse a candidate tag unless the latest clean room ran on exactly the tested commit",
+  "evidence": "evidence/lab-cleanroom.json head; the untagged first build of package 1"
+ },
+ "q5_documentedToProvable": {
+  "answer": "negative tests by name -> negative tests by assertion: a test is negative if it asserts a refusal (REFUSED/HOLD/FAILED/DENY state, assertRaises, assertFalse on a permission)",
+  "evidence": "PROPERTY-MAP.json negative counts are name-derived"
+ },
+ "q6_boundariesToStrengthen": {
+  "answer": [
+   "the quarantine effect monitor is Python-level",
+   "overclaim word lists are finite (no semantic firewall)",
+   "12 inherited modules have functional code without an owning test: umbrella.core.resilience, umbrella.federation.communicator, umbrella.founder, umbrella.workers.captain_host, umbrella.workers.captain_lab_host, umbrella.workers.core_host ..."
+  ]
+ },
+ "q7_newProductPossibilities": {
+  "answer": "Lion Paws -> semantic bus -> Lion Land and Hollywood Zero interpreting the same STEP in their own worlds; a composed TRUSTED_EXPLANATION for Captain that carries WHITEBOXX's verification with attribution",
+  "stage": "X0 ideas; nothing registered"
+ },
+ "decision": [
+  "BUILD NOW: the tag guard (q4) and the assertion-based negative-test classifier (q5) -- both mechanical, both remove a failure this line actually had",
+  "NEXT: the convergence differential (Crossroads XR-02) and recovery demonstrations for the five graduation candidates",
+  "DEFER: multi-process federation (q1) until a bounded prototype is justified; OS-level isolation (q6) stays SPECIFICATION ONLY"
+ ],
+ "outcome": {
+  "tagGuard": "BUILT: scripts/tag_candidate.py, 8 refusal reasons, faults L86-L87",
+  "negativesByAssertion": "BUILT: 242 negative by assertion vs 129 by name; microkernel.calculus graduated to FOUNDATION by evidence (every \u00a7209 gate met once its refusal tests were visible)",
+  "packageNote": "UMBRELLA-2-TECHNOLOGY-PACKAGE-1 (delivered, immutable) lists the calculus as X5 dependency; a later package would carry it as Foundation -- the delivered one is not rewritten"
+ }
+}

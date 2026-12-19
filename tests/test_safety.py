@@ -8,6 +8,7 @@ import tempfile
 import time
 import unicodedata
 import unittest
+from tests._artifacts import needs  # UMBRELLA 2 Wave 1
 
 from harness import Rig, F, P
 from umbrella import claims as CL
@@ -23,6 +24,7 @@ def signed(key_path, scope, decision_id=None):
     return {"decision": d, "signature": CL._key(key_path).sign(canonical(d)).hex()}
 
 
+@needs('captain_mind', 'mind', 'mind_bundle')
 class Safety(unittest.TestCase):
     def setUp(self):
         self.cleanup = []

@@ -1,0 +1,20 @@
+{
+ "record": "GRAND DISCOVERY PASS 7 (\u00a7200)",
+ "at": "2026-09-30T19:44:08Z",
+ "counts": {
+  "(a) proof-carrying across a process boundary": 1,
+  "(b) several writers on one durable log": 1
+ },
+ "reading": "the count tied; CONSEQUENCE decided, and it was MEASURED before building: a probe had a zombie kernel and its replacement route the same new step",
+ "probe": {
+  "zombie": "RESULT (it executed)",
+  "replacement": "REFUSED",
+  "sharedLog": "chain broken at line 13 -- the replacement's later history would be discarded on the next restore",
+  "unexpected": "the replacement's refused route had already logged EXECUTING: a phantom execution"
+ },
+ "decision": "BUILD single-writer epochs with fenced compare-and-append, takeover that cuts only a genuine torn tail, and EXECUTING persisted after every refusal check (done); (a) remains the next candidate",
+ "outcome": {
+  "fenced": "a zombie is stopped on its next append, before it can reach a peer -- proven in-process, across a real process boundary (exit 42, never executed) and under racing threads (20 of 20 fenced)",
+  "noPhantoms": "a refused route leaves nothing uncertain and does not block a later legitimate execution"
+ }
+}

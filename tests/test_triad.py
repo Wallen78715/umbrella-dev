@@ -5,6 +5,7 @@ import shutil
 import tempfile
 import time
 import unittest
+from tests._artifacts import needs  # UMBRELLA 2 Wave 1
 
 from harness import Rig, CAPTAIN_ROOT
 from umbrella import claims as CL
@@ -17,6 +18,7 @@ G = [{"principal": "UMBRELLA", "action": "ask", "target": t, "capability": c, "p
 Q = "what is the coverage status?"
 
 
+@needs('captain_mind', 'mind', 'mind_bundle')
 class Triad(unittest.TestCase):
     """The claim's exact WHITEBOXX semantics were learned from the real system (D-T2-016), not assumed."""
     @classmethod

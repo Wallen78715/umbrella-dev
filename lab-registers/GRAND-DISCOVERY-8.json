@@ -1,0 +1,13 @@
+{
+ "record": "GRAND DISCOVERY PASS 8 (\u00a7200) -- the last buildable candidate",
+ "at": "2026-09-30T20:18:23Z",
+ "evidence": "evidence/lab-proofprocess.json",
+ "boundary": "REACHED. What remains unproven needs another machine, a real network, production keys, independent review, or the Founder's decisions -- none can be established honestly in this environment",
+ "remainingForFounder": [
+  "the rest of R-EMP-024 after \u00a7035",
+  "the Track 2 identity contradiction",
+  "production keys (evidence and custody)",
+  "stronger independent review",
+  "genuinely cross-machine testing"
+ ]
+}

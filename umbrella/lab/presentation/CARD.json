@@ -1,0 +1,26 @@
+{
+ "experiment": "'WHAT GOES OUT NEXT?' ENGINE -- the last gate before a human",
+ "stage": "X5 -- HOSTILE-TESTED (4 planted faults killed)",
+ "PROBLEM": "a human-facing sentence is the easiest place to upgrade UNKNOWN to likely, ARTIFACT_MISSING to 'broken', an inference to a verification, or a builder run to a certification -- and to decorate it with an invented percentage",
+ "HYPOTHESIS": "one gate that every statement must pass -- truth state versus wording, evidence in the assurance graph, freshness, presenter authority, wording -- makes the human-facing surface mechanically auditable",
+ "NOVEL CAPABILITY": "gate.check -> RELEASE / HOLD with every failing check named: WORDING (per-status overclaim words; invented confidence numbers; 'certified'), EVIDENCE (claim present with current evidence in the assurance graph), FRESHNESS (truth_at), AUTHORITY (what each presenter role may present; a COMMUNICATOR relays a VERIFICATION only with attribution and never presents a DECISION), TRUTH_STATE (ontology)",
+ "WHAT EXISTS": "umbrella/lab/presentation/gate.py; tests/test_lab_presentation.py (2 tests, 9 subtests); faults L78-L81",
+ "WHAT IS SIMULATED": "statements are dicts; the gate is not yet wired in front of any real output surface",
+ "WHAT WAS TESTED": "release of a well-formed observation; hold with the named check for overclaiming wording, missing or unknown evidence, staleness, a communicator presenting a decision, a relayed verification without attribution, a percentage, 'certified', an unknown truth state; release of an attributed relay and of a human's decision",
+ "WHAT FAILED": "nothing in this pass",
+ "AUTHORITY BOUNDARY": "the gate never rewrites a statement; it holds it. Only a HUMAN presenter may release a DECISION",
+ "PRIVACY BOUNDARY": "none",
+ "FAILURE MODE": "HOLD with reasons",
+ "UNKNOWN MODE": "a stamp that is UNKNOWN at t holds the statement",
+ "NEGATIVE CONTROL": "evidence/lab-mutation-results.json (L78-L81)",
+ "EVIDENCE": {
+  "tests": "tests/test_lab_presentation.py",
+  "faults": "evidence/lab-mutation-results.json"
+ },
+ "POSSIBLE VALUE": "Captain's contract (\u00a7133) becomes executable: it may say 'WHITEBOXX verified the artefact identity' and can never say 'the system is safe'",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "that the overclaim word lists are complete (a semantic firewall, Frontier 14, is not built)",
+  "wiring in front of a real surface",
+  "any independent review"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "record": "TRACK-2 -> EMPIRE TECHNOLOGY PACKAGE 8 (\u00a7210) -- supersedes packages 1-7; the custody root rotated, the anchor unchanged",
+ "file": "UMBRELLA-2-TECHNOLOGY-PACKAGE-8.zip",
+ "sha256": "debae760bdb821e705d374950e236dc3e38fd8cbf609824b143c458c2cef7ab2",
+ "bytes": 165558,
+ "source": {
+  "tag": "umbrella-2-frontier-candidate-9",
+  "commit": "7185467",
+  "builtFrom": "git archive of the tag"
+ },
+ "outOfBandAnchor": {
+  "genesisRoot": "EVK-3d273441f913d034 (unchanged since package 7; its private key destroyed at rotation)",
+  "rootInForce": "EVK-da1c1d2a04a13fe0",
+  "registryEvents": 2,
+  "evidenceSigner": "EVK-339e842555d2e427 (ACTIVE)",
+  "instruction": "verify.py prints the genesis root, the event count and the root in force; all three must match these values -- the genesis root proves lineage, the count and root in force prove nothing was cut off"
+ },
+ "contents": {
+  "foundation": 16,
+  "owningTests": 19,
+  "plantedFaults": 137,
+  "killed": 137
+ },
+ "verification": {
+  "freshUnzip": "all checksums OK; verify.py: custody root EVK-3d273441f913d034 with 2 events and root in force EVK-da1c1d2a04a13fe0; manifest signer ACTIVE; 19 owning tests OK",
+  "tamper": "the rotation event removed -> hash MISMATCH on the registry (and the printed event count and root in force differ from the published ones)"
+ },
+ "status": "DELIVERED, NOT INTAKEN"
+}

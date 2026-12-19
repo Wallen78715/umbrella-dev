@@ -1,0 +1,30 @@
+{
+ "experiment": "DURABLE KERNEL -- CRASH CONSISTENCY AND UNCERTAIN EXECUTION",
+ "stage": "X5 -- HOSTILE-TESTED (6 planted faults killed); this is also the first RECOVERY record of the lab (a graduation requirement)",
+ "PROBLEM": "the microkernel was in-memory: a crash between authorization and acknowledgement left no way to know what happened, and the natural reaction -- retry -- is exactly the wrong one for an action that may have executed",
+ "HYPOTHESIS": "if every state change is persisted before it is applied, and the executed key is persisted before the handler runs, then a restart can rebuild and EXPLAIN the state at every crash point, no mission can be half-authorized, and an uncertain step can be resolved without a blind retry",
+ "NOVEL CAPABILITY": "DurableLog (fsync, hash chain, torn tail discarded AND reported); DurableMicrokernel with write-ahead for identities, grants, missions, transitions, executions, evidence and routes; six chaos points at exact transitions (\u00a7140), each recorded (\u00a7139); restore() rebuilding the kernel and reporting uncertain steps and missions found RUNNING (now OUTCOME_UNKNOWN with an explanation); resolve() by EVIDENCE_FOUND, STATUS_QUERY (idempotent) or HUMAN_ESCALATION -- never a retry (\u00a7050)",
+ "WHAT EXISTS": "umbrella/lab/durable/kernel.py; tests/test_lab_durable.py (5 tests, 6 crash-point subtests); faults L49-L54",
+ "WHAT IS SIMULATED": "crashes are exceptions at chosen points in one process; the durable log is a local file; no fsync-ordering guarantees are claimed beyond the platform's; handlers are re-attached by the restorer",
+ "WHAT WAS TESTED": "restart after each of six crash points with the expected mission state, handler call count and uncertain-step report; unpersisted authorization never happened; the executed key survives the crash so a re-run is DUPLICATE_EXECUTION; resolution by human, by DONE/NOT_DONE status, by evidence; restore determinism; torn tail",
+ "WHAT FAILED": "one hand-counted expectation in my test (derived from the log now); GRAND DISCOVERY 7 PROBE: a zombie kernel kept executing after a replacement restored from the same log, and the shared log's chain broke (the replacement's later history would have been discarded on the next restore); a refused route left a PHANTOM EXECUTING record (the step then looked uncertain after a restore and a legitimate retry would be refused as a duplicate) -- both repaired",
+ "AUTHORITY BOUNDARY": "restore re-issues only grants the log holds; it never invents one; an uncertain step ends with a human unless evidence or an idempotent status resolves it",
+ "PRIVACY BOUNDARY": "the log holds evidence blobs as the kernel attached them; a data-minimization layer is not built",
+ "FAILURE MODE": "Crash at the injected point; on restart OUTCOME_UNKNOWN with the uncertain steps named; torn or broken records reported",
+ "UNKNOWN MODE": "OUTCOME_UNKNOWN is the honest state of a RUNNING mission at restart and of an unresolved step",
+ "NEGATIVE CONTROL": "evidence/lab-mutation-results.json (L49-L54)",
+ "EVIDENCE": {
+  "tests": "tests/test_lab_durable.py",
+  "faults": "evidence/lab-mutation-results.json"
+ },
+ "POSSIBLE VALUE": "the Empire's transport (replay log + black box) could become one write-ahead log whose restore explains every mission; Collection 1's seam gets a \u00a7050 resolution path instead of a retry",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "OS-level crash semantics beyond fsync",
+  "portability (Wave 18)",
+  "any independent review",
+  "multi-machine durability and network filesystems (the lock is fcntl.flock on a local filesystem; a zombie on another machine is not fenced by it)",
+  "that a zombie is fenced before it SENDS a request it had already persisted before the takeover (that step is an uncertain step for the replacement to resolve by status)"
+ ],
+ "CORRECTION": "2026-09-30T19:14:21Z: the card disclaimed multi-process durability after tp06 had already demonstrated restore-in-another-process; narrowed to what remains unproven (Grand Discovery 6)",
+ "SINGLE WRITER": "opening a log for writing appends a WRITER record with the next epoch; every append is a compare-and-append under an exclusive lock, so an older writer (a zombie) is FENCED on its next append -- before it can reach a peer, because EXECUTING is persisted before the handler runs; a takeover cuts a torn tail (bytes that never became a record) and refuses a corrupt or broken log; EXECUTING is persisted only after every refusal check (no phantom executions)"
+}

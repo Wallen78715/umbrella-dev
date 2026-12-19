@@ -1,0 +1,19 @@
+{
+ "record": "NOTE for UMBRELLA-2-TECHNOLOGY-PACKAGE-9 (delivered 2026-09-30, sha256 d63fd8fb...). The package is immutable; this note travels beside it.",
+ "at": "2026-09-30T20:18:23Z",
+ "findings": [
+  {
+   "module": "umbrella/lab/proofcarrying/protocol.py (X7)",
+   "what": "used alone as a receiver's gate it accepts the same signed request every time within its window (no replay state); human approvals are unscoped; evidence dependencies have no lifetime"
+  },
+  {
+   "module": "umbrella/lab/microkernel/calculus.py (X7)",
+   "what": "the shared vocabulary is not applied: a request naming 'mutate' is denied against a grant for 'write' (fails closed)"
+  },
+  {
+   "module": "the package's mutation evidence",
+   "what": "its planted-fault figures counted kills by CRASH as kills; under the strict credit rule some of its reported kills earn no credit (the next package carries re-measured evidence)"
+  }
+ ],
+ "recommendation": "with package 9, do not use the proof-carrying validator as a receiver gate without your own replay state, and treat its mutation figures as overstated; the next package carries the repairs and re-measured evidence"
+}

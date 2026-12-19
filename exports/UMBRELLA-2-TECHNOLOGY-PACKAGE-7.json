@@ -1,0 +1,35 @@
+{
+ "record": "TRACK-2 -> EMPIRE TECHNOLOGY PACKAGE 7 (\u00a7210) -- supersedes packages 1-6; the first under a KEY-CUSTODY chain",
+ "file": "UMBRELLA-2-TECHNOLOGY-PACKAGE-7.zip",
+ "sha256": "68c129b7f842fbdbb00c570494e4b4b7bc45fc1b9273011c6b9ed65c5afc7a4e",
+ "bytes": 162906,
+ "source": {
+  "tag": "umbrella-2-frontier-candidate-8",
+  "commit": "7409507",
+  "builtFrom": "git archive of the tag"
+ },
+ "outOfBandAnchor": {
+  "custodyRoot": "EVK-3d273441f913d034",
+  "evidenceSigner": "EVK-339e842555d2e427 (ACTIVE under the root)",
+  "kind": "TEST KEYS (production keys NOT_CONFIGURED)",
+  "instruction": "verify.py prints the custody root key id; it must equal EVK-3d273441f913d034 -- this comparison is the one step no package can do for itself"
+ },
+ "contents": {
+  "foundation": 16,
+  "owningTests": 19,
+  "plantedFaults": 133,
+  "killed": 133,
+  "excludedTests": {
+   "tests/test_lab_assurance.py": "reads the source repository",
+   "tests/test_lab_signing.py": "imports the source repository's tag guard and reads its evidence"
+  }
+ },
+ "verification": {
+  "freshUnzip": "all checksums OK; custody root EVK-3d273441f913d034; manifest signer EVK-339e842555d2e427 ACTIVE; 19 owning tests OK inside the package",
+  "tamper": {
+   "the evidence key inside the chain swapped": "hash MISMATCH; custody chain INVALID (event 1 not signed by the root); manifest signature INVALID",
+   "a careful attacker: own root, own key, every hash updated, manifest re-signed": "hashes OK, signature VALID -- caught ONLY by the printed custody root (EVK-13a0b37882a636ca) differing from the published one"
+  }
+ },
+ "status": "DELIVERED, NOT INTAKEN"
+}

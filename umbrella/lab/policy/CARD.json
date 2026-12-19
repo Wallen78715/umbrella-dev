@@ -1,0 +1,27 @@
+{
+ "experiment": "POLICY COMPILER (policy-as-code, versioning, diff, anti-capabilities)",
+ "stage": "X5 -- HOSTILE-TESTED (6 planted faults killed by their owning tests)",
+ "PROBLEM": "'MIND may advise but may not execute' lives in the constitution document and in scattered checks; nothing compiles it, nothing versions it, and a policy text could change without its version changing",
+ "HYPOTHESIS": "a policy compiled from data into a guard -- deny by default, prohibitions outranking permissions, every verdict naming rule, version and digest -- makes silent authority drift detectable and lets a request state which policy version authorized it (\u00a7025) truthfully",
+ "NOVEL CAPABILITY": "Guard.check -> ALLOW/DENY with rule, policyVersion, policyDigest and a coded reason (MAY_NOT / DEFAULT_DENY / POLICY_VERSION_MISMATCH); check_version_binding detects POLICY_VERSION_REUSED; diff() reports newAuthority, removedAuthority, widenedScope, narrowedScope, newProhibitions, liftedProhibitions, expiredExceptions; only FOUNDER may be granted 'authorize' at compile time",
+ "WHAT EXISTS": "umbrella/lab/policy/compiler.py; tests/test_lab_policy.py (5 tests); faults L26-L31",
+ "WHAT IS SIMULATED": "policies are dicts in tests; no policy store, no signing of policies, no distribution",
+ "WHAT WAS TESTED": "MAY/MAY_NOT executable; purpose limitation; default deny; prohibition beats a later permission; version and digest on verdicts; expired exception; version mismatch; version reuse with different bytes; machine granted authorize refused; diff of lifted prohibition, widened scope, expired exception; identity diff empty",
+ "WHAT FAILED": "nothing in this pass",
+ "AUTHORITY BOUNDARY": "the compiler evaluates; the policy text is human-authored data; 'authorize' is compile-time restricted to a human principal",
+ "PRIVACY BOUNDARY": "none touched",
+ "FAILURE MODE": "DENY with a coded reason; compile-time ValueError for illegal policies",
+ "UNKNOWN MODE": "an unknown principal or action is DEFAULT_DENY, never guessed",
+ "NEGATIVE CONTROL": "evidence/lab-mutation-results.json (L26-L31)",
+ "EVIDENCE": {
+  "tests": "tests/test_lab_policy.py",
+  "faults": "evidence/lab-mutation-results.json"
+ },
+ "POSSIBLE VALUE": "Collection 1's Edge Gate rules and the Empire's trust model could become one compiled, versioned, diffable policy instead of prose plus scattered checks",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "integration with the calculus (a compiled policy is not yet the source of grants)",
+  "policy distribution or signing",
+  "completeness of the diff (resource/purpose widening is detected; conditions are not modelled here)",
+  "any independent review"
+ ]
+}

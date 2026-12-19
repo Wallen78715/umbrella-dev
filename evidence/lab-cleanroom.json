@@ -1,0 +1,75 @@
+{
+ "record": "UMBRELLA 2 CLEAN ROOM (\u00a7110) + PORTABILITY ATTACKER (\u00a7111)",
+ "at": "2026-09-30T20:20:28Z",
+ "head": "40d6e14569c04349f593459ce2e9b056b7993ac9",
+ "tree": "367fc33c55139dfacd734f167446cf15c18597b7",
+ "environment": {
+  "os": "Linux-6.18.44-fc-v50-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "machine": "x86_64",
+  "tz": "unset",
+  "lang": "unset"
+ },
+ "roomHasRealArtefacts": false,
+ "identity": {
+  "cloneHead": "40d6e14569c04349f593459ce2e9b056b7993ac9",
+  "cloneTree": "367fc33c55139dfacd734f167446cf15c18597b7",
+  "matches": true
+ },
+ "sourceHashes": {
+  "checked": "every umbrella/**/*.py against the commit",
+  "mismatches": []
+ },
+ "gate": {
+  "suiteWithoutArtefacts": {
+   "exit": 0,
+   "tail": "OK (skipped=16)"
+  },
+  "labFaults": {
+   "exit": 0,
+   "tail": "counts: {'KILLED': 168}"
+  }
+ },
+ "evidenceUntouched": true,
+ "portability": {
+  "env-cleared": {
+   "exit": 0,
+   "failing": [],
+   "tail": "OK (skipped=16)",
+   "cwd": "repository"
+  },
+  "tz-changed": {
+   "exit": 0,
+   "failing": [],
+   "tail": "OK (skipped=16)",
+   "cwd": "repository"
+  },
+  "locale-C": {
+   "exit": 0,
+   "failing": [],
+   "tail": "OK (skipped=16)",
+   "cwd": "repository"
+  },
+  "cwd-elsewhere": {
+   "exit": 0,
+   "failing": [],
+   "tail": "OK (skipped=16)",
+   "cwd": "a directory outside the repository"
+  }
+ },
+ "notAttacked": [
+  "read-only filesystem",
+  "missing /tmp",
+  "alternate ports (no ports are used)",
+  "isolated network (no network is used)",
+  "another OS: Linux-only"
+ ],
+ "seconds": 228.7,
+ "roomDestroyed": true,
+ "signedAt": "2026-09-30T20:24:15Z",
+ "signature": {
+  "keyId": "EVK-339e842555d2e427",
+  "alg": "Ed25519",
+  "sig": "3dcfb8ddb823c2f49ad0457ce370db0fdc0644b7ada25388953d0c4884f7dace4c2dfc6dca38777d3525fee532b0350382b8ebb4fbc2f98b226185be393d5305"
+ }
+}

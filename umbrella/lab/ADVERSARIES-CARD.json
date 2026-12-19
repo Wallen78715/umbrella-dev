@@ -1,0 +1,26 @@
+{
+ "experiment": "ADVERSARIAL PEER LAB (liar, stale, split-brain, replay, confidence, authority bait, slow, duplicate executor)",
+ "stage": "X5 -- HOSTILE-TESTED (6 planted faults killed)",
+ "PROBLEM": "the microkernel trusted a peer's answer to be about the requested resource, for this request, fresh, of the claimed truth status, executed once, and free of authority",
+ "HYPOTHESIS": "a permanent roster of peers built to fool the kernel finds the primitives it lacks; each found primitive becomes a check with a planted fault",
+ "NOVEL CAPABILITY": "resident adversaries (umbrella/lab/adversaries.py) and the kernel primitives they forced: DUPLICATE_EXECUTION refusal, RESULT_MISBOUND, REPLAYED_RESPONSE, STALE_OBSERVATION (per-step maxAge), authority in responses ignored and recorded, truth status capped at ASSERTION unless the peer holds the VERIFIER role; split-brain answers preserved as CONFLICT",
+ "WHAT EXISTS": "umbrella/lab/adversaries.py; kernel hardening in umbrella/lab/microkernel/kernel.py; tests/test_lab_adversaries.py (5 tests, 6 subtests); faults L40-L45",
+ "WHAT IS SIMULATED": "adversaries are in-process handlers; a split-brain peer keys on purpose; no network timing",
+ "WHAT WAS TESTED": "each rostered adversary's terminal state; assertion vs verification by role; authority store unchanged after bait; conflict preserved; duplicate refused without a second call",
+ "WHAT FAILED": "nothing after the helper fix (my test helper overwrote the verifier role)",
+ "AUTHORITY BOUNDARY": "a response can never grant; a peer can never verify itself into VERIFICATION",
+ "PRIVACY BOUNDARY": "unchanged",
+ "FAILURE MODE": "FAILED with the adversary's trick named; OUTCOME_UNKNOWN for the slow peer",
+ "UNKNOWN MODE": "split-brain -> CONFLICT with every answer kept",
+ "NEGATIVE CONTROL": "evidence/lab-mutation-results.json (L40-L45)",
+ "EVIDENCE": {
+  "tests": "tests/test_lab_adversaries.py",
+  "faults": "evidence/lab-mutation-results.json"
+ },
+ "POSSIBLE VALUE": "a reusable adversary roster for Collection 1's seam and for any future adapter's admission",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "replay detection without a request id in the response (a peer that omits it is not caught here; the proof-carrying layer catches it by correlation)",
+  "timing attacks",
+  "any independent review"
+ ]
+}

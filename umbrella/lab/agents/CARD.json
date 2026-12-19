@@ -1,0 +1,26 @@
+{
+ "experiment": "AGENT FABRIC (bounded agents, autonomy budget, kill switch, agent-to-agent contracts)",
+ "stage": "X5 -- HOSTILE-TESTED (6 planted faults killed)",
+ "PROBLEM": "a future software agent that plans its own steps could accumulate capability, run past a human's intent, execute a consequential step twice when asking a peer, or keep memory that no envelope declared",
+ "HYPOTHESIS": "if an agent can only PROPOSE steps and a fabric that exposes nothing but ask() checks every envelope limit before the kernel is consulted, then the agent is bounded by construction: no self-grant, no ambient authority, a stop that cannot corrupt evidence, and the same rules whether the peer is a product or another agent",
+ "NOVEL CAPABILITY": "Envelope (identity, mission type, capabilities, step budget, deadline, data classes, authority ceiling, autonomy budget); Fabric.ask with admission separated from routing; kill() that ends the mission legally (durable log agrees) with evidence intact; escalation when the autonomy budget is spent (even reads wait); autonomy refunded when a consequential step is refused; ask_agent charging the asker and bounding the answerer; scratch memory erased at finish",
+ "WHAT EXISTS": "umbrella/lab/agents/fabric.py; tests/test_lab_agents.py (5 tests); faults L60-L65",
+ "WHAT IS SIMULATED": "agents are test code proposing steps; there is no model in the loop; identities are labels (signatures live in the proof-carrying lab)",
+ "WHAT WAS TESTED": "each envelope limit refused before the kernel (log length proves it); no kernel or authority attribute on the fabric; scratch erased; ceiling refusal leaves grants unchanged; kill switch with evidence verified and a FAILED mission that survives restore; autonomy escalation; agent-to-agent refused by the asker's envelope and by the answerer's, with the asker never routed",
+ "WHAT FAILED": "the first ask_agent EXECUTED the step in the asker's mission before the answerer ran it -- a write would have happened twice; found by the battery, fixed by separating admission from routing (fault L64 keeps it dead)",
+ "AUTHORITY BOUNDARY": "the fabric holds the kernel privately; an agent's ceiling is a maximum action rank; 'authorize' is unreachable by rank",
+ "PRIVACY BOUNDARY": "data classes are part of the envelope; CHILD data needs explicit inclusion",
+ "FAILURE MODE": "REFUSED with the limit named; ESCALATED; KILLED; EXPIRED; BUDGET_EXHAUSTED",
+ "UNKNOWN MODE": "kernel OUTCOME_UNKNOWN propagates; the fabric never retries",
+ "NEGATIVE CONTROL": "evidence/lab-mutation-results.json (L60-L65)",
+ "EVIDENCE": {
+  "tests": "tests/test_lab_agents.py",
+  "faults": "evidence/lab-mutation-results.json"
+ },
+ "POSSIBLE VALUE": "a template for any future autonomous workflow in the Empire: an envelope, a door, a budget, a switch",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "that a real model-driven agent respects the envelope (only proposals through the door are bounded; the door is the boundary)",
+  "resource limits beyond step counts (memory, tokens, cost -- Frontier 57)",
+  "any independent review"
+ ]
+}

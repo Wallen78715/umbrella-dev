@@ -1,0 +1,32 @@
+{
+ "record": "TRACK-2 -> EMPIRE TECHNOLOGY PACKAGE 1 (\u00a7210) -- identity recorded after building and verifying from a fresh unzip",
+ "file": "UMBRELLA-2-TECHNOLOGY-PACKAGE-1.zip",
+ "sha256": "bf5d59ee188b4ea381690cd502bf7b03eb08c1e999818f0abc54d8b0c15ccb00",
+ "bytes": 47245,
+ "source": {
+  "tag": "umbrella-2-frontier-candidate-2",
+  "commit": "d5f6e81b63ef96ab52e9bc12a672865d4cb80111",
+  "testedCode": "ef6209b"
+ },
+ "contents": {
+  "foundation": [
+   "composition.engine",
+   "durable.kernel",
+   "microkernel.kernel",
+   "policy.compiler"
+  ],
+  "dependencies": {
+   "microkernel.calculus": "X5",
+   "vocabulary": "X4"
+  },
+  "plantedFaults": 35,
+  "killed": 35,
+  "files": 30
+ },
+ "verification": {
+  "freshUnzip": "all 30 checksums OK; verify.py: hashes OK (27 files), owning and hostile tests OK in a minimal environment",
+  "tamper": "a one-byte change to umbrella/lab/policy/compiler.py -> verify.py reports MISMATCH"
+ },
+ "handoff": "for Collection 1 to intake and verify independently (\u00a7211: never pushed); nothing was written to the Empire's repository",
+ "status": "DELIVERED, NOT INTAKEN"
+}

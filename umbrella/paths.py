@@ -22,6 +22,24 @@ def wbx_bundle():
     return os.environ.get("UMBRELLA_WBX_BUNDLE", os.path.join(WORKSPACE, "inputs", "whiteboxx-pre-external-01.bundle"))
 
 
+ARTIFACTS = {"mind": lambda: frozen("mind"), "whiteboxx": lambda: frozen("whiteboxx"), "captain_mind": lambda: frozen("captain_mind"),
+             "mind_bundle": mind_bundle, "wbx_bundle": wbx_bundle}
+
+
+def available():
+    """UMBRELLA 2 Wave 1: which real product artefacts this environment actually has. Absence is a stated limitation,
+    never a silent green and never an anonymous red."""
+    return {name: {"path": fn(), "present": os.path.exists(fn())} for name, fn in ARTIFACTS.items()}
+
+
+def require(*names):
+    """Raise unittest.SkipTest with the machine code EXTERNAL_ARTIFACT_MISSING when a named artefact is absent."""
+    import unittest
+    missing = [n for n in names if not os.path.exists(ARTIFACTS[n]())]
+    if missing:
+        raise unittest.SkipTest("EXTERNAL_ARTIFACT_MISSING: %s" % ", ".join("%s (%s)" % (n, ARTIFACTS[n]()) for n in missing))
+
+
 def outputs_dir():
     """Delivered outputs are scanned only where a deployment names them; None means 'not configured', never a guess."""
     return os.environ.get("UMBRELLA_OUTPUTS_DIR")

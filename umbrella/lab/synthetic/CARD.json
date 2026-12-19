@@ -1,0 +1,27 @@
+{
+ "experiment": "SYNTHETIC FEDERATION + SCALE LAB",
+ "stage": "X4 -- TESTED (the universe is a fixture generator; its faults are the labs it exercises)",
+ "PROBLEM": "architectural limits show only with many sovereign systems of differing policy, truth role, availability and failure profile; a real portfolio of eleven cannot show them, and production scale must not be claimed from a laptop",
+ "HYPOTHESIS": "a seeded synthetic universe run through the joined labs finds missing primitives early",
+ "NOVEL CAPABILITY": "U.generate(n, seed) -> reproducible peers (HONEST/CRASH/SLOW/STALE/LIAR/CONFIDENCE, PRODUCT/VERIFIER, availability, per-peer policy); kernel_for; capability-aware discovery that grants nothing; scripts/lab_scale.py with environment",
+ "WHAT EXISTS": "umbrella/lab/synthetic/universe.py; scripts/lab_scale.py; evidence/lab-scale.json; tests/test_lab_synthetic.py (3 tests)",
+ "WHAT IS SIMULATED": "everything: peers are in-process handlers with drawn profiles; no network, no processes",
+ "WHAT WAS TESTED": "reproducibility by seed; discovery grants nothing; unavailable peers refused at compile time; a degraded read-only mission over 60 peers ends PARTIALLY_SUCCEEDED with every honest answer kept and every adversary named",
+ "WHAT FAILED": "the FIRST scale run: at 100 and 1,000 peers the mission FAILED after 16 steps because one adversarial peer aborted everything -- a real limit; the degraded path (\u00a7048) was built in answer (state-changing missions still abort)",
+ "AUTHORITY BOUNDARY": "unchanged: the universe's grants come from the audit policy; discovery adds none",
+ "PRIVACY BOUNDARY": "no data",
+ "FAILURE MODE": "adversaries end FAILED/OUTCOME_UNKNOWN with their trick named; dependents of a failed step are SKIPPED",
+ "UNKNOWN MODE": "OUTCOME_UNKNOWN steps keep the mission from claiming success",
+ "NEGATIVE CONTROL": "seed 3 == seed 3, seed 3 != seed 4",
+ "EVIDENCE": {
+  "scale": "evidence/lab-scale.json",
+  "tests": "tests/test_lab_synthetic.py"
+ },
+ "MEASURED": "10 / 100 / 1000 peers: kernel setup 0.26 / 0.88 / 8.4 ms; policy compile 0.22 / 0.82 / 8.0 ms; 1000 policy evaluations 0.03-0.83 ms; mission compile (up to 200 steps) under 1 ms; execution 0.3 / 2.6 / 6.1 ms; peak RSS 16-22 MiB -- linear in this environment; NOT a scale claim",
+ "POSSIBLE VALUE": "a permanent proving ground for every future lab",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "scale beyond this laptop",
+  "multi-process or network behaviour",
+  "that the profile mix resembles real products"
+ ]
+}

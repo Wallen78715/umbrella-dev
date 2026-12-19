@@ -1,0 +1,17 @@
+{
+ "record": "NOTE for UMBRELLA-2-TECHNOLOGY-PACKAGE-8 (delivered 2026-09-30, sha256 debae760...). The package is immutable; this note travels beside it.",
+ "at": "2026-09-30T19:44:08Z",
+ "findings": [
+  {
+   "module": "umbrella/lab/durable/kernel.py (X7 in the package)",
+   "what": "a refused route leaves a PHANTOM EXECUTING record: after a restore the step looks uncertain, and a later legitimate attempt with the same step id is refused as DUPLICATE_EXECUTION"
+  },
+  {
+   "module": "umbrella/lab/durable/kernel.py",
+   "what": "no single-writer protection: a kernel that is still alive (a zombie) after a replacement restored from the same log keeps executing, and the shared log's chain breaks -- the replacement's later history would be discarded on the next restore"
+  }
+ ],
+ "foundBy": "the Grand Discovery 7 probe, after package 8 was built",
+ "recommendation": "with package 8, never restore a log while the kernel that wrote it may still be alive, and re-check any uncertain step that followed a refusal; the next package fences writers and persists EXECUTING only after every refusal check",
+ "status": "SUPERSEDED: package 9 (sha256 d63fd8fb4200e68f..., from umbrella-2-frontier-candidate-10) carries both repairs"
+}

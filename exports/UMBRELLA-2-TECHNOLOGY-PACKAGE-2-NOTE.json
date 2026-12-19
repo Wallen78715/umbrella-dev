@@ -1,0 +1,13 @@
+{
+ "record": "CLASSIFICATION NOTE for UMBRELLA-2-TECHNOLOGY-PACKAGE-2 (delivered 2026-09-30, sha256 25a827ab...). The package is immutable; this note travels beside it.",
+ "at": "2026-09-30T15:13:34Z",
+ "revision": {
+  "umbrella/lab/composition/engine.py": {
+   "packageSays": "X7 FOUNDATION",
+   "nowIs": "X6 GRADUATION CANDIDATE",
+   "why": "the hostile gate became instrument-driven; this module's hostile testing was proxy-only (negative tests). NO code defect: its behaviour, tests and planted faults are unchanged."
+  }
+ },
+ "unchanged": "the other four Foundation modules in package 2 pass the stricter gate (durable.kernel, microkernel.calculus, microkernel.kernel, policy.compiler)",
+ "recommendation": "package 2 may be intaken; treat composition.engine as X6 until an instrument drives it"
+}

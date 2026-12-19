@@ -1,0 +1,1713 @@
+{
+ "record": "MATURITY CENSUS (derived)",
+ "generatedAt": "2026-09-30T20:25:15Z",
+ "stages": {
+  "X0": "IDEA",
+  "X1": "CONTRACT",
+  "X2": "SIMULATED",
+  "X3": "FUNCTIONAL PROTOTYPE",
+  "X4": "TESTED",
+  "X5": "HOSTILE-TESTED",
+  "X6": "GRADUATION CANDIDATE",
+  "X7": "FOUNDATION"
+ },
+ "inheritedCandidateRecords": {
+  "mutation": {
+   "KILLED": 358
+  },
+  "chaos": "evidence/chaos-results.json",
+  "cleanroom": "evidence/cleanroom-record.json",
+  "perf": "evidence/perf-track2.json"
+ },
+ "counts": {
+  "X6": 52,
+  "X5": 6,
+  "X4": 10,
+  "X3-UNTESTED (functional code without an owning test)": 12,
+  "X7": 17,
+  "X3": 2
+ },
+ "modules": {
+  "umbrella.adapters": {
+   "stage": "X6",
+   "tests": [
+    "test_umbrella"
+   ],
+   "negativeTests": [
+    "test_umbrella"
+   ],
+   "plantedFaults": 7,
+   "killed": 7,
+   "lab": false
+  },
+  "umbrella.canonical": {
+   "stage": "X6",
+   "tests": [
+    "test_control",
+    "test_degraded",
+    "test_federation",
+    "test_founder_keys",
+    "test_founder_kit",
+    "test_mission",
+    "test_packets",
+    "test_policy",
+    "test_recovery",
+    "test_safety",
+    "test_synergy",
+    "test_umbrella",
+    "test_work"
+   ],
+   "negativeTests": [
+    "test_control",
+    "test_degraded",
+    "test_federation",
+    "test_founder_keys",
+    "test_founder_kit",
+    "test_mission",
+    "test_policy",
+    "test_recovery",
+    "test_safety",
+    "test_synergy",
+    "test_umbrella",
+    "test_work"
+   ],
+   "plantedFaults": 1,
+   "killed": 1,
+   "lab": false
+  },
+  "umbrella.claims": {
+   "stage": "X6",
+   "tests": [
+    "test_control",
+    "test_degraded",
+    "test_federation",
+    "test_founder_keys",
+    "test_mission",
+    "test_policy",
+    "test_recovery",
+    "test_safety",
+    "test_signing",
+    "test_synergy",
+    "test_triad",
+    "test_work"
+   ],
+   "negativeTests": [
+    "test_control",
+    "test_degraded",
+    "test_federation",
+    "test_founder_keys",
+    "test_mission",
+    "test_policy",
+    "test_recovery",
+    "test_safety",
+    "test_signing",
+    "test_synergy",
+    "test_triad",
+    "test_work"
+   ],
+   "plantedFaults": 2,
+   "killed": 2,
+   "lab": false
+  },
+  "umbrella.core.authority": {
+   "stage": "X6",
+   "tests": [
+    "test_chaos",
+    "test_compiler",
+    "test_console",
+    "test_control",
+    "test_core",
+    "test_kernel",
+    "test_mission",
+    "test_monitor",
+    "test_offline_replay",
+    "test_onboarding",
+    "test_phase8",
+    "test_policy_compiler",
+    "test_queue1",
+    "test_recovery",
+    "test_resilience",
+    "test_signing",
+    "test_triad"
+   ],
+   "negativeTests": [
+    "test_chaos",
+    "test_compiler",
+    "test_control",
+    "test_core",
+    "test_kernel",
+    "test_mission",
+    "test_monitor",
+    "test_offline_replay",
+    "test_onboarding",
+    "test_phase8",
+    "test_policy_compiler",
+    "test_queue1",
+    "test_recovery",
+    "test_resilience",
+    "test_signing",
+    "test_triad"
+   ],
+   "plantedFaults": 4,
+   "killed": 4,
+   "lab": false
+  },
+  "umbrella.core.compiler": {
+   "stage": "X6",
+   "tests": [
+    "test_compiler",
+    "test_lab_missions",
+    "test_lab_policy",
+    "test_lab_recovery",
+    "test_lab_synthetic"
+   ],
+   "negativeTests": [
+    "test_compiler",
+    "test_lab_missions",
+    "test_lab_policy",
+    "test_lab_recovery",
+    "test_lab_synthetic"
+   ],
+   "plantedFaults": 5,
+   "killed": 5,
+   "lab": false
+  },
+  "umbrella.core.console": {
+   "stage": "X5",
+   "tests": [
+    "test_console"
+   ],
+   "negativeTests": [],
+   "plantedFaults": 4,
+   "killed": 4,
+   "lab": false
+  },
+  "umbrella.core.control": {
+   "stage": "X6",
+   "tests": [
+    "test_control",
+    "test_recovery",
+    "test_resilience"
+   ],
+   "negativeTests": [
+    "test_control",
+    "test_recovery",
+    "test_resilience"
+   ],
+   "plantedFaults": 7,
+   "killed": 7,
+   "lab": false
+  },
+  "umbrella.core.envelope": {
+   "stage": "X6",
+   "tests": [
+    "test_core",
+    "test_degraded",
+    "test_federation",
+    "test_journeys",
+    "test_phase8",
+    "test_queue1",
+    "test_safety"
+   ],
+   "negativeTests": [
+    "test_core",
+    "test_degraded",
+    "test_federation",
+    "test_journeys",
+    "test_phase8",
+    "test_queue1",
+    "test_safety"
+   ],
+   "plantedFaults": 11,
+   "killed": 11,
+   "lab": false
+  },
+  "umbrella.core.evidence": {
+   "stage": "X6",
+   "tests": [
+    "test_evidence",
+    "test_knowledge",
+    "test_mesh",
+    "test_triad"
+   ],
+   "negativeTests": [
+    "test_evidence",
+    "test_knowledge",
+    "test_mesh",
+    "test_triad"
+   ],
+   "plantedFaults": 5,
+   "killed": 5,
+   "lab": false
+  },
+  "umbrella.core.kernel": {
+   "stage": "X6",
+   "tests": [
+    "test_chaos",
+    "test_compiler",
+    "test_console",
+    "test_control",
+    "test_degraded",
+    "test_kernel",
+    "test_lab_adversaries",
+    "test_lab_agents",
+    "test_lab_breaker",
+    "test_lab_concurrency",
+    "test_lab_durable",
+    "test_lab_microkernel",
+    "test_lab_missions",
+    "test_lab_recovery",
+    "test_lab_twoprocess",
+    "test_lab_vocabulary",
+    "test_lab_writers",
+    "test_mission",
+    "test_monitor",
+    "test_offline_replay",
+    "test_onboarding",
+    "test_phase8",
+    "test_queue1",
+    "test_recovery",
+    "test_resilience",
+    "test_signing",
+    "test_triad"
+   ],
+   "negativeTests": [
+    "test_chaos",
+    "test_compiler",
+    "test_control",
+    "test_degraded",
+    "test_kernel",
+    "test_lab_adversaries",
+    "test_lab_agents",
+    "test_lab_breaker",
+    "test_lab_concurrency",
+    "test_lab_durable",
+    "test_lab_microkernel",
+    "test_lab_missions",
+    "test_lab_recovery",
+    "test_lab_twoprocess",
+    "test_lab_writers",
+    "test_mission",
+    "test_monitor",
+    "test_offline_replay",
+    "test_onboarding",
+    "test_phase8",
+    "test_queue1",
+    "test_recovery",
+    "test_resilience",
+    "test_signing",
+    "test_triad"
+   ],
+   "plantedFaults": 15,
+   "killed": 15,
+   "lab": false
+  },
+  "umbrella.core.mission": {
+   "stage": "X6",
+   "tests": [
+    "test_chaos",
+    "test_compiler",
+    "test_mission",
+    "test_offline_replay",
+    "test_onboarding",
+    "test_phase8",
+    "test_recovery",
+    "test_umbrella"
+   ],
+   "negativeTests": [
+    "test_chaos",
+    "test_compiler",
+    "test_mission",
+    "test_offline_replay",
+    "test_onboarding",
+    "test_phase8",
+    "test_recovery",
+    "test_umbrella"
+   ],
+   "plantedFaults": 11,
+   "killed": 11,
+   "lab": false
+  },
+  "umbrella.core.monitor": {
+   "stage": "X6",
+   "tests": [
+    "test_monitor"
+   ],
+   "negativeTests": [
+    "test_monitor"
+   ],
+   "plantedFaults": 3,
+   "killed": 3,
+   "lab": false
+  },
+  "umbrella.core.offline": {
+   "stage": "X6",
+   "tests": [
+    "test_offline_replay"
+   ],
+   "negativeTests": [
+    "test_offline_replay"
+   ],
+   "plantedFaults": 2,
+   "killed": 2,
+   "lab": false
+  },
+  "umbrella.core.onboarding": {
+   "stage": "X6",
+   "tests": [
+    "test_onboarding",
+    "test_queue1"
+   ],
+   "negativeTests": [
+    "test_onboarding",
+    "test_queue1"
+   ],
+   "plantedFaults": 7,
+   "killed": 7,
+   "lab": false
+  },
+  "umbrella.core.orchestra": {
+   "stage": "X6",
+   "tests": [
+    "test_orchestra",
+    "test_triad"
+   ],
+   "negativeTests": [
+    "test_orchestra",
+    "test_triad"
+   ],
+   "plantedFaults": 6,
+   "killed": 6,
+   "lab": false
+  },
+  "umbrella.core.order": {
+   "stage": "X6",
+   "tests": [
+    "test_phase8"
+   ],
+   "negativeTests": [
+    "test_phase8"
+   ],
+   "plantedFaults": 1,
+   "killed": 1,
+   "lab": false
+  },
+  "umbrella.core.peers": {
+   "stage": "X4",
+   "tests": [
+    "test_chaos",
+    "test_compiler",
+    "test_console",
+    "test_control",
+    "test_kernel",
+    "test_mission",
+    "test_monitor",
+    "test_offline_replay",
+    "test_onboarding",
+    "test_phase8",
+    "test_queue1",
+    "test_recovery",
+    "test_resilience",
+    "test_signing"
+   ],
+   "negativeTests": [
+    "test_chaos",
+    "test_compiler",
+    "test_control",
+    "test_kernel",
+    "test_mission",
+    "test_monitor",
+    "test_offline_replay",
+    "test_onboarding",
+    "test_phase8",
+    "test_queue1",
+    "test_recovery",
+    "test_resilience",
+    "test_signing"
+   ],
+   "plantedFaults": 0,
+   "killed": 0,
+   "lab": false
+  },
+  "umbrella.core.policy_compiler": {
+   "stage": "X6",
+   "tests": [
+    "test_policy_compiler"
+   ],
+   "negativeTests": [
+    "test_policy_compiler"
+   ],
+   "plantedFaults": 4,
+   "killed": 4,
+   "lab": false
+  },
+  "umbrella.core.presentation": {
+   "stage": "X6",
+   "tests": [
+    "test_lab_hostile",
+    "test_lab_presentation",
+    "test_triad"
+   ],
+   "negativeTests": [
+    "test_triad"
+   ],
+   "plantedFaults": 2,
+   "killed": 2,
+   "lab": false
+  },
+  "umbrella.core.recovery": {
+   "stage": "X6",
+   "tests": [
+    "test_offline_replay",
+    "test_recovery"
+   ],
+   "negativeTests": [
+    "test_offline_replay",
+    "test_recovery"
+   ],
+   "plantedFaults": 6,
+   "killed": 6,
+   "lab": false
+  },
+  "umbrella.core.replay": {
+   "stage": "X6",
+   "tests": [
+    "test_offline_replay"
+   ],
+   "negativeTests": [
+    "test_offline_replay"
+   ],
+   "plantedFaults": 2,
+   "killed": 2,
+   "lab": false
+  },
+  "umbrella.core.resilience": {
+   "stage": "X3-UNTESTED (functional code without an owning test)",
+   "tests": [],
+   "negativeTests": [],
+   "plantedFaults": 4,
+   "killed": 4,
+   "lab": false
+  },
+  "umbrella.core.signing": {
+   "stage": "X6",
+   "tests": [
+    "test_lab_assurance",
+    "test_lab_concurrency",
+    "test_lab_custody",
+    "test_lab_signing",
+    "test_lab_twoprocess",
+    "test_signing"
+   ],
+   "negativeTests": [
+    "test_lab_concurrency",
+    "test_lab_custody",
+    "test_lab_signing",
+    "test_lab_twoprocess",
+    "test_signing"
+   ],
+   "plantedFaults": 3,
+   "killed": 3,
+   "lab": false
+  },
+  "umbrella.core.triad": {
+   "stage": "X6",
+   "tests": [
+    "test_triad"
+   ],
+   "negativeTests": [
+    "test_triad"
+   ],
+   "plantedFaults": 4,
+   "killed": 4,
+   "lab": false
+  },
+  "umbrella.degraded": {
+   "stage": "X6",
+   "tests": [
+    "test_degraded",
+    "test_founder_kit"
+   ],
+   "negativeTests": [
+    "test_degraded",
+    "test_founder_kit"
+   ],
+   "plantedFaults": 7,
+   "killed": 7,
+   "lab": false
+  },
+  "umbrella.federation.captain": {
+   "stage": "X6",
+   "tests": [
+    "test_captain",
+    "test_triad"
+   ],
+   "negativeTests": [
+    "test_captain",
+    "test_triad"
+   ],
+   "plantedFaults": 1,
+   "killed": 1,
+   "lab": false
+  },
+  "umbrella.federation.communicator": {
+   "stage": "X3-UNTESTED (functional code without an owning test)",
+   "tests": [],
+   "negativeTests": [],
+   "plantedFaults": 5,
+   "killed": 5,
+   "lab": false
+  },
+  "umbrella.federation.decision": {
+   "stage": "X6",
+   "tests": [
+    "test_federation",
+    "test_founder_kit"
+   ],
+   "negativeTests": [
+    "test_federation",
+    "test_founder_kit"
+   ],
+   "plantedFaults": 4,
+   "killed": 4,
+   "lab": false
+  },
+  "umbrella.federation.envelope": {
+   "stage": "X6",
+   "tests": [
+    "test_core",
+    "test_degraded",
+    "test_federation",
+    "test_journeys",
+    "test_phase8",
+    "test_queue1",
+    "test_safety"
+   ],
+   "negativeTests": [
+    "test_core",
+    "test_degraded",
+    "test_federation",
+    "test_journeys",
+    "test_phase8",
+    "test_queue1",
+    "test_safety"
+   ],
+   "plantedFaults": 4,
+   "killed": 4,
+   "lab": false
+  },
+  "umbrella.federation.journey": {
+   "stage": "X6",
+   "tests": [
+    "test_captain",
+    "test_degraded",
+    "test_federation",
+    "test_journeys"
+   ],
+   "negativeTests": [
+    "test_captain",
+    "test_degraded",
+    "test_federation",
+    "test_journeys"
+   ],
+   "plantedFaults": 10,
+   "killed": 10,
+   "lab": false
+  },
+  "umbrella.federation.truth": {
+   "stage": "X6",
+   "tests": [
+    "test_federation"
+   ],
+   "negativeTests": [
+    "test_federation"
+   ],
+   "plantedFaults": 5,
+   "killed": 5,
+   "lab": false
+  },
+  "umbrella.founder": {
+   "stage": "X3-UNTESTED (functional code without an owning test)",
+   "tests": [],
+   "negativeTests": [],
+   "plantedFaults": 1,
+   "killed": 1,
+   "lab": false
+  },
+  "umbrella.founder_keys": {
+   "stage": "X6",
+   "tests": [
+    "test_founder_keys",
+    "test_mission"
+   ],
+   "negativeTests": [
+    "test_founder_keys",
+    "test_mission"
+   ],
+   "plantedFaults": 5,
+   "killed": 5,
+   "lab": false
+  },
+  "umbrella.integrity.stability": {
+   "stage": "X5",
+   "tests": [
+    "test_integrity"
+   ],
+   "negativeTests": [],
+   "plantedFaults": 3,
+   "killed": 3,
+   "lab": false
+  },
+  "umbrella.lab.adversaries": {
+   "stage": "X4",
+   "tests": [
+    "test_lab_adversaries"
+   ],
+   "negativeTests": [
+    "test_lab_adversaries"
+   ],
+   "plantedFaults": 0,
+   "killed": 0,
+   "lab": true
+  },
+  "umbrella.lab.agents.fabric": {
+   "stage": "X5",
+   "tests": [
+    "test_lab_agents",
+    "test_mesh"
+   ],
+   "negativeTests": [
+    "test_lab_agents",
+    "test_mesh"
+   ],
+   "plantedFaults": 6,
+   "killed": 6,
+   "lab": true
+  },
+  "umbrella.lab.assurance.graph": {
+   "stage": "X7",
+   "tests": [
+    "test_lab_assurance",
+    "test_lab_custody",
+    "test_lab_hostile",
+    "test_lab_presentation",
+    "test_lab_signing"
+   ],
+   "negativeTests": [
+    "test_lab_custody",
+    "test_lab_signing"
+   ],
+   "plantedFaults": 6,
+   "killed": 6,
+   "lab": true
+  },
+  "umbrella.lab.assurance.negatives": {
+   "stage": "X5",
+   "tests": [
+    "test_lab_negatives"
+   ],
+   "negativeTests": [
+    "test_lab_negatives"
+   ],
+   "plantedFaults": 2,
+   "killed": 2,
+   "lab": true
+  },
+  "umbrella.lab.attest.custody": {
+   "stage": "X7",
+   "tests": [
+    "test_lab_custody",
+    "test_lab_hostile"
+   ],
+   "negativeTests": [
+    "test_lab_custody"
+   ],
+   "plantedFaults": 8,
+   "killed": 8,
+   "lab": true
+  },
+  "umbrella.lab.attest.signing": {
+   "stage": "X7",
+   "tests": [
+    "test_lab_assurance",
+    "test_lab_concurrency",
+    "test_lab_custody",
+    "test_lab_signing",
+    "test_lab_twoprocess",
+    "test_signing"
+   ],
+   "negativeTests": [
+    "test_lab_concurrency",
+    "test_lab_custody",
+    "test_lab_signing",
+    "test_lab_twoprocess",
+    "test_signing"
+   ],
+   "plantedFaults": 4,
+   "killed": 4,
+   "lab": true
+  },
+  "umbrella.lab.captain_explain": {
+   "stage": "X6",
+   "tests": [
+    "test_captain"
+   ],
+   "negativeTests": [
+    "test_captain"
+   ],
+   "plantedFaults": 4,
+   "killed": 4,
+   "lab": true
+  },
+  "umbrella.lab.chaos": {
+   "stage": "X6",
+   "tests": [
+    "test_chaos"
+   ],
+   "negativeTests": [
+    "test_chaos"
+   ],
+   "plantedFaults": 2,
+   "killed": 2,
+   "lab": true
+  },
+  "umbrella.lab.claim_check": {
+   "stage": "X6",
+   "tests": [
+    "test_lab"
+   ],
+   "negativeTests": [
+    "test_lab"
+   ],
+   "plantedFaults": 3,
+   "killed": 3,
+   "lab": true
+  },
+  "umbrella.lab.composition.engine": {
+   "stage": "X7",
+   "tests": [
+    "test_lab_composition",
+    "test_lab_hostile",
+    "test_lab_missions",
+    "test_lab_quarantine",
+    "test_lab_recovery",
+    "test_lab_temporal"
+   ],
+   "negativeTests": [
+    "test_lab_composition",
+    "test_lab_missions",
+    "test_lab_quarantine",
+    "test_lab_recovery",
+    "test_lab_temporal"
+   ],
+   "plantedFaults": 4,
+   "killed": 4,
+   "lab": true
+  },
+  "umbrella.lab.convergence.differential": {
+   "stage": "X4",
+   "tests": [
+    "test_lab_convergence"
+   ],
+   "negativeTests": [
+    "test_lab_convergence"
+   ],
+   "plantedFaults": 0,
+   "killed": 0,
+   "lab": true
+  },
+  "umbrella.lab.devices.bus": {
+   "stage": "X7",
+   "tests": [
+    "test_lab_devices",
+    "test_lab_hostile",
+    "test_lab_recovery"
+   ],
+   "negativeTests": [
+    "test_lab_devices",
+    "test_lab_recovery"
+   ],
+   "plantedFaults": 8,
+   "killed": 8,
+   "lab": true
+  },
+  "umbrella.lab.durable.kernel": {
+   "stage": "X7",
+   "tests": [
+    "test_chaos",
+    "test_compiler",
+    "test_console",
+    "test_control",
+    "test_degraded",
+    "test_kernel",
+    "test_lab_adversaries",
+    "test_lab_agents",
+    "test_lab_breaker",
+    "test_lab_concurrency",
+    "test_lab_durable",
+    "test_lab_microkernel",
+    "test_lab_missions",
+    "test_lab_recovery",
+    "test_lab_twoprocess",
+    "test_lab_vocabulary",
+    "test_lab_writers",
+    "test_mission",
+    "test_monitor",
+    "test_offline_replay",
+    "test_onboarding",
+    "test_phase8",
+    "test_queue1",
+    "test_recovery",
+    "test_resilience",
+    "test_signing",
+    "test_triad"
+   ],
+   "negativeTests": [
+    "test_chaos",
+    "test_compiler",
+    "test_control",
+    "test_degraded",
+    "test_kernel",
+    "test_lab_adversaries",
+    "test_lab_agents",
+    "test_lab_breaker",
+    "test_lab_concurrency",
+    "test_lab_durable",
+    "test_lab_microkernel",
+    "test_lab_missions",
+    "test_lab_recovery",
+    "test_lab_twoprocess",
+    "test_lab_writers",
+    "test_mission",
+    "test_monitor",
+    "test_offline_replay",
+    "test_onboarding",
+    "test_phase8",
+    "test_queue1",
+    "test_recovery",
+    "test_resilience",
+    "test_signing",
+    "test_triad"
+   ],
+   "plantedFaults": 11,
+   "killed": 11,
+   "lab": true
+  },
+  "umbrella.lab.federation.peer_server": {
+   "stage": "X7",
+   "tests": [
+    "test_lab_concurrency",
+    "test_lab_twoprocess"
+   ],
+   "negativeTests": [
+    "test_lab_concurrency",
+    "test_lab_twoprocess"
+   ],
+   "plantedFaults": 14,
+   "killed": 14,
+   "lab": true
+  },
+  "umbrella.lab.federation.proof_peer": {
+   "stage": "X7",
+   "tests": [
+    "test_lab_proofprocess"
+   ],
+   "negativeTests": [
+    "test_lab_proofprocess"
+   ],
+   "plantedFaults": 14,
+   "killed": 14,
+   "lab": true
+  },
+  "umbrella.lab.federation.remote": {
+   "stage": "X7",
+   "tests": [
+    "test_lab_concurrency",
+    "test_lab_hostile",
+    "test_lab_proofprocess",
+    "test_lab_twoprocess"
+   ],
+   "negativeTests": [
+    "test_lab_concurrency",
+    "test_lab_proofprocess",
+    "test_lab_twoprocess"
+   ],
+   "plantedFaults": 3,
+   "killed": 3,
+   "lab": true
+  },
+  "umbrella.lab.generators.attacks": {
+   "stage": "X4",
+   "tests": [
+    "test_lab_generators"
+   ],
+   "negativeTests": [
+    "test_lab_generators"
+   ],
+   "plantedFaults": 0,
+   "killed": 0,
+   "lab": true
+  },
+  "umbrella.lab.generators.hostile": {
+   "stage": "X3",
+   "tests": [
+    "test_lab_hostile"
+   ],
+   "negativeTests": [],
+   "plantedFaults": 0,
+   "killed": 0,
+   "lab": true
+  },
+  "umbrella.lab.generators.mutants": {
+   "stage": "X4",
+   "tests": [
+    "test_lab_generators"
+   ],
+   "negativeTests": [
+    "test_lab_generators"
+   ],
+   "plantedFaults": 0,
+   "killed": 0,
+   "lab": true
+  },
+  "umbrella.lab.microkernel.calculus": {
+   "stage": "X7",
+   "tests": [
+    "test_lab_adversaries",
+    "test_lab_agents",
+    "test_lab_breaker",
+    "test_lab_concurrency",
+    "test_lab_durable",
+    "test_lab_generators",
+    "test_lab_microkernel",
+    "test_lab_proofcarrying",
+    "test_lab_proofprocess",
+    "test_lab_twoprocess",
+    "test_lab_writers"
+   ],
+   "negativeTests": [
+    "test_lab_adversaries",
+    "test_lab_agents",
+    "test_lab_breaker",
+    "test_lab_concurrency",
+    "test_lab_durable",
+    "test_lab_generators",
+    "test_lab_microkernel",
+    "test_lab_proofcarrying",
+    "test_lab_proofprocess",
+    "test_lab_twoprocess",
+    "test_lab_writers"
+   ],
+   "plantedFaults": 9,
+   "killed": 9,
+   "lab": true
+  },
+  "umbrella.lab.microkernel.kernel": {
+   "stage": "X7",
+   "tests": [
+    "test_chaos",
+    "test_compiler",
+    "test_console",
+    "test_control",
+    "test_degraded",
+    "test_kernel",
+    "test_lab_adversaries",
+    "test_lab_agents",
+    "test_lab_breaker",
+    "test_lab_concurrency",
+    "test_lab_durable",
+    "test_lab_microkernel",
+    "test_lab_missions",
+    "test_lab_recovery",
+    "test_lab_twoprocess",
+    "test_lab_vocabulary",
+    "test_lab_writers",
+    "test_mission",
+    "test_monitor",
+    "test_offline_replay",
+    "test_onboarding",
+    "test_phase8",
+    "test_queue1",
+    "test_recovery",
+    "test_resilience",
+    "test_signing",
+    "test_triad"
+   ],
+   "negativeTests": [
+    "test_chaos",
+    "test_compiler",
+    "test_control",
+    "test_degraded",
+    "test_kernel",
+    "test_lab_adversaries",
+    "test_lab_agents",
+    "test_lab_breaker",
+    "test_lab_concurrency",
+    "test_lab_durable",
+    "test_lab_microkernel",
+    "test_lab_missions",
+    "test_lab_recovery",
+    "test_lab_twoprocess",
+    "test_lab_writers",
+    "test_mission",
+    "test_monitor",
+    "test_offline_replay",
+    "test_onboarding",
+    "test_phase8",
+    "test_queue1",
+    "test_recovery",
+    "test_resilience",
+    "test_signing",
+    "test_triad"
+   ],
+   "plantedFaults": 20,
+   "killed": 20,
+   "lab": true
+  },
+  "umbrella.lab.missions.compiler": {
+   "stage": "X7",
+   "tests": [
+    "test_compiler",
+    "test_lab_missions",
+    "test_lab_policy",
+    "test_lab_recovery",
+    "test_lab_synthetic"
+   ],
+   "negativeTests": [
+    "test_compiler",
+    "test_lab_missions",
+    "test_lab_policy",
+    "test_lab_recovery",
+    "test_lab_synthetic"
+   ],
+   "plantedFaults": 12,
+   "killed": 12,
+   "lab": true
+  },
+  "umbrella.lab.policy.compiler": {
+   "stage": "X7",
+   "tests": [
+    "test_compiler",
+    "test_lab_missions",
+    "test_lab_policy",
+    "test_lab_recovery",
+    "test_lab_synthetic"
+   ],
+   "negativeTests": [
+    "test_compiler",
+    "test_lab_missions",
+    "test_lab_policy",
+    "test_lab_recovery",
+    "test_lab_synthetic"
+   ],
+   "plantedFaults": 7,
+   "killed": 7,
+   "lab": true
+  },
+  "umbrella.lab.presentation.gate": {
+   "stage": "X7",
+   "tests": [
+    "test_lab_hostile",
+    "test_lab_presentation"
+   ],
+   "negativeTests": [],
+   "plantedFaults": 6,
+   "killed": 6,
+   "lab": true
+  },
+  "umbrella.lab.proofcarrying.protocol": {
+   "stage": "X7",
+   "tests": [
+    "test_degraded",
+    "test_lab_proofcarrying",
+    "test_lab_proofprocess"
+   ],
+   "negativeTests": [
+    "test_degraded",
+    "test_lab_proofcarrying",
+    "test_lab_proofprocess"
+   ],
+   "plantedFaults": 11,
+   "killed": 11,
+   "lab": true
+  },
+  "umbrella.lab.quarantine.engine": {
+   "stage": "X7",
+   "tests": [
+    "test_lab_composition",
+    "test_lab_hostile",
+    "test_lab_missions",
+    "test_lab_quarantine",
+    "test_lab_recovery",
+    "test_lab_temporal"
+   ],
+   "negativeTests": [
+    "test_lab_composition",
+    "test_lab_missions",
+    "test_lab_quarantine",
+    "test_lab_recovery",
+    "test_lab_temporal"
+   ],
+   "plantedFaults": 7,
+   "killed": 7,
+   "lab": true
+  },
+  "umbrella.lab.secrets": {
+   "stage": "X5",
+   "tests": [
+    "test_secrets"
+   ],
+   "negativeTests": [],
+   "plantedFaults": 4,
+   "killed": 4,
+   "lab": true
+  },
+  "umbrella.lab.synthetic.universe": {
+   "stage": "X4",
+   "tests": [
+    "test_lab_synthetic"
+   ],
+   "negativeTests": [
+    "test_lab_synthetic"
+   ],
+   "plantedFaults": 0,
+   "killed": 0,
+   "lab": true
+  },
+  "umbrella.lab.temporal.engine": {
+   "stage": "X7",
+   "tests": [
+    "test_lab_composition",
+    "test_lab_hostile",
+    "test_lab_missions",
+    "test_lab_quarantine",
+    "test_lab_recovery",
+    "test_lab_temporal"
+   ],
+   "negativeTests": [
+    "test_lab_composition",
+    "test_lab_missions",
+    "test_lab_quarantine",
+    "test_lab_recovery",
+    "test_lab_temporal"
+   ],
+   "plantedFaults": 13,
+   "killed": 13,
+   "lab": true
+  },
+  "umbrella.lab.ui_qa": {
+   "stage": "X6",
+   "tests": [
+    "test_lab"
+   ],
+   "negativeTests": [
+    "test_lab"
+   ],
+   "plantedFaults": 1,
+   "killed": 1,
+   "lab": true
+  },
+  "umbrella.lab.vocabulary": {
+   "stage": "X3",
+   "tests": [
+    "test_lab_vocabulary"
+   ],
+   "negativeTests": [],
+   "plantedFaults": 0,
+   "killed": 0,
+   "lab": true
+  },
+  "umbrella.ledger": {
+   "stage": "X6",
+   "tests": [
+    "test_mesh",
+    "test_umbrella"
+   ],
+   "negativeTests": [
+    "test_mesh",
+    "test_umbrella"
+   ],
+   "plantedFaults": 3,
+   "killed": 3,
+   "lab": false
+  },
+  "umbrella.manifests": {
+   "stage": "X4",
+   "tests": [
+    "test_captain",
+    "test_mesh",
+    "test_umbrella"
+   ],
+   "negativeTests": [
+    "test_captain",
+    "test_mesh",
+    "test_umbrella"
+   ],
+   "plantedFaults": 0,
+   "killed": 0,
+   "lab": false
+  },
+  "umbrella.mesh.core": {
+   "stage": "X6",
+   "tests": [
+    "test_chaos",
+    "test_compiler",
+    "test_console",
+    "test_control",
+    "test_core",
+    "test_evidence",
+    "test_kernel",
+    "test_mesh",
+    "test_mission",
+    "test_monitor",
+    "test_offline_replay",
+    "test_onboarding",
+    "test_orchestra",
+    "test_phase8",
+    "test_policy_compiler",
+    "test_queue1",
+    "test_recovery",
+    "test_resilience",
+    "test_signing",
+    "test_triad"
+   ],
+   "negativeTests": [
+    "test_chaos",
+    "test_compiler",
+    "test_control",
+    "test_core",
+    "test_evidence",
+    "test_kernel",
+    "test_mesh",
+    "test_mission",
+    "test_monitor",
+    "test_offline_replay",
+    "test_onboarding",
+    "test_orchestra",
+    "test_phase8",
+    "test_policy_compiler",
+    "test_queue1",
+    "test_recovery",
+    "test_resilience",
+    "test_signing",
+    "test_triad"
+   ],
+   "plantedFaults": 4,
+   "killed": 4,
+   "lab": false
+  },
+  "umbrella.mesh.core_client": {
+   "stage": "X6",
+   "tests": [
+    "test_mesh",
+    "test_safety"
+   ],
+   "negativeTests": [
+    "test_mesh",
+    "test_safety"
+   ],
+   "plantedFaults": 2,
+   "killed": 2,
+   "lab": false
+  },
+  "umbrella.mesh.envelope": {
+   "stage": "X4",
+   "tests": [
+    "test_core",
+    "test_degraded",
+    "test_federation",
+    "test_journeys",
+    "test_phase8",
+    "test_queue1",
+    "test_safety"
+   ],
+   "negativeTests": [
+    "test_core",
+    "test_degraded",
+    "test_federation",
+    "test_journeys",
+    "test_phase8",
+    "test_queue1",
+    "test_safety"
+   ],
+   "plantedFaults": 0,
+   "killed": 0,
+   "lab": false
+  },
+  "umbrella.mesh.evidence": {
+   "stage": "X4",
+   "tests": [
+    "test_evidence",
+    "test_knowledge",
+    "test_mesh",
+    "test_triad"
+   ],
+   "negativeTests": [
+    "test_evidence",
+    "test_knowledge",
+    "test_mesh",
+    "test_triad"
+   ],
+   "plantedFaults": 0,
+   "killed": 0,
+   "lab": false
+  },
+  "umbrella.mesh.fabric": {
+   "stage": "X6",
+   "tests": [
+    "test_lab_agents",
+    "test_mesh"
+   ],
+   "negativeTests": [
+    "test_lab_agents",
+    "test_mesh"
+   ],
+   "plantedFaults": 13,
+   "killed": 13,
+   "lab": false
+  },
+  "umbrella.mesh.graph": {
+   "stage": "X6",
+   "tests": [
+    "test_lab_assurance",
+    "test_lab_custody",
+    "test_lab_hostile",
+    "test_lab_presentation",
+    "test_lab_signing"
+   ],
+   "negativeTests": [
+    "test_lab_custody",
+    "test_lab_signing"
+   ],
+   "plantedFaults": 6,
+   "killed": 6,
+   "lab": false
+  },
+  "umbrella.mesh.observatory": {
+   "stage": "X6",
+   "tests": [
+    "test_mesh"
+   ],
+   "negativeTests": [
+    "test_mesh"
+   ],
+   "plantedFaults": 6,
+   "killed": 6,
+   "lab": false
+  },
+  "umbrella.mission": {
+   "stage": "X4",
+   "tests": [
+    "test_chaos",
+    "test_compiler",
+    "test_mission",
+    "test_offline_replay",
+    "test_onboarding",
+    "test_phase8",
+    "test_recovery",
+    "test_umbrella"
+   ],
+   "negativeTests": [
+    "test_chaos",
+    "test_compiler",
+    "test_mission",
+    "test_offline_replay",
+    "test_onboarding",
+    "test_phase8",
+    "test_recovery",
+    "test_umbrella"
+   ],
+   "plantedFaults": 0,
+   "killed": 0,
+   "lab": false
+  },
+  "umbrella.orchestrator": {
+   "stage": "X6",
+   "tests": [
+    "test_mesh",
+    "test_umbrella"
+   ],
+   "negativeTests": [
+    "test_mesh",
+    "test_umbrella"
+   ],
+   "plantedFaults": 21,
+   "killed": 21,
+   "lab": false
+  },
+  "umbrella.paths": {
+   "stage": "X6",
+   "tests": [
+    "test_intake",
+    "test_integrity",
+    "test_portfolio",
+    "test_umbrella"
+   ],
+   "negativeTests": [
+    "test_intake",
+    "test_portfolio",
+    "test_umbrella"
+   ],
+   "plantedFaults": 1,
+   "killed": 1,
+   "lab": false
+  },
+  "umbrella.portfolio.adapter_contract": {
+   "stage": "X6",
+   "tests": [
+    "test_portfolio"
+   ],
+   "negativeTests": [
+    "test_portfolio"
+   ],
+   "plantedFaults": 5,
+   "killed": 5,
+   "lab": false
+  },
+  "umbrella.portfolio.content": {
+   "stage": "X6",
+   "tests": [
+    "test_content"
+   ],
+   "negativeTests": [
+    "test_content"
+   ],
+   "plantedFaults": 5,
+   "killed": 5,
+   "lab": false
+  },
+  "umbrella.portfolio.intake": {
+   "stage": "X6",
+   "tests": [
+    "test_intake"
+   ],
+   "negativeTests": [
+    "test_intake"
+   ],
+   "plantedFaults": 6,
+   "killed": 6,
+   "lab": false
+  },
+  "umbrella.portfolio.knowledge": {
+   "stage": "X6",
+   "tests": [
+    "test_knowledge"
+   ],
+   "negativeTests": [
+    "test_knowledge"
+   ],
+   "plantedFaults": 9,
+   "killed": 9,
+   "lab": false
+  },
+  "umbrella.portfolio.notech": {
+   "stage": "X6",
+   "tests": [
+    "test_notech"
+   ],
+   "negativeTests": [
+    "test_notech"
+   ],
+   "plantedFaults": 4,
+   "killed": 4,
+   "lab": false
+  },
+  "umbrella.portfolio.packet": {
+   "stage": "X5",
+   "tests": [
+    "test_packets"
+   ],
+   "negativeTests": [],
+   "plantedFaults": 3,
+   "killed": 3,
+   "lab": false
+  },
+  "umbrella.portfolio.policy": {
+   "stage": "X6",
+   "tests": [
+    "test_lab_missions",
+    "test_lab_policy",
+    "test_lab_recovery",
+    "test_lab_synthetic",
+    "test_policy"
+   ],
+   "negativeTests": [
+    "test_lab_missions",
+    "test_lab_policy",
+    "test_lab_recovery",
+    "test_lab_synthetic",
+    "test_policy"
+   ],
+   "plantedFaults": 3,
+   "killed": 3,
+   "lab": false
+  },
+  "umbrella.portfolio.registry": {
+   "stage": "X6",
+   "tests": [
+    "test_degraded",
+    "test_intake",
+    "test_knowledge",
+    "test_notech",
+    "test_policy",
+    "test_portfolio",
+    "test_work"
+   ],
+   "negativeTests": [
+    "test_degraded",
+    "test_intake",
+    "test_knowledge",
+    "test_notech",
+    "test_policy",
+    "test_portfolio",
+    "test_work"
+   ],
+   "plantedFaults": 7,
+   "killed": 7,
+   "lab": false
+  },
+  "umbrella.portfolio.work": {
+   "stage": "X6",
+   "tests": [
+    "test_notech",
+    "test_packets",
+    "test_policy",
+    "test_work"
+   ],
+   "negativeTests": [
+    "test_notech",
+    "test_policy",
+    "test_work"
+   ],
+   "plantedFaults": 10,
+   "killed": 10,
+   "lab": false
+  },
+  "umbrella.portfolio.writer": {
+   "stage": "X6",
+   "tests": [
+    "test_writer"
+   ],
+   "negativeTests": [
+    "test_writer"
+   ],
+   "plantedFaults": 5,
+   "killed": 5,
+   "lab": false
+  },
+  "umbrella.protocol": {
+   "stage": "X6",
+   "tests": [
+    "test_degraded",
+    "test_lab_proofcarrying",
+    "test_lab_proofprocess"
+   ],
+   "negativeTests": [
+    "test_degraded",
+    "test_lab_proofcarrying",
+    "test_lab_proofprocess"
+   ],
+   "plantedFaults": 2,
+   "killed": 2,
+   "lab": false
+  },
+  "umbrella.rpc": {
+   "stage": "X6",
+   "tests": [
+    "test_captain",
+    "test_mesh"
+   ],
+   "negativeTests": [
+    "test_captain",
+    "test_mesh"
+   ],
+   "plantedFaults": 3,
+   "killed": 3,
+   "lab": false
+  },
+  "umbrella.session_capability": {
+   "stage": "X6",
+   "tests": [
+    "test_mesh"
+   ],
+   "negativeTests": [
+    "test_mesh"
+   ],
+   "plantedFaults": 1,
+   "killed": 1,
+   "lab": false
+  },
+  "umbrella.workers.captain_host": {
+   "stage": "X3-UNTESTED (functional code without an owning test)",
+   "tests": [],
+   "negativeTests": [],
+   "plantedFaults": 1,
+   "killed": 1,
+   "lab": false
+  },
+  "umbrella.workers.captain_lab_host": {
+   "stage": "X3-UNTESTED (functional code without an owning test)",
+   "tests": [],
+   "negativeTests": [],
+   "plantedFaults": 0,
+   "killed": 0,
+   "lab": false
+  },
+  "umbrella.workers.core_host": {
+   "stage": "X3-UNTESTED (functional code without an owning test)",
+   "tests": [],
+   "negativeTests": [],
+   "plantedFaults": 1,
+   "killed": 1,
+   "lab": false
+  },
+  "umbrella.workers.edge_host": {
+   "stage": "X3-UNTESTED (functional code without an owning test)",
+   "tests": [],
+   "negativeTests": [],
+   "plantedFaults": 28,
+   "killed": 28,
+   "lab": false
+  },
+  "umbrella.workers.host_common": {
+   "stage": "X3-UNTESTED (functional code without an owning test)",
+   "tests": [],
+   "negativeTests": [],
+   "plantedFaults": 1,
+   "killed": 1,
+   "lab": false
+  },
+  "umbrella.workers.mind_host": {
+   "stage": "X3-UNTESTED (functional code without an owning test)",
+   "tests": [],
+   "negativeTests": [],
+   "plantedFaults": 1,
+   "killed": 1,
+   "lab": false
+  },
+  "umbrella.workers.synthetic_communicator_host": {
+   "stage": "X3-UNTESTED (functional code without an owning test)",
+   "tests": [],
+   "negativeTests": [],
+   "plantedFaults": 0,
+   "killed": 0,
+   "lab": false
+  },
+  "umbrella.workers.synthetic_node_host": {
+   "stage": "X3-UNTESTED (functional code without an owning test)",
+   "tests": [],
+   "negativeTests": [],
+   "plantedFaults": 0,
+   "killed": 0,
+   "lab": false
+  },
+  "umbrella.workers.whiteboxx_host": {
+   "stage": "X3-UNTESTED (functional code without an owning test)",
+   "tests": [],
+   "negativeTests": [],
+   "plantedFaults": 20,
+   "killed": 20,
+   "lab": false
+  }
+ }
+}

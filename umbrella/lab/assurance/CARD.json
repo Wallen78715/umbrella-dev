@@ -1,0 +1,34 @@
+{
+ "experiment": "ASSURANCE GRAPH (claim -> test -> mutant -> evidence -> candidate; weak-assurance query; no zombie claims; stale claim detection)",
+ "stage": "X5 -- HOSTILE-TESTED (3 planted faults killed)",
+ "PROBLEM": "raw test counts say nothing about which claims are actually assured; a claim could keep facing a human after its evidence vanished; evidence about old code could pass for current",
+ "HYPOTHESIS": "deriving the graph from the machine records only (test methods, fault records, evidence hashes, tags) and judging assurance by DIMENSIONS makes weak assurance visible, makes zombie claims impossible on human-facing surfaces, and makes staleness a content question instead of a clock question",
+ "NOVEL CAPABILITY": "graph.build with seven dimensions per claim (positive test, negative test, planted faults, killed, evidence present, evidence current, candidate-bound); human_facing() that drops any claim without present, current evidence; staleness by file content hash recorded in the evidence (lab faults) or against the candidate tag's recorded hashes (inherited faults) with a later re-check superseding for currency; weakest() naming dimensions, never a score",
+ "WHAT EXISTS": "umbrella/lab/assurance/graph.py; evidence/candidate-file-sha256.json (156 files at the candidate tag); evidence/lab-inherited-recheck.json; tests/test_lab_assurance.py (4 tests); faults L75-L77",
+ "WHAT IS SIMULATED": "nothing; the graph reads real records (343 claims today)",
+ "WHAT WAS TESTED": "dimensions only, no score key; every human-facing claim has present, current evidence; removing all evidence removes every claim; evidence with an old content hash makes the claim stale and a current re-check supersedes; the weakest query names dimensions",
+ "WHAT FAILED": "my first staleness rule used timestamps and called 222 claims stale because evidence is always produced before the commit that records the code (replaced by content hashes); my first reference record covered only umbrella/*.py so inherited faults on scripts/ looked stale (now every .py at the tag); the fault runner's copies lacked evidence/, scripts/ and founder-kit/ (now copied)",
+ "FINDING": "one claim WAS genuinely stale: test_it04's inherited fault PT01 targets umbrella/paths.py, which Wave 1 changed; PT01 re-checked on the current file (control PASSED, mutant KILLED) and recorded as NEW evidence -- the candidate's own record was not rewritten",
+ "AUTHORITY BOUNDARY": "the graph reports; it promotes nothing",
+ "PRIVACY BOUNDARY": "none",
+ "FAILURE MODE": "a claim without evidence is absent from human-facing output; a stale claim is named",
+ "UNKNOWN MODE": "an unfrozen HEAD is 'UNFROZEN HEAD <sha>' and no claim is candidate-bound -- true today",
+ "NEGATIVE CONTROL": "evidence/lab-mutation-results.json (L75-L77)",
+ "EVIDENCE": {
+  "tests": "tests/test_lab_assurance.py",
+  "faults": "evidence/lab-mutation-results.json"
+ },
+ "TODAY": "343 claims; 278 may face a human (present, current evidence); 65 have no planted fault; 188 have no negative test; 0 stale; 0 candidate-bound (no frontier candidate yet)",
+ "POSSIBLE VALUE": "the Empire's presentation contract and knowledge layer could consume this graph directly: a headline exists only while its evidence does",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "that dimensions are complete (hostile, recovery and portability dimensions are not yet derived per claim)",
+  "any independent review",
+  "that evidence is authentic beyond its signing key: whoever holds a registered key can sign anything (test keys; production evidence key NOT_CONFIGURED)"
+ ],
+ "CLOSED FINDINGS": [
+  {
+   "finding": "forged KILLED record with a correct current file hash: ACCEPTED",
+   "closedBy": "signed evidence (umbrella/lab/attest/signing.py), 2026-09-30T17:11:42Z"
+  }
+ ]
+}

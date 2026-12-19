@@ -1,0 +1,13 @@
+{
+ "record": "GRAND DISCOVERY PASS 2 (\u00a7200)",
+ "at": "2026-09-30T17:11:42Z",
+ "q_weakest": "every consumer of evidence (assurance graph, tag guard, packages) trusted records by content; one open finding said so",
+ "q_procedureToMechanism": "'only the builder writes evidence' was a convention; signatures make it a check",
+ "q_boundary": "the tag guard: probed in a scratch clone, a forged green clean-room record would have produced a candidate tag",
+ "decision": "BUILD signed evidence (done); NEXT: signed package manifests with the signer key id published out of band, then key custody on hardware (specification only)",
+ "outcome": {
+  "assuranceFinding": "CLOSED",
+  "tagGuard": "refuses unauthenticated clean-room records",
+  "presentable": "297 of 373 with all evidence authenticated"
+ }
+}

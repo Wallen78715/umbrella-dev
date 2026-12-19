@@ -5,6 +5,7 @@ import os
 import tempfile
 import time
 import unittest
+from tests._artifacts import needs  # UMBRELLA 2 Wave 1
 
 from harness import Rig
 from umbrella.federation import envelope as E
@@ -14,6 +15,7 @@ VALID = "INT. HARBOUR - NIGHT\n\nMARA\nThe boat leaves at dawn.\n"
 OTHER = "INT. VAULT - DAY\n\nKAI\nNobody saw me.\n"
 
 
+@needs('captain_mind', 'mind', 'mind_bundle')
 class Journeys(unittest.TestCase):
     def setUp(self):
         self.cleanup = []

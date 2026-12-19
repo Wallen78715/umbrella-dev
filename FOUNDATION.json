@@ -1,0 +1,552 @@
+{
+ "record": "FOUNDATION PROMOTION (\u00a7209)",
+ "at": "2026-09-30T20:25:14Z",
+ "cleanRoom": {
+  "head": "40d6e14569c0",
+  "green": true
+ },
+ "foundation": {
+  "umbrella.lab.assurance.graph": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 2,
+   "plantedFaults": 6,
+   "missing": [],
+   "hostileByInstrument": [
+    "hostile"
+   ]
+  },
+  "umbrella.lab.attest.custody": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 4,
+   "plantedFaults": 8,
+   "missing": [],
+   "hostileByInstrument": [
+    "hostile"
+   ]
+  },
+  "umbrella.lab.attest.signing": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 3,
+   "plantedFaults": 4,
+   "missing": [],
+   "hostileByInstrument": [
+    "hostile"
+   ]
+  },
+  "umbrella.lab.composition.engine": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 3,
+   "plantedFaults": 4,
+   "missing": [],
+   "hostileByInstrument": [
+    "hostile"
+   ]
+  },
+  "umbrella.lab.devices.bus": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 3,
+   "plantedFaults": 8,
+   "missing": [],
+   "hostileByInstrument": [
+    "hostile"
+   ]
+  },
+  "umbrella.lab.durable.kernel": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 6,
+   "plantedFaults": 11,
+   "missing": [],
+   "hostileByInstrument": [
+    "crash-injection"
+   ]
+  },
+  "umbrella.lab.federation.peer_server": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 4,
+   "plantedFaults": 14,
+   "missing": [],
+   "hostileByInstrument": [
+    "hostile"
+   ]
+  },
+  "umbrella.lab.federation.proof_peer": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 2,
+   "plantedFaults": 14,
+   "missing": [],
+   "hostileByInstrument": [
+    "hostile"
+   ]
+  },
+  "umbrella.lab.federation.remote": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 2,
+   "plantedFaults": 3,
+   "missing": [],
+   "hostileByInstrument": [
+    "hostile"
+   ]
+  },
+  "umbrella.lab.microkernel.calculus": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 3,
+   "plantedFaults": 9,
+   "missing": [],
+   "hostileByInstrument": [
+    "adversaries",
+    "attacks",
+    "crash-injection",
+    "differential",
+    "hostile",
+    "universe"
+   ]
+  },
+  "umbrella.lab.microkernel.kernel": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 13,
+   "plantedFaults": 20,
+   "missing": [],
+   "hostileByInstrument": [
+    "adversaries",
+    "crash-injection",
+    "differential",
+    "hostile",
+    "universe"
+   ]
+  },
+  "umbrella.lab.missions.compiler": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 7,
+   "plantedFaults": 12,
+   "missing": [],
+   "hostileByInstrument": [
+    "universe"
+   ]
+  },
+  "umbrella.lab.policy.compiler": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 4,
+   "plantedFaults": 7,
+   "missing": [],
+   "hostileByInstrument": [
+    "universe"
+   ]
+  },
+  "umbrella.lab.presentation.gate": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 1,
+   "plantedFaults": 6,
+   "missing": [],
+   "hostileByInstrument": [
+    "hostile"
+   ]
+  },
+  "umbrella.lab.proofcarrying.protocol": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 5,
+   "plantedFaults": 11,
+   "missing": [],
+   "hostileByInstrument": [
+    "attacks",
+    "hostile"
+   ]
+  },
+  "umbrella.lab.quarantine.engine": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 2,
+   "plantedFaults": 7,
+   "missing": [],
+   "hostileByInstrument": [
+    "hostile"
+   ]
+  },
+  "umbrella.lab.temporal.engine": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": true,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 7,
+   "plantedFaults": 13,
+   "missing": [],
+   "hostileByInstrument": [
+    "hostile"
+   ]
+  }
+ },
+ "graduationCandidates": {},
+ "notEligible": {
+  "umbrella.lab.agents.fabric": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": true,
+    "hostile": false,
+    "recovery": false,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 5,
+   "plantedFaults": 6,
+   "missing": [
+    "hostile",
+    "recovery"
+   ],
+   "hostileByInstrument": []
+  },
+  "umbrella.lab.assurance.negatives": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": true,
+    "positiveTests": true,
+    "negativeTests": false,
+    "mutation": true,
+    "hostile": false,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 0,
+   "plantedFaults": 2,
+   "missing": [
+    "negativeTests",
+    "hostile"
+   ],
+   "hostileByInstrument": []
+  },
+  "umbrella.lab.captain_explain": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": false,
+    "positiveTests": false,
+    "negativeTests": false,
+    "mutation": false,
+    "hostile": false,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 0,
+   "plantedFaults": 0,
+   "missing": [
+    "contract",
+    "positiveTests",
+    "negativeTests",
+    "mutation",
+    "hostile"
+   ],
+   "hostileByInstrument": []
+  },
+  "umbrella.lab.chaos": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": false,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": false,
+    "hostile": false,
+    "recovery": false,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 1,
+   "plantedFaults": 0,
+   "missing": [
+    "contract",
+    "mutation",
+    "hostile",
+    "recovery"
+   ],
+   "hostileByInstrument": []
+  },
+  "umbrella.lab.claim_check": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": false,
+    "positiveTests": false,
+    "negativeTests": false,
+    "mutation": false,
+    "hostile": false,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 0,
+   "plantedFaults": 0,
+   "missing": [
+    "contract",
+    "positiveTests",
+    "negativeTests",
+    "mutation",
+    "hostile"
+   ],
+   "hostileByInstrument": []
+  },
+  "umbrella.lab.secrets": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": false,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": false,
+    "hostile": false,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 1,
+   "plantedFaults": 0,
+   "missing": [
+    "contract",
+    "mutation",
+    "hostile"
+   ],
+   "hostileByInstrument": []
+  },
+  "umbrella.lab.ui_qa": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": false,
+    "positiveTests": false,
+    "negativeTests": false,
+    "mutation": false,
+    "hostile": false,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 0,
+   "plantedFaults": 0,
+   "missing": [
+    "contract",
+    "positiveTests",
+    "negativeTests",
+    "mutation",
+    "hostile"
+   ],
+   "hostileByInstrument": []
+  },
+  "umbrella.lab.vocabulary": {
+   "gates": {
+    "differentialConformance": true,
+    "contract": false,
+    "positiveTests": true,
+    "negativeTests": true,
+    "mutation": false,
+    "hostile": false,
+    "recovery": true,
+    "portability": true,
+    "cleanRoom": true,
+    "knownLimitations": true
+   },
+   "negativeTests": 1,
+   "plantedFaults": 0,
+   "missing": [
+    "contract",
+    "mutation",
+    "hostile"
+   ],
+   "hostileByInstrument": []
+  }
+ },
+ "instruments": {
+  "umbrella.lab.adversaries": "INSTRUMENT: tests capabilities; not a federation capability; never promoted",
+  "umbrella.lab.convergence.differential": "INSTRUMENT: tests capabilities; not a federation capability; never promoted",
+  "umbrella.lab.generators.attacks": "INSTRUMENT: tests capabilities; not a federation capability; never promoted",
+  "umbrella.lab.generators.hostile": "INSTRUMENT: tests capabilities; not a federation capability; never promoted",
+  "umbrella.lab.generators.mutants": "INSTRUMENT: tests capabilities; not a federation capability; never promoted",
+  "umbrella.lab.synthetic.universe": "INSTRUMENT: tests capabilities; not a federation capability; never promoted"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "record": "NOTE for UMBRELLA-2-TECHNOLOGY-PACKAGE-4 (delivered 2026-09-30, sha256 in exports/UMBRELLA-2-TECHNOLOGY-PACKAGE-4.json). The package is immutable; this note travels beside it.",
+ "at": "2026-09-30T17:48:36Z",
+ "findings": [
+  {
+   "module": "umbrella/lab/microkernel/kernel.py (X7 in the package)",
+   "finding": "a peer answer of the form {'state': 'REFUSED', ...} is recorded as a RESULT (the kernel had no notion of a peer's refusal)",
+   "impact": "an adapter that signals refusal this way would have its refusal mislabelled as a result; no in-package handler does so"
+  },
+  {
+   "module": "umbrella/lab/microkernel/kernel.py",
+   "finding": "the cause of an OUTCOME_UNKNOWN is replaced by a generic message",
+   "impact": "diagnostic only: the state stays OUTCOME_UNKNOWN and nothing is retried"
+  }
+ ],
+ "foundBy": "the two-process prototype (Grand Discovery 3), after package 4 was built",
+ "recommendation": "package 4 may be intaken; adapters must not signal refusal with a REFUSED state until the next package, which carries both repairs",
+ "status": "SUPERSEDED: package 5 (sha256 0b26e56a1108ffb8..., from umbrella-2-frontier-candidate-6) carries both repairs"
+}

@@ -1,0 +1,35 @@
+{
+ "record": "TRACK-2 -> EMPIRE TECHNOLOGY PACKAGE 2 (\u00a7210) -- supersedes package 1",
+ "file": "UMBRELLA-2-TECHNOLOGY-PACKAGE-2.zip",
+ "sha256": "25a827abe282aff74af0194653ac67db4a8e4461fc14dbe008c0e9dca8ca86ea",
+ "bytes": 51990,
+ "source": {
+  "tag": "umbrella-2-frontier-candidate-3",
+  "commit": "715c28b",
+  "builtFrom": "git archive of the tag, never the working directory"
+ },
+ "contents": {
+  "foundation": [
+   "composition.engine",
+   "durable.kernel",
+   "microkernel.calculus",
+   "microkernel.kernel",
+   "policy.compiler"
+  ],
+  "dependencies": {
+   "vocabulary": "X3 (census)"
+  },
+  "plantedFaults": 39,
+  "killed": 39,
+  "files": 32
+ },
+ "includes": [
+  "the convergence differential's evidence",
+  "the errata for package 1"
+ ],
+ "verification": {
+  "freshUnzip": "all 32 checksums OK; verify.py: hashes OK (29 files), owning and hostile tests OK in a minimal environment",
+  "tamper": "a one-byte change to calculus.py -> MISMATCH"
+ },
+ "status": "DELIVERED, NOT INTAKEN"
+}

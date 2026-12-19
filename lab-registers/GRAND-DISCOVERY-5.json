@@ -1,0 +1,22 @@
+{
+ "record": "GRAND DISCOVERY PASS 5 (\u00a7200)",
+ "at": "2026-09-30T18:49:13Z",
+ "counts": {
+  "independent review": 15,
+  "one machine / no network": 3,
+  "single process": 3,
+  "key custody": 2,
+  "OS-level isolation": 2,
+  "real hardware": 1,
+  "concurrency / connection floods": 0,
+  "scale": 1
+ },
+ "reading": "key custody is named by 2 cards but carries the most consequence: every signature in the line rested on one test key with no way to rotate or revoke it",
+ "decision": "BUILD key custody -- a root-signed, hash-chained registry of ADD/RETIRE/REVOKE events, signing times inside signed content, retirement and revocation rules, re-attestation (done)",
+ "outcome": {
+  "custodyRoot": "EVK-3d273441f913d034 (private key outside the repository; the new out-of-band anchor)",
+  "evidenceKey": "EVK-339e842555d2e427, ACTIVE under the root (migrated as the chain's first ADD event)",
+  "held": "every forged, altered, truncated (head pinned), re-added or foreign-rooted registry; revoked keys' earlier signatures; retired keys' later signatures",
+  "open": "a retired key can backdate a new signature to before its retirement -- acknowledged: retirement assumes a destroyed key; a stolen key must be revoked"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "experiment": "FEDERATION MICROKERNEL + CAPABILITY CALCULUS",
+ "stage": "X5 -- HOSTILE-TESTED (12 planted faults killed by their owning tests; not yet a graduation candidate: no recovery, portability or clean-room record of its own)",
+ "PROBLEM": "the inherited Authority is a set of five-part grants (principal, action, target, capability, purpose) over a fixed action vocabulary (ask, answer, advise, verify, mutate, authorize, execute) -- exact, no wildcards, humans-only for 'authorize' -- but it cannot express CONDITIONS, LIFETIME, SIDE EFFECTS, DELEGATION or TEMPORAL STATE, and the inherited kernel's mission type does not restrict which actions it evaluates",
+ "HYPOTHESIS": "a core that owns only identity, authority, routing, mission state and evidence references, with authority as an eight-part tuple evaluated fresh every time, makes a class of failures impossible: transitive authority, stale authorization, a read-only mission writing, undeclared side effects",
+ "NOVEL CAPABILITY": "capability calculus (WHO/WHAT/RESOURCE/PURPOSE/CONDITIONS/UNTIL/SIDE EFFECTS/DELEGATION) with temporal verdicts (VALID_NOW, VALID_DURING_MISSION, VALID_UNTIL_DECISION, EXPIRED, REVOKED, SUPERSEDED, NOT_YET_VALID); non-transitive by construction; delegation bounded by depth, purpose and lifetime; cascading revocation; mission types that physically exclude actions; declared-vs-observed side effects; content-addressed evidence",
+ "WHAT EXISTS": "umbrella/lab/microkernel/{calculus,kernel}.py; tests/test_lab_microkernel.py (10 tests); tests/mutation_lab.py (12 faults)",
+ "WHAT IS SIMULATED": "peers are in-process handlers; identities are labels with placeholder keys (no signatures yet); decisions and mission states are passed in as context",
+ "WHAT WAS TESTED": "non-transitivity, delegation bounds, revocation cascade, purpose/condition/time enforcement, no stale cache, READ_ONLY cannot write, side-effect check, evidence tamper detection, illegal transitions, timeout as OUTCOME_UNKNOWN",
+ "WHAT FAILED": "nothing in this pass",
+ "AUTHORITY BOUNDARY": "the kernel evaluates authority; it never issues it (grants come from a Founder/decision context outside the core)",
+ "PRIVACY BOUNDARY": "no payloads stored; evidence blobs are what the test passes; a data-minimization layer is not built",
+ "FAILURE MODE": "REFUSED with a coded reason; FAILED for peer errors and side-effect violations; OUTCOME_UNKNOWN for timeouts (never retried)",
+ "UNKNOWN MODE": "OUTCOME_UNKNOWN is a state with legal exits to SUCCEEDED or FAILED only through later evidence",
+ "NEGATIVE CONTROL": "each planted fault's owning test passes without the fault and fails with it (evidence/lab-mutation-results.json)",
+ "EVIDENCE": {
+  "tests": "tests/test_lab_microkernel.py",
+  "faults": "evidence/lab-mutation-results.json",
+  "measurement": {
+   "authorityDecisionMs": {
+    "inherited": 0.00015,
+    "microkernelCalculus": 0.00056
+   },
+   "decisions": 20000,
+   "note": "per-decision cost of each model on the same question; the calculus evaluates a richer tuple; no superiority claimed",
+   "environment": {
+    "os": "Linux-6.18.44-fc-v42-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "machine": "x86_64"
+   }
+  }
+ },
+ "POSSIBLE VALUE": "an authority model Collection 1 could adopt for its Edge Gates: purpose-limited, time-bounded, non-transitive grants with explainable verdicts",
+ "WHAT MUST NOT YET BE CLAIMED": [
+  "cryptographic identity (keys are placeholders)",
+  "recovery, portability or clean-room behaviour",
+  "performance beyond this environment",
+  "any equivalence with the inherited kernel's behaviour (the Crossroads comparison is not done)"
+ ],
+ "CORRECTION": "the first version of this card said the inherited grants lacked purpose; they do not (five-part tuples with a fixed action vocabulary). Corrected here; the commit history keeps the error.",
+ "FAILURE ISOLATION": "per-peer Breaker: open after 3 consecutive peer failures, refused without calling while open, one non-consequential probe after the cooldown; runtime state, reset on restart (not persisted -- stated)",
+ "CORRECTION (GD8)": "the calculus did not apply the shared vocabulary: 'mutate' was judged literally against grants for 'write' (fail-closed but inconsistent with the policy compiler) -- it now normalizes when a grant is issued and when a request is judged"
+}
